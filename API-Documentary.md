@@ -141,6 +141,48 @@ The `dimensionName` can either be `"overworld"` or `"nether"`.
 -- ...
 ```
 
+### setSpawnBlock(blockId)
+
+This lets you set the block in which the ore can spawn. For example for the Overworld that would be something like Stone (BlockID: 1).
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    --- ...
+    :addOreGen(10, 8, 0, 60)
+    :setSpawnBlock("nether")
+-- ...
+```
+
+### setBiomes(biomeNames)
+
+This lets you restrict the ore spawn to specific biomes. The list of available biome names is below the code example.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    --- ...
+    :addOreGen(10, 8, 0, 60)
+    :setBiomes({"forest", "taiga"})
+-- ...
+```
+
+Biome Names
+```
+rainforest
+swampland
+seasonal forest
+forest
+savanna
+shrubland
+taiga
+desert
+plains
+ice desert
+tundra
+hell
+sky
+```
 
 # Item API
 
