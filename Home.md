@@ -11,3 +11,5 @@ Here you can find all information and documentation on how to install BetaMoon a
 
 1) [How to install BetaMoon](https://github.com/OWeinert/BetaMoon/wiki/Install-Instructions).
 2) Start your first Lua mod.
+Or
+3) Look at the [examples](https://github.com/OWeinert/BetaMoon/tree/main/examples).
