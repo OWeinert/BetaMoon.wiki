@@ -35,7 +35,7 @@ Every function can be chained together using `:` followed by the function name.
 -- ...
 ```
 
-### Block:setBlockName(name)
+### setBlockName(name)
 
 `setBlockName(name)` sets the internal name of the block that is needed for some Minecraft functionality to refer to this block.<br>
 It is neccessary to set this everytime you create a block!<br>
@@ -46,9 +46,9 @@ It is neccessary to set this everytime you create a block!<br>
 -- ...
 ```
 
-### Block:setHardness(hardness)
+### setHardness(hardness)
 
-### Block:setResistance(resistance)
+### setResistance(resistance)
 
 ### setBlockHarvestLevel(toolType, harvestLevel)
 
@@ -111,6 +111,36 @@ All vanilla step sounds are available:
 ```
 
 ## Ore Gen API
+
+### addOreGen(veinsPerChunk, veinSize, minY, maxY) and finishOreGen()
+
+After creating a block you can call `addOreGen(veinsPerChunk, veinSize, minY, maxY)` which makes it possible for the block to be generated as an ore.<br>
+This temporarily creates a BlockOreGenHandle which needs to be finalized by calling `finishOreGen()`
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    --- ...
+    :addOreGen(10, 8, 0, 60)
+    :finishOreGen()
+    --- continue block creation...
+-- ...
+```
+
+### setDimension(dimensionName)
+
+Defaultly it is assumed that ores are generated in the Overworld.<br>
+This function makes it possible to generate ores in the Nether.<br>
+The `dimensionName` can either be `"overworld"` or `"nether"`.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    --- ...
+    :addOreGen(10, 8, 0, 60)
+    :setDimension("nether")
+-- ...
+```
+
 
 # Item API
 
