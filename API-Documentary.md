@@ -48,19 +48,87 @@ It is neccessary to set this everytime you create a block!<br>
 
 ### setHardness(hardness)
 
+Sets the harvest hardness of the block, so how long it takes to break the block (e.g. Stone has a hardness of 1.5).
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    :setHardness(1.5)
+-- ...
+```
+
 ### setResistance(resistance)
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    :setHardness(1.5)
+-- ...
+```
 
 ### setBlockHarvestLevel(toolType, harvestLevel)
 
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    :setHardness(1.5)
+-- ...
+```
+
 ### setStepSound(stepSound)
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    :setHardness(1.5)
+-- ...
+```
 
 ### setTextureId(id)
 
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    :setHardness(1.5)
+-- ...
+```
+
 ### addTexture(texturePath)
 
-### addCustomDrop(id, [Optional] minAmount, [Optiona] maxAmount)
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    :setHardness(1.5)
+-- ...
+```
+
+### addCustomDrop(id, [Optional] minAmount, [Optional] maxAmount)
+
+This function lets you add custom drops to your block when it's broken.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    :addCustomDrop(1000)
+-- ...
+
+-- For a custom drop with random/specified amount use:
+  betamoon.createBlock(200, "rock")
+    :addCustomDrop(1000, 
+-- ...
+```
 
 ### register(displayName)
+
+This registers the BlockHandle as a block in Minecraft and give it it's ingame name. This is always needed or otherwise your block will not show up!
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    -- Other block initialization...
+    :register("Example Block")
+-- ...
+```
 
 ## Materials
 
