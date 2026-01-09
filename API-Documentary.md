@@ -20,3 +20,13 @@ function modInit()
 
 end
 ```
+
+# Block API
+
+## Ore Gen API
+
+# Item API
+
+# Tool API
+
+# Tool Material API
