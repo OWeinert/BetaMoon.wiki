@@ -104,17 +104,19 @@ Sets the harvest hardness of the block, so how long it takes to break the block 
 
 ### addCustomDrop(id, [Optional] minAmount, [Optional] maxAmount)
 
-This function lets you add custom drops to your block when it's broken.
+This function lets you add custom drops to your block when it's broken.<br>
+If there is no item or block found under the given id, the mod will fail to load!<br>
+If a minAmount is provided there has to be a maxAmount, too!<br>
 
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    :addCustomDrop(1000)
+    :addCustomDrop(1000) -- This will drop 1 Item of Id 1000
 -- ...
 
 -- For a custom drop with random/specified amount use:
   betamoon.createBlock(200, "rock")
-    :addCustomDrop(1000, 
+    :addCustomDrop(1000, 1, 4) -- This will drop 1-4 Items of Id 1000
 -- ...
 ```
 
