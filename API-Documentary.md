@@ -1,21 +1,22 @@
 This page includes every function that is available to add custom content using BetaMoon.<br>
 The documentary provides as much information as possible to make it mod development very easy and straightforward.
 
-# Basic Mod Structure
+# Basic Script Structure
 
-Every Lua mod file (e.g. your_mod.lua) needs to have some fields and functions in order to be loaded successfully by BetaMoon.<br>
+Every BetaMoon Lua script file (e.g. your_mod.lua) needs to have some fields and functions in order to be loaded successfully by BetaMoon.<br>
+<br> additional .lua files don't need this structure. Only your main script that will be loaded by BetaMoon has to contain the following boilerplate.<br>
 The most basic mod file looks as follows:
 
 ```lua
--- The name of your mod
-name = "Mod Name"
+-- The name of your script "mod"
+name = "My Script"
 
--- A list of names of other Lua mods that have to be loaded before your mod.
--- This is needed in the case you want to add further functionality or content depending on the other mod's content.
+-- A list of names of other BetaMoon scripts that have to be loaded before your script.
+-- This is needed in the case you want to add further functionality or content depending on the other scripts' content.
 dependencies = {}
 
--- This is the entrypoint of your mod.
--- Here you create and register any functionality or content your mod provides.
+-- This is the entrypoint of your script.
+-- Here you create and register any functionality or content.
 function modInit()
 
 end
