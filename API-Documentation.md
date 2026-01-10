@@ -335,6 +335,57 @@ It is neccessary to set this everytime you create an item!<br>
 -- ...
 ```
 
+# setIconCoord(x, y)
+
+This sets the icon coordinates for this item.<br>
+Items use a x/y coordinate system to point to a specific icon in the item texture atlas instead of an index like blocks use.<br>
+You only need to use this if you want to use vanilla textures.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(1000)
+    :setIconCoord(7, 3)
+-- ...
+```
+
+# setMaxStackSize(stackSize)
+
+This sets the max number of items per stack.<br>
+For example Eggs have a max stack size of 16.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(1000)
+    :setMaxStackSize(4)
+-- ...
+```
+
+# setFull3D()
+
+This enables 3D rendering when the item is held in hand.<br>
+Most items will have this enabled.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(1000)
+    :setFull3D()
+-- ...
+```
+
+
+
+### register(displayName)
+
+This registers the ItemHandle as an item in Minecraft and give it it's ingame name. This is always needed or otherwise your item will not show up!
+
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(200, "rock")
+    -- Other item initialization...
+    :register("Example Item")
+-- ...
+```
+
 # Tool API
 
 # Tool Material API
