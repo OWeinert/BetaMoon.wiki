@@ -232,7 +232,7 @@ This temporarily creates a BlockOreGenHandle which needs to be finalized by call
   betamoon.createBlock(200, "rock")
     --- ...
     :addOreGen(10, 8, 0, 60)
-    :finishOreGen()
+      :finishOreGen()
     --- continue block creation...
 -- ...
 ```
@@ -248,7 +248,7 @@ The `dimensionName` can either be `"overworld"` or `"nether"`.
   betamoon.createBlock(200, "rock")
     --- ...
     :addOreGen(10, 8, 0, 60)
-    :setDimension("nether")
+      :setDimension("nether")
 -- ...
 ```
 
@@ -261,7 +261,7 @@ This lets you set the block in which the ore can spawn. For example for the Over
   betamoon.createBlock(200, "rock")
     --- ...
     :addOreGen(10, 8, 0, 60)
-    :setSpawnBlock("nether")
+      :setSpawnBlock("nether")
 -- ...
 ```
 
@@ -274,7 +274,7 @@ This lets you restrict the ore spawn to specific biomes. The list of available b
   betamoon.createBlock(200, "rock")
     --- ...
     :addOreGen(10, 8, 0, 60)
-    :setBiomes({"forest", "taiga"})
+      :setBiomes({"forest", "taiga"})
 -- ...
 ```
 
