@@ -21,9 +21,15 @@ function modInit()
 end
 ```
 
+To create a piece of custom content there are multiple functions which start this creation and configuration of said custom content.<br>
+Under the following "API" sections you'll find the "create"-function and following configuration/registration functions.<br>
+The code examples always include the "create"-method to give a context on when to call the function that is explained.<br>
+In your code you only need to call the "create"-method once for each custom block/item/etc and then you can chain the calls to the other functions.<br>
+If you don't really understand what that means you can look at the [examples](https://github.com/OWeinert/BetaMoon/tree/main/examples) to see how it looks directly in code.
+
 # Block API
 
-### createBlock(blockId, material)
+### betamoon.createBlock(blockId, material)
 
 To create a block you simply have to call `betamoon.createBlock(blockId, material)`.<br>
 This creates a BlockHandle which is not yet registered and basically empty.<br>
