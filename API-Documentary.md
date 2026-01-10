@@ -221,8 +221,12 @@ sword
 
 ### addOreGen(veinsPerChunk, veinSize, minY, maxY) and finishOreGen()
 
-After creating a block you can call `addOreGen(veinsPerChunk, veinSize, minY, maxY)` which makes it possible for the block to be generated as an ore.<br>
-This temporarily creates a BlockOreGenHandle which needs to be finalized by calling `finishOreGen()`
+After creating a block you can call `addOreGen(veinsPerChunk, veinSize, minY, maxY)` which enables ore-like world generation for the block.<br>
+This temporarily creates a BlockOreGenHandle which needs to be finalized by calling `finishOreGen()` before any block configuration/registration can continue.<br>
+`veinsPerChunk` sets how many veins of this block generate per chunk.<br>
+`veinSize` sets how many block can spawn per vein at max.<br>
+`minY` and `maxY` set the minimum and maximum Y coordinates where the block can be generated at.
+
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
