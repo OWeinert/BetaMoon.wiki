@@ -5,7 +5,7 @@ Here you can find all information and documentation on how to install BetaMoon a
 ## For Users
 
 1) [How to install BetaMoon](https://github.com/OWeinert/BetaMoon/wiki/Install-Instructions).
-2) [How to install Lua scripts](https://github.com/OWeinert/BetaMoon/wiki/Install-Mods).
+2) [How to install Lua scripts](https://github.com/OWeinert/BetaMoon/wiki/Install-Scripts).
 
 ## For Developers
 
