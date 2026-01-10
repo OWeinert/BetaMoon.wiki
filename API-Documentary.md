@@ -219,7 +219,7 @@ All vanilla tool types are available:
 
 ## Ore Gen API
 
-### addOreGen(veinsPerChunk, veinSize, minY, maxY) and finishOreGen()
+### addOreGen(veinsPerChunk, veinSize, minY, maxY)
 
 After creating a block you can call `addOreGen(veinsPerChunk, veinSize, minY, maxY)` which enables ore-like world generation for the block.<br>
 This temporarily creates a BlockOreGenHandle which needs to be finalized by calling `finishOreGen()` before any block configuration/registration can continue.<br>
@@ -230,10 +230,9 @@ This temporarily creates a BlockOreGenHandle which needs to be finalized by call
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    --- ...
+    -- ...
     :addOreGen(10, 8, 0, 60)
-      :finishOreGen()
-    --- continue block creation...
+      -- configure ore generation ...
 -- ...
 ```
 
@@ -293,6 +292,21 @@ ice desert
 tundra
 hell
 sky
+```
+
+### finishOreGen()
+
+This finalizes the ore generation configuration for the block and returns the BlockHandle which can be further configured with any method from
+[Block API](#block-api).
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock")
+    -- ...
+    :addOreGen(10, 8, 0, 60)
+      -- Ore gen configuration...
+      :finishOreGen()
+    -- Other block configuration or registration...
+-- ...
 ```
 
 # Item API
