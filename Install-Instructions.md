@@ -4,19 +4,21 @@ Of course you can use other similar clients like [Prism](https://prismlauncher.o
 For Prism specifically, the setup may be the same since it's a direct fork of MultiMC.
 
 1) Download and install Java 8
-   - Download and install Java 8 using the link in ["Requirements"](#requirements).
+   - Download and install Java 8 using the link in [Requirements](#requirements).
 
 2) Create a new instance in MultiMC
    - Instance version: Minecraft Beta 1.7.3
    - Right-click the instance -> Edit Instance -> Settings
    - Click on "Java installation" and "Browse..."
-   - Select the javaw.exe from your Java 8 installation (for Adoptium it's defaulted to "C:/Program Files/Eclipse Adoptium/jre-W.X.YYY.Z-hotspot/bin/javaw.exe", where W/X/Y/Z are numbers for the version you downloaded)
-
+   - Select the javaw.exe from your Java 8 installation (for Adoptium it's defaulted to "C:/Program Files/Eclipse Adoptium/jre-W.X.YYY.Z-hotspot/bin/javaw.exe" on Windows, where W/X/Y/Z are numbers for the version you downloaded) <br> 
+   For other OS' it will vary.<br>
+   <br>
+     
 3) Install ModLoader and MinecraftForge
-   - Download Risugami's ModLoader and MinecraftForge from the links in ["Requirements"](#requirements).
+   - Download Risugami's ModLoader and MinecraftForge from the links in [Requirements](#requirements).
    - Right-click the instance -> Edit Instance -> Version tab
    - Click "Add to Minecraft.jar"
-   - Add ModLoader first, then add MinecraftForge 1.0.6 second
+   - Add ModLoader first, then add MinecraftForge second
    - Order matters: ModLoader must be applied before Forge
 
 4) Add BetaMoon and LuaJ
@@ -27,7 +29,7 @@ For Prism specifically, the setup may be the same since it's a direct fork of Mu
 5) Run the instance
    - Start the instance and verify no ModLoader/MinecraftForge or BetaMoon errors appear on launch in the console.
 
-6) Install BetaMoon mods or start modding yourself!
+6) Install BetaMoon scripts or start developing your own!
 
 ## Manual installation (not recommended, but possible)
 
@@ -54,4 +56,4 @@ For Prism specifically, the setup may be the same since it's a direct fork of Mu
 4) Run the game
    - Launch Minecraft Beta 1.7.3.
 
-5) Install BetaMoon mods or start modding yourself!
+5) Install BetaMoon scripts or start developing your own!
