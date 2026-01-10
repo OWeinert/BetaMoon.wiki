@@ -44,7 +44,7 @@ Every function can be chained together using `:` followed by the function name.
 
 ### setBlockName(name)
 
-`setBlockName(name)` sets the internal name of the block that is needed for some Minecraft functionality to refer to this block.<br>
+This sets the internal name of the block that is needed for some Minecraft functionality to refer to it.<br>
 It is neccessary to set this everytime you create a block!<br>
 ```lua
 -- This is called inside modInit()
@@ -311,6 +311,29 @@ This finalizes the ore generation configuration for the block and returns the Bl
 ```
 
 # Item API
+
+### betamoon.createItem(itemId)
+
+To create an item you simply have to call `betamoon.createItem(itemId)`.<br>
+This creates an ItemHandle which is not yet registered and basically empty.<br>
+Any data or functionality is added to the item by the following functions.<br>
+Every function can be chained together using `:` followed by the function name.
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(1000)
+-- ...
+```
+
+# setItemname(name)
+
+This sets the internal name of the item that is needed for some Minecraft functionality to refer to it.<br>
+It is neccessary to set this everytime you create an item!<br>
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(1000)
+    :setItemname("example_name")
+-- ...
+```
 
 # Tool API
 
