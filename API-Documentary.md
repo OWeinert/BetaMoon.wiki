@@ -83,7 +83,7 @@ A list of available tool types can be found [here](#tool-types)
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    :setHarvestLevel("pickaxe", 0)
+    :setBlockHarvestLevel("pickaxe", 0)
 -- ...
 ```
 
