@@ -210,11 +210,11 @@ All vanilla step sounds are available:
 
 All vanilla tool types are available:
 ```
-pickaxe
-axe
-shovel
-hoe
-sword
+"pickaxe"
+"axe"
+"shovel"
+"hoe"
+"sword"
 ```
 
 ## Ore Gen API
