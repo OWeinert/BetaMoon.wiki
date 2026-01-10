@@ -65,46 +65,65 @@ Sets the harvest hardness of the block, so how long it takes to break the block 
 
 ### setResistance(resistance)
 
+This sets the explosion resistance of the block (e.g. Stone has a resistance of 10.0)
+
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    :setHardness(1.5)
+    :setResistance(10.0)
 -- ...
 ```
 
 ### setBlockHarvestLevel(toolType, harvestLevel)
 
+This sets the tool type and tool harvest level needed to break the block.<br>
+The harvest level is only neccessary if the tool type is "pickaxe".
+A list of available tool types can be found [here](#tool-types)
+
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    :setHardness(1.5)
+    :setHarvestLevel("pickaxe", 0)
 -- ...
 ```
 
 ### setStepSound(stepSound)
 
+This sets the step sound when the block is walked on.
+A list of step sounds is found [here](#step-sounds)
+
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    :setHardness(1.5)
+    :setStepSound("stone")
 -- ...
 ```
 
 ### setTextureId(id)
 
+This sets the texture index of the block in minecrafts internal texture atlas.<br>
+There is a file called `terrain.png` inside the minecraft.jar which contains every block texture.<br>
+This function will set an index that selects which of these textures in the atlas is used for the block.<br>
+IMPORTANT: If you use `addTexture(texturePath)` do not use this function because BetaMoon will automatically assign a texture index to your block!<br>
+Only use if you want to use vanilla textures.
+
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    :setHardness(1.5)
+    :setTextureId(1)
 -- ...
 ```
 
 ### addTexture(texturePath)
 
+This will add a custom texture for your block.<br>
+The path is relative to the `./luamods` folder.<br>
+texture files have to be `.png` files.
+
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock")
-    :setHardness(1.5)
+    :addTexture("path/to/custom_texture.png")
 -- ...
 ```
 
@@ -184,6 +203,17 @@ All vanilla step sounds are available:
 "glass"
 "cloth"
 "sand"
+```
+
+### Tool Types
+
+All vanilla tool types are available:
+```
+pickaxe
+axe
+shovel
+hoe
+sword
 ```
 
 ## Ore Gen API
