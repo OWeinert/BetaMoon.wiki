@@ -105,7 +105,8 @@ This sets the texture index of the block in minecrafts internal texture atlas.<b
 There is a file called `terrain.png` inside the minecraft.jar which contains every block texture.<br>
 This function will set an index that selects which of these textures in the atlas is used for the block.<br>
 IMPORTANT: If you use `addTexture(texturePath)` do not use this function because BetaMoon will automatically assign a texture index to your block!<br>
-Only use if you want to use vanilla textures.
+Only use if you want to use vanilla textures.<br>
+If this function is not called, the texture index defaults to `0`.
 
 ```lua
 -- This is called inside modInit()
