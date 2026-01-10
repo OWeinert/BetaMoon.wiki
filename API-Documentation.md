@@ -324,7 +324,7 @@ Every function can be chained together using `:` followed by the function name.
 -- ...
 ```
 
-# setItemname(name)
+### setItemname(name)
 
 This sets the internal name of the item that is needed for some Minecraft functionality to refer to it.<br>
 It is neccessary to set this everytime you create an item!<br>
@@ -335,7 +335,7 @@ It is neccessary to set this everytime you create an item!<br>
 -- ...
 ```
 
-# setIconCoord(x, y)
+### setIconCoord(x, y)
 
 This sets the icon coordinates for this item.<br>
 Items use a x/y coordinate system to point to a specific icon in the item texture atlas instead of an index like blocks use.<br>
@@ -348,7 +348,7 @@ You only need to use this if you want to use vanilla textures.
 -- ...
 ```
 
-# setMaxStackSize(stackSize)
+### setMaxStackSize(stackSize)
 
 This sets the max number of items per stack.<br>
 For example Eggs have a max stack size of 16.
@@ -360,7 +360,7 @@ For example Eggs have a max stack size of 16.
 -- ...
 ```
 
-# setFull3D()
+### setFull3D()
 
 This enables 3D rendering when the item is held in hand.<br>
 Most items will have this enabled.
