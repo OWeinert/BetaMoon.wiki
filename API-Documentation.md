@@ -109,7 +109,7 @@ If neither this function or `addTexture(texturePath)` is called, the texture ind
 ### addTexture(texturePath)
 
 This will add a custom texture for your block.<br>
-The path is relative to the `./luamods` folder.<br>
+The path is relative to the `./lua_scripts` folder.<br>
 texture files have to be `.png` files.
 
 ```lua
@@ -139,7 +139,7 @@ If a minAmount is provided there has to be a maxAmount, too!<br>
 
 ### register(displayName)
 
-This registers the BlockHandle as a block in Minecraft and give it it's ingame name. This is always needed or otherwise your block will not show up!
+This registers the BlockHandle as a block in Minecraft and assigns it's ingame name. This is always needed or otherwise your block will not show up!
 
 ```lua
 -- This is called inside modInit()
@@ -354,7 +354,7 @@ This enables 3D rendering when the item is held in hand like used for tools.<br>
 ### addTexture(texturePath)
 
 This will add a custom texture for your item.<br>
-The path is relative to the `./luamods` folder.<br>
+The path is relative to the `./lua_scripts` folder.<br>
 texture files have to be `.png` files.
 
 ```lua
@@ -379,7 +379,7 @@ Enables the item to be heal the player on right click.<br>
 
 ### register(displayName)
 
-This registers the ItemHandle as an item in Minecraft and give it it's ingame name. This is always needed or otherwise your item will not show up!
+This registers the ItemHandle as an item in Minecraft and assigns it's ingame name. This is always needed or otherwise your item will not show up!
 
 ```lua
 -- This is called inside modInit()
@@ -391,11 +391,75 @@ This registers the ItemHandle as an item in Minecraft and give it it's ingame na
 
 # Tool API
 
-### TODO
+### betamoon.createTool(itemId, toolMaterial, name)
+
+TODO
+
+### sword()
+
+TODO
+
+### pickaxe()
+
+TODO
+
+### axe()
+
+TODO
+
+### shovel()
+
+TODO
+
+### hoe()
+
+TODO
+
+### addTexture(texturePath)
+
+This will add a custom texture for your tool.<br>
+The path is relative to the `./lua_scripts` folder.<br>
+texture files have to be `.png` files.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "diamond", "my_tool")
+    -- Tool choice. E.g. :axe()
+    :addTexture("path/to/custom_texture.png")
+-- ...
+```
+
+### register(displayName)
+
+This registers the ToolHandle as an item in Minecraft and assigns it's ingame name. This is always needed or otherwise your tool item will not show up!
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "diamond", "my_tool")
+    -- Tool choice. E.g. :axe()
+    -- Other item initialization...
+    :register("Example Tool")
+-- ...
+```
 
 # Tool Material API
 
-### TODO
+### betamoon.createToolMaterial(name, harvestLevel, maxUses, havestSpeed, damage)
+
+Creates a new tool material with given name, harvestLevel, maxUses, havestSpeed and damage.<br>
+The arguments mean the following:<br>
+-"name" is the materials name. This has to be in full caps so Minecraft doesn't complain.
+-"harvestLevel" is a number from 0-3 where 0 is equal to Wood tools and 3 is equal to Diamond tools.
+-"maxUses" is the amount of blocks that can be broken before the tool breaks.
+-"harvestSpeed" is how fast the tool breaks blocks.
+-"damage" is how much damage the sword of this material deals to entities.
+
+´´´lua
+-- The material name is generally in SCREAMING_SNAKE_CASE like in the example.
+local my_tool_material = betamoon.createToolMaterial("MY_MATERIAL", 3, 2048, 7.0, 3)
+-- You don't need to assign the tool material to a variable, but it makes usage easier if you want to use it for custom tools.
+´´´
+
 
 # Armor API
 
