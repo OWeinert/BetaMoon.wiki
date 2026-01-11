@@ -293,19 +293,19 @@ Lets you restrict the ore spawn to specific biomes. The list of available biome 
 
 Biome Names
 ```
-rainforest
-swampland
-seasonal forest
-forest
-savanna
-shrubland
-taiga
-desert
-plains
-ice desert
-tundra
-hell
-sky
+"rainforest"
+"swampland"
+"seasonal forest"
+"forest"
+"savanna"
+"shrubland"
+"taiga"
+"desert"
+"plains"
+"ice desert"
+"tundra"
+"hell"
+"sky"
 ```
 
 ### finishOreGen()
