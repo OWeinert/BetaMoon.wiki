@@ -415,20 +415,6 @@ TODO
 
 TODO
 
-### addTexture(texturePath)
-
-This will add a custom texture for your tool.<br>
-The path is relative to the `./lua_scripts` folder.<br>
-texture files have to be `.png` files.
-
-```lua
--- This is called inside modInit()
-  betamoon.createTool(1000, "diamond", "my_tool")
-    -- Tool choice. E.g. :axe()
-    :addTexture("path/to/custom_texture.png")
--- ...
-```
-
 ### register(displayName)
 
 This registers the ToolHandle as an item in Minecraft and assigns it's ingame name. This is always needed or otherwise your tool item will not show up!
