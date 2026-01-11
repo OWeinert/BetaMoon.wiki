@@ -49,7 +49,7 @@ Sets the harvest hardness of the block, so how long it takes to break the block 
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :setHardness(1.5)
 -- ...
 ```
@@ -60,7 +60,7 @@ This sets the explosion resistance of the block (e.g. Stone has a resistance of 
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :setResistance(10.0)
 -- ...
 ```
@@ -73,7 +73,7 @@ A list of available tool types can be found [here](#tool-types)
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :setBlockHarvestLevel("pickaxe", 0)
 -- ...
 ```
@@ -85,7 +85,7 @@ A list of step sounds is found [here](#step-sounds)
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :setStepSound("stone")
 -- ...
 ```
@@ -101,7 +101,7 @@ If neither this function or `addTexture(texturePath)` is called, the texture ind
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :setTextureId(1)
 -- ...
 ```
@@ -114,7 +114,7 @@ texture files have to be `.png` files.
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :addTexture("path/to/custom_texture.png")
 -- ...
 ```
@@ -127,12 +127,12 @@ If a minAmount is provided there has to be a maxAmount, too!<br>
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :addCustomDrop(1000) -- This will drop 1 Item of Id 1000
 -- ...
 
 -- For a custom drop with random/specified amount use:
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     :addCustomDrop(1000, 1, 4) -- This will drop 1-4 Items of Id 1000
 -- ...
 ```
@@ -143,7 +143,7 @@ This registers the BlockHandle as a block in Minecraft and give it it's ingame n
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     -- Other block initialization...
     :register("Example Block")
 -- ...
@@ -220,7 +220,7 @@ This temporarily creates a BlockOreGenHandle which needs to be finalized by call
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     -- ...
     :addOreGen(10, 8, 0, 60)
       -- configure ore generation ...
@@ -235,7 +235,7 @@ The `dimensionName` can either be `"overworld"` or `"nether"`.
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     --- ...
     :addOreGen(10, 8, 0, 60)
       :setDimension("nether")
@@ -248,7 +248,7 @@ This lets you set the block in which the ore can spawn. For example for the Over
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     --- ...
     :addOreGen(10, 8, 0, 60)
       :setSpawnBlock("nether")
@@ -261,7 +261,7 @@ This lets you restrict the ore spawn to specific biomes. The list of available b
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     --- ...
     :addOreGen(10, 8, 0, 60)
       :setBiomes({"forest", "taiga"})
@@ -291,7 +291,7 @@ This finalizes the ore generation configuration for the block and returns the Bl
 [Block API](#block-api).
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
+  betamoon.createBlock(200, "rock", "my_block")
     -- ...
     :addOreGen(10, 8, 0, 60)
       -- Ore gen configuration...
@@ -323,7 +323,7 @@ You only need to use this if you want to use vanilla textures.
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createItem(1000)
+  betamoon.createItem(1000, "my_item")
     :setIconCoord(7, 3)
 -- ...
 ```
@@ -335,19 +335,18 @@ For example Eggs have a max stack size of 16.
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createItem(1000)
+  betamoon.createItem(1000, "my_item")
     :setMaxStackSize(4)
 -- ...
 ```
 
 ### setFull3D()
 
-This enables 3D rendering when the item is held in hand.<br>
-Most items will have this enabled.
+This enables 3D rendering when the item is held in hand like used for tools.<br>
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createItem(1000)
+  betamoon.createItem(1000, "my_item")
     :setFull3D()
 -- ...
 ```
@@ -360,7 +359,7 @@ This registers the ItemHandle as an item in Minecraft and give it it's ingame na
 
 ```lua
 -- This is called inside modInit()
-  betamoon.createItem(200, "rock")
+  betamoon.createItem(1000, "my_item")
     -- Other item initialization...
     :register("Example Item")
 -- ...
