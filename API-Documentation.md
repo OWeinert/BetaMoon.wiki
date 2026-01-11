@@ -351,7 +351,31 @@ This enables 3D rendering when the item is held in hand like used for tools.<br>
 -- ...
 ```
 
+### addTexture(texturePath)
 
+This will add a custom texture for your item.<br>
+The path is relative to the `./luamods` folder.<br>
+texture files have to be `.png` files.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(1000, "my_item")
+    :addTexture("path/to/custom_texture.png")
+-- ...
+```
+
+### setFood(healAmount, isWolfFood)
+
+This sets the item to a food item.<br>
+Enables the item to be heal the player on right click.<br>
+`isWolfFood` defines if the item can be fed to wolfs.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createItem(1000, "my_item")
+    :setFood(4, true)
+-- ...
+```
 
 ### register(displayName)
 
