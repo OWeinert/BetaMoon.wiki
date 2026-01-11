@@ -631,7 +631,7 @@ The returned value can be passed to `betamoon.createArmor(...)` as the `armorMat
 
 # Recipe API
 
-## betamoon.addShapedRecipe(output, shape, keys)
+### betamoon.addShapedRecipe(output, shape, keys)
 
 Adds a shaped crafting recipe.<br>
 `output` is an item stack definition (number id, handle, or table).<br>
@@ -656,7 +656,7 @@ Adds a shaped crafting recipe.<br>
 -- ...
 ```
 
-## betamoon.addShapelessRecipe(output, inputs)
+### betamoon.addShapelessRecipe(output, inputs)
 
 Adds a shapeless crafting recipe.<br>
 `inputs` is a table of ingredient definitions (1 to 9 entries).<br>
@@ -682,7 +682,7 @@ Using `damage` lets you require a specific item damage/variant.
 -- ...
 ```
 
-## betamoon.addSmeltingRecipe(input, output)
+### betamoon.addSmeltingRecipe(input, output)
 
 Adds a furnace recipe.<br>
 `input` can be a number id, a BetaMoon item/block handle, or a table with an id field.<br>
