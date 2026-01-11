@@ -1,10 +1,10 @@
 This page includes every function that is available to add custom content using BetaMoon.<br>
-The documentary provides as much information as possible to make it mod development very easy and straightforward.
+The documentation provides as much information as possible to make mod development easy and straightforward.
 
 # Basic Script Structure
 
 Every BetaMoon Lua script file (e.g. your_mod.lua) needs to have some fields and functions in order to be loaded successfully by BetaMoon.<br>
-<br> additional .lua files don't need this structure. Only your main script that will be loaded by BetaMoon has to contain the following boilerplate.<br>
+<br> Additional .lua files don't need this structure. Only your main script that will be loaded by BetaMoon has to contain the following boilerplate.<br>
 The most basic mod file looks as follows:
 
 ```lua
@@ -12,7 +12,7 @@ The most basic mod file looks as follows:
 name = "My Script"
 
 -- A list of names of other BetaMoon scripts that have to be loaded before your script.
--- This is needed in the case you want to add further functionality or content depending on the other scripts' content.
+-- This is needed when you want to add functionality or content depending on other scripts.
 dependencies = {}
 
 -- This is the entrypoint of your script.
@@ -22,19 +22,26 @@ function modInit()
 end
 ```
 
-To create a piece of custom content there are multiple functions which start this creation and configuration of said custom content.<br>
+Creating custom content starts with a create function and then uses chained configuration calls.<br>
 Under the following "API" sections you'll find the "create"-function and following configuration/registration functions.<br>
 The code examples always include the "create"-method to give a context on when to call the function that is explained.<br>
 In your code you only need to call the "create"-method once for each custom block/item/etc and then you can chain the calls to the other functions.<br>
 If you don't really understand what that means you can look at the [examples](https://github.com/OWeinert/BetaMoon/tree/main/examples) to see how it looks directly in code.
 
+# Conventions
+
+- All code examples are written as if they run inside `modInit()`.
+- "Handle" means the Lua object returned by a create function (e.g. `BlockHandle`, `ItemHandle`), which you can chain with `:`.
+- Where a function accepts ids, it may also accept handles; each function section calls this out explicitly.
+- Item stack tables are documented in the [Item Stack Format](#item-stack-format) section.
+
 # Block API
 
 ### betamoon.createBlock(blockId, material, name)
 
-To create a block you simply have to call `betamoon.createBlock(blockId, material, name)`.<br>
-This creates a BlockHandle which is not yet registered and basically empty.<br>
-The provided name is only used internally by Minecraft and not the ingame display name. The default naming convention for these internal names is Snake Case (e.g. "my_block").<br>
+Creates a block by calling `betamoon.createBlock(blockId, material, name)`.<br>
+Creates a BlockHandle which is not yet registered and basically empty.<br>
+The provided name is only used internally by Minecraft and not the in-game display name. The default naming convention for these internal names is Snake Case (e.g. "my_block").<br>
 Any data or functionality is added to the block by the following functions.<br>
 Every function can be chained together using `:` followed by the function name.
 ```lua
@@ -56,7 +63,7 @@ Sets the harvest hardness of the block, so how long it takes to break the block 
 
 ### setResistance(resistance)
 
-This sets the explosion resistance of the block (e.g. Stone has a resistance of 10.0)
+Sets the explosion resistance of the block (e.g. Stone has a resistance of 10.0)
 
 ```lua
 -- This is called inside modInit()
@@ -67,8 +74,8 @@ This sets the explosion resistance of the block (e.g. Stone has a resistance of 
 
 ### setBlockHarvestLevel(toolType, harvestLevel)
 
-This sets the tool type and tool harvest level needed to break the block.<br>
-The harvest level is only neccessary if the tool type is "pickaxe".
+Sets the tool type and tool harvest level needed to break the block.<br>
+The harvest level is only necessary if the tool type is "pickaxe".
 A list of available tool types can be found [here](#tool-types)
 
 ```lua
@@ -80,7 +87,7 @@ A list of available tool types can be found [here](#tool-types)
 
 ### setStepSound(stepSound)
 
-This sets the step sound when the block is walked on.
+Sets the step sound when the block is walked on.
 A list of step sounds is found [here](#step-sounds)
 
 ```lua
@@ -92,9 +99,9 @@ A list of step sounds is found [here](#step-sounds)
 
 ### setTextureId(id)
 
-This sets the texture index of the block in minecrafts internal texture atlas.<br>
+Sets the texture index of the block in minecraft's internal texture atlas.<br>
 There is a file called `terrain.png` inside the minecraft.jar which contains every block texture.<br>
-This function will set an index that selects which of these textures in the atlas is used for the block.<br>
+Sets an index that selects which texture from the atlas is used for the block.<br>
 IMPORTANT: If you use `addTexture(texturePath)` do not use this function because BetaMoon will automatically assign a texture index to your block!<br>
 Only use if you want to use vanilla textures.<br>
 If neither this function or `addTexture(texturePath)` is called, the texture index defaults to `0`.
@@ -108,9 +115,9 @@ If neither this function or `addTexture(texturePath)` is called, the texture ind
 
 ### addTexture(texturePath)
 
-This will add a custom texture for your block.<br>
+Adds a custom texture for your block.<br>
 The path is relative to the `./lua_scripts` folder.<br>
-texture files have to be `.png` files.
+Texture files must be `.png` files.
 
 ```lua
 -- This is called inside modInit()
@@ -121,25 +128,41 @@ texture files have to be `.png` files.
 
 ### addCustomDrop(id, [Optional] minAmount, [Optional] maxAmount)
 
-This function lets you add custom drops to your block when it's broken.<br>
+Adds custom drops to your block when it's broken.<br>
 If there is no item or block found under the given id, the mod will fail to load!<br>
 If a minAmount is provided there has to be a maxAmount, too!<br>
 
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock", "my_block")
-    :addCustomDrop(1000) -- This will drop 1 Item of Id 1000
+    :addCustomDrop(1000) -- numeric id
 -- ...
 
 -- For a custom drop with random/specified amount use:
   betamoon.createBlock(200, "rock", "my_block")
-    :addCustomDrop(1000, 1, 4) -- This will drop 1-4 Items of Id 1000
+    :addCustomDrop(1000, 1, 4)
+-- ...
+```
+
+For an item handle use:
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock", "my_block")
+    :addCustomDrop(my_item_handle)
+-- ...
+```
+
+For a block handle use:
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock", "my_block")
+    :addCustomDrop(my_block_handle)
 -- ...
 ```
 
 ### register(displayName)
 
-This registers the BlockHandle as a block in Minecraft and assigns it's ingame name. This is always needed or otherwise your block will not show up!
+Registers the BlockHandle as a block in Minecraft and assigns its in-game name. This is always required or your block will not show up.
 
 ```lua
 -- This is called inside modInit()
@@ -229,8 +252,8 @@ This temporarily creates a BlockOreGenHandle which needs to be finalized by call
 
 ### setDimension(dimensionName)
 
-Defaultly it is assumed that ores are generated in the Overworld.<br>
-This function makes it possible to generate ores in the Nether.<br>
+By default it is assumed that ores are generated in the Overworld.<br>
+Allows ore generation in the Nether.<br>
 The `dimensionName` can either be `"overworld"` or `"nether"`.
 
 ```lua
@@ -244,7 +267,7 @@ The `dimensionName` can either be `"overworld"` or `"nether"`.
 
 ### setSpawnBlock(blockId)
 
-This lets you set the block in which the ore can spawn. For example for the Overworld that would be something like Stone (BlockID: 1).
+Lets you set the block in which the ore can spawn. For example for the Overworld that would be something like Stone (BlockID: 1).
 
 ```lua
 -- This is called inside modInit()
@@ -257,7 +280,7 @@ This lets you set the block in which the ore can spawn. For example for the Over
 
 ### setBiomes(biomeNames)
 
-This lets you restrict the ore spawn to specific biomes. The list of available biome names is below the code example.
+Lets you restrict the ore spawn to specific biomes. The list of available biome names is below the code example.
 
 ```lua
 -- This is called inside modInit()
@@ -304,9 +327,9 @@ This finalizes the ore generation configuration for the block and returns the Bl
 
 ### betamoon.createItem(itemId, name)
 
-To create an item you simply have to call `betamoon.createItem(itemId)`.<br>
-This creates an ItemHandle which is not yet registered and basically empty.<br>
-The provided name is only used internally by Minecraft and not the ingame display name. The default naming convention for these internal names is Snake Case (e.g. "my_item").<br>
+Creates an item by calling `betamoon.createItem(itemId)`.<br>
+Creates an ItemHandle which is not yet registered and basically empty.<br>
+The provided name is only used internally by Minecraft and not the in-game display name. The default naming convention for these internal names is Snake Case (e.g. "my_item").<br>
 Any data or functionality is added to the item by the following functions.<br>
 Every function can be chained together using `:` followed by the function name.
 ```lua
@@ -317,7 +340,7 @@ Every function can be chained together using `:` followed by the function name.
 
 ### setIconCoord(x, y)
 
-This sets the icon coordinates for this item.<br>
+Sets the icon coordinates for this item.<br>
 Items use a x/y coordinate system to point to a specific icon in the item texture atlas instead of an index like blocks use.<br>
 You only need to use this if you want to use vanilla textures.
 
@@ -330,7 +353,7 @@ You only need to use this if you want to use vanilla textures.
 
 ### setMaxStackSize(stackSize)
 
-This sets the max number of items per stack.<br>
+Sets the max number of items per stack.<br>
 For example Eggs have a max stack size of 16.
 
 ```lua
@@ -342,7 +365,7 @@ For example Eggs have a max stack size of 16.
 
 ### setFull3D()
 
-This enables 3D rendering when the item is held in hand like used for tools.<br>
+Enables 3D rendering when the item is held in hand like used for tools.<br>
 
 ```lua
 -- This is called inside modInit()
@@ -353,9 +376,9 @@ This enables 3D rendering when the item is held in hand like used for tools.<br>
 
 ### addTexture(texturePath)
 
-This will add a custom texture for your item.<br>
+Adds a custom texture for your item.<br>
 The path is relative to the `./lua_scripts` folder.<br>
-texture files have to be `.png` files.
+Texture files must be `.png` files.
 
 ```lua
 -- This is called inside modInit()
@@ -366,9 +389,9 @@ texture files have to be `.png` files.
 
 ### setFood(healAmount, isWolfFood)
 
-This sets the item to a food item.<br>
-Enables the item to be heal the player on right click.<br>
-`isWolfFood` defines if the item can be fed to wolfs.
+Sets the item to a food item.<br>
+Enables the item to heal the player on right click.<br>
+`isWolfFood` defines if the item can be fed to wolves.
 
 ```lua
 -- This is called inside modInit()
@@ -379,7 +402,7 @@ Enables the item to be heal the player on right click.<br>
 
 ### register(displayName)
 
-This registers the ItemHandle as an item in Minecraft and assigns it's ingame name. This is always needed or otherwise your item will not show up!
+Registers the ItemHandle as an item in Minecraft and assigns its in-game name. This is always required or your item will not show up.
 
 ```lua
 -- This is called inside modInit()
@@ -393,37 +416,99 @@ This registers the ItemHandle as an item in Minecraft and assigns it's ingame na
 
 ### betamoon.createTool(itemId, toolMaterial, name)
 
-TODO
-
-### sword()
-
-TODO
-
-### pickaxe()
-
-TODO
-
-### axe()
-
-TODO
-
-### shovel()
-
-TODO
-
-### hoe()
-
-TODO
-
-### register(displayName)
-
-This registers the ToolHandle as an item in Minecraft and assigns it's ingame name. This is always needed or otherwise your tool item will not show up!
+Creates a tool by calling `betamoon.createTool(itemId, toolMaterial, name)`.<br>
+Creates a PendingToolHandle (not yet a real tool) and you **must** choose a tool type first using one of the selector functions below.<br>
+`itemId` must be a shifted item id (>= 256).<br>
+`toolMaterial` can be a custom material created with `betamoon.createToolMaterial(...)` or a vanilla material name (e.g. `"wood"`, `"stone"`, `"iron"`, `"diamond"`, `"gold"`).<br>
+The provided name is only used internally by Minecraft and not the in-game display name.
 
 ```lua
 -- This is called inside modInit()
   betamoon.createTool(1000, "diamond", "my_tool")
-    -- Tool choice. E.g. :axe()
-    -- Other item initialization...
+-- ...
+```
+
+For a custom tool material handle use:
+```lua
+-- This is called inside modInit()
+  local my_material = betamoon.createToolMaterial("MY_MATERIAL", 3, 2048, 7.0, 3)
+  betamoon.createTool(1001, my_material, "my_tool_custom")
+-- ...
+```
+
+### sword()
+
+Selects the sword tool type for this tool and returns a ToolHandle.<br>
+After selecting the type you can use the standard Item API functions to configure the tool.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "diamond", "my_sword")
+    :sword()
+-- ...
+```
+
+### pickaxe()
+
+Selects the pickaxe tool type for this tool and returns a ToolHandle.<br>
+After selecting the type you can use the standard Item API functions to configure the tool.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "iron", "my_pickaxe")
+    :pickaxe()
+-- ...
+```
+
+### axe()
+
+Selects the axe tool type for this tool and returns a ToolHandle.<br>
+After selecting the type you can use the standard Item API functions to configure the tool.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "iron", "my_axe")
+    :axe()
+-- ...
+```
+
+### shovel()
+
+Selects the shovel tool type for this tool and returns a ToolHandle.<br>
+After selecting the type you can use the standard Item API functions to configure the tool.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "iron", "my_shovel")
+    :shovel()
+-- ...
+```
+
+### hoe()
+
+Selects the hoe tool type for this tool and returns a ToolHandle.<br>
+After selecting the type you can use the standard Item API functions to configure the tool.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "iron", "my_hoe")
+    :hoe()
+-- ...
+```
+
+### Item API functions
+
+After you select a tool type (e.g. `:axe()`), the returned ToolHandle supports the same item configuration functions from the [Item API](#item-api), such as `setIconCoord`, `setMaxStackSize`, `setFull3D`, and `addTexture`.
+
+### register(displayName)
+
+Registers the ToolHandle as an item in Minecraft and assigns its in-game name. This is always required or your tool item will not show up.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "diamond", "my_tool")
+    :axe()
+    -- Other item initialization (Item API functions)...
     :register("Example Tool")
 -- ...
 ```
@@ -452,22 +537,184 @@ The arguments mean the following:<br>
 
 # Armor API
 
-### TODO
+### betamoon.createArmor(itemId, armorMaterial, armorType, name)
+
+Creates an armor item by calling `betamoon.createArmor(itemId, armorMaterial, armorType, name)`.<br>
+Creates an ArmorHandle which is not yet registered and basically empty.<br>
+`itemId` must be a shifted item id (>= 256).<br>
+`armorMaterial` can be either a custom material created with `betamoon.createArmorMaterial(...)` or a vanilla material name/number.<br>
+`armorType` must be one of: `helmet`, `chestplate`, `leggings`, `boots` (or their aliases `head`, `chest`, `legs`, `feet`).<br>
+The provided name is only used internally by Minecraft and not the in-game display name.
+
+```lua
+-- This is called inside modInit()
+  local my_material = betamoon.createArmorMaterial("MY_ARMOR", 3)
+  betamoon.createArmor(1000, my_material, "helmet", "my_helmet")
+-- ...
+```
+
+For a vanilla armor material name use:
+```lua
+-- This is called inside modInit()
+  betamoon.createArmor(1001, "iron", "helmet", "my_iron_helmet")
+-- ...
+```
+
+For a vanilla armor material id use:
+```lua
+-- This is called inside modInit()
+  betamoon.createArmor(1002, 2, "helmet", "my_iron_helmet_alt")
+-- ...
+```
+
+### Item API functions
+
+Armor handles also support all item configuration functions from the [Item API](#item-api), such as `setIconCoord`, `setMaxStackSize`, `setFull3D`, and `addTexture`.
+
+### setArmorTexture(texturePath)
+
+Sets the armor model texture that is used when the armor is worn.<br>
+The path is relative to the `./lua_scripts` folder and should point to the armor texture (e.g. `textures/armor/my_armor.png`).
+
+```lua
+-- This is called inside modInit()
+  betamoon.createArmor(1000, "iron", "helmet", "my_helmet")
+    :setArmorTexture("textures/armor/my_armor.png")
+-- ...
+```
+
+### setVanillaRenderIndex(renderIndexOrName)
+
+For vanilla armor materials you can select the render index directly.<br>
+You can pass a number (0-4) or a vanilla material name (`leather`, `chain`, `iron`, `diamond`, `gold`).
+
+```lua
+-- This is called inside modInit()
+  betamoon.createArmor(1000, "iron", "helmet", "my_helmet")
+    :setVanillaRenderIndex("iron")
+-- ...
+```
+
+```lua
+-- This is called inside modInit()
+  betamoon.createArmor(1001, "iron", "helmet", "my_helmet_alt")
+    :setVanillaRenderIndex(2)
+-- ...
+```
+
+### register(displayName)
+
+Registers the ArmorHandle as an item in Minecraft and assigns its in-game name. This is always required or your armor will not show up.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createArmor(1000, "iron", "helmet", "my_helmet")
+    -- Other armor initialization...
+    :register("Example Helmet")
+-- ...
+```
 
 # Armor Material API
 
-### TODO
+### betamoon.createArmorMaterial(name, level)
+
+Creates a new armor material with given name and level.<br>
+The name should be in full caps to match vanilla conventions (e.g. `"MY_MATERIAL"`).<br>
+`level` is the armor material strength tier (0 = leather, 1 = chain, 2 = iron, 3 = diamond, 4 = gold).<br>
+The returned value can be passed to `betamoon.createArmor(...)` as the `armorMaterial`.
+
+```lua
+-- This is called inside modInit()
+  local my_armor_material = betamoon.createArmorMaterial("MY_MATERIAL", 3)
+-- ...
+```
 
 # Recipe API
 
 ## betamoon.addShapedRecipe(output, shape, keys)
 
-TODO
+Adds a shaped crafting recipe.<br>
+`output` is an item stack definition (number id, handle, or table).<br>
+`shape` is a table of 2 or 3 strings that define the crafting grid.<br>
+`keys` maps single characters to ingredient definitions.
+
+```lua
+-- This is called inside modInit()
+  betamoon.addShapedRecipe(1000, { "XX", "XX" }, { X = 1 })
+-- ...
+```
+
+```lua
+-- This is called inside modInit()
+  betamoon.addShapedRecipe({ id = 1000, count = 2 }, { "XX", "XX" }, { X = 1 })
+-- ...
+```
+
+```lua
+-- This is called inside modInit()
+  betamoon.addShapedRecipe(my_item_handle, { "XX", "XX" }, { X = my_block_handle })
+-- ...
+```
 
 ## betamoon.addShapelessRecipe(output, inputs)
 
-TODO
+Adds a shapeless crafting recipe.<br>
+`inputs` is a table of ingredient definitions (1 to 9 entries).<br>
+Each entry in `inputs` is one ingredient. You can pass a numeric id, a BetaMoon item/block handle, or an item stack table.<br>
+If you include `count` in an ingredient, it is ignored (ingredients are always treated as one item).<br>
+Using `damage` lets you require a specific item damage/variant.
 
-## betamoon.addSmeltingRecipe(output, input)
+```lua
+-- This is called inside modInit()
+  betamoon.addShapelessRecipe(1000, { 1, 2, 3 })
+-- ...
+```
 
-TODO
+```lua
+-- This is called inside modInit()
+  betamoon.addShapelessRecipe({ id = 1000, count = 2 }, { 1, 2 })
+-- ...
+```
+
+```lua
+-- This is called inside modInit()
+  betamoon.addShapelessRecipe(my_item_handle, { my_block_handle, 2 })
+-- ...
+```
+
+## betamoon.addSmeltingRecipe(input, output)
+
+Adds a furnace recipe.<br>
+`input` can be a number id, a BetaMoon item/block handle, or a table with an id field.<br>
+`output` is an item stack definition.
+
+```lua
+-- This is called inside modInit()
+  betamoon.addSmeltingRecipe(1, 1000)
+-- ...
+```
+
+```lua
+-- This is called inside modInit()
+  betamoon.addSmeltingRecipe({ id = 1 }, { id = 1000, count = 2 })
+-- ...
+```
+
+```lua
+-- This is called inside modInit()
+  betamoon.addSmeltingRecipe(my_block_handle, my_item_handle)
+-- ...
+```
+
+### Item Stack Format
+
+Whenever a recipe expects an item stack you can use:
+```
+1000                      -- numeric id, count = 1, damage = 0
+{ id = 1000 }             -- same as above
+{ id = 1000, count = 4 }  -- custom stack size
+{ id = 1000, damage = 3 } -- custom damage value
+{ id = 1000, count = 4, damage = 3 } -- custom stack size and damage
+my_item_handle            -- BetaMoon item handle
+my_block_handle           -- BetaMoon block handle
+```
