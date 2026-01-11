@@ -30,26 +30,16 @@ If you don't really understand what that means you can look at the [examples](ht
 
 # Block API
 
-### betamoon.createBlock(blockId, material)
+### betamoon.createBlock(blockId, material, name)
 
-To create a block you simply have to call `betamoon.createBlock(blockId, material)`.<br>
+To create a block you simply have to call `betamoon.createBlock(blockId, material, name)`.<br>
 This creates a BlockHandle which is not yet registered and basically empty.<br>
+The provided name is only used internally by Minecraft and not the ingame display name. The default naming convention for these internal names is Snake Case (e.g. "my_block").<br>
 Any data or functionality is added to the block by the following functions.<br>
 Every function can be chained together using `:` followed by the function name.
 ```lua
 -- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
--- ...
-```
-
-### setBlockName(name)
-
-This sets the internal name of the block that is needed for some Minecraft functionality to refer to it.<br>
-It is neccessary to set this everytime you create a block!<br>
-```lua
--- This is called inside modInit()
-  betamoon.createBlock(200, "rock")
-    :setBlockName("example_block")
+  betamoon.createBlock(200, "rock", "my_block")
 -- ...
 ```
 
@@ -312,26 +302,16 @@ This finalizes the ore generation configuration for the block and returns the Bl
 
 # Item API
 
-### betamoon.createItem(itemId)
+### betamoon.createItem(itemId, name)
 
 To create an item you simply have to call `betamoon.createItem(itemId)`.<br>
 This creates an ItemHandle which is not yet registered and basically empty.<br>
+The provided name is only used internally by Minecraft and not the ingame display name. The default naming convention for these internal names is Snake Case (e.g. "my_item").<br>
 Any data or functionality is added to the item by the following functions.<br>
 Every function can be chained together using `:` followed by the function name.
 ```lua
 -- This is called inside modInit()
-  betamoon.createItem(1000)
--- ...
-```
-
-### setItemname(name)
-
-This sets the internal name of the item that is needed for some Minecraft functionality to refer to it.<br>
-It is neccessary to set this everytime you create an item!<br>
-```lua
--- This is called inside modInit()
-  betamoon.createItem(1000)
-    :setItemname("example_name")
+  betamoon.createItem(1000, "my_item")
 -- ...
 ```
 
@@ -388,4 +368,16 @@ This registers the ItemHandle as an item in Minecraft and give it it's ingame na
 
 # Tool API
 
+### TODO
+
 # Tool Material API
+
+### TODO
+
+# Armor API
+
+### TODO
+
+# Armor Material API
+
+### TODO
