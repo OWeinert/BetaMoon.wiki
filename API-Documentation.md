@@ -457,3 +457,17 @@ The arguments mean the following:<br>
 # Armor Material API
 
 ### TODO
+
+# Recipe API
+
+## betamoon.addShapedRecipe(output, shape, keys)
+
+TODO
+
+## betamoon.addShapelessRecipe(output, inputs)
+
+TODO
+
+## betamoon.addSmeltingRecipe(output, input)
+
+TODO
