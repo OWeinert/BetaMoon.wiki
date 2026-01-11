@@ -197,7 +197,7 @@ All vanilla step sounds are available:
 "sand"
 ```
 
-### Tool Types
+## Tool Types
 
 All vanilla tool types are available:
 ```
