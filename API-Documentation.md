@@ -448,17 +448,17 @@ This registers the ToolHandle as an item in Minecraft and assigns it's ingame na
 
 Creates a new tool material with given name, harvestLevel, maxUses, havestSpeed and damage.<br>
 The arguments mean the following:<br>
--"name" is the materials name. This has to be in full caps so Minecraft doesn't complain.
--"harvestLevel" is a number from 0-3 where 0 is equal to Wood tools and 3 is equal to Diamond tools.
--"maxUses" is the amount of blocks that can be broken before the tool breaks.
--"harvestSpeed" is how fast the tool breaks blocks.
--"damage" is how much damage the sword of this material deals to entities.
+- "name" is the materials name. This has to be in full caps so Minecraft doesn't complain.
+- "harvestLevel" is a number from 0-3 where 0 is equal to Wood tools and 3 is equal to Diamond tools.
+- "maxUses" is the amount of blocks that can be broken before the tool breaks.
+- "harvestSpeed" is how fast the tool breaks blocks.
+- "damage" is how much damage the sword of this material deals to entities.
 
-´´´lua
+```lua
 -- The material name is generally in SCREAMING_SNAKE_CASE like in the example.
 local my_tool_material = betamoon.createToolMaterial("MY_MATERIAL", 3, 2048, 7.0, 3)
 -- You don't need to assign the tool material to a variable, but it makes usage easier if you want to use it for custom tools.
-´´´
+```
 
 
 # Armor API
