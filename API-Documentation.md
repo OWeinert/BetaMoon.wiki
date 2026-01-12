@@ -210,6 +210,25 @@ For a block handle use:
 -- ...
 ```
 
+### addOreGen(veinsPerChunk, veinSize, minY, maxY) [**Deprecated**]
+
+**Deprecated:** `BlockHandle:addOreGen(...)` is deprecated. Use
+`betamoon.startWorldGen():addOreGen(...)` from the [World Gen API](#addoregenblockidorhandle-veinsperchunk-veinsize-miny-maxy) instead.<br>
+Legacy ore-generation entrypoint that hangs off a BlockHandle.<br>
+Returns an OreGenHandle that must be finalized with `finishOreGen()` before you continue chaining block setup.<br>
+All related functions are found in the [Ore Gen API](#ore-gen-api) section.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock", "my_ore")
+    -- block configuration...
+    :addOreGen(10, 8, 0, 60)
+      -- Ore gen configuration...
+      :finishOreGen()
+    -- Continue block configuration...
+-- ...
+```
+
 ### register(displayName)
 
 Registers the BlockHandle as a block in Minecraft and assigns its in-game name. This is always required or your block will not show up.
@@ -279,98 +298,6 @@ All vanilla tool types are available:
 "shovel"
 "hoe"
 "sword"
-```
-
-## Ore Gen API
-
-### addOreGen(veinsPerChunk, veinSize, minY, maxY)
-
-After creating a block you can call `addOreGen(veinsPerChunk, veinSize, minY, maxY)` which enables ore-like world generation for the block.<br>
-This temporarily creates a BlockOreGenHandle which needs to be finalized by calling `finishOreGen()` before any block configuration/registration can continue.<br>
-`veinsPerChunk` sets how many veins of this block generate per chunk.<br>
-`veinSize` sets how many block can spawn per vein at max.<br>
-`minY` and `maxY` set the minimum and maximum Y coordinates where the block can be generated at.
-
-```lua
--- This is called inside modInit()
-  betamoon.createBlock(200, "rock", "my_block")
-    -- ...
-    :addOreGen(10, 8, 0, 60)
-      -- configure ore generation ...
--- ...
-```
-
-### setDimension(dimensionName)
-
-By default it is assumed that ores are generated in the Overworld.<br>
-Allows ore generation in the Nether.<br>
-The `dimensionName` can either be `"overworld"` or `"nether"`.
-
-```lua
--- This is called inside modInit()
-  betamoon.createBlock(200, "rock", "my_block")
-    --- ...
-    :addOreGen(10, 8, 0, 60)
-      :setDimension("nether")
--- ...
-```
-
-### setSpawnBlock(blockId)
-
-Lets you set the block in which the ore can spawn. For example for the Overworld that would be something like Stone (BlockID: 1).
-
-```lua
--- This is called inside modInit()
-  betamoon.createBlock(200, "rock", "my_block")
-    --- ...
-    :addOreGen(10, 8, 0, 60)
-      :setSpawnBlock("nether")
--- ...
-```
-
-### setBiomes(biomeNames)
-
-Lets you restrict the ore spawn to specific biomes. The list of available biome names is below the code example.
-
-```lua
--- This is called inside modInit()
-  betamoon.createBlock(200, "rock", "my_block")
-    --- ...
-    :addOreGen(10, 8, 0, 60)
-      :setBiomes({"forest", "taiga"})
--- ...
-```
-
-Biome Names
-```
-"rainforest"
-"swampland"
-"seasonal forest"
-"forest"
-"savanna"
-"shrubland"
-"taiga"
-"desert"
-"plains"
-"ice desert"
-"tundra"
-"hell"
-"sky"
-```
-
-### finishOreGen()
-
-This finalizes the ore generation configuration for the block and returns the BlockHandle which can be further configured with any method from
-[Block API](#block-api).
-```lua
--- This is called inside modInit()
-  betamoon.createBlock(200, "rock", "my_block")
-    -- ...
-    :addOreGen(10, 8, 0, 60)
-      -- Ore gen configuration...
-      :finishOreGen()
-    -- Other block configuration or registration...
--- ...
 ```
 
 # Item API
@@ -685,6 +612,7 @@ The returned value can be passed to `betamoon.createArmor(...)` as the `armorMat
 
 Adds a shaped crafting recipe.<br>
 `output` is an item stack definition (number id, handle, or table).<br>
+Item stack tables can use either named fields (`id`, `count`, `damage`) or positional entries (`{ idOrHandle, [count], [damage] }`).
 `shape` is a table of 2 or 3 strings that define the crafting grid.<br>
 `keys` maps single characters to ingredient definitions.
 
@@ -765,6 +693,223 @@ Whenever a recipe expects an item stack you can use:
 { id = 1000, count = 4 }  -- custom stack size
 { id = 1000, damage = 3 } -- custom damage value
 { id = 1000, count = 4, damage = 3 } -- custom stack size and damage
+{ my_item_handle }        -- positional handle, count = 1, damage = 0
+{ my_item_handle, 4 }     -- positional handle with count
+{ my_item_handle, 4, 3 }  -- positional handle with count and damage
 my_item_handle            -- BetaMoon item handle
 my_block_handle           -- BetaMoon block handle
 ```
+
+# World Gen API
+
+### betamoon.startWorldGen()
+
+Starts a world-generation configuration scope and returns a WorldGenHandle.<br>
+Use this handle to register ore generation and custom biomes, then call `finishWorldGen()` to commit changes.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    -- world gen configuration...
+    :finishWorldGen()
+-- ...
+```
+
+### addOreGen(blockIdOrHandle, veinsPerChunk, veinSize, minY, maxY)
+
+Registers ore generation for a block.<br>
+`blockIdOrHandle` can be a numeric block id, a block handle, or `{ id = ... }`.<br>
+Returns an OreGenHandle with the same methods documented in the [Ore Gen API](#ore-gen-api).
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addOreGen(200, 10, 8, 0, 60)
+      -- Ore gen configuration...
+      :finishOreGen()
+    :finishWorldGen()
+-- ...
+```
+
+### addBiomeGen(name)
+
+Creates a new custom biome with the given name and returns a BiomeGenHandle.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      -- Biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
+### addBiomeGenFromDefault(vanillaName, customName)
+
+Creates a custom biome by copying a vanilla biome (by name) and overriding settings as needed.<br>
+Accepts any of the Vanilla [biome names](#biome-names).<br>
+Because of some Minecraft-internal restrictions, `:addBiomeGenFromDefault` can not copy the Temperature Range, Humidity Range and Tree Generator settings from Vanilla biomes.
+So you'll have to set those manually.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGenFromDefault("Desert", "Example Desert Copy")
+      :setTemperatureRange(0.95, 1.0)
+      :setHumidityRange(0.0, 0.2)
+      :setTreeGenerator("none")
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
+### finishWorldGen()
+
+Commits all pending world generation entries added on the WorldGenHandle.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    -- world gen configuration...
+    :finishWorldGen()
+-- ...
+```
+
+# Biome Gen API
+
+The following functions belong to the BiomeGenHandle returned by `addBiomeGen(...)` or
+`addBiomeGenFromDefault(...)`.
+
+### setColor(color)
+
+Sets the biome tint color (integer RGB, e.g. `0x55cc88`).
+
+### setFoliageColor(color)
+
+Sets the foliage tint color.
+
+### setTopBlock(blockIdOrHandle)
+
+Sets the top surface block for the biome.<br>
+Accepts a block id, block handle, or `{ id = ... }`.
+
+### setFillerBlock(blockIdOrHandle)
+
+Sets the filler block beneath the top surface block.
+
+### setTemperatureRange(min, max)
+
+Sets the temperature range for placement (0.0 to 1.0).
+
+### setHumidityRange(min, max)
+
+Sets the humidity range for placement (0.0 to 1.0).
+
+### setTreeGenerator(mode) [Optional]
+
+Selects the tree generator mode for the biome.<br>
+Valid modes: `"default"`, `"big"`, `"normal"`, `"none"`.
+
+### setBigTreeChance(chance) [Optional]
+
+Sets the big-tree chance when `setTreeGenerator("default")` is used.<br>
+`chance` must be >= 1 (lower means more big trees).
+
+### clearSpawns(type) [Optional]
+
+Clears one of the spawn lists.<br>
+Valid types: `"monster"`, `"monsters"`, `"creature"`, `"creatures"`, `"animal"`, `"animals"`,
+`"water"`, `"watercreature"`, `"watercreatures"`.
+
+### addSpawn(type, entity, weight) [Optional]
+
+Adds a spawn entry to the selected list.<br>
+`entity` can be a vanilla entity name (e.g. `"Zombie"`) or numeric id.
+
+### enableSnow() [Optional]
+
+Enables snow and disables rain for this biome.
+
+### enableRain() [Optional]
+
+Enables rain and disables snow for this biome.
+
+### disableRain() [Optional]
+
+Disables rain (and leaves snow disabled).
+
+### finishBiomeGen()
+
+Finalizes the biome configuration and returns the WorldGenHandle so you can continue chaining.
+
+
+### Biome Names
+```
+rainforest
+swampland
+seasonal forest
+forest
+savanna
+shrubland
+taiga
+desert
+plains
+ice desert
+tundra
+hell
+sky
+```
+
+# Ore Gen API
+
+### setDimension(dimensionName) [Optional]
+
+Controls which dimension the ore generates in.<br>
+Accepted values: `"overworld"`, `"nether"` (or `"hell"`), `"both"`/`"all"`.<br>
+Defaults to `"overworld"`.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addOreGen(200, 10, 8, 0, 60)
+      :setDimension("nether")
+      :finishOreGen()
+    :finishWorldGen()
+-- ...
+```
+
+### setSpawnBlock(blockId) [Optional]
+
+Sets which block the ore can replace (e.g. Stone is id `1`).<br>
+Defaults to Stone in the overworld and Netherrack in the nether.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addOreGen(200, 10, 8, 0, 60)
+      :setSpawnBlock(1)
+      :finishOreGen()
+    :finishWorldGen()
+-- ...
+```
+
+### setBiomes(biomeNames) [Optional]
+
+Restricts ore generation to specific biomes by name.<br>
+Pass an empty table to allow all biomes (same as not calling this).
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addOreGen(200, 10, 8, 0, 60)
+      :setBiomes({ "forest", "taiga" })
+      :finishOreGen()
+    :finishWorldGen()
+-- ...
+```
+
+### finishOreGen()
+
+Finalizes ore generation configuration and returns the parent handle.<br>
+If you used the deprecated BlockHandle entrypoint, this returns the BlockHandle so you can keep configuring it.
