@@ -479,6 +479,16 @@ After selecting the type you can use the standard Item API functions to configur
 
 After you select a tool type (e.g. `:axe()`), the returned ToolHandle supports the same item configuration functions from the [Item API](#item-api), such as `setIconCoord`, `setMaxStackSize`, `setFull3D`, and `addTexture`.
 
+```lua
+-- This is called inside modInit()
+  betamoon.createTool(1000, "iron", "my_axe")
+    :axe()
+    :setIconCoord(3, 7)
+    :setMaxStackSize(1)
+    :register("Example Axe")
+-- ...
+```
+
 ### register(displayName)
 
 Registers the ToolHandle as an item in Minecraft and assigns its in-game name. This is always required or your tool item will not show up.
@@ -549,6 +559,15 @@ For a vanilla armor material id use:
 ### Item API functions
 
 Armor handles also support all item configuration functions from the [Item API](#item-api), such as `setIconCoord`, `setMaxStackSize`, `setFull3D`, and `addTexture`.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createArmor(1000, "iron", "helmet", "my_helmet")
+    :setVanillaRenderIndex("iron")
+    :setIconCoord(2, 0)
+    :register("Example Helmet")
+-- ...
+```
 
 ### setVanillaRenderIndex(renderIndexOrName)
 
@@ -775,36 +794,123 @@ The following functions belong to the BiomeGenHandle returned by `addBiomeGen(..
 
 Sets the biome tint color (integer RGB, e.g. `0x55cc88`).
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setColor(0x55cc88)
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
 ### setFoliageColor(color)
 
 Sets the foliage tint color.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setFoliageColor(0x33aa77)
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
 
 ### setTopBlock(blockIdOrHandle)
 
 Sets the top surface block for the biome.<br>
 Accepts a block id, block handle, or `{ id = ... }`.
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setTopBlock(3) -- dirt
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
 ### setFillerBlock(blockIdOrHandle)
 
 Sets the filler block beneath the top surface block.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setFillerBlock(13) -- gravel
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
 
 ### setTemperatureRange(min, max)
 
 Sets the temperature range for placement (0.0 to 1.0).
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setTemperatureRange(0.2, 0.8)
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
 ### setHumidityRange(min, max)
 
 Sets the humidity range for placement (0.0 to 1.0).
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setHumidityRange(0.1, 0.6)
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
 
 ### setTreeGenerator(mode) [Optional]
 
 Selects the tree generator mode for the biome.<br>
 Valid modes: `"default"`, `"big"`, `"normal"`, `"none"`.
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setTreeGenerator("default")
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
 ### setBigTreeChance(chance) [Optional]
 
 Sets the big-tree chance when `setTreeGenerator("default")` is used.<br>
 `chance` must be >= 1 (lower means more big trees).
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :setTreeGenerator("default")
+      :setBigTreeChance(4)
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
 
 ### clearSpawns(type) [Optional]
 
@@ -812,27 +918,92 @@ Clears one of the spawn lists.<br>
 Valid types: `"monster"`, `"monsters"`, `"creature"`, `"creatures"`, `"animal"`, `"animals"`,
 `"water"`, `"watercreature"`, `"watercreatures"`.
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :clearSpawns("monsters")
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
 ### addSpawn(type, entity, weight) [Optional]
 
 Adds a spawn entry to the selected list.<br>
 `entity` can be a vanilla entity name (e.g. `"Zombie"`) or numeric id.
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :addSpawn("monsters", "Zombie", 8)
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
 ### enableSnow() [Optional]
 
 Enables snow and disables rain for this biome.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :enableSnow()
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
 
 ### enableRain() [Optional]
 
 Enables rain and disables snow for this biome.
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :enableRain()
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
+
 ### disableRain() [Optional]
 
 Disables rain (and leaves snow disabled).
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      :disableRain()
+      -- other biome gen configuration...
+      :finishBiomeGen()
+    :finishWorldGen()
+-- ...
+```
 
 ### finishBiomeGen()
 
 Finalizes the biome configuration and returns the WorldGenHandle so you can continue chaining.
 
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addBiomeGen("Example Biome")
+      -- Biome gen configuration...
+      :finishBiomeGen()
+      -- other biome gen configuration...
+    :finishWorldGen()
+-- ...
+```
 
 ### Biome Names
 ```
@@ -864,6 +1035,7 @@ Defaults to `"overworld"`.
   betamoon.startWorldGen()
     :addOreGen(200, 10, 8, 0, 60)
       :setDimension("nether")
+      -- other ore gen configuration...
       :finishOreGen()
     :finishWorldGen()
 -- ...
@@ -879,6 +1051,7 @@ Defaults to Stone in the overworld and Netherrack in the nether.
   betamoon.startWorldGen()
     :addOreGen(200, 10, 8, 0, 60)
       :setSpawnBlock(1)
+      -- other ore gen configuration...
       :finishOreGen()
     :finishWorldGen()
 -- ...
@@ -894,6 +1067,7 @@ Pass an empty table to allow all biomes (same as not calling this).
   betamoon.startWorldGen()
     :addOreGen(200, 10, 8, 0, 60)
       :setBiomes({ "forest", "taiga" })
+      -- other ore gen configuration...
       :finishOreGen()
     :finishWorldGen()
 -- ...
@@ -903,3 +1077,13 @@ Pass an empty table to allow all biomes (same as not calling this).
 
 Finalizes ore generation configuration and returns the parent handle.<br>
 If you used the deprecated BlockHandle entrypoint, this returns the BlockHandle so you can keep configuring it.
+
+```lua
+-- This is called inside modInit()
+  betamoon.startWorldGen()
+    :addOreGen(200, 10, 8, 0, 60)
+      :finishOreGen()
+      -- other ore gen configuration...
+    :finishWorldGen()
+-- ...
+```
