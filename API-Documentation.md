@@ -19,6 +19,8 @@ description = "Short explanation of what this script does."
 
 -- Optional list of names of other BetaMoon scripts that have to be loaded before your script.
 -- This is needed when you want to add functionality or content depending on other scripts.
+-- Only needed if you reference exported fields or functions of other scripts (normally aquired by `require("other_script")` in Lua).
+-- IDs (no matter if block or item IDs) are handled by Minecraft so they can be used without including other scripts as dependencies.
 dependencies = {}
 
 -- This is the entrypoint of your script.
