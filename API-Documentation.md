@@ -548,18 +548,6 @@ For a vanilla armor material id use:
 
 Armor handles also support all item configuration functions from the [Item API](#item-api), such as `setIconCoord`, `setMaxStackSize`, `setFull3D`, and `addTexture`.
 
-### setArmorTexture(texturePath)
-
-Sets the armor model texture that is used when the armor is worn.<br>
-The path is relative to the `./lua_scripts` folder and should point to the armor texture (e.g. `textures/armor/my_armor.png`).
-
-```lua
--- This is called inside modInit()
-  betamoon.createArmor(1000, "iron", "helmet", "my_helmet")
-    :setArmorTexture("textures/armor/my_armor.png")
--- ...
-```
-
 ### setVanillaRenderIndex(renderIndexOrName)
 
 For vanilla armor materials you can select the render index directly.<br>
