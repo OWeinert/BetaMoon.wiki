@@ -1,6 +1,41 @@
 This page includes every function that is available to add custom content using BetaMoon.<br>
 The documentation provides as much information as possible to make mod development easy and straightforward.
 
+# Script Modules (Export/Import)
+
+BetaMoon can export script data as a Lua module and let other scripts import it reliably.<br>
+This is useful when you want to share handles (blocks, items, materials, etc.) across scripts.
+
+### betamoon.exportModule(name, [Optional] moduleTable)
+
+Registers a Lua table under a module name and returns it.<br>
+This makes it available to other scripts via `betamoon.requireModule(name)`.<br>
+If you pass no table, an empty table is created for you.
+
+```lua
+-- This is called inside modInit()
+local export = betamoon.exportModule("my_export")
+export.myBlock = betamoon.createBlock(210, "rock", "my_block")
+  :setHardness(2.0)
+  :register("My Block")
+```
+
+### betamoon.requireModule(name)
+
+Fetches a module that was previously exported by another script.<br>
+Make sure your script lists the exporting script name in `dependencies` so it loads first.
+
+```lua
+-- At the top of the script:
+dependencies = { "My Export Script" }
+
+-- This is called inside modInit()
+local export = betamoon.requireModule("my_export")
+betamoon.startWorldGen()
+  :addOreGen(export.myBlock, 10, 6, 0, 64)
+  :finishWorldGen()
+```
+
 # Basic Script Structure
 
 Every BetaMoon Lua script file (e.g. your_mod.lua) needs a few fields and functions in order to be loaded successfully by BetaMoon.<br>
