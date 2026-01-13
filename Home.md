@@ -10,6 +10,7 @@ Here you can find all information and documentation on how to install BetaMoon a
 ## For Developers
 
 1) [How to install BetaMoon](https://github.com/OWeinert/BetaMoon/wiki/Install-Instructions).
-2) [Develope your first Lua script](https://github.com/OWeinert/BetaMoon/wiki/API-Documentation).<br>
+3) [Develope your first Lua script](https://github.com/OWeinert/BetaMoon/wiki/API-Documentation).<br>
 Or<br>
-3) [Look at the examples](https://github.com/OWeinert/BetaMoon/tree/main/examples).
+4) [Look at the examples](https://github.com/OWeinert/BetaMoon/tree/main/examples).
+5) Check out the official [Lua Manual](https://www.lua.org/manual/5.2/) if you don't know Lua yet.
