@@ -3,15 +3,21 @@ The documentation provides as much information as possible to make mod developme
 
 # Basic Script Structure
 
-Every BetaMoon Lua script file (e.g. your_mod.lua) needs to have some fields and functions in order to be loaded successfully by BetaMoon.<br>
+Every BetaMoon Lua script file (e.g. your_mod.lua) needs a few fields and functions in order to be loaded successfully by BetaMoon.<br>
 <br> Additional .lua files don't need this structure. Only your main script that will be loaded by BetaMoon has to contain the following boilerplate.<br>
 The most basic mod file looks as follows:
 
 ```lua
--- The name of your script "mod"
+-- The name of your script "mod" (required)
 name = "My Script"
 
--- A list of names of other BetaMoon scripts that have to be loaded before your script.
+-- Optional semantic version string (defaults to "0.0.0" if omitted).
+version = "1.0.0"
+
+-- Optional script description shown in the scripts UI.
+description = "Short explanation of what this script does."
+
+-- Optional list of names of other BetaMoon scripts that have to be loaded before your script.
 -- This is needed when you want to add functionality or content depending on other scripts.
 dependencies = {}
 
@@ -117,12 +123,56 @@ If neither this function or `addTexture(texturePath)` is called, the texture ind
 
 Adds a custom texture for your block.<br>
 The path is relative to the `./lua_scripts` folder.<br>
-Texture files must be `.png` files.
+Texture files must be `.png` files.<br>
+This applies the texture to all sides unless you override specific sides with `setSideTexture` or `setTextureMap`.
 
 ```lua
 -- This is called inside modInit()
   betamoon.createBlock(200, "rock", "my_block")
     :addTexture("path/to/custom_texture.png")
+-- ...
+```
+
+### setSideTexture(side, texture)
+
+Sets a texture for a single side or group of sides.<br>
+The `side` can be a number (0-5) or one of: `top`, `bottom`, `north`, `south`, `east`, `west`, `front`, `back`, `side`/`sides`, or `all`.<br>
+The `texture` can be a vanilla texture index (number) or a custom texture path (string relative to `./lua_scripts`).<br>
+If you pass a texture path, BetaMoon will register it and use its index automatically.
+
+```lua
+-- This is called inside modInit()
+  betamoon.createBlock(200, "rock", "my_block")
+    :setSideTexture("top", 0) -- vanilla texture index
+    :setSideTexture("bottom", "textures/blocks/my_bottom.png")
+    :setSideTexture("side", "textures/blocks/my_side.png")
+-- ...
+```
+
+### setTextureMap(textureMap)
+
+Sets multiple side textures at once using a table mapping side names to texture values.<br>
+Texture values can be vanilla indices (numbers) or custom texture paths (strings).<br>
+The keys are the same as in `setSideTexture`. Use `all` or `side` for broad assignments and override specifics as needed.
+
+```lua
+-- Grass-like block (top, bottom, sides)
+  betamoon.createBlock(201, "grass", "my_grass")
+    :setTextureMap({
+      top = 0,
+      bottom = 2,
+      side = 3
+    })
+-- ...
+
+-- Furnace-like block (top, bottom, front, sides/back)
+  betamoon.createBlock(202, "rock", "my_furnace")
+    :setTextureMap({
+      top = 6,
+      bottom = 6,
+      front = 8,
+      side = 7
+    })
 -- ...
 ```
 
