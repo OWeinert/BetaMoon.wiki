@@ -1122,3 +1122,12 @@ If you used the deprecated BlockHandle entrypoint, this returns the BlockHandle 
     :finishWorldGen()
 -- ...
 ```
+
+# Query API
+
+## TODO
+
+
+# Event API
+
+## TODO
