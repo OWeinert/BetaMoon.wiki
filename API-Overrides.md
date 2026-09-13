@@ -102,4 +102,4 @@ if handle.active then handle:remove() end
 
 Reload cleans up tracked owned overrides automatically. Removing one layer does not remove other scripts' layers. See [bulk overrides](API-Queries#resultsoverridealldefinition) and [recipe overrides](API-Recipes#recipeoverridedefinition).
 
-**Example:** [Conditional and prioritized overrides](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_02_overrides.lua).
+**Example:** [Conditional and prioritized overrides](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_02_overrides.lua).

@@ -1,6 +1,6 @@
 # Lua API reference
 
-**Target: BetaMoon 0.6.0 · code branch `dev`.**
+**Target: BetaMoon 0.6.0 · code branch `main`.**
 
 Technical reference for the BetaMoon Lua API. Each page covers a related API area, with function signatures, declaration fields, defaults and short examples. Start with [API conventions](API-Conventions) or [your first script](Getting-Started).
 

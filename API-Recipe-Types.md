@@ -193,4 +193,4 @@ Properties: `name`, `displayName`, `owner`, `exists`, `ingredients`, `outputs`, 
 
 Native schema views additionally describe list<item>, list<string>, and map<char, item> roles for shapeless/shaped adapters. These role kinds cannot be used for custom ingredient declarations.
 
-**Examples:** [Simple type](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_06a_simple_alloy_recipe_type.lua), [advanced types](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_08a_advanced_fabrication_types.lua).
+**Examples:** [Simple type](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06a_simple_alloy_recipe_type.lua), [advanced types](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08a_advanced_fabrication_types.lua).

@@ -132,4 +132,4 @@ Native recipes and tile inventory methods accept a numeric ID, a compatible refe
 
 A [live stack access object](API-Action-Contexts#stack-access) is not a detached stack description.
 
-**Example:** [Resource references](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_04_resource_references.lua).
+**Example:** [Resource references](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_04_resource_references.lua).

@@ -111,4 +111,4 @@ render = { variants = { [1] = { icon = 12, color = 0xFFAA00 } } }
 
 See [Item callbacks](API-Item-Callbacks) for every callback including inventory ticks. Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved required resources fail initialization.
 
-**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_03_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_19_item_subtypes.lua).
+**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_03_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_item_subtypes.lua).

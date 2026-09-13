@@ -77,4 +77,4 @@ render = {
 
 Variant texture values are atlas indices, not PNG paths. Base [texture declarations](API-Textures) accept custom paths. Variant face maps use individual faces, not the broad `all`/ `sides` assignments of the base map.
 
-**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_15_block_shapes.lua).
+**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_block_shapes.lua).

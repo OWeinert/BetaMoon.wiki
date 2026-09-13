@@ -82,4 +82,4 @@ Optional PNG path for the worn model. Helmet, chestplate and boots use layer 1; 
 
 Optional vanilla worn-texture selector. Accepts integer 0–4 or the native material names/aliases above. Omitted retains the material's initial render index; native numeric/string materials initially use render index 0, so explicitly choose the desired worn texture.
 
-**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_12_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_13_armor.lua).
+**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_12_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_armor.lua).

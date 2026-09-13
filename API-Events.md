@@ -179,4 +179,4 @@ betamoon.events:on("world_join", function(event)
 end)
 ```
 
-**Examples:** [All events](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_06_events.lua), [input](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_07_input_shortcuts.lua).
+**Examples:** [All events](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_06_events.lua), [input](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_07_input_shortcuts.lua).
