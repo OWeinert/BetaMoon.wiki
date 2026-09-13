@@ -3,6 +3,7 @@
 - [Installation](Install-Instructions)
 - [Install scripts](Install-Scripts)
 - [Getting started](Getting-Started)
+- [VS Code and LuaLS](VS-Code-and-LuaLS)
 - [Examples](Examples)
 - [Reload and compatibility](Hot-Reload-and-Compatibility)
 - [Troubleshooting](Troubleshooting)
