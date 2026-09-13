@@ -26,4 +26,4 @@ World-generation declarations affect newly generated chunks. Test terrain change
 
 Correct errors in the Scripts screen or console, then reload again. A syntax preflight protects the current generation before unloading; initialization errors can occur after cleanup, so correct them before continuing to use affected scripts. Restart after changing retained definitions.
 
-**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_04_hot_reload_lifecycle.lua).
+**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua).

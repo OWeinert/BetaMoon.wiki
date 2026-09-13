@@ -96,4 +96,4 @@ The complete callback catalogue is in [Block callbacks](API-Block-Callbacks);\
 
 Missing identity/material, unknown material or sound, occupied IDs and invalid nested definitions fail registration. Compatible owned block identities can be retained during reload; changing the material or saved state schema may require restart. Retained identity is not permission to reuse another script's ID.
 
-**Example:** [Simple block](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_02_simple_block.lua).
+**Example:** [Simple block](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_02_simple_block.lua).

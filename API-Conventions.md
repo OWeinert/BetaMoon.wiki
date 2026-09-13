@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation)
 
-This reference targets **BetaMoon 0.6.0**, code branch `dev`.
+This reference targets **BetaMoon 0.6.0**, code branch `main`.
 
 <!-- page-contents -->
 <details>

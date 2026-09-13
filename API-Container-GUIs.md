@@ -181,6 +181,8 @@ Accept an integer color or named Minecraft color: black, dark_blue, dark_green, 
 
 ## Synchronized presentation
 
-Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_05_gui_showcase.lua) for presentation combinations.
+Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_05_gui_showcase.lua) for presentation combinations.
 
-**Example assets:** [GUI showcase assets and installation](https://github.com/OWeinert/BetaMoon/blob/dev/examples/gui_showcase/README.md).
+**Example assets:** [GUI showcase assets and installation](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/README.md).
+
+The showcase PNG assets are available under the [MIT License](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/LICENSE.md).
