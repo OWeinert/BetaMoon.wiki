@@ -32,6 +32,7 @@ Choose another item ID if 6000 is already occupied. Open BetaMoon's **Scripts** 
 
 ## Continue by topic
 
+- [VS Code and LuaLS](VS-Code-and-LuaLS) adds API completion and hover documentation to your editor.
 - [Items](API-Items) describes every item declaration field.
 - [Blocks](API-Blocks) introduces block declarations.
 - [Callbacks](API-Item-Callbacks) adds behavior to item interactions.

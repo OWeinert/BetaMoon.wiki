@@ -8,6 +8,7 @@ BetaMoon adds Lua scripting for custom blocks, items, recipes, world generation 
 
 - [Install BetaMoon](Install-Instructions) and [install scripts](Install-Scripts).
 - [Create your first script](Getting-Started).
+- [Set up completion and API documentation in VS Code](VS-Code-and-LuaLS).
 - Browse the [Lua API reference](API-Documentation) for signatures, fields and focused examples.
 - Find working scripts in the [example index](Examples).
 - Read the [0.6.0 changelog](https://github.com/OWeinert/BetaMoon/blob/main/CHANGELOG.md) for changes since 0.5.0 and upgrade notes.
