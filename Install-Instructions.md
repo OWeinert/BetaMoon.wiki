@@ -1,59 +1,44 @@
-## Recommended: MultiMC installation
-[MultiMC](https://multimc.org/) is the easiest and safest way to install legacy mods because it keeps everything in one instance without the need to modify the minecraft.jar yourself.
-Of course you can use other similar clients like [Prism](https://prismlauncher.org/), but the setup process might be different there.
-For Prism specifically, the setup may be the same since it's a direct fork of MultiMC.
+# Installing BetaMoon
 
-1) Download and install Java 8
-   - Download and install Java 8 using the link in [Requirements](#requirements).
+[Home](Home) / Installation
 
-2) Create a new instance in MultiMC
-   - Instance version: Minecraft Beta 1.7.3
-   - Right-click the instance -> Edit Instance -> Settings
-   - Click on "Java installation" and "Browse..."
-   - Select the javaw.exe from your Java 8 installation (for Adoptium it's defaulted to "C:/Program Files/Eclipse Adoptium/jre-W.X.YYY.Z-hotspot/bin/javaw.exe" on Windows, where W/X/Y/Z are numbers for the version you downloaded) <br> 
-   For other OS' it will vary.<br>
-   <br>
-     
-3) Install ModLoader and MinecraftForge
-   - Download Risugami's ModLoader and MinecraftForge from the links in [Requirements](#requirements).
-   - Right-click the instance -> Edit Instance -> Version tab
-   - Click "Add to Minecraft.jar"
-   - Add ModLoader first, then add MinecraftForge second
-   - Order matters: ModLoader must be applied before Forge
+This guide targets **BetaMoon 0.6.0** for **Minecraft Beta 1.7.3**.
 
-4) Add BetaMoon and LuaJ
-   - In the same Edit Instance window, open the "Loader mods" section
-   - Add `betamoon-X.Y.Z.jar` (X.Y.Z is the version, e.g. "0.1.0") and `luaj-jse-3.0.1.jar` using the "Add" button on the top right.
-   - If MultiMC lists them, make sure both are enabled
+## Requirements
 
-5) Run the instance
-   - Start the instance and verify no ModLoader/MinecraftForge or BetaMoon errors appear on launch in the console.
+- Java 8, selected for the Minecraft instance.
+- Risugami's ModLoader for Beta 1.7.3.
+- MinecraftForge for Beta 1.7.3; the project setup uses Forge 1.0.6.
+- The BetaMoon JAR for the version shown on [Home](Home).
+- `luaj-jse-3.0.1.jar`.
 
-6) Install BetaMoon scripts or start developing your own!
+Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/dev/README.md#requirements). Use the matching Beta 1.7.3 files.
 
-## Manual installation (not recommended, but possible)
+## Instance setup
 
-1) Download and install Java 8
-   - Download and install Java 8 using the link in ["Requirements"](#requirements).
-   - Set Java 8 as the active version:
-     - Windows: set `JAVA_HOME` to your Java 8 install and add `%JAVA_HOME%\\bin` to `PATH`.
-     (for Adoptium it's defaulted to "C:/Program Files/Eclipse Adoptium/jre-W.X.YYY.Z-hotspot/bin/javaw.exe", where W/X/Y/Z are numbers for the version you downloaded)
-     - macOS: `export JAVA_HOME=$(/usr/libexec/java_home -v 1.8)` and ensure `$JAVA_HOME/bin` is first in `PATH`.
-     - Linux: use `update-alternatives --config java` (or your distro's equivalent) to select Java 8.
-   (You probably have to change back your Java version to whatever you need for other Java applications everytime you don't play Minecraft, that's mainly why this installation method is not recommended!)
+These steps use MultiMC's instance controls.
 
-2) Prepare `minecraft.jar`
-   - Download Minecraft b1.7.3 through official methods.
-   - Download Risugami's ModLoader and MinecraftForge from the links in ["Requirements"](#requirements).
-   - Backup `minecraft.jar` (from your `.minecraft/bin` folder).
-   - Open `minecraft.jar` with a zip tool (7-Zip/WinRAR).
-   - Add ModLoader contents and delete `META-INF`.
-   - Add MinecraftForge contents to the same jar (do not remove ModLoader).
+1. Create a Minecraft Beta 1.7.3 instance.
+2. Open **Edit Instance → Settings**, enable the instance's Java setting and select the Java 8 executable. On Windows, select `bin/javaw.exe` inside the Java installation.
+3. Open **Version → Add to Minecraft.jar**. Add ModLoader first and Forge second.
+4. In **Loader mods**, add the BetaMoon JAR and `luaj-jse-3.0.1.jar`. Enable both.
+5. Add the BetaMoon Java agent as described below.
+6. Launch the instance and inspect the console for initialization errors.
 
-3) Install BetaMoon and LuaJ
-   - Put `betamoon-X.Y.Z.jar` (X.Y.Z is the version, e.g. "0.1.0") and `luaj-jse-3.0.1.jar` into `.minecraft/mods`.
+## Java agent
 
-4) Run the game
-   - Launch Minecraft Beta 1.7.3.
+The BetaMoon JAR also supplies the Java agent used for engine hooks, including callbacks on existing content and global block/item interaction events. Add the following to the instance's **JVM arguments**, using the actual absolute path:
 
-5) Install BetaMoon scripts or start developing your own!
+```text
+-javaagent:"F:/Games/MultiMC/instances/BetaMoon/.minecraft/mods/betamoon-0.6.0.jar"
+```
+
+On Windows, use forward slashes and quote the path as shown, especially when it contains spaces. The agent path must point to the same installed BetaMoon version. Restart Minecraft after changing JVM arguments. BetaMoon's agent warning also provides the argument for its detected JAR location.
+
+## Manual JAR setup
+
+For a launcher that uses a manually modified `minecraft.jar`, back up the original JAR. Add ModLoader's files, remove the original `META-INF` signature directory, then add Forge's files. Put BetaMoon and LuaJ in the instance's `mods` folder. Configure Java 8 and the Java-agent argument in that launcher's instance settings.
+
+## Next steps
+
+[Install scripts](Install-Scripts), or [create your first script](Getting-Started). Check the Scripts screen and launcher console when loading content. See [Troubleshooting](Troubleshooting) for common errors.

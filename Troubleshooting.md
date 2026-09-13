@@ -1,0 +1,39 @@
+# Troubleshooting
+
+[Home](Home) / Troubleshooting
+
+## BetaMoon fails during startup
+
+Check the launcher console for the first error. Confirm Minecraft Beta 1.7.3, Java 8, ModLoader, Forge and LuaJ 3.0.1 are installed as described in [Installation](Install-Instructions). Apply ModLoader before Forge, and enable the BetaMoon and LuaJ JARs.
+
+## An agent warning appears
+
+BetaMoon's warning provides the Java-agent argument for the installed JAR. Add it to the instance's JVM arguments and restart Minecraft. If the JAR was moved or renamed, update the path. Consult the console for hook initialization failures.
+
+## A script is missing from the list
+
+Place the file directly in the active instance's `lua_scripts` folder with a lowercase `.lua` extension. Verify that it has a unique `name` and a `modInit()` function. The Scripts screen and launcher console report metadata, syntax and dependency errors.
+
+## Registration reports an occupied ID
+
+Choose an available numeric ID and update references to that content. Check other installed mods and examples. Preserve IDs already used by saved worlds; see [compatibility](Hot-Reload-and-Compatibility#saved-world-compatibility).
+
+## A module import fails
+
+Export the table during the provider's initialization, import it in the consumer's `modInit()`, and add the provider's script `name` to the consumer's `dependencies`. The import uses the exported module name. See [Modules](API-Modules).
+
+## A texture fails to load
+
+Resolve the declared PNG path from the instance's `lua_scripts` folder. Copy required asset directories with the script and check spelling and capitalization. See [Textures](API-Textures).
+
+## Changes require a restart
+
+Check the restart indicator. Tile structures and other retained definitions require a fresh Minecraft process to apply changed schemas. See [Hot reload](Hot-Reload-and-Compatibility).
+
+## A callback stops running
+
+Inspect the first callback error. BetaMoon disables failed callback registrations. Fix the arguments, field values or return outcome, then reload the owning script, or restart for retained structural scripts. The [block](API-Block-Callbacks), [item](API-Item-Callbacks) and [tick](API-Block-Ticks-and-Redstone) references describe their respective contexts.
+
+## A recipe match cannot apply
+
+Read the second result from `match:canApply()` or `match:apply()`. Check input changes, output capacity, remainder capacity and fresh context for conditioned recipes. See [failure reasons](API-Recipe-Matching#failure-reasons).

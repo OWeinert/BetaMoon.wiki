@@ -1,0 +1,69 @@
+# Textures
+
+[Lua API](API-Documentation) / Textures
+
+<!-- page-contents -->
+<details>
+<summary>On this page</summary>
+
+- [Resource paths](#resource-paths)
+- [Block texture](#block-texture)
+- [Block textures](#block-textures)
+- [Item icon](#item-icon)
+- [Item texture](#item-texture)
+- [Armor model textures](#armor-model-textures)
+- [GUI images](#gui-images)
+
+</details>
+
+## Resource paths
+
+Custom textures are PNG files relative to the instance's `lua_scripts` directory. Keep required asset subdirectories when installing a script.
+
+## Block texture
+
+`texture` accepts an integer atlas index or PNG path and sets the base texture.
+
+```lua
+texture = "textures/slate.png"
+```
+
+## Block textures
+
+`textures` maps face names to atlas indices or PNG paths. Assignments are applied from broad to specific: all, sides/side, top, bottom, north, south, west, east, front, back.
+
+| Key | Meaning |
+| --- | --- |
+| `all` | All six faces. |
+| `sides` / `side` | Four horizontal faces; `sides` takes precedence when both exist. |
+| `top`, `bottom` | Up and down. |
+| `north`, `south`, `west`, `east` | Physical horizontal faces. |
+| `front`, `back` | Static aliases for south and north, respectively. |
+
+```lua
+textures = { all = 1, top = 2, north = "textures/front.png" }
+```
+
+Use metadata [render variants](API-Block-Shapes-and-Rendering#rendervariants) to select oriented textures.
+
+## Item icon
+
+`icon = { x = column, y = row }` uses zero-based atlas coordinates. Both fields are required; index is x + y Ã— 16.
+
+```lua
+icon = { x = 7, y = 3 }
+```
+
+## Item texture
+
+`texture = "path.png"` supplies the inventory/held item image instead of a native icon. Item declarations accept a path here; item overrides also accept atlas indices.
+
+## Armor model textures
+
+`modelTexture` supplies a worn armor layer, separate from `texture`. Conventional item images are 16Ã—16 and worn layers 64Ã—32. See [Armor](API-Tools-and-Armor#modeltexture).
+
+## GUI images
+
+Container GUI background and element images use their own pixel dimensions. See [Container GUIs](API-Container-GUIs).
+
+**Example:** [Custom textures](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_08_textures.lua).

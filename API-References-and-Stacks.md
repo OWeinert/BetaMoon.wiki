@@ -1,0 +1,135 @@
+# References and stacks
+
+[Lua API](API-Documentation) / References and stacks
+
+<!-- page-contents -->
+<details>
+<summary>On this page</summary>
+
+- [Registry methods](#registry-methods)
+- [get(identifier)](#getidentifier)
+- [getRequired(identifier)](#getrequiredidentifier)
+- [find(criteria)](#findcriteria)
+- [first(criteria)](#firstcriteria)
+- [one(criteria)](#onecriteria)
+- [Common reference properties](#common-reference-properties)
+- [Block reference properties](#block-reference-properties)
+- [Item reference properties](#item-reference-properties)
+- [reference:override(definition)](#referenceoverridedefinition)
+- [betamoon.stack(item, count, damage)](#betamoonstackitem-count-damage)
+- [Stack input formats](#stack-input-formats)
+
+</details>
+
+## Registry methods
+
+The following lookup methods are available on `betamoon.blocks`, `betamoon.items`, `betamoon.tools` and `betamoon.armor`. Registration is documented in [Blocks](API-Blocks) and [Items](API-Items).
+
+### get(identifier)
+
+Returns a reference to existing content, or `nil` if missing. The required identifier is a numeric ID, registered-name string, or compatible block/item reference. Lookup by reference uses its ID and returns damage zero.
+
+```lua
+local optional = betamoon.items:get("optional_item")
+```
+
+Name lookup accepts internal names with or without the `tile.` / `item.` prefix and also accepts a namespace prefix before `:`. That prefix does not constrain ownership.
+
+### getRequired(identifier)
+
+Same lookup as `get`, but raises a Lua error if content is missing. Returns a reference.
+
+```lua
+local stone = betamoon.blocks:getRequired(1)
+```
+
+### find(criteria)
+
+Returns all matching references in a [result list](API-Queries#result-lists). Optional criteria default to `{}`. See [query criteria](API-Queries#resource-criteria).
+
+```lua
+local picks = betamoon.tools:find { type = "pickaxe" }
+```
+
+### first(criteria)
+
+Returns the first matching reference, or `nil`. Optional criteria default to `{}`. Multiple matches are allowed; use specific filters when the selected identity matters.
+
+```lua
+local pick = betamoon.tools:first { type = "pickaxe" }
+```
+
+### one(criteria)
+
+Returns the sole matching reference; returns `nil` for no match; raises an error for multiple matches. Optional criteria default to `{}`.
+
+```lua
+local stone = betamoon.blocks:one { id = 1 }
+```
+
+Tool and armor registries filter searches to their respective categories. Their direct `get`/ `getRequired` lookups use the item registry and do not apply the search category filter.
+
+## Common reference properties
+
+These are values captured when the reference is constructed. Editing a Lua property is not a supported way to edit the underlying content; use [overrides](API-Overrides).
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| `id` | integer | Numeric content ID. |
+| `damage` | integer | Metadata/damage variant represented by a search result; zero on direct lookup. |
+| `name` | string or nil | Internal Minecraft name. |
+| `key` | string or nil | Same internal name exposed as a key. |
+| `displayName` | string or nil | Translated display name. |
+| `owner` | string | Owning BetaMoon script filename, or `"minecraft"` for untracked content. |
+| `isVanilla` | boolean | True for untracked content; not proof that another Java mod did not register it. |
+| `isBetaMoon` | boolean | True when BetaMoon tracks an owner. |
+| `exists` | boolean | True when this reference was constructed; not a live existence probe. |
+
+### Block reference properties
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| `texture` | integer | Base terrain atlas index. |
+| `light` | integer | Registered emitted light. |
+| `lightOpacity` | integer | Registered light opacity. |
+| `hardness` | number or nil | Stored hardness if inspectable. |
+| `resistance` | number or nil | Stored resistance if inspectable; native storage may differ from declaration scaling. |
+
+### Item reference properties
+
+| Property | Type | Meaning |
+| --- | --- | --- |
+| `maxStackSize` | integer | Stack limit. |
+| `maxDamage` | integer | Maximum durability/damage value. |
+| `hasSubtypes` | boolean | Whether metadata denotes subtypes. |
+| `icon` | integer | Icon index for this damage value. |
+| `type` | string | Item kind, such as `item`, `food`, `pickaxe`, or `armor`. |
+| `category` | string | `item`, `tool`, or `armor`. |
+
+### reference:override(definition)
+
+Applies supported changes to the registered content and returns an override handle. See [Overrides](API-Overrides).
+
+## betamoon.stack(item, count, damage)
+
+Creates a detached stack description. It does not spawn an item or modify an inventory.
+
+| Parameter | Type | Default |
+| --- | --- | --- |
+| `item` | numeric ID or block/item reference | Required |
+| `count` | integer | `1` |
+| `damage` | integer | Reference damage, otherwise `0` |
+
+**Returns:** `{ id, item, count, damage }`; `item` holds the supplied ID or resolved reference. The consuming API validates the stack for its purpose.
+
+```lua
+local ingots = betamoon.stack(betamoon.items:getRequired(265), 4)
+```
+
+## Stack input formats
+
+Native recipes and tile inventory methods accept a numeric ID, a compatible reference, a named table `{ id = 265, count = 4, damage = 0 }`, or a positional table `{ 265, 4, 0 }`. Missing count/damage default to one/zero. Custom recipes use the stricter role-specific formats in [Recipe types](API-Recipe-Types).
+
+A [live stack access object](API-Action-Contexts#stack-access) is not a detached stack description.
+
+**Example:** [Resource references](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_04_resource_references.lua).

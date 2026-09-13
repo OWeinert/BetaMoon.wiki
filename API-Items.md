@@ -1,0 +1,114 @@
+# Items
+
+[Lua API](API-Documentation) / Items
+
+<!-- page-contents -->
+<details>
+<summary>On this page</summary>
+
+- [betamoon.items:add(definition)](#betamoonitemsadddefinition)
+- [Identity and basic fields](#identity-and-basic-fields)
+- [Food](#food)
+- [use](#use)
+- [tool](#tool)
+- [render.variants](#rendervariants)
+- [Callbacks and errors](#callbacks-and-errors)
+
+</details>
+
+## betamoon.items:add(definition)
+
+Registers an item from a required table and returns an [item reference](API-References-and-Stacks).
+
+```lua
+local token = betamoon.items:add {
+    id = 5024, key = "token", displayName = "Token",
+    icon = { x = 7, y = 3 }
+}
+```
+
+## Identity and basic fields
+
+| Field | Type | Default / meaning |
+| --- | --- | --- |
+| `id` | integer | Required shifted item ID, at least 256 and below the runtime registry size. Choose an unused ID. |
+| `key` | string | Recommended internal name field. |
+| `internalName` | string | Identity alias taking precedence over `name` and `key`. |
+| `name` | string | Identity alias, preferred over `key`. One identity field is required. |
+| `displayName` | string | Resolved internal name when omitted. |
+| `type` | string | Default `item`; also `food`, `sword`, `pickaxe`, `axe`, `shovel`, `hoe`, `armor`. |
+| `maxStackSize` | integer | Ordinary item/food stack limit; omitted keeps the native default. |
+| `maxDamage` | integer | Optional durability override for ordinary items, food and tools. |
+| `hasSubtypes` | boolean | Optional metadata subtype flag for ordinary items and food. |
+| `full3D` | boolean | Default false; enables full-3D held-item rendering. |
+| `icon.x`, `icon.y` | integers | Both required when icon is supplied; column/row in the 16-column item atlas. |
+| `texture` | string | Optional PNG path relative to `lua_scripts`; replaces icon texture. |
+
+See [Tools and armor](API-Tools-and-Armor) for `material`, `slot`, `modelTexture`, `renderIndex`, `efficiency` and `damageVsEntity`.
+
+## Food
+
+Set `type = "food"`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `food.healing` | integer | Required healing amount when `food` is a table. |
+| `healing` | integer | Alternative required healing field when no `food` table is supplied. |
+| `food.wolfFood` | boolean | Default false; permits feeding wolves. |
+
+```lua
+type = "food",
+food = { healing = 4, wolfFood = true }
+```
+
+Food consumes exactly one item. Explicit `use.consume` must therefore be 1, and food cannot also fire a projectile.
+
+## use
+
+Optional policy table for item use.
+
+| Field | Type | Default / meaning |
+| --- | --- | --- |
+| `consume` | integer 0–64 | 0 for ordinary items, 1 for food. Number consumed by successful use policy. |
+| `remainder` | item ID/reference | Optional replacement/byproduct after consumption. Requires a registered non-air item and consumption. |
+| `cooldown` | integer 0–1000000 | 0; delay in world ticks after successful use. Tracked per player and item definition. |
+| `projectile` | string | Optional `snowball`, `egg` or `arrow`. |
+| `ammunition` | item ID/reference | Optional registered ammunition; requires projectile. |
+
+A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding.
+
+```lua
+use = { projectile = "snowball", ammunition = 332, cooldown = 20 }
+```
+
+Use callbacks and their outcomes are documented in [Item callbacks](API-Item-Callbacks).
+
+## tool
+
+Adds tool classes and durability policy independently of the item's vanilla kind.
+
+| Field | Type | Default / meaning |
+| --- | --- | --- |
+| `classes` | map of strings to integers 0–255 | No additional classes. Maps each Forge tool class to its harvest level. |
+| `efficiency` | number, greater than 0 and at most 100000 | Optional speed for effective blocks; cannot also specify top-level `efficiency`. |
+| `durabilityCost.mine` | integer 0–32767 | Omitted uses normal mining cost; zero disables that cost. |
+| `durabilityCost.hit` | integer 0–32767 | Omitted uses normal hit cost; zero disables that cost. |
+
+```lua
+tool = { classes = { pickaxe = 2, shovel = 2 }, efficiency = 6 }
+```
+
+## render.variants
+
+Table keyed by damage/metadata integers 0–32767. Each entry accepts `icon` (atlas index 0–255, omitted uses normal icon) and `color` (RGB integer 0–0xFFFFFF, default white).
+
+```lua
+hasSubtypes = true,
+render = { variants = { [1] = { icon = 12, color = 0xFFAA00 } } }
+```
+
+## Callbacks and errors
+
+See [Item callbacks](API-Item-Callbacks) for every callback including inventory ticks. Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved required resources fail initialization.
+
+**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_03_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_19_item_subtypes.lua).
