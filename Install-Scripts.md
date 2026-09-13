@@ -1,12 +1,32 @@
-# Installing Lua scripts
-Installing scripts is very simple. Just follow the steps here.
+# Installing scripts
 
-## Where to put Lua scripts
-BetaMoon looks for scripts in:
-- `.minecraft/lua_scripts/`
+[Home](Home) / Installing scripts
 
-Create that folder if it does not exist and place your `.lua` files there.
-You can also start Minecraft first and BetaMoon will create the folder automatically.
+Place each script directly inside the active Minecraft instance's `.minecraft/lua_scripts` folder. BetaMoon creates this folder when it starts. Discovery includes regular files ending in lowercase `.lua` at that location.
 
-Lua scripts will only be loaded on game start!
-That means if you change anything in a Lua script or add/remove a script you need to restart your game.
+## Install a script package
+
+1. Copy the package's Lua files into `lua_scripts`.
+2. Copy accompanying assets, keeping their directory structure. Texture paths resolve from `lua_scripts`.
+3. Include required dependency scripts. The package or example comments identify them.
+4. Open BetaMoon's **Scripts** screen and check the load status and reported errors.
+
+For example:
+
+```text
+.minecraft/
+  lua_scripts/
+    03_adv_05_gui_showcase.lua
+    gui_showcase/
+      panel.png
+      state_on.png
+      ...
+```
+
+BetaMoon watches script changes and reloads when a save settles. You can also use **Reload** on the Scripts screen. Persistent structural content requires a restart after changes; see [Hot reload and compatibility](Hot-Reload-and-Compatibility).
+
+## Choosing scripts
+
+Use scripts written for the version shown on [Home](Home). Check content IDs when combining packages and preserve saved-world identities when updating installed content.
+
+The [example index](Examples) groups the existing scripts by topic and complexity. For your own script, start with [Getting started](Getting-Started).

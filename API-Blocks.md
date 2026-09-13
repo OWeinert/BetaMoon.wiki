@@ -1,0 +1,99 @@
+# Blocks
+
+[Lua API](API-Documentation) / Blocks
+
+<!-- page-contents -->
+<details>
+<summary>On this page</summary>
+
+- [betamoon.blocks:add(definition)](#betamoonblocksadddefinition)
+- [Identity and physical properties](#identity-and-physical-properties)
+- [drops](#drops)
+- [Structural attachments](#structural-attachments)
+- [Callbacks](#callbacks)
+- [Errors and reload](#errors-and-reload)
+
+</details>
+
+## betamoon.blocks:add(definition)
+
+Creates and registers a block from a required declaration table. Returns a [block reference](API-References-and-Stacks).
+
+```lua
+local slate = betamoon.blocks:add {
+    id = 200, key = "slate", displayName = "Slate",
+    material = betamoon.mc.blockMaterials.rock,
+    hardness = 1.5, texture = 1
+}
+```
+
+## Identity and physical properties
+
+| Field | Type | Default / behavior |
+| --- | --- | --- |
+| `id` | integer | Required. Use an unused ID 1–255; zero is air. |
+| `key` | string | Recommended internal identity field; one of `internalName`, `name`, `key` required. |
+| `internalName` | string | Takes precedence over `name` and `key`. |
+| `name` | string | Identity alias, preferred over `key` when both are supplied. |
+| `displayName` | string | Defaults to resolved internal name. |
+| `material` | string | Required [block material](API-Minecraft-Constants). |
+| `hardness` | number | Mining resistance; omitted leaves the block default. |
+| `resistance` | number | Explosion resistance passed to the block setter; omitted leaves default. |
+| `unbreakable` | boolean | Default false; makes the block unbreakable through ordinary mining. |
+| `light` | integer | Emitted light setting; use 0–15. Omitted leaves default. |
+| `lightOpacity` | integer | Light blocking; omitted leaves native default. |
+| `stepSound` | string | [Step sound](API-Minecraft-Constants); omitted leaves native default. |
+| `harvest` | map of tool-class strings to integers | Required harvest levels, e.g. `{ pickaxe = 2 }`. |
+| `replaceable` | boolean | Default false; permits replacement by placement. |
+| `climbable` | boolean | Default false; provides ladder-like climbing behavior. |
+| `opaque` | boolean | If omitted, normal block behavior; override opacity classification explicitly when needed. |
+| `normalCube` | boolean | Defaults from full-cube collision and rendering geometry. |
+| `slipperiness` | number | Default 0.6; range 0–1. |
+| `piston.reaction` | string | `move` (ordinary default), `destroy`, or `block`. Tile blocks require `block`. |
+| `fire.spread` | integer | Required when `fire` exists; 0–300. Fire encouragement. |
+| `fire.burn` | integer | Required when `fire` exists; 0–300. Burn susceptibility. |
+
+`texture`, `textures` and `render` are documented in [Textures](API-Textures) and [Block shapes and rendering](API-Block-Shapes-and-Rendering). `state` and `placement` are in [State and placement](API-Block-State-and-Placement).
+
+## drops
+
+Optional list replacing normal drops. An empty list means no declared drops. Entries have the following fields:
+
+| Field | Type | Default / restriction |
+| --- | --- | --- |
+| `item` | integer or reference | Required registered item/block identity; a block may reference itself. |
+| `min` | integer | 1; range 0–64. For a static block declaration, explicitly supplying `min` also requires `max`. |
+| `max` | integer | Dynamic drop entries default to min; 0–64 and at least min. Supply both bounds in static declarations. |
+| `chance` | number | 1; range 0–1, multiplied by engine drop chance. |
+| `damage` | integer | 0; range 0–32767. |
+
+```lua
+-- Inside a block declaration:
+drops = {
+    { item = 4, min = 1, max = 3, chance = 0.5 }
+}
+```
+
+Counts and chance are sampled when drops are requested. See [getDrops](API-Block-Callbacks#getdrops) for dynamic drops.
+
+## Structural attachments
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `tileEntity` | tile handle | Adds saved per-position data and inventory. |
+| `container` | container handle | Connects the tile inventory to a player-facing container. |
+| `gui` | GUI handle | Container screen definition. |
+| `redstone` | table | [Redstone](API-Block-Ticks-and-Redstone) input/output configuration. |
+
+Structural handles must have compatible relationships and ownership. See [Tile entities](API-Tile-Entities) and [Containers](API-Containers). Structural content requires restart after changes.
+
+## Callbacks
+
+The complete callback catalogue is in [Block callbacks](API-Block-Callbacks);\
+`onTick` and `onDisplayTick` have their own [tick reference](API-Block-Ticks-and-Redstone).
+
+## Errors and reload
+
+Missing identity/material, unknown material or sound, occupied IDs and invalid nested definitions fail registration. Compatible owned block identities can be retained during reload; changing the material or saved state schema may require restart. Retained identity is not permission to reuse another script's ID.
+
+**Example:** [Simple block](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_02_simple_block.lua).

@@ -1,0 +1,29 @@
+# Hot reload and compatibility
+
+[Home](Home) / Hot reload and compatibility
+
+BetaMoon watches `.minecraft/lua_scripts` and reloads after source changes settle. The **Reload** control on the Scripts screen also requests a reload. Use the screen and launcher console to inspect the result.
+
+## Reload lifecycle
+
+For reloadable scripts, BetaMoon checks source syntax before unloading, calls the old `modUnload()`, cleans up tracked resources, initializes the replacement scripts in dependency order, and calls successful `modReload()` hooks. See the [lifecycle reference](API-Script-Lifecycle).
+
+Tracked resources include event subscriptions, overrides and exported modules. Re-register them in `modInit()`. Changes to a shared script can require its dependent scripts to initialize again.
+
+## Persistent registrations
+
+Tile entities, containers and container GUIs define saved storage and structure. Their owning scripts are retained during reload; restart Minecraft to apply structural changes. Recipe type schemas and native material definitions also retain their identities and require a restart when their defining properties change.
+
+Block and item identities can remain registered through compatible reloads. BetaMoon retains structural content for world safety, including registrations whose declarations disappear from a reload. Use the restart indication shown by BetaMoon when a change requires a fresh game process.
+
+## Saved-world compatibility
+
+Keep block/item IDs, metadata layouts, tile names, data field types and inventory slot indices stable for existing worlds. Explicit tile slot indices keep inventory mappings predictable. Back up a world before changing persistent schemas or removing content it uses.
+
+World-generation declarations affect newly generated chunks. Test terrain changes in a fresh area or world.
+
+## Recovering from errors
+
+Correct errors in the Scripts screen or console, then reload again. A syntax preflight protects the current generation before unloading; initialization errors can occur after cleanup, so correct them before continuing to use affected scripts. Restart after changing retained definitions.
+
+**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_04_hot_reload_lifecycle.lua).

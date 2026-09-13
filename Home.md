@@ -1,16 +1,18 @@
-# Welcome to the BetaMoon wiki!
+# BetaMoon wiki
 
-Here you can find all information and documentation on how to install BetaMoon and install or create BetaMoon Lua scripts.
+**This wiki targets BetaMoon 0.6.0 on the `dev` branch, for Minecraft Beta 1.7.3.**
 
-## For Users
+BetaMoon adds Lua scripting for custom blocks, items, recipes, world generation and interactive machines. Scripts can also react to events and change registered content through overrides.
 
-1) [How to install BetaMoon](https://github.com/OWeinert/BetaMoon/wiki/Install-Instructions).
-2) [How to install Lua scripts](https://github.com/OWeinert/BetaMoon/wiki/Install-Scripts).
+## Start here
 
-## For Developers
+- [Install BetaMoon](Install-Instructions) and [install scripts](Install-Scripts).
+- [Create your first script](Getting-Started).
+- Browse the [Lua API reference](API-Documentation) for signatures, fields and focused examples.
+- Find working scripts in the [example index](Examples).
 
-1) [How to install BetaMoon](https://github.com/OWeinert/BetaMoon/wiki/Install-Instructions).
-3) [Develope your first Lua script](https://github.com/OWeinert/BetaMoon/wiki/API-Documentation).<br>
-Or<br>
-4) [Look at the examples](https://github.com/OWeinert/BetaMoon/tree/main/examples).
-5) Check out the official [Lua Manual](https://www.lua.org/manual/5.2/) if you don't know Lua yet.
+## Development
+
+[Reload and compatibility](Hot-Reload-and-Compatibility) explains how script changes are applied and how persistent content is retained. [Troubleshooting](Troubleshooting) covers installation, script errors and common registration problems.
+
+The sidebar groups the API by topic. Each reference page links to related types and relevant example scripts from the matching code branch.
