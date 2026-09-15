@@ -52,13 +52,13 @@ local handle = betamoon.overrides:add {
 
 ## Block properties
 
-Supported changes: `displayName` (string), `hardness` and `resistance` (numbers), `texture` (index or PNG path), `light` and `lightOpacity` (integers). Resistance overrides write the stored native value; do not assume declaration setter scaling applies.
+Supported changes: `displayName` (string), `hardness` and `resistance` (numbers), `texture` (index, texture asset reference/key, or PNG path), `light` and `lightOpacity` (integers). Resistance overrides write the stored native value; do not assume declaration setter scaling applies.
 
 All [BlockCallback entries](API-Block-Callbacks), including `onTick` and `onInputChanged`, and `onDisplayTick` may be overridden. Here `onInputChanged` is a top-level change name; block declarations put it inside `redstone`.
 
 ## Item properties
 
-Supported changes: `displayName`, `maxStackSize`, `maxDamage`, `hasSubtypes`, `icon` and `texture`. Icon accepts an integer or `{ x, y }`; texture accepts index/path. Food additionally accepts `healing` and `wolfFood`.
+Supported changes: `displayName`, `maxStackSize`, `maxDamage`, `hasSubtypes`, `icon` and `texture`. Icon accepts an integer or `{ x, y }`; texture accepts an index, texture asset reference/key, or PNG path. See [Assets](API-Assets). Food additionally accepts `healing` and `wolfFood`.
 
 Every [item callback](API-Item-Callbacks) can be overridden. These are override capabilities, not the same as declaration field support.
 

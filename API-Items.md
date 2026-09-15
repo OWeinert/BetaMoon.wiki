@@ -42,7 +42,7 @@ local token = betamoon.items:add {
 | `hasSubtypes` | boolean | Optional metadata subtype flag for ordinary items and food. |
 | `full3D` | boolean | Default false; enables full-3D held-item rendering. |
 | `icon.x`, `icon.y` | integers | Both required when icon is supplied; column/row in the 16-column item atlas. |
-| `texture` | string | Optional PNG path relative to `lua_scripts`; replaces icon texture. |
+| `texture` | texture reference or string | Optional registered texture asset/key or PNG path relative to `lua_scripts`; replaces icon texture. See [Assets](API-Assets). |
 
 See [Tools and armor](API-Tools-and-Armor) for `material`, `slot`, `modelTexture`, `renderIndex`, `efficiency` and `damageVsEntity`.
 

@@ -61,7 +61,7 @@ Optional table.
 | Field | Type | Default / meaning |
 | --- | --- | --- |
 | `style` | string | Optional `minecraft` generated panel or `chest` style. |
-| `image` | PNG path | Optional custom background. |
+| `image` | texture reference/key or PNG path | Optional custom background. |
 | `builtin` | string | Optional named built-in background. |
 | `drawSlotFrames` | boolean | Default false; draws frames at container slot positions. |
 
@@ -84,7 +84,7 @@ Fixed-size elements must fit the canvas. Item previews occupy 16×16 pixels. Anc
 
 ## Image sources
 
-Image/progress elements choose `image` (relative PNG path) or `builtin`, not both. Progress backgrounds choose `background` (PNG path) or `backgroundBuiltin`, not both. Absolute engine texture paths are rejected for element images.
+Image/progress elements choose `image` (texture reference/key or relative PNG path) or `builtin`, not both. Progress backgrounds choose `background` (texture reference/key or PNG path) or `backgroundBuiltin`, not both. Absolute engine texture paths are rejected for element images.
 
 | Built-in sprite | Dimensions |
 | --- | --- |
@@ -123,7 +123,7 @@ Optional `direction`: left_to_right (default), right_to_left, top_to_bottom, bot
 
 ## type = "state_image"
 
-Selects an image by synchronized `value` field. Supply `states` mapping stringified field values to PNG paths, or `whenTrue` / `whenFalse` PNG paths. Those boolean shortcuts override corresponding state entries. Optional `default` PNG is used when no state matches; otherwise nothing is drawn.
+Selects an image by synchronized `value` field. Supply `states` mapping stringified field values to texture references/keys or PNG paths, or `whenTrue` / `whenFalse` texture references/keys or PNG paths. Those boolean shortcuts override corresponding state entries. Optional `default` texture reference/key or PNG is used when no state matches; otherwise nothing is drawn.
 
 ```lua
 { type = "state_image", value = "active",

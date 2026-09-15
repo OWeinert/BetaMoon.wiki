@@ -1,6 +1,6 @@
 # Lua API reference
 
-**Target: BetaMoon 0.6.0 · code branch `main`.**
+**Target: BetaMoon 0.6.1 development · code branch `dev`.**
 
 Technical reference for the BetaMoon Lua API. Each page covers a related API area, with function signatures, declaration fields, defaults and short examples. Start with [API conventions](API-Conventions) or [your first script](Getting-Started).
 
@@ -26,6 +26,14 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Tools and armor](API-Tools-and-Armor) | Tool types, materials and armor pieces. |
 | [Materials](API-Materials) | Custom tool and armor materials. |
 | [Textures](API-Textures) | Asset paths, atlas indices and face textures. |
+
+## Assets and audio
+
+| Reference | Covers |
+| --- | --- |
+| [Assets](API-Assets) | Texture/sound registration, references, lookup, source inspection and refresh. |
+| [Audio](API-Audio) | Weighted sound events and local one-shot playback. |
+| [Texture-pack overrides](Asset-Texture-Packs) | Registered/direct override paths, fallback and troubleshooting. |
 
 ## Runtime behavior
 

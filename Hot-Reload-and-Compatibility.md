@@ -8,7 +8,7 @@ BetaMoon watches `.minecraft/lua_scripts` and reloads after source changes settl
 
 For reloadable scripts, BetaMoon checks source syntax before unloading, calls the old `modUnload()`, cleans up tracked resources, initializes the replacement scripts in dependency order, and calls successful `modReload()` hooks. See the [lifecycle reference](API-Script-Lifecycle).
 
-Tracked resources include event subscriptions, overrides and exported modules. Re-register them in `modInit()`. Changes to a shared script can require its dependent scripts to initialize again.
+Tracked resources include event subscriptions, overrides, exported modules, [asset registrations](API-Assets), and [sound events and active local sounds](API-Audio). Re-register them in `modInit()`. Changes to a shared script can require its dependent scripts to initialize again.
 
 ## Persistent registrations
 

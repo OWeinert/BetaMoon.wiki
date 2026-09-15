@@ -1,4 +1,4 @@
-**[BetaMoon 0.6.0](Home)**
+**[BetaMoon 0.6.1 development](Home)**
 
 - [Installation](Install-Instructions)
 - [Install scripts](Install-Scripts)
@@ -31,6 +31,12 @@
 - [Tools and armor](API-Tools-and-Armor)
 - [Materials](API-Materials)
 - [Textures](API-Textures)
+
+**Assets and audio**
+
+- [Assets](API-Assets)
+- [Audio](API-Audio)
+- [Texture-pack overrides](Asset-Texture-Packs)
 
 **Runtime behavior**
 
