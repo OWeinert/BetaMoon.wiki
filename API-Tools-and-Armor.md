@@ -76,7 +76,7 @@ Required string: helmet/head, chestplate/chest, leggings/legs, boots/feet.
 
 ### modelTexture
 
-Optional PNG path for the worn model. Helmet, chestplate and boots use layer 1; leggings use layer 2. This is separate from the inventory `texture`. Cannot be combined with `renderIndex`.
+Optional [texture asset reference/key](API-Assets) or PNG path for the worn model. Helmet, chestplate and boots use layer 1; leggings use layer 2. This is separate from the inventory `texture`. Cannot be combined with `renderIndex`.
 
 ### renderIndex
 
