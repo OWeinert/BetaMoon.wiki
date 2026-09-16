@@ -51,6 +51,7 @@ Optional integer changing native attack damage for pickaxes, axes, shovels and s
 | `maxDamage` | Ordinary item, food, pickaxe, axe, shovel, sword, hoe. |
 | Top-level `efficiency` | Pickaxe, axe, shovel. |
 | `damageVsEntity` | Pickaxe, axe, shovel, sword. |
+| [`appearance`](API-Model-Appearances) | All item kinds; inventory, held, and dropped model presentation. |
 
 The separate `tool` policy table is documented in [Items](API-Items#tool).
 
@@ -76,10 +77,10 @@ Required string: helmet/head, chestplate/chest, leggings/legs, boots/feet.
 
 ### modelTexture
 
-Optional [texture asset reference/key](API-Assets) or PNG path for the worn model. Helmet, chestplate and boots use layer 1; leggings use layer 2. This is separate from the inventory `texture`. Cannot be combined with `renderIndex`.
+Optional [texture asset reference/key](API-Assets) or PNG path for the worn model. Helmet, chestplate and boots use layer 1; leggings use layer 2. This is separate from the inventory `texture`. Cannot be combined with `renderIndex`. An item's `appearance` does not replace worn armor geometry or this texture.
 
 ### renderIndex
 
 Optional vanilla worn-texture selector. Accepts integer 0–4 or the native material names/aliases above. Omitted retains the material's initial render index; native numeric/string materials initially use render index 0, so explicitly choose the desired worn texture.
 
-**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_12_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_armor.lua).
+**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_armor.lua).

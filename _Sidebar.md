@@ -1,4 +1,4 @@
-**[BetaMoon 0.6.1 development](Home)**
+**[BetaMoon](Home)**
 
 - [Installation](Install-Instructions)
 - [Install scripts](Install-Scripts)
@@ -35,6 +35,10 @@
 **Assets and audio**
 
 - [Assets](API-Assets)
+- [Models and animations](API-Models-and-Animations)
+- [Built-in Minecraft models](Built-in-Minecraft-Models)
+- [Model appearances](API-Model-Appearances)
+- [Blockbench workflow](Models-and-Animations)
 - [Audio](API-Audio)
 - [Texture-pack overrides](Asset-Texture-Packs)
 

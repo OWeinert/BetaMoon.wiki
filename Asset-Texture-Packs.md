@@ -2,38 +2,39 @@
 
 [Assets](API-Assets) / Texture-pack overrides
 
-**Target: BetaMoon 0.6.1 development (`dev`).**
-
-Place BetaMoon override files beneath `betamoon/` at the root of the texture-pack ZIP. The selected pack supplies overrides; files it does not replace use the script's defaults. Selecting Default restores those defaults.
+Place BetaMoon override files beneath `bm_assets/` at the root of the texture-pack ZIP. The selected pack supplies overrides; files it does not replace use the script's defaults. Selecting Default restores those defaults.
 
 ## Registered assets
 
 Registered keys determine the override location:
 
 ```text
-betamoon/<namespace>/<category>/<key-path>.<extension>
+bm_assets/<namespace>/<category>/<key-path>.<extension>
 ```
 
-Categories currently supported here are `textures` and `sounds`. Preserve the sound file's format (`ogg` or `wav`). Use `asset:getOverridePath()` to obtain the exact expected path.
+Supported categories are `textures`, `sounds`, `models`, and `animations`. Preserve the sound file's format (`ogg` or `wav`). Use `asset:getOverridePath()` to obtain the exact expected path.
 
 | Registered asset | Override entry |
 | --- | --- |
-| Texture `mymod:blocks/slate` | `betamoon/mymod/textures/blocks/slate.png` |
-| Sound `mymod:machine/click` with OGG default | `betamoon/mymod/sounds/machine/click.ogg` |
-| Sound `mymod:machine/alarm` with WAV default | `betamoon/mymod/sounds/machine/alarm.wav` |
+| Texture `mymod:blocks/slate` | `bm_assets/mymod/textures/blocks/slate.png` |
+| Sound `mymod:machine/click` with OGG default | `bm_assets/mymod/sounds/machine/click.ogg` |
+| Sound `mymod:machine/alarm` with WAV default | `bm_assets/mymod/sounds/machine/alarm.wav` |
+| Model `mymod:robot` | `bm_assets/mymod/models/robot.json` |
+| Built-in model `minecraft:block/torch` | `bm_assets/minecraft/models/block/torch.json` |
+| Animation `mymod:robot` | `bm_assets/mymod/animations/robot.animation.json` |
 
-The script's default file location does not determine a registered asset's override path. Authors can relocate default files while preserving the key and format.
+The script's default file location does not determine a registered asset's override path. Authors can relocate default files while preserving the key and format. [Built-in Minecraft models](Built-in-Minecraft-Models) use the same Bedrock geometry JSON format for their bundled files and replacements.
 
 ## Direct file paths
 
-For an unregistered texture or sound path, prefix that exact relative path with `betamoon/`:
+For an unregistered texture, sound, model, or animation path, prefix that exact relative path with `bm_assets/`:
 
 | Script path | Override entry |
 | --- | --- |
-| `dummy.png` | `betamoon/dummy.png` |
-| `textures/slate.png` | `betamoon/textures/slate.png` |
-| `mymod/Textures/Guard.PNG` | `betamoon/mymod/Textures/Guard.PNG` |
-| `mymod/sounds/click.ogg` | `betamoon/mymod/sounds/click.ogg` |
+| `dummy.png` | `bm_assets/dummy.png` |
+| `textures/slate.png` | `bm_assets/textures/slate.png` |
+| `mymod/Textures/Guard.PNG` | `bm_assets/mymod/Textures/Guard.PNG` |
+| `mymod/sounds/click.ogg` | `bm_assets/mymod/sounds/click.ogg` |
 
 Direct paths preserve case and directory structure, with backslashes normalized to slashes. ZIP entries are case-sensitive. Use lowercase names for portability. Paths must stay relative and cannot contain `..`, absolute locations, or empty directory segments.
 
@@ -43,7 +44,7 @@ Direct paths preserve case and directory structure, with backslashes normalized 
 MyPack.zip
   pack.png
   pack.txt
-  betamoon/
+  bm_assets/
     dummy.png
     mymod/
       textures/blocks/slate.png
@@ -58,4 +59,6 @@ After changing files in the selected ZIP, call `betamoon.assets:refresh()` from 
 
 If an override cannot be read or decoded, BetaMoon reports the asset and pack entry and tries the script default. If both replacement sources are unusable, an already loaded asset retains its previous content. Check warnings in the Scripts screen or launcher console, and inspect `asset:getSource()` to see the source actually in use.
 
-Install BetaMoon's [Java agent as described in the installation guide](Install-Instructions) for standalone texture loading and native texture refresh integration. Packs supply image and sound files; they do not replace scripts or gameplay definitions.
+Install BetaMoon's [Java agent as described in the installation guide](Install-Instructions) for standalone texture loading and native texture refresh integration. Packs supply textures, sounds, models, and numeric animation clips; they do not replace scripts or gameplay definitions.
+
+Model/animation replacements must preserve the bundled names and material requirements used by scripts. Incompatible combinations fall back together. See [model compatibility](API-Model-Appearances#refresh-and-compatibility) and [supported export formats](Models-and-Animations#supported-exports).

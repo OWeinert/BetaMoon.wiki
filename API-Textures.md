@@ -11,6 +11,7 @@
 - [Block textures](#block-textures)
 - [Item icon](#item-icon)
 - [Item texture](#item-texture)
+- [Model appearance textures](#model-appearance-textures)
 - [Armor model textures](#armor-model-textures)
 - [GUI images](#gui-images)
 
@@ -48,7 +49,7 @@ Use metadata [render variants](API-Block-Shapes-and-Rendering#rendervariants) to
 
 ## Item icon
 
-`icon = { x = column, y = row }` uses zero-based atlas coordinates. Both fields are required; index is x + y Ã— 16.
+`icon = { x = column, y = row }` uses zero-based atlas coordinates. Both fields are required; index is x + y × 16.
 
 ```lua
 icon = { x = 7, y = 3 }
@@ -58,9 +59,13 @@ icon = { x = 7, y = 3 }
 
 `texture = "path.png"` supplies the inventory/held item image instead of a native icon. Item declarations accept a texture reference, registered texture key, or PNG path here; item overrides also accept atlas indices. Block/item images are scaled to 16×16.
 
+## Model appearance textures
+
+`appearance.texture` and material `texture` fields accept texture references, keys, or PNG paths and retain the image's dimensions. See [model material fields](API-Model-Appearances#material-fields) for slots, UV transforms, and blending.
+
 ## Armor model textures
 
-`modelTexture` accepts a texture reference/key or PNG path and supplies a worn armor layer, separate from `texture`. Conventional item images are 16Ã—16 and worn layers 64Ã—32. See [Armor](API-Tools-and-Armor#modeltexture).
+`modelTexture` accepts a texture reference/key or PNG path and supplies a worn armor layer, separate from `texture`. Conventional item images are 16×16 and worn layers 64×32. See [Armor](API-Tools-and-Armor#modeltexture).
 
 ## GUI images
 

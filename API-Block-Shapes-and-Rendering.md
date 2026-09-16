@@ -9,10 +9,12 @@
 - [Box definition](#box-definition)
 - [collision.boxes](#collisionboxes)
 - [selection](#selection)
+- [appearance](#appearance)
 - [render.preset](#renderpreset)
 - [render.bounds](#renderbounds)
 - [render.pass](#renderpass)
 - [render.variants](#rendervariants)
+  - [render.variants[metadata].appearance](#rendervariantsmetadataappearance)
 
 </details>
 
@@ -40,6 +42,10 @@ One box controlling the outline and selection bounds. Omitted uses normal select
 selection = post
 ```
 
+## appearance
+
+Optional [model appearance](API-Model-Appearances) table selecting exported geometry, textures, and animations. Use `render.variants[metadata].appearance` for a [variant-dependent model](#rendervariantsmetadataappearance). Collision and selection remain configured independently above.
+
 ## render.preset
 
 String, default `"cube"`. Accepted values: `cube`, `cuboid` (cube renderer with bounds), `cross` (crossed planes).
@@ -58,13 +64,14 @@ Integer 0 or 1, default 0. Selects the rendering pass. Pass 1 is useful for tran
 
 ## render.variants
 
-Table keyed by metadata integers 0–15. Each entry supplies texture and tint overrides for that exact metadata.
+Table keyed by metadata integers 0–15. Each entry supplies texture, tint, or appearance overrides for that exact metadata.
 
 | Variant field | Type | Default / meaning |
 | --- | --- | --- |
 | `texture` | integer 0–255 | All-face atlas index; omitted uses base textures. |
 | `textures` | map of face names to integers 0–255 | Overrides individual physical faces. |
 | `color` | integer 0–0xFFFFFF | RGB tint; default 0xFFFFFF. |
+| `appearance` | appearance table or false | [Variant model appearance](#rendervariantsmetadataappearance); omitted inherits the default. |
 
 ```lua
 render = {
@@ -77,4 +84,30 @@ render = {
 
 Variant texture values are atlas indices, not PNG paths. Base [texture declarations](API-Textures) accept custom paths. Variant face maps use individual faces, not the broad `all`/ `sides` assignments of the base map.
 
-**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_block_shapes.lua).
+**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_16_block_shapes.lua).
+
+### render.variants[metadata].appearance
+
+Optional [model appearance](API-Model-Appearances#appearance-fields) for that exact block metadata value. It applies to the placed block and its inventory, held, and dropped item presentation.
+
+- A table completely replaces the top-level `appearance`; nested fields are not merged.
+- Omit it to inherit the top-level appearance.
+- Set it to `false` to use ordinary block rendering, including the variant's textures and color.
+
+```lua
+-- Fields inside a block declaration; register the named assets first:
+appearance = { model = "mymod:machine", texture = "mymod:machine_idle" },
+render = {
+    variants = {
+        [1] = { appearance = {
+            model = "mymod:machine", texture = "mymod:machine_active",
+            animation = { asset = "mymod:machine", clip = "animation.machine.running" }
+        } },
+        [2] = { appearance = false, texture = 1 }
+    }
+}
+```
+
+Unlisted metadata uses the default appearance. If any appearance requires dynamic rendering, every state of the block type renders dynamically. Blocks with only static appearances remain static. See [block rendering](API-Model-Appearances#block-rendering) for the supported material settings.
+
+Appearance hot reload rebuilds visuals without replacing blocks or changing metadata, Lua tile data, or inventories. See [refresh and compatibility](API-Model-Appearances#refresh-and-compatibility).
