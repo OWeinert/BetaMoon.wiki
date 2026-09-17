@@ -8,8 +8,8 @@ Export files using the [supported formats](Models-and-Animations#supported-expor
 
 | Function | Result |
 | --- | --- |
-| `betamoon.assets.models:add { key, path }` | Model reference. `path` ends in `.json`. |
-| `betamoon.assets.animations:add { key, path }` | Animation reference. `path` ends in `.animation.json`. |
+| `betamoon.assets.models:add { key, path? }` | Model reference. Optional `path` ends in `.json`; otherwise use `<namespace>/models/<key-path>.json`. |
+| `betamoon.assets.animations:add { key, path? }` | Animation reference. Optional `path` ends in `.animation.json`; otherwise use `<namespace>/animations/<key-path>.animation.json`. |
 | `betamoon.assets.models:get(key)` | Model reference or `nil`. |
 | `betamoon.assets.models:getRequired(key)` | Model reference; error when absent. |
 | `betamoon.assets.animations:get(key)` | Animation reference or `nil`. |
@@ -21,12 +21,14 @@ BetaMoon also supplies [built-in Beta 1.7.3 block models](Built-in-Minecraft-Mod
 
 ```lua
 local model = betamoon.assets.models:add {
-    key = "mymod:robot", path = "mymod/models/robot.json"
+    key = "mymod:robot"
 }
 local animation = betamoon.assets.animations:add {
-    key = "mymod:robot", path = "mymod/animations/robot.animation.json"
+    key = "mymod:robot"
 }
 ```
+
+These defaults belong at `lua_scripts/mymod/models/robot.json` and `lua_scripts/mymod/animations/robot.animation.json`. Supply `path` when using another script folder; the pack then looks at that same relative path beneath `bm_assets/`.
 
 Both references expose `getKey`, `getKind`, `getPath`, `getOverridePath`, and `getSource`. `getKind()` returns `"models"` or `"animations"` respectively. Use `betamoon.assets:refresh()` after editing files.
 

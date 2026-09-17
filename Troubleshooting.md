@@ -24,7 +24,7 @@ Export the table during the provider's initialization, import it in the consumer
 
 ## A texture fails to load
 
-Resolve the declared PNG path from the instance's `lua_scripts` folder. Copy required asset directories with the script and check spelling and capitalization. See [Textures](API-Textures).
+Resolve the PNG path from the instance's `lua_scripts` folder. For a registered texture without `path`, use `<namespace>/textures/<key-path>.png`; otherwise use the supplied path. Copy required asset directories with the script and check spelling and capitalization. See [Assets](API-Assets) and [Textures](API-Textures).
 
 ## Changes require a restart
 

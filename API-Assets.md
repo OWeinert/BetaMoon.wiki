@@ -11,12 +11,11 @@ Register reusable textures, sound clips, models, and animations in `modInit()` o
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key` | string | Required lowercase `namespace:path` identifier, such as `mymod:blocks/slate`. |
-| `path` | string | Required PNG path relative to `lua_scripts`. |
+| `path` | string? | Optional PNG path relative to `lua_scripts`. Omit it to use `<namespace>/textures/<key-path>.png`. |
 
 ```lua
 local slate = betamoon.assets.textures:add {
-    key = "mymod:blocks/slate",
-    path = "mymod/textures/slate.png"
+    key = "mymod:blocks/slate"
 }
 
 betamoon.blocks:add {
@@ -24,6 +23,10 @@ betamoon.blocks:add {
     texture = slate
 }
 ```
+
+This looks for `lua_scripts/mymod/textures/blocks/slate.png`. To keep a different folder layout, supply `path`, for example `path = "art/slate.png"`. Then the script's texture is at `lua_scripts/art/slate.png` and the pack override is at `bm_assets/art/slate.png`. Do not include `bm_assets/` in `path`. The key remains `mymod:blocks/slate` in either case.
+
+Every registration needs a usable script default; a pack alone cannot provide it. Always provide the key without file extension, such as `mymod:blocks/slate` rather than `mymod:blocks/slate.png`.
 
 Declare the texture before using it. Block `texture`/`textures`, item `texture`, armor `modelTexture`, texture overrides, and container GUI image fields accept texture references, registered texture keys, or relative PNG paths. Numeric atlas options keep their documented meanings. See [Textures](API-Textures).
 
@@ -35,12 +38,11 @@ PNG files may contain up to 262,144 pixels and occupy up to 8 MiB. Block/item at
 
 `betamoon.assets.sounds:add(definition)` → sound reference
 
-Uses the same required `key` and `path` fields. `path` must end in `.ogg` or `.wav`.
+`key` is required; `path` is optional. Without `path`, BetaMoon looks for both `<namespace>/sounds/<key-path>.ogg` and `.wav` beneath `lua_scripts`. Exactly one must exist. If both exist, remove one or supply `path`; if neither exists, registration fails. The selected script file's extension also determines the pack override's extension. A pack cannot switch the format by providing the other extension. An explicit `path` must end in `.ogg` or `.wav`.
 
 ```lua
 local click = betamoon.assets.sounds:add {
-    key = "mymod:machine/click",
-    path = "mymod/sounds/click.ogg"
+    key = "mymod:machine/click"
 }
 ```
 
@@ -48,7 +50,7 @@ Clips support mono or stereo, with 8-bit or 16-bit decoded samples. Positional p
 
 ## Register models and animations
 
-Use `betamoon.assets.models:add { key, path }` for geometry and `betamoon.assets.animations:add { key, path }` for clips. See [model asset registration](API-Models-and-Animations#register-and-look-up) and [supported exports](Models-and-Animations#supported-exports).
+Use `betamoon.assets.models:add { key, path? }` for geometry and `betamoon.assets.animations:add { key, path? }` for clips. Without `path`, model defaults use `<namespace>/models/<key-path>.json` and animation defaults use `<namespace>/animations/<key-path>.animation.json` beneath `lua_scripts`. See [model asset registration](API-Models-and-Animations#register-and-look-up) and [supported exports](Models-and-Animations#supported-exports).
 
 ## Look up an asset
 
@@ -73,8 +75,8 @@ Texture and sound references expose these methods:
 | --- | --- |
 | `asset:getKey()` | Exact namespaced key. |
 | `asset:getKind()` | `"textures"`, `"sounds"`, `"models"`, or `"animations"`. |
-| `asset:getPath()` | Declared script-relative default path, or packaged path for a built-in model. |
-| `asset:getOverridePath()` | Expected texture-pack override path, including `bm_assets/`. |
+| `asset:getPath()` | Resolved script-relative default path, or packaged path for a built-in model. |
+| `asset:getOverridePath()` | Expected texture-pack override path, including `bm_assets/`: the resolved script path prefixed with `bm_assets/` for registered script assets. Built-ins use their catalog paths. |
 | `asset:getSource()` | Table with `kind`, `name`, and `path` for the currently usable content. |
 
 `getSource().kind` is `"pack"`, `"script"`, or `"builtin"`; `name` identifies the selected source and `path` is its selected entry or relative default path. Built-in models are listed in the [Minecraft model catalog](Built-in-Minecraft-Models). After a failed refresh, this may describe the previous usable content. References identify keys across compatible reloads; looking up source/path information raises an error if the asset is no longer registered.

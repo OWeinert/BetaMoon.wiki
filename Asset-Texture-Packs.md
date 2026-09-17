@@ -6,13 +6,13 @@ Place BetaMoon override files beneath `bm_assets/` at the root of the texture-pa
 
 ## Registered assets
 
-Registered keys determine the override location:
+When a script registers an asset with only a key, its conventional file path determines both the script default and the pack override:
 
 ```text
 bm_assets/<namespace>/<category>/<key-path>.<extension>
 ```
 
-Supported categories are `textures`, `sounds`, `models`, and `animations`. Preserve the sound file's format (`ogg` or `wav`). Use `asset:getOverridePath()` to obtain the exact expected path.
+Supported categories are `textures`, `sounds`, `models`, and `animations`. For a key-only sound, the script must contain exactly one matching `.ogg` or `.wav` file; preserve that format in the pack. Use `asset:getOverridePath()` to obtain the exact expected path.
 
 | Registered asset | Override entry |
 | --- | --- |
@@ -23,7 +23,9 @@ Supported categories are `textures`, `sounds`, `models`, and `animations`. Prese
 | Built-in model `minecraft:block/torch` | `bm_assets/minecraft/models/block/torch.json` |
 | Animation `mymod:robot` | `bm_assets/mymod/animations/robot.animation.json` |
 
-The script's default file location does not determine a registered asset's override path. Authors can relocate default files while preserving the key and format. [Built-in Minecraft models](Built-in-Minecraft-Models) use the same Bedrock geometry JSON format for their bundled files and replacements.
+If a script supplies `path` when registering an asset, that path determines the override instead. For `{ key = "mymod:machine", path = "animated_machine/machine.json" }`, put the script model at `lua_scripts/animated_machine/machine.json` and the pack model at `bm_assets/animated_machine/machine.json`. The key still identifies the asset in Lua. This applies to textures, sounds, models, and animations; the path's case and directories are preserved. Several keys using the same path share one pack entry.
+
+Existing packs that used a key-derived entry for an explicit-path registration must move it to `bm_assets/<path>`; the old entry is no longer consulted. [Built-in Minecraft models](Built-in-Minecraft-Models) keep their catalog paths and use the same Bedrock geometry JSON format for bundled files and replacements.
 
 ## Direct file paths
 
