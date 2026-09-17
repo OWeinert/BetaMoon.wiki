@@ -2,8 +2,6 @@
 
 [Lua API](API-Documentation) / Audio
 
-**Target: BetaMoon 0.6.1 development (`dev`).**
-
 Use sound assets for clips, sound events for reusable choices/defaults, and `betamoon.audio:play` for local one-shot effects.
 
 ## Register a sound event
@@ -70,6 +68,8 @@ betamoon.audio:play("mymod/sounds/click.ogg", { volume = 0.4 })
 ```
 
 Playback respects the player's sound-volume setting. Gain and range are independent: increasing range does not increase volume. Muted or unavailable sound output produces no sound. Clips are one-shot effects; playback is local to this client and does not broadcast to other players.
+
+The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_26_click_sound.lua) registers a WAV and plays it from item use.
 
 Already playing sounds finish with their current clip when a pack changes; subsequent plays use the replacement. Script unload and leaving/changing worlds stop that script's active sounds. At most 64 custom voices and 64 MiB of active decoded clip data are retained for playback; older voices are stopped when needed. The number audible at once also depends on the game's audio output.
 

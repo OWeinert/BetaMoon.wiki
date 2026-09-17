@@ -145,4 +145,4 @@ onInventoryTick = {
 }
 ```
 
-**Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_12_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_14_dynamic_tool_callbacks.lua).
+**Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_13_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_dynamic_tool_callbacks.lua).

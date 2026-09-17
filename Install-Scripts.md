@@ -16,7 +16,7 @@ For example:
 ```text
 .minecraft/
   lua_scripts/
-    03_adv_05_gui_showcase.lua
+    03_adv_06_gui_showcase.lua
     gui_showcase/
       panel.png
       state_on.png

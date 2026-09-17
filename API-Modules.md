@@ -39,4 +39,4 @@ local multiplier = settings.multiplier
 
 The dependency names the exporter script's `name`, not its module name or filename. Do not rely on ordinary `require` to establish BetaMoon dependency order.
 
-**Examples:** [Export](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18a_module_export.lua), [import](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18b_module_import.lua).
+**Examples:** [Export](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19a_module_export.lua), [import](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19b_module_import.lua).

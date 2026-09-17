@@ -110,7 +110,7 @@ Commit can also reject an inventory changed during revalidation. Invalid argumen
 
 ## betamoon.recipeBindings:pool(definition)
 
-Creates a reusable slot-name pool. Accepts a nonempty unique list of names or `{ prefix = ..., count = ... }`. Count range 1â€“4096; generated names are prefix1, prefix2, etc.
+Creates a reusable slot-name pool. Accepts a nonempty unique list of names or `{ prefix = ..., count = ... }`. Count range 1–4096; generated names are prefix1, prefix2, etc.
 
 ```lua
 local pool = betamoon.recipeBindings:pool { prefix = "input_", count = 4 }
@@ -128,7 +128,7 @@ local names = pool:toTable()
 
 ## betamoon.recipeBindings:grid(definition)
 
-Creates a reusable slot-name grid from a nonempty rectangular matrix, or `{ prefix, width, height }`. Dimensions 1â€“16. Generated names are prefix followed by row_column, with row/column starting at 1. Names must be unique.
+Creates a reusable slot-name grid from a nonempty rectangular matrix, or `{ prefix, width, height }`. Dimensions 1–16. Generated names are prefix followed by row_column, with row/column starting at 1. Names must be unique.
 
 ```lua
 local grid = betamoon.recipeBindings:grid { prefix = "work_", width = 3, height = 3 }
@@ -198,4 +198,4 @@ local matcher = betamoon.recipeMatchers:get("example:first_slot")
 
 Properties: `name` (qualified matcher name), `owner` (script filename), and `exists` (true while this registration is current and enabled). Registration is scoped to its owner generation; reload removes owned matchers and invalidates affected recipe plans.
 
-**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07c_contextual_processor.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08c_advanced_fabricator.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09a_matcher_cookbook_type.lua).
+**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09c_contextual_processor.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10c_advanced_fabricator.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11a_matcher_cookbook_type.lua).
