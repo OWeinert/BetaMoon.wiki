@@ -177,9 +177,9 @@ The world handle is scoped to the current callback's world. These read methods a
 | `isLiquid(x, y, z)` | Whether the block material is liquid; false if unloaded. |
 | `isPowered(x, y, z)` | Whether the position receives indirect redstone power; false if unloaded. |
 | `getClosestPlayer(radius)` | Closest player within 64 blocks of the callback origin, or `nil`. |
-| `getNearbyEntities(radius)` | Up to 256 live entity handles in a box of radius at most 32 around the callback origin. |
+| `getNearbyEntities(radius)` | Up to 256 live entity handles within a true radius of at most 32 around the callback block center. |
 
-X/Z coordinates are integers in -30000000–30000000. `getHeight` and `getLight` return `nil` for unloaded chunks so AI can check availability without loading terrain. An entity handle's `getNearbyEntities` instead measures from that entity's exact position.
+X/Z coordinates are integers in -30000000–30000000. `getHeight` and `getLight` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
 
 ### ctx.world:getBlock(x, y, z)
 
