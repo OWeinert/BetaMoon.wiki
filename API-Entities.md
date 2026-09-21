@@ -169,7 +169,7 @@ For fatal hits, `onDeath` runs before `onAfterDamage`; `onDeactivate` and `onRem
 
 ### Loot and item drops
 
-`drops` is a list of item stacks sampled when an entity enters its death lifecycle or Lua calls `entity:dropLoot()`. Each entry requires `item` as an item reference or registered item/block stack ID. `min` and `max` default to 1 and accept 0–64, `chance` defaults to 1 and accepts 0–1, and `damage` defaults to 0. Explicit `remove()` calls, projectile expiry, pickup collection, and despawning do not produce loot by themselves.
+`drops` is a list of item choices sampled when an entity enters its death lifecycle or Lua calls `entity:dropLoot()`. Each entry requires `item` as an item reference or registered item/block stack ID. `min` and `max` describe the total item count, default to 1, and accept 0–64. BetaMoon splits that total into legal native stacks, so a result of three nonstackable tools creates three dropped stacks of one. `chance` defaults to 1 and accepts 0–1, and `damage` defaults to 0. Explicit `remove()` calls, projectile expiry, pickup collection, and despawning do not produce loot by themselves.
 
 ```lua
 drops = {

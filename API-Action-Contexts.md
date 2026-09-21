@@ -287,7 +287,8 @@ ctx.entity:kill(ctx.attacker)
 
 Mutable. Samples the BetaMoon entity's declared `drops` and drops and clears current inventory or equipment
 contents whose capability has `dropOnDeath = true`. Every call runs independently, including repeated calls on
-the same entity. It does not enter the death lifecycle or call `onDeath`. Returns `false` for native entities,
+the same entity. A rolled count is a total and is split into legal native stacks for the selected item. It does not
+enter the death lifecycle or call `onDeath`. Returns `false` for native entities,
 multipart proxies, missing definitions, or when server-side item emission is unavailable.
 
 ```lua
