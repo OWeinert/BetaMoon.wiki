@@ -32,7 +32,7 @@ Registers a reusable tool material and returns an opaque material handle accepte
 
 ```lua
 local alloy = betamoon.materials.tools:add {
-    key = "ALLOY", harvestLevel = 2,
+    key = "example:tool_material/alloy", harvestLevel = 2,
     durability = 600, efficiency = 6, damage = 2
 }
 ```
@@ -47,7 +47,7 @@ Registers a reusable armor material and returns an opaque material handle accept
 | `protection` | integer | Required nonnegative armor material value. |
 
 ```lua
-local alloy = betamoon.materials.armor:add { key = "ALLOY_ARMOR", protection = 2 }
+local alloy = betamoon.materials.armor:add { key = "example:armor_material/alloy_armor", protection = 2 }
 ```
 
 ## betamoon.materials.tools:get(key)

@@ -80,7 +80,7 @@ Required roles must be supplied; omitted optional ingredient roles require their
 
 ```lua
 betamoon.recipes:add {
-    key = "example:compress_stone", type = pressing,
+    key = "example:recipe/compress_stone", type = pressing,
     input = { item = 4, count = 4 },
     output = betamoon.stack(1),
     data = { duration = 40 }
@@ -94,7 +94,7 @@ Recipe data does not create automatic machine processing: the machine decides ho
 Returns a recipe reference by exact registry key, or nil. Use the key returned by a reference; native keys are generated registry identities, not display names or output IDs.
 
 ```lua
-local recipe = betamoon.recipes:get("example:compress_stone")
+local recipe = betamoon.recipes:get("example:recipe/compress_stone")
 ```
 
 ## betamoon.recipes:getRequired(key)
@@ -102,7 +102,7 @@ local recipe = betamoon.recipes:get("example:compress_stone")
 Same lookup, but raises a Lua error when missing.
 
 ```lua
-local recipe = betamoon.recipes:getRequired("example:compress_stone")
+local recipe = betamoon.recipes:getRequired("example:recipe/compress_stone")
 ```
 
 ## betamoon.recipes:find(criteria)

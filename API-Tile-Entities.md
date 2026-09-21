@@ -49,7 +49,7 @@ Explicit slot indices preserve saved inventory layout. Missing indices receive f
 
 ```lua
 local tile = betamoon.tileEntities:add {
-    name = "storage",
+    name = "example:block/storage",
     inventory = { slots = { input = { index = 0 }, output = { index = 1 } } },
     data = { progress = { type = "integer", default = 0, sync = true } }
 }

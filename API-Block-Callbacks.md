@@ -30,12 +30,12 @@ Custom blocks dispatch their own callbacks. Engine callback overrides on existin
 
 ## onActivate
 
-Runs when a player activates the block. Mutable context with player and possibly held stack. Return `"handled"` to consume the interaction, `"pass"`/`nil` to continue, or `"deny"` to refuse and suppress fallback item use.
+Runs when a player activates the block. Mutable context with player and possibly held stack. Return `betamoon.callbackResults.handled` to consume the interaction, `callbackResults.pass`/`nil` to continue, or `callbackResults.deny` to refuse and suppress fallback item use. The equivalent strings remain accepted.
 
 ```lua
 onActivate = {
     action = function(ctx)
-        return "handled"
+        return betamoon.callbackResults.handled
     end
 }
 ```

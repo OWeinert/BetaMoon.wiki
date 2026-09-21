@@ -32,7 +32,7 @@ Registers a declarative screen for a container. Returns a handle with qualified 
 
 ```lua
 local gui = betamoon.containerGuis:add {
-    name = "storage", container = container,
+    name = "example:block/storage", container = container,
     layout = { title = "Storage" },
     elements = { { type = "text", text = "Input", x = 40, y = 24 } }
 }

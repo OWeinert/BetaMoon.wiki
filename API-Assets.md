@@ -10,23 +10,23 @@ Register reusable textures, sound clips, models, and animations in `modInit()` o
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `key` | string | Required lowercase `namespace:path` identifier, such as `mymod:blocks/slate`. |
+| `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
 | `path` | string? | Optional PNG path relative to `lua_scripts`. Omit it to use `<namespace>/textures/<key-path>.png`. |
 
 ```lua
 local slate = betamoon.assets.textures:add {
-    key = "mymod:blocks/slate"
+    key = "example:block/slate"
 }
 
 betamoon.blocks:add {
-    id = 231, key = "slate", material = "rock",
+    id = 231, key = "example:block/slate", material = "rock",
     texture = slate
 }
 ```
 
-This looks for `lua_scripts/mymod/textures/blocks/slate.png`. To keep a different folder layout, supply `path`, for example `path = "art/slate.png"`. Then the script's texture is at `lua_scripts/art/slate.png` and the pack override is at `bm_assets/art/slate.png`. Do not include `bm_assets/` in `path`. The key remains `mymod:blocks/slate` in either case.
+This looks for `lua_scripts/example/textures/block/slate.png`. To keep a different folder layout, supply `path`, for example `path = "art/slate.png"`. Then the script's texture is at `lua_scripts/art/slate.png` and the pack override is at `bm_assets/art/slate.png`. Do not include `bm_assets/` in `path`. The key remains `example:block/slate` in either case.
 
-Every registration needs a usable script default; a pack alone cannot provide it. Always provide the key without file extension, such as `mymod:blocks/slate` rather than `mymod:blocks/slate.png`.
+Every registration needs a usable script default; a pack alone cannot provide it. Always provide the key without file extension, such as `example:block/slate` rather than `example:block/slate.png`.
 
 Declare the texture before using it. Block `texture`/`textures`, item `texture`, armor `modelTexture`, texture overrides, and container GUI image fields accept texture references, registered texture keys, or relative PNG paths. Numeric atlas options keep their documented meanings. See [Textures](API-Textures).
 
@@ -42,7 +42,7 @@ PNG files may contain up to 262,144 pixels and occupy up to 8 MiB. Block/item at
 
 ```lua
 local click = betamoon.assets.sounds:add {
-    key = "mymod:machine/click"
+    key = "example:block/machine/click"
 }
 ```
 
@@ -64,7 +64,7 @@ Use `betamoon.assets.models:add { key, path? }` for geometry and `betamoon.asset
 Keys are exact and namespaced. Texture and sound registries have separate key spaces, so the same key can identify one texture and one sound. Duplicate declarations in one initialization and attempts to claim another script's key raise errors. Other scripts can use successfully initialized dependencies' assets; use [script dependencies and modules](API-Modules) when sharing content.
 
 ```lua
-local slate = betamoon.assets.textures:getRequired("mymod:blocks/slate")
+local slate = betamoon.assets.textures:getRequired("example:block/slate")
 ```
 
 ## Inspect a reference

@@ -23,9 +23,9 @@ A clip's `sound` accepts a [sound asset](API-Assets), its exact key, or a relati
 
 ```lua
 local tap = betamoon.soundEvents:add {
-    key = "mymod:machine/tap",
+    key = "example:block/machine/tap",
     clips = {
-        { sound = "mymod:machine/click", weight = 2 },
+        { sound = "example:block/machine/click", weight = 2 },
         { sound = "mymod/sounds/alternate.wav", weight = 1 }
     },
     volume = 0.6,
@@ -59,7 +59,7 @@ Keys are unique within the event registry and owned by the declaring script. Eve
 
 ```lua
 -- Inside a script callback:
-betamoon.audio:play("mymod:machine/tap", {
+betamoon.audio:play("example:block/machine/tap", {
     position = { x = 12.5, y = 65, z = -3.5 }
 })
 
@@ -68,6 +68,8 @@ betamoon.audio:play("mymod/sounds/click.ogg", { volume = 0.4 })
 ```
 
 Playback respects the player's sound-volume setting. Gain and range are independent: increasing range does not increase volume. Muted or unavailable sound output produces no sound. Clips are one-shot effects; playback is local to this client and does not broadcast to other players.
+
+Inside an entity callback, `ctx.entity:playSound(event, options?)` plays a registered sound event at that entity's current position. It accepts the same `volume`, `pitch`, and `range` overrides. Entity declarations can also bind events to ambient, hurt, death, step, impact, and pickup behavior; see [entity presentation and sounds](API-Entities#presentation-animation-and-sounds).
 
 The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_26_click_sound.lua) registers a WAV and plays it from item use.
 

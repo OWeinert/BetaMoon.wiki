@@ -16,14 +16,14 @@ Supported categories are `textures`, `sounds`, `models`, and `animations`. For a
 
 | Registered asset | Override entry |
 | --- | --- |
-| Texture `mymod:blocks/slate` | `bm_assets/mymod/textures/blocks/slate.png` |
-| Sound `mymod:machine/click` with OGG default | `bm_assets/mymod/sounds/machine/click.ogg` |
-| Sound `mymod:machine/alarm` with WAV default | `bm_assets/mymod/sounds/machine/alarm.wav` |
-| Model `mymod:robot` | `bm_assets/mymod/models/robot.json` |
+| Texture `example:block/slate` | `bm_assets/example/textures/block/slate.png` |
+| Sound `example:block/machine/click` with OGG default | `bm_assets/example/sounds/block/machine/click.ogg` |
+| Sound `example:block/machine/alarm` with WAV default | `bm_assets/example/sounds/block/machine/alarm.wav` |
+| Model `example:item/robot` | `bm_assets/example/models/item/robot.json` |
 | Built-in model `minecraft:block/torch` | `bm_assets/minecraft/models/block/torch.json` |
-| Animation `mymod:robot` | `bm_assets/mymod/animations/robot.animation.json` |
+| Animation `example:item/robot` | `bm_assets/example/animations/item/robot.animation.json` |
 
-If a script supplies `path` when registering an asset, that path determines the override instead. For `{ key = "mymod:machine", path = "animated_machine/machine.json" }`, put the script model at `lua_scripts/animated_machine/machine.json` and the pack model at `bm_assets/animated_machine/machine.json`. The key still identifies the asset in Lua. This applies to textures, sounds, models, and animations; the path's case and directories are preserved. Several keys using the same path share one pack entry.
+If a script supplies `path` when registering an asset, that path determines the override instead. For `{ key = "example:block/machine", path = "animated_machine/machine.json" }`, put the script model at `lua_scripts/animated_machine/machine.json` and the pack model at `bm_assets/animated_machine/machine.json`. The key still identifies the asset in Lua. This applies to textures, sounds, models, and animations; the path's case and directories are preserved. Several keys using the same path share one pack entry.
 
 Existing packs that used a key-derived entry for an explicit-path registration must move it to `bm_assets/<path>`; the old entry is no longer consulted. [Built-in Minecraft models](Built-in-Minecraft-Models) keep their catalog paths and use the same Bedrock geometry JSON format for bundled files and replacements.
 

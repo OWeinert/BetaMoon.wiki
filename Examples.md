@@ -69,6 +69,9 @@ state, physical behavior, and event-driven logic.
 | 20 | [02_int_20_random_and_continuous_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_random_and_continuous_ticks.lua) | Default and vanilla random block ticks |
 | 21 | [02_int_21_scheduled_and_display_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_21_scheduled_and_display_ticks.lua) | Scheduled gameplay ticks and client display ticks |
 | 22 | [02_int_22_redstone_switch.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_22_redstone_switch.lua) | Directional digital redstone output |
+| 23 | [02_int_23_first_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) | Model-backed prop declaration and spawning from an item |
+| 24 | [02_int_24_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_24_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
+| 25 | [02_int_25_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_25_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
 
 ## Advanced
 
@@ -88,3 +91,6 @@ together and read its dependency comments before loading it.
 | 09a–09c | [03_adv_09a_contextual_recipe_type.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09a_contextual_recipe_type.lua), [03_adv_09b_contextual_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09b_contextual_recipes.lua), [03_adv_09c_contextual_processor.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09c_contextual_processor.lua) | Heat/power conditions and commit-time context revalidation |
 | 10a–10c | [03_adv_10a_advanced_fabrication_types.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10a_advanced_fabrication_types.lua), [03_adv_10b_advanced_fabrication_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10b_advanced_fabrication_recipes.lua), [03_adv_10c_advanced_fabricator.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10c_advanced_fabricator.lua) | Pools, grids, custom matching, bindings, and atomic processing |
 | 11a–11b | [03_adv_11a_matcher_cookbook_type.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11a_matcher_cookbook_type.lua), [03_adv_11b_matcher_cookbook_press.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11b_matcher_cookbook_press.lua) | A context-driven custom allocation policy in a working machine |
+| 12 | [03_adv_12_entity_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_12_entity_data.lua) | Model-backed entity with persistent interaction data |
+| 13 | [03_adv_13_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_13_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
+| 14 | [03_adv_14_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_14_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |

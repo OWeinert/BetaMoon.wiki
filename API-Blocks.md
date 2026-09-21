@@ -22,7 +22,7 @@ Creates and registers a block from a required declaration table. Returns a [bloc
 
 ```lua
 local slate = betamoon.blocks:add {
-    id = 200, key = "slate", displayName = "Slate",
+    id = 200, key = "example:block/slate", displayName = "Slate",
     material = betamoon.mc.blockMaterials.rock,
     hardness = 1.5, texture = 1
 }

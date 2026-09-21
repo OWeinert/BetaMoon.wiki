@@ -2,7 +2,7 @@
 
 [Home](Home) / Hot reload and compatibility
 
-BetaMoon watches `.minecraft/lua_scripts` and reloads after source changes settle. The **Reload** control on the Scripts screen also requests a reload. Use the screen and launcher console to inspect the result.
+Reload on save is an optional feature that is disabled by default. Enable it by setting `hotReloadOnFileChange=true` in `.minecraft/config/betamoon.config` and restarting Minecraft. BetaMoon then watches `.minecraft/lua_scripts` and reloads after changes settle. You can always reload manually through the **Reload** control on the Scripts screen or Ctrl+Shift+R. Use the screen and launcher console to inspect the result.
 
 ## Reload lifecycle
 

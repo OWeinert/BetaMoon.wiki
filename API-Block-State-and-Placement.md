@@ -38,7 +38,7 @@ Changing field names or enum order can change saved metadata interpretation. Kee
 
 ## placement.facing
 
-Optional string `"horizontal"`. Requires a `state.facing` enum containing exactly north, east, south and west. Sets orientation when a living entity places the block.
+Optional string `"horizontal"`. Requires a `state.facing` enum containing exactly north, east, south and west. Sets orientation when a living entity places the block. Declared collision and selection boxes use the enum's default facing and rotate with the saved facing.
 
 ```lua
 state = {
@@ -49,7 +49,7 @@ placement = { facing = "horizontal", facingFrom = "player" }
 
 ## placement.facingFrom
 
-Optional string; the only supported value is `"player"`. Orientation follows the placer.
+Optional string; the only supported value is `"player"`. The block's front faces the placer, like a vanilla furnace.
 
 ## placement.attachTo
 

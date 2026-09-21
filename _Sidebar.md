@@ -44,6 +44,7 @@
 
 **Runtime behavior**
 
+- [Entities](API-Entities)
 - [Block callbacks](API-Block-Callbacks)
 - [Item callbacks](API-Item-Callbacks)
 - [Action contexts](API-Action-Contexts)
