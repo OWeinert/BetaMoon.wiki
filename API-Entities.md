@@ -64,7 +64,7 @@ local turret = betamoon.entities:add {
 
 References retain their key across script reloads. A removed type cannot be spawned until it is declared again.
 
-Call `ctx.world:spawnEntity(type, options)` from a mutable callback. `type` is a reference or key. `options.position` is `{ x, y, z }`; optional `rotation` supplies `yaw` and `pitch` in degrees. On success it returns an entity handle valid for the current callback. On placement failure it returns `nil, reason` (`"blocked"`, `"chunk_unloaded"`, `"outside_world"`, `"client_world"`, or `"removed_on_spawn"` when `onSpawn` removes it). Invalid arguments or an unknown type raise an error. Spawning does not load chunks.
+Call `ctx.world:spawnEntity(type, options)` from a mutable callback. `type` is a reference or key. `options.position` is `{ x, y, z }`; optional `rotation` supplies `yaw` and `pitch` in degrees. Projectile types may also receive a live same-world `owner` handle for owner grace and damage attribution. Supplying `owner` for another kind raises an error. On success it returns an entity handle valid for the current callback. On placement failure it returns `nil, reason` (`"blocked"`, `"chunk_unloaded"`, `"outside_world"`, `"client_world"`, or `"removed_on_spawn"` when `onSpawn` removes it). Invalid arguments or an unknown type raise an error. Spawning does not load chunks.
 
 ```lua
 local entity, reason = ctx.world:spawnEntity(lantern, {
@@ -280,6 +280,21 @@ Use `kind = "projectile"` with an optional `projectile` table:
 | `alignToVelocity` | `true` | Set `false` to keep Lua-controlled yaw and pitch instead of turning toward motion. |
 
 `onImpact(ctx)` receives `entity`, `owner` when known, `position`, `world`, and either `target` or `block` (`x`, `y`, `z`, `face`). Return `"default"`/`nil` for default damage and removal, `"remove"`, `"bounce"`, `"stick"`, or `"continue"`. A custom projectile can be fired by an item with `use.projectile = projectileType` or its namespaced key; the item can also declare `use.ammunition` and `use.cooldown`.
+
+Lua can launch the same projectile from an entity callback and preserve attribution:
+
+```lua
+local bolt, reason = ctx.world:spawnEntity(boltType, {
+    position = ctx.entity:getPosition(),
+    rotation = ctx.entity:getRotation(),
+    owner = ctx.entity
+})
+```
+
+`ownerGraceTicks`, `onImpact(ctx).owner`, `projectile:getOwner()`, and damage attribution use that owner. Players and
+BetaMoon entities also expose a stable `player:<name>` or `entity:<identity>` value through `getOwnerIdentity()` and
+resolve again after save/load when loaded in the same world. An arbitrary native or modded entity can be a runtime
+owner, but cannot yet be restored after reload because Beta 1.7.3 provides no general stable identity for it.
 
 ```lua
 local bolt = betamoon.entities:add {

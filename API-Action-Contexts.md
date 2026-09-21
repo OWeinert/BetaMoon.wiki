@@ -215,13 +215,27 @@ ctx.world:spawnParticle(betamoon.mc.particles.smoke)
 
 ### ctx.world:spawnEntity(type, options)
 
-Mutable. Spawns a [registered entity type](API-Entities#spawn-and-look-up) in a loaded chunk. `type` is a type reference or namespaced key. `options.position` requires numeric `x`, `y`, `z`; `options.rotation` may provide numeric `yaw` and `pitch`. Returns live entity access on success, or `nil, reason` when placement fails or `onSpawn` removes the entity. Unknown types and invalid arguments raise errors.
+Mutable. Spawns a [registered entity type](API-Entities#spawn-and-look-up) in a loaded chunk. `type` is a type reference or namespaced key. `options.position` requires numeric `x`, `y`, `z`; `options.rotation` may provide numeric `yaw` and `pitch`. Projectile types also accept a live same-world entity handle as `options.owner`. Supplying `owner` for another kind raises an error. Returns live entity access on success, or `nil, reason` when placement fails or `onSpawn` removes the entity. Unknown types and invalid arguments raise errors.
 
 ```lua
 local entity, reason = ctx.world:spawnEntity("example:entity/lantern", {
     position = { x = 10.5, y = 65, z = 20.5 }
 })
 ```
+
+An AI or entity callback can attribute a projectile to its entity:
+
+```lua
+local projectile, reason = ctx.world:spawnEntity("example:entity/bolt", {
+    position = ctx.entity:getPosition(),
+    rotation = ctx.entity:getRotation(),
+    owner = ctx.entity
+})
+```
+
+The owner is used for impact attribution and `ownerGraceTicks`. Player and BetaMoon-entity owners retain stable
+identity through save/load. Other native or modded entities work as owners while the original object remains loaded,
+but currently have no stable identity to restore after reload.
 
 ## Entity access
 
@@ -331,7 +345,7 @@ Available for BetaMoon typed entities. Returns the current type reference.
 | `getMaxHealth()` | Declared maximum for BetaMoon living entities and nonliving BetaMoon entities with `health`; otherwise `nil`. |
 | `getTarget()` | Current target of a creature, otherwise `nil`. |
 | `getOwner()` | Launch owner on a BetaMoon projectile, or loaded saved owner for an ownership-capable entity. |
-| `getOwnerIdentity()` | Saved `player:<name>` or `entity:<identity>` owner token, or `nil`. |
+| `getOwnerIdentity()` | Saved `player:<name>` or `entity:<identity>` projectile/relationship owner token, or `nil`. |
 | `getTeam()` | Current namespaced team key, or `nil`. |
 | `isAlliedWith(other)` | Whether ownership or team relationships mark another entity as allied. |
 | `getInventorySize()` | Container slot count on a capable entity, or `nil`; slot methods use one-based indices. |
