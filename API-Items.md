@@ -23,7 +23,7 @@ Registers an item from a required table and returns an [item reference](API-Refe
 
 ```lua
 local token = betamoon.items:add {
-    id = 5024, key = "token", displayName = "Token",
+    id = 5024, key = "example:item/token", displayName = "Token",
     icon = { x = 7, y = 3 }
 }
 ```
@@ -74,10 +74,10 @@ Optional policy table for item use.
 | `consume` | integer 0–64 | 0 for ordinary items, 1 for food. Number consumed by successful use policy. |
 | `remainder` | item ID/reference | Optional replacement/byproduct after consumption. Requires a registered non-air item and consumption. |
 | `cooldown` | integer 0–1000000 | 0; delay in world ticks after successful use. Tracked per player and item definition. |
-| `projectile` | string | Optional `snowball`, `egg` or `arrow`. |
+| `projectile` | string or entity type reference | Optional `snowball`, `egg`, `arrow`, or a namespaced registered custom projectile type. |
 | `ammunition` | item ID/reference | Optional registered ammunition; requires projectile. |
 
-A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding.
+A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding. If projectile insertion fails, ammunition is not spent and no cooldown starts. See [custom projectiles](API-Entities#projectiles).
 
 ```lua
 use = { projectile = "snowball", ammunition = 332, cooldown = 20 }
@@ -120,11 +120,11 @@ Optional [model appearance](API-Model-Appearances#appearance-fields) for that ex
 ```lua
 -- Fields inside an item declaration; register the named assets first:
 hasSubtypes = true,
-appearance = { model = "mymod:token", texture = "mymod:token" },
+appearance = { model = "example:item/token", texture = "example:item/token" },
 render = {
     variants = {
         [1] = { appearance = {
-            model = "mymod:charged_token", texture = "mymod:charged_token"
+            model = "example:item/charged_token", texture = "example:item/charged_token"
         } },
         [2] = { appearance = false, icon = 12 }
     }

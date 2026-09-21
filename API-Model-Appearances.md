@@ -4,7 +4,7 @@
 
 ## Appearance fields
 
-Add `appearance` to a block or item declaration to configure its model presentation. Gameplay properties, collision, and selection use their existing fields.
+Add `appearance` to a block, item, or [entity](API-Entities) declaration to configure its model presentation. Gameplay properties, collision, and selection use their existing fields.
 
 | Field | Meaning |
 | --- | --- |
@@ -15,8 +15,8 @@ Add `appearance` to a block or item declaration to configure its model presentat
 | `position` | Model-unit offset `{x,y,z}`, default zero. |
 | `rotation` | Degrees `{x,y,z}`, default zero. |
 | `scale` | Nonnegative uniform number (0–1024) or `{x,y,z}` factors; default 1. |
-| `display` | Optional transforms for `gui`, `held`, `ground`, and `block`; each accepts position, rotation, and scale. |
-| `animation` | `{asset=animationRefOrKeyOrPath, clip=exactName, speed=1}`; speed is 0–100. |
+| `display` | Optional transforms for `gui`, `held`, `ground`, `block`, and `entity`; each accepts position, rotation, and scale. |
+| `animation` | `{asset=animationRefOrKeyOrPath, clip=exactName, speed=1}`; speed is 0–100. Entity instances can [select another clip at runtime](API-Entities#presentation-animation-and-sounds). |
 | `onPose` | Function receiving a pose context; `{action=function(ctx) ... end}` is also accepted. |
 | `mode` | `"auto"` (default) or `"dynamic"`; forces per-instance block presentation when dynamic. |
 | `layers` | Up to seven additional model appearance tables. Layers require their own model/material bindings and can have their own clips/callbacks. They inherit the outer appearance transform. Nested layer lists are unsupported. |
@@ -25,7 +25,7 @@ Base transforms apply before the context-specific transform. In block context th
 
 ```lua
 local appearance = {
-    model = "mymod:robot", texture = "mymod:robot",
+    model = "example:item/robot", texture = "example:item/robot",
     display = {
         gui = { scale = 0.8, rotation = { x = 0, y = 15, z = 0 } },
         held = { position = { x = 0, y = 2, z = 0 } }
@@ -38,10 +38,10 @@ local appearance = {
 Set `render.variants[metadata].appearance` to a complete appearance table. Omit it to inherit the top-level appearance, or set it to `false` to use ordinary block textures or an item icon. Without either appearance, ordinary rendering applies. Variant appearances replace the default; nested fields are not merged. Reuse Lua tables for shared definitions.
 
 ```lua
-local idle = { model = "mymod:machine", texture = "mymod:machine_idle" }
+local idle = { model = "example:block/machine", texture = "example:block/machine_idle" }
 local running = {
-    model = "mymod:machine", texture = "mymod:machine_active",
-    animation = { asset = "mymod:machine", clip = "animation.machine.running" }
+    model = "example:block/machine", texture = "example:block/machine_active",
+    animation = { asset = "example:block/machine", clip = "animation.machine.running" }
 }
 -- Fields inside a block or item declaration:
 local visuals = {
@@ -83,10 +83,10 @@ Solid/cutout layers render before transparent layers. Transparent layers follow 
 
 ```lua
 local appearance = {
-    model = "mymod:robot", texture = "mymod:robot",
+    model = "example:item/robot", texture = "example:item/robot",
     layers = {
         {
-            model = "mymod:robot", texture = "mymod/textures/robot_glow.png",
+            model = "example:item/robot", texture = "mymod/textures/robot_glow.png",
             material = { blend = "additive", lighting = "unlit", opacity = 0.6 }
         }
     }
@@ -103,13 +103,13 @@ For a block using this layered appearance, add `mode="dynamic"` to the outer tab
 | --- | --- |
 | `ctx.pose` | [Pose operations](API-Models-and-Animations#pose-operations); expires when this callback returns. |
 | `ctx.state.ageTicks` | Interpolated time: holder age for held items, dropped-item age for ground items, world time for blocks/GUI, or zero in a GUI without a world. |
-| `ctx.state.display` | `"gui"`, `"held"`, `"ground"`, or `"block"`. |
+| `ctx.state.display` | `"gui"`, `"held"`, `"ground"`, `"block"`, or `"entity"`. |
 | `ctx.state.metadata` | Block metadata or item damage/metadata. |
 | `ctx.state.x/y/z` | World position, or zero in GUI context. |
 
 State is copied presentation input. Mutating its table cannot change gameplay. Use the provided time; callback frequency depends on rendering and visibility. Every evaluation starts at rest, then applies the automatic clip, then calls Lua. A callback error disables that callback and reports the owning script. A rendering error suspends that appearance until an asset refresh.
 
-The [Clockwork Bird](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua) combines an exported clip with `onPose`. The [Animated Machine](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_animated_machine.lua) adds state variants, material slots, and a glow layer.
+The [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua) combines an exported clip with `onPose`. The [Animated Machine](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_animated_machine.lua) adds state variants, material slots, and a glow layer.
 
 ## Refresh and compatibility
 

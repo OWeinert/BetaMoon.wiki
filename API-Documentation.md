@@ -43,6 +43,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Block callbacks](API-Block-Callbacks) | Interactions, lifecycle and block queries. |
 | [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
 | [Action contexts](API-Action-Contexts) | World, state, entity, stack and target helpers. |
+| [Entities](API-Entities) | Props, projectiles, pickups, living AI, multipart hitboxes, saved data and spawning. |
 | [Block ticks and redstone](API-Block-Ticks-and-Redstone) | Gameplay/display ticks and directional power. |
 | [Overrides](API-Overrides) | Conditional property and callback layers. |
 | [Events](API-Events) | Subscriptions and global event contexts. |

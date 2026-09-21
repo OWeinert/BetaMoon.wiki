@@ -6,7 +6,7 @@ BetaMoon supplies models based on Minecraft Beta 1.7.3 block shapes under the `m
 local torchModel = betamoon.assets.models:getRequired("minecraft:block/torch")
 local torchAppearance = {
     model = torchModel,
-    texture = "mymod:torch_texture"
+    texture = "example:block/torch_texture"
 }
 ```
 
@@ -35,9 +35,9 @@ Aliases resolve to their canonical model and share its texture-pack override pat
 
 Stairs, fences, and other axis-aligned pieces follow Beta 1.7.3 rendered geometry and UV layout. The slanted wall torch, lever handle, and ascending rail use Bedrock rotated cubes or planes; their silhouettes are approximations of Beta's renderer. Built-in models have no animated clips.
 
-For a placed stair, declare a four-value `state.facing` enum and `placement = { facing = "horizontal", facingFrom = "player" }`. With `facing` as the only state field and values ordered north, east, south, west, metadata 0–3 select those directions. Reuse the same model in four `render.variants` appearances with Y rotations of 180°, 90°, 0°, and 270° respectively. These fixed rotations remain eligible for static chunk rendering. If the block has other state fields, account for their metadata combinations too; appearances currently do not rotate automatically from a named state.
+For a placed stair, declare a four-value `state.facing` enum and `placement = { facing = "horizontal", facingFrom = "player" }`. With `facing` as the only state field and values ordered north, east, south, west, metadata 0–3 select those directions. Reuse the same model in four `render.variants` appearances with Y rotations of 0°, 270°, 180°, and 90° respectively. These fixed rotations remain eligible for static chunk rendering. If the block has other state fields, account for their metadata combinations too; appearances currently do not rotate automatically from a named state.
 
-See the [Facing Stair Display example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_17_facing_model_block.lua) for this pattern. It uses an explicit full-block collision box, so its stair shape is decorative.
+See the [Facing Stair Display example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_17_facing_model_block.lua) for this pattern. It combines a lower slab and upper half-block collision box into a walkable stair; BetaMoon rotates those boxes with the saved facing.
 
 Most models use the `default` material slot and accept `appearance.texture`. Door models use `lower` and `upper`; bed models use `head_top`, `head_side`, `foot_top`, `foot_side`, and `bottom` as needed by the selected whole or half model. Bind those slots with [appearance.materials](API-Model-Appearances#material-fields).
 
@@ -45,8 +45,8 @@ Most models use the `default` material slot and accept `appearance.texture`. Doo
 local doorAppearance = {
     model = "minecraft:block/door",
     materials = {
-        lower = { texture = "mymod:door_lower" },
-        upper = { texture = "mymod:door_upper" }
+        lower = { texture = "example:block/door_lower" },
+        upper = { texture = "example:block/door_upper" }
     }
 }
 ```

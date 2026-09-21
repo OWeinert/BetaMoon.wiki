@@ -150,7 +150,7 @@ Registers a custom allocation strategy for the current script generation. Requir
 
 ```lua
 local matcher = betamoon.recipeMatchers:add {
-    name = "example:first_slot",
+    name = "example:recipe_matcher/first_slot",
     match = function(recipe, inputs, context, plan)
         if not inputs.input.stack then return false end
         plan:use { role = "input", slot = inputs.input.slot }
@@ -191,7 +191,7 @@ Allocation must reference the role's slots, satisfy item/damage constraints, avo
 Returns the registered matcher handle or nil. Accepts name or matcher handle. Handle properties are documented below.
 
 ```lua
-local matcher = betamoon.recipeMatchers:get("example:first_slot")
+local matcher = betamoon.recipeMatchers:get("example:recipe_matcher/first_slot")
 ```
 
 ## Matcher handle

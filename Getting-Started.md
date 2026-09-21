@@ -12,7 +12,7 @@ description = "A first registered item and crafting recipe."
 function modInit()
     local token = betamoon.items:add {
         id = 6000,
-        name = "hello_token",
+        key = "example:item/hello_token",
         displayName = "Hello Token",
         icon = { x = 10, y = 1 },
         maxStackSize = 16
@@ -38,4 +38,4 @@ Choose another item ID if 6000 is already occupied. Open BetaMoon's **Scripts** 
 - [Callbacks](API-Item-Callbacks) adds behavior to item interactions.
 - [Examples](Examples) links to working scripts for each API area.
 
-Saved script changes trigger [hot reload](Hot-Reload-and-Compatibility). Keep registered IDs stable when iterating on content used in saved worlds.
+Use the Scripts screen or Ctrl+Shift+R to [hot reload](Hot-Reload-and-Compatibility). Reload on save is optional and can be enabled in the BetaMoon config. Keep registered IDs stable when iterating on content used in saved worlds.

@@ -43,7 +43,7 @@ Registers a schema for custom recipes and returns a type reference. Requires scr
 
 ```lua
 local pressing = betamoon.recipeTypes:add {
-    name = "example:pressing",
+    name = "example:recipe_type/pressing",
     ingredients = { input = {} },
     outputs = { output = {} },
     data = { duration = { type = "integer", min = 1, default = 40 } }
@@ -152,7 +152,7 @@ A nonempty list of output stacks. Application inserts all outputs across the bou
 Returns type reference or nil. Accepts a type handle or name, including shaped/shapeless/smelting native aliases.
 
 ```lua
-local type = betamoon.recipeTypes:get("example:pressing")
+local type = betamoon.recipeTypes:get("example:recipe_type/pressing")
 ```
 
 ## betamoon.recipeTypes:getRequired(name)
@@ -184,7 +184,7 @@ local type = betamoon.recipeTypes:first { name = "smelting" }
 Returns sole match, nil if none, error if multiple. Same criteria as find.
 
 ```lua
-local type = betamoon.recipeTypes:one { name = "example:pressing" }
+local type = betamoon.recipeTypes:one { name = "example:recipe_type/pressing" }
 ```
 
 ## Type reference

@@ -25,7 +25,7 @@ Registers a tool and returns an item reference. Requires the common item identit
 
 ```lua
 local pick = betamoon.tools:add {
-    id = 5002, key = "example_pick", type = "pickaxe",
+    id = 5002, key = "example:item/example_pick", type = "pickaxe",
     material = betamoon.mc.toolMaterials.iron,
     icon = { x = 2, y = 6 }
 }
@@ -61,7 +61,7 @@ Registers armor and returns an item reference. Supplies `type = "armor"` when om
 
 ```lua
 local helmet = betamoon.armor:add {
-    id = 5008, key = "example_helmet",
+    id = 5008, key = "example:item/example_helmet",
     material = "iron", slot = "helmet", renderIndex = "iron",
     icon = { x = 2, y = 0 }
 }

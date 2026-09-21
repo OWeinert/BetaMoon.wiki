@@ -28,7 +28,7 @@ local post = { min = { 0.25, 0, 0.25 }, max = { 0.75, 1, 0.75 } }
 
 ## collision.boxes
 
-List of zero to sixteen boxes. Omitted collision uses normal full-block collision; an empty list has no collision boxes. Multiple boxes describe disjoint or overlapping collision volumes.
+List of zero to sixteen boxes. Omitted collision uses normal full-block collision; an empty list has no collision boxes. Multiple boxes describe disjoint or overlapping collision volumes. With horizontal placement facing, author the boxes for the `state.facing` default; BetaMoon rotates them to follow each placed block's saved facing.
 
 ```lua
 collision = { boxes = { post } }
@@ -36,7 +36,7 @@ collision = { boxes = { post } }
 
 ## selection
 
-One box controlling the outline and selection bounds. Omitted uses normal selection behavior.
+One box controlling the outline and selection bounds. Omitted uses normal selection behavior. With horizontal placement facing, author this box for the `state.facing` default; BetaMoon rotates it with the placed block.
 
 ```lua
 selection = post
@@ -96,12 +96,12 @@ Optional [model appearance](API-Model-Appearances#appearance-fields) for that ex
 
 ```lua
 -- Fields inside a block declaration; register the named assets first:
-appearance = { model = "mymod:machine", texture = "mymod:machine_idle" },
+appearance = { model = "example:block/machine", texture = "example:block/machine_idle" },
 render = {
     variants = {
         [1] = { appearance = {
-            model = "mymod:machine", texture = "mymod:machine_active",
-            animation = { asset = "mymod:machine", clip = "animation.machine.running" }
+            model = "example:block/machine", texture = "example:block/machine_active",
+            animation = { asset = "example:block/machine", clip = "animation.machine.running" }
         } },
         [2] = { appearance = false, texture = 1 }
     }
