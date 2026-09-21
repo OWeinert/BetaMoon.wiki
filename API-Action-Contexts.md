@@ -179,14 +179,17 @@ The world handle is scoped to the current callback's world. These read methods a
 | `getClosestPlayer(radius)` | Closest player within 64 blocks of the callback origin, or `nil`. |
 | `getNearbyEntities(radius)` | Up to 256 live entity handles within a true radius of at most 32 around the callback block center. |
 
-X/Z coordinates are integers in -30000000–30000000. `getHeight` and `getLight` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
+X/Z coordinates are integers in -30000000–30000000. `getHeight`, `getLight`, and `getBlock` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
 
 ### ctx.world:getBlock(x, y, z)
 
-Returns a detached `{ id, damage }` snapshot. Coordinates are integers in -30000000–30000000.
+Returns a detached `{ id, damage }` snapshot, or `nil` when the chunk is unloaded. X/Z coordinates are integers in -30000000–30000000 and Y must be 0–127. The lookup does not load terrain.
 
 ```lua
 local above = ctx.world:getBlock(ctx.x, ctx.y + 1, ctx.z)
+if above then
+    print("Block ID above this entity: " .. above.id)
+end
 ```
 
 ### ctx.world:setBlock(x, y, z, block, damage)
