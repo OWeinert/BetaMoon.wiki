@@ -49,7 +49,7 @@ Explicit slot indices preserve saved inventory layout. Missing indices receive f
 
 ```lua
 local tile = betamoon.tileEntities:add {
-    name = "storage",
+    name = "example:block/storage",
     inventory = { slots = { input = { index = 0 }, output = { index = 1 } } },
     data = { progress = { type = "integer", default = 0, sync = true } }
 }
@@ -219,4 +219,4 @@ Returns fuel duration in ticks without consuming anything; 0 for nil/non-fuel. R
 local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("input"))
 ```
 
-**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_02c_basic_storage_block.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03_custom_furnace.lua).
+**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03c_basic_storage_block.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).

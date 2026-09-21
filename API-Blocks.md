@@ -8,6 +8,7 @@
 
 - [betamoon.blocks:add(definition)](#betamoonblocksadddefinition)
 - [Identity and physical properties](#identity-and-physical-properties)
+- [Presentation](#presentation)
 - [drops](#drops)
 - [Structural attachments](#structural-attachments)
 - [Callbacks](#callbacks)
@@ -21,7 +22,7 @@ Creates and registers a block from a required declaration table. Returns a [bloc
 
 ```lua
 local slate = betamoon.blocks:add {
-    id = 200, key = "slate", displayName = "Slate",
+    id = 200, key = "example:block/slate", displayName = "Slate",
     material = betamoon.mc.blockMaterials.rock,
     hardness = 1.5, texture = 1
 }
@@ -46,14 +47,22 @@ local slate = betamoon.blocks:add {
 | `harvest` | map of tool-class strings to integers | Required harvest levels, e.g. `{ pickaxe = 2 }`. |
 | `replaceable` | boolean | Default false; permits replacement by placement. |
 | `climbable` | boolean | Default false; provides ladder-like climbing behavior. |
-| `opaque` | boolean | If omitted, normal block behavior; override opacity classification explicitly when needed. |
-| `normalCube` | boolean | Defaults from full-cube collision and rendering geometry. |
+| `opaque` | boolean | Omitted uses normal block behavior; set explicitly when needed. |
+| `normalCube` | boolean | Defaults from collision and ordinary rendering settings; model appearances do not change it. |
 | `slipperiness` | number | Default 0.6; range 0–1. |
 | `piston.reaction` | string | `move` (ordinary default), `destroy`, or `block`. Tile blocks require `block`. |
 | `fire.spread` | integer | Required when `fire` exists; 0–300. Fire encouragement. |
 | `fire.burn` | integer | Required when `fire` exists; 0–300. Burn susceptibility. |
 
-`texture`, `textures` and `render` are documented in [Textures](API-Textures) and [Block shapes and rendering](API-Block-Shapes-and-Rendering). `state` and `placement` are in [State and placement](API-Block-State-and-Placement).
+`state` and `placement` are in [State and placement](API-Block-State-and-Placement).
+
+## Presentation
+
+| Field | Meaning |
+| --- | --- |
+| `texture`, `textures` | Base and per-face [textures](API-Textures). |
+| `render` | [Rendering presets, bounds, and variants](API-Block-Shapes-and-Rendering). |
+| `appearance` | Optional [model appearance](API-Model-Appearances) with textures, clips, and pose callbacks. May be replaced by [`render.variants[metadata].appearance`](API-Block-Shapes-and-Rendering#rendervariantsmetadataappearance). |
 
 ## drops
 

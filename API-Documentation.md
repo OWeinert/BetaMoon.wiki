@@ -1,7 +1,5 @@
 # Lua API reference
 
-**Target: BetaMoon 0.6.0 · code branch `main`.**
-
 Technical reference for the BetaMoon Lua API. Each page covers a related API area, with function signatures, declaration fields, defaults and short examples. Start with [API conventions](API-Conventions) or [your first script](Getting-Started).
 
 ## Scripts and shared values
@@ -27,6 +25,17 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Materials](API-Materials) | Custom tool and armor materials. |
 | [Textures](API-Textures) | Asset paths, atlas indices and face textures. |
 
+## Assets, models, and audio
+
+| Reference | Covers |
+| --- | --- |
+| [Assets](API-Assets) | Texture/sound registration, references, lookup, source inspection and refresh. |
+| [Models and animations](API-Models-and-Animations) | Geometry/clip registration, pose operations, and blending. |
+| [Model appearances](API-Model-Appearances) | Block/item models, materials, layers, display transforms, and procedural poses. |
+| [Model workflow](Models-and-Animations) | Supported exports and Blockbench-to-BetaMoon setup. |
+| [Audio](API-Audio) | Weighted sound events and local one-shot playback. |
+| [Texture-pack overrides](Asset-Texture-Packs) | Registered/direct override paths, fallback and troubleshooting. |
+
 ## Runtime behavior
 
 | Reference | Covers |
@@ -34,6 +43,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Block callbacks](API-Block-Callbacks) | Interactions, lifecycle and block queries. |
 | [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
 | [Action contexts](API-Action-Contexts) | World, state, entity, stack and target helpers. |
+| [Entities](API-Entities) | Props, projectiles, pickups, living AI, multipart hitboxes, saved data and spawning. |
 | [Block ticks and redstone](API-Block-Ticks-and-Redstone) | Gameplay/display ticks and directional power. |
 | [Overrides](API-Overrides) | Conditional property and callback layers. |
 | [Events](API-Events) | Subscriptions and global event contexts. |

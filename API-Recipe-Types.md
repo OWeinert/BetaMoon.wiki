@@ -43,7 +43,7 @@ Registers a schema for custom recipes and returns a type reference. Requires scr
 
 ```lua
 local pressing = betamoon.recipeTypes:add {
-    name = "example:pressing",
+    name = "example:recipe_type/pressing",
     ingredients = { input = {} },
     outputs = { output = {} },
     data = { duration = { type = "integer", min = 1, default = 40 } }
@@ -152,7 +152,7 @@ A nonempty list of output stacks. Application inserts all outputs across the bou
 Returns type reference or nil. Accepts a type handle or name, including shaped/shapeless/smelting native aliases.
 
 ```lua
-local type = betamoon.recipeTypes:get("example:pressing")
+local type = betamoon.recipeTypes:get("example:recipe_type/pressing")
 ```
 
 ## betamoon.recipeTypes:getRequired(name)
@@ -184,7 +184,7 @@ local type = betamoon.recipeTypes:first { name = "smelting" }
 Returns sole match, nil if none, error if multiple. Same criteria as find.
 
 ```lua
-local type = betamoon.recipeTypes:one { name = "example:pressing" }
+local type = betamoon.recipeTypes:one { name = "example:recipe_type/pressing" }
 ```
 
 ## Type reference
@@ -193,4 +193,4 @@ Properties: `name`, `displayName`, `owner`, `exists`, `ingredients`, `outputs`, 
 
 Native schema views additionally describe list<item>, list<string>, and map<char, item> roles for shapeless/shaped adapters. These role kinds cannot be used for custom ingredient declarations.
 
-**Examples:** [Simple type](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06a_simple_alloy_recipe_type.lua), [advanced types](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08a_advanced_fabrication_types.lua).
+**Examples:** [Simple type](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08a_simple_alloy_recipe_type.lua), [advanced types](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10a_advanced_fabrication_types.lua).

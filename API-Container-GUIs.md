@@ -32,7 +32,7 @@ Registers a declarative screen for a container. Returns a handle with qualified 
 
 ```lua
 local gui = betamoon.containerGuis:add {
-    name = "storage", container = container,
+    name = "example:block/storage", container = container,
     layout = { title = "Storage" },
     elements = { { type = "text", text = "Input", x = 40, y = 24 } }
 }
@@ -61,7 +61,7 @@ Optional table.
 | Field | Type | Default / meaning |
 | --- | --- | --- |
 | `style` | string | Optional `minecraft` generated panel or `chest` style. |
-| `image` | PNG path | Optional custom background. |
+| `image` | texture reference/key or PNG path | Optional custom background. |
 | `builtin` | string | Optional named built-in background. |
 | `drawSlotFrames` | boolean | Default false; draws frames at container slot positions. |
 
@@ -84,7 +84,7 @@ Fixed-size elements must fit the canvas. Item previews occupy 16×16 pixels. Anc
 
 ## Image sources
 
-Image/progress elements choose `image` (relative PNG path) or `builtin`, not both. Progress backgrounds choose `background` (PNG path) or `backgroundBuiltin`, not both. Absolute engine texture paths are rejected for element images.
+Image/progress elements choose `image` (texture reference/key or relative PNG path) or `builtin`, not both. Progress backgrounds choose `background` (texture reference/key or PNG path) or `backgroundBuiltin`, not both. Absolute engine texture paths are rejected for element images.
 
 | Built-in sprite | Dimensions |
 | --- | --- |
@@ -123,7 +123,7 @@ Optional `direction`: left_to_right (default), right_to_left, top_to_bottom, bot
 
 ## type = "state_image"
 
-Selects an image by synchronized `value` field. Supply `states` mapping stringified field values to PNG paths, or `whenTrue` / `whenFalse` PNG paths. Those boolean shortcuts override corresponding state entries. Optional `default` PNG is used when no state matches; otherwise nothing is drawn.
+Selects an image by synchronized `value` field. Supply `states` mapping stringified field values to texture references/keys or PNG paths, or `whenTrue` / `whenFalse` texture references/keys or PNG paths. Those boolean shortcuts override corresponding state entries. Optional `default` texture reference/key or PNG is used when no state matches; otherwise nothing is drawn.
 
 ```lua
 { type = "state_image", value = "active",
@@ -181,7 +181,7 @@ Accept an integer color or named Minecraft color: black, dark_blue, dark_green, 
 
 ## Synchronized presentation
 
-Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_05_gui_showcase.lua) for presentation combinations.
+Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) for presentation combinations.
 
 **Example assets:** [GUI showcase assets and installation](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/README.md).
 

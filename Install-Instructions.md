@@ -2,7 +2,9 @@
 
 [Home](Home) / Installation
 
-This guide targets **BetaMoon 0.6.0** for **Minecraft Beta 1.7.3**.
+BetaMoon runs on **Minecraft Beta 1.7.3**. See [Home](Home) for the documented BetaMoon version.
+
+Replace `<version>` in the example JAR paths with the version you installed.
 
 ## Requirements
 
@@ -11,7 +13,7 @@ This guide targets **BetaMoon 0.6.0** for **Minecraft Beta 1.7.3**.
 - MinecraftForge for Beta 1.7.3; the project setup uses Forge 1.0.6.
 - The BetaMoon JAR for the version shown on [Home](Home).
 
-The packaged BetaMoon 0.6.0 JAR includes LuaJ 3.0.1 and the Java agent's runtime dependencies.
+The packaged BetaMoon JAR includes LuaJ 3.0.1 and the Java agent's runtime dependencies.
 
 Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/main/README.md#requirements). Use the matching Beta 1.7.3 files.
 
@@ -31,7 +33,7 @@ These steps use MultiMC's instance controls.
 The BetaMoon JAR also supplies the Java agent used for engine hooks, including callbacks on existing content and global block/item interaction events. Add the following to the instance's **JVM arguments**, using the actual absolute path:
 
 ```text
--javaagent:"F:/Games/MultiMC/instances/BetaMoon/.minecraft/mods/betamoon-0.6.0.jar"
+-javaagent:"F:/Games/MultiMC/instances/BetaMoon/.minecraft/mods/betamoon-<version>.jar"
 ```
 
 On Windows, use forward slashes and quote the path as shown, especially when it contains spaces. The agent path must point to the same installed BetaMoon version. Restart Minecraft after changing JVM arguments. Click the argument in BetaMoon's agent warning to copy it for the detected JAR location.
@@ -43,7 +45,7 @@ For a launcher that uses a manually modified `minecraft.jar`, back up the origin
 Append the following to the instance's JVM arguments, replacing the example with the absolute path to the installed JAR:
 
 ```text
--javaagent:"C:/Users/YourName/AppData/Roaming/.minecraft/mods/betamoon-0.6.0.jar"
+-javaagent:"C:/Users/YourName/AppData/Roaming/.minecraft/mods/betamoon-<version>.jar"
 ```
 
 For a script that launches Java directly, place this option before the main class or `-jar` argument in the existing command. Restart Minecraft after changing the arguments.

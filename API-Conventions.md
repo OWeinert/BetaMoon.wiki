@@ -2,8 +2,6 @@
 
 [Lua API](API-Documentation)
 
-This reference targets **BetaMoon 0.6.0**, code branch `main`.
-
 <!-- page-contents -->
 <details>
 <summary>On this page</summary>
@@ -11,6 +9,7 @@ This reference targets **BetaMoon 0.6.0**, code branch `main`.
 - [Declarations, references and contexts](#declarations-references-and-contexts)
 - [Examples](#examples)
 - [Naming and identities](#naming-and-identities)
+- [Callback results](#callback-results)
 - [Lua environment](#lua-environment)
 
 </details>
@@ -34,6 +33,16 @@ Scripts use their `name` metadata for dependencies. Exported module names and sc
 Blocks and items accept `internalName`, `name`, or `key`, in that precedence order. A namespace prefix before `:` is stripped from the internal name. Current block/item name lookup also accepts the part after `:`; it does not enforce namespace isolation.
 
 Do not change saved numeric identities or persistent slot mappings casually. See [reload and compatibility](Hot-Reload-and-Compatibility).
+
+## Callback results
+
+Interaction callbacks accept `"pass"`, `"deny"`, and `"handled"`. Prefer the read-only constants so a misspelled result fails when the script reads it:
+
+```lua
+return betamoon.callbackResults.handled
+```
+
+`callbackResults.pass` continues normal handling, `callbackResults.deny` refuses the interaction and suppresses applicable fallback, and `callbackResults.handled` completes it successfully. The equivalent literal strings remain accepted.
 
 ## Lua environment
 

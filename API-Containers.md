@@ -28,7 +28,7 @@ A physical tile slot cannot appear twice. Unknown slot names are errors. The con
 
 ```lua
 local container = betamoon.containers:add {
-    name = "storage", tileEntity = tile,
+    name = "example:block/storage", tileEntity = tile,
     slots = {
         { slot = "input", x = 44, y = 35 },
         { slot = "output", x = 116, y = 35, outputOnly = true }

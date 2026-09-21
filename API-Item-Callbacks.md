@@ -32,13 +32,15 @@ Each callback is an optional table with `action = function(ctx) ... end`. Use th
 
 Booleans are invalid interaction results. Handler exceptions or invalid results are reported and disable the handler for the current registration.
 
+Prefer the read-only `betamoon.callbackResults.pass`, `.handled`, and `.deny` constants in callback code. The literal strings in the table remain accepted.
+
 ## onUseFirst
 
 Runs before the targeted block's normal activation. Receives a block target. Mutable context; return an interaction outcome. A handled result intercepts activation.
 
 ```lua
 onUseFirst = { action = function(ctx)
-    return "pass"
+    return betamoon.callbackResults.pass
 end }
 ```
 
@@ -48,7 +50,9 @@ Handles use against a block after earlier first-use/block handling permits item 
 
 ```lua
 onUseOnBlock = { action = function(ctx)
-    return ctx.target.block:rotate("clockwise") and "handled" or "pass"
+    return ctx.target.block:rotate("clockwise")
+        and betamoon.callbackResults.handled
+        or betamoon.callbackResults.pass
 end }
 ```
 
@@ -58,7 +62,7 @@ Handles ordinary/fallback right-click use. Target is normally `"miss"`; use `ctx
 
 ```lua
 onUse = { action = function(ctx)
-    return "handled"
+    return betamoon.callbackResults.handled
 end }
 ```
 
@@ -68,7 +72,7 @@ Handles interaction with an entity. `ctx.target.kind` is `"entity"`, `ctx.target
 
 ```lua
 onUseOnEntity = { action = function(ctx)
-    return "pass"
+    return betamoon.callbackResults.pass
 end }
 ```
 
@@ -145,4 +149,4 @@ onInventoryTick = {
 }
 ```
 
-**Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_12_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_14_dynamic_tool_callbacks.lua).
+**Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_13_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_dynamic_tool_callbacks.lua).

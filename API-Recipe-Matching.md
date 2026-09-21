@@ -110,7 +110,7 @@ Commit can also reject an inventory changed during revalidation. Invalid argumen
 
 ## betamoon.recipeBindings:pool(definition)
 
-Creates a reusable slot-name pool. Accepts a nonempty unique list of names or `{ prefix = ..., count = ... }`. Count range 1â€“4096; generated names are prefix1, prefix2, etc.
+Creates a reusable slot-name pool. Accepts a nonempty unique list of names or `{ prefix = ..., count = ... }`. Count range 1–4096; generated names are prefix1, prefix2, etc.
 
 ```lua
 local pool = betamoon.recipeBindings:pool { prefix = "input_", count = 4 }
@@ -128,7 +128,7 @@ local names = pool:toTable()
 
 ## betamoon.recipeBindings:grid(definition)
 
-Creates a reusable slot-name grid from a nonempty rectangular matrix, or `{ prefix, width, height }`. Dimensions 1â€“16. Generated names are prefix followed by row_column, with row/column starting at 1. Names must be unique.
+Creates a reusable slot-name grid from a nonempty rectangular matrix, or `{ prefix, width, height }`. Dimensions 1–16. Generated names are prefix followed by row_column, with row/column starting at 1. Names must be unique.
 
 ```lua
 local grid = betamoon.recipeBindings:grid { prefix = "work_", width = 3, height = 3 }
@@ -150,7 +150,7 @@ Registers a custom allocation strategy for the current script generation. Requir
 
 ```lua
 local matcher = betamoon.recipeMatchers:add {
-    name = "example:first_slot",
+    name = "example:recipe_matcher/first_slot",
     match = function(recipe, inputs, context, plan)
         if not inputs.input.stack then return false end
         plan:use { role = "input", slot = inputs.input.slot }
@@ -191,11 +191,11 @@ Allocation must reference the role's slots, satisfy item/damage constraints, avo
 Returns the registered matcher handle or nil. Accepts name or matcher handle. Handle properties are documented below.
 
 ```lua
-local matcher = betamoon.recipeMatchers:get("example:first_slot")
+local matcher = betamoon.recipeMatchers:get("example:recipe_matcher/first_slot")
 ```
 
 ## Matcher handle
 
 Properties: `name` (qualified matcher name), `owner` (script filename), and `exists` (true while this registration is current and enabled). Registration is scoped to its owner generation; reload removes owned matchers and invalidates affected recipe plans.
 
-**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07c_contextual_processor.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08c_advanced_fabricator.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09a_matcher_cookbook_type.lua).
+**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09c_contextual_processor.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10c_advanced_fabricator.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11a_matcher_cookbook_type.lua).

@@ -16,14 +16,14 @@ For example:
 ```text
 .minecraft/
   lua_scripts/
-    03_adv_05_gui_showcase.lua
+    03_adv_06_gui_showcase.lua
     gui_showcase/
       panel.png
       state_on.png
       ...
 ```
 
-BetaMoon watches script changes and reloads when a save settles. You can also use **Reload** on the Scripts screen. Persistent structural content requires a restart after changes; see [Hot reload and compatibility](Hot-Reload-and-Compatibility).
+Use **Reload** on the Scripts screen or Ctrl+Shift+R after editing. Reload on save is optional; enable it with `hotReloadOnFileChange=true` in `.minecraft/config/betamoon.config`. The setting defaults to disabled and is read at startup. Persistent structural content requires a restart after changes; see [Hot reload and compatibility](Hot-Reload-and-Compatibility).
 
 ## Choosing scripts
 

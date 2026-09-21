@@ -12,6 +12,7 @@
 - [use](#use)
 - [tool](#tool)
 - [render.variants](#rendervariants)
+  - [render.variants[metadata].appearance](#rendervariantsmetadataappearance)
 - [Callbacks and errors](#callbacks-and-errors)
 
 </details>
@@ -22,7 +23,7 @@ Registers an item from a required table and returns an [item reference](API-Refe
 
 ```lua
 local token = betamoon.items:add {
-    id = 5024, key = "token", displayName = "Token",
+    id = 5024, key = "example:item/token", displayName = "Token",
     icon = { x = 7, y = 3 }
 }
 ```
@@ -42,7 +43,8 @@ local token = betamoon.items:add {
 | `hasSubtypes` | boolean | Optional metadata subtype flag for ordinary items and food. |
 | `full3D` | boolean | Default false; enables full-3D held-item rendering. |
 | `icon.x`, `icon.y` | integers | Both required when icon is supplied; column/row in the 16-column item atlas. |
-| `texture` | string | Optional PNG path relative to `lua_scripts`; replaces icon texture. |
+| `texture` | texture reference or string | Optional registered texture asset/key or PNG path relative to `lua_scripts`; replaces icon texture. See [Assets](API-Assets). |
+| `appearance` | table | Default [model appearance](API-Model-Appearances) for inventory, held, and dropped presentation; variants may replace it. |
 
 See [Tools and armor](API-Tools-and-Armor) for `material`, `slot`, `modelTexture`, `renderIndex`, `efficiency` and `damageVsEntity`.
 
@@ -72,10 +74,10 @@ Optional policy table for item use.
 | `consume` | integer 0–64 | 0 for ordinary items, 1 for food. Number consumed by successful use policy. |
 | `remainder` | item ID/reference | Optional replacement/byproduct after consumption. Requires a registered non-air item and consumption. |
 | `cooldown` | integer 0–1000000 | 0; delay in world ticks after successful use. Tracked per player and item definition. |
-| `projectile` | string | Optional `snowball`, `egg` or `arrow`. |
+| `projectile` | string or entity type reference | Optional `snowball`, `egg`, `arrow`, or a namespaced registered custom projectile type. |
 | `ammunition` | item ID/reference | Optional registered ammunition; requires projectile. |
 
-A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding.
+A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding. If projectile insertion fails, ammunition is not spent and no cooldown starts. See [custom projectiles](API-Entities#projectiles).
 
 ```lua
 use = { projectile = "snowball", ammunition = 332, cooldown = 20 }
@@ -100,15 +102,39 @@ tool = { classes = { pickaxe = 2, shovel = 2 }, efficiency = 6 }
 
 ## render.variants
 
-Table keyed by damage/metadata integers 0–32767. Each entry accepts `icon` (atlas index 0–255, omitted uses normal icon) and `color` (RGB integer 0–0xFFFFFF, default white).
+Table keyed by damage/metadata integers 0–32767. Each entry accepts `icon` (atlas index 0–255, omitted uses normal icon), `color` (RGB integer 0–0xFFFFFF, default white), and [`appearance`](#rendervariantsmetadataappearance). Icon and color apply when no model is selected.
 
 ```lua
 hasSubtypes = true,
 render = { variants = { [1] = { icon = 12, color = 0xFFAA00 } } }
 ```
 
+### render.variants[metadata].appearance
+
+Optional [model appearance](API-Model-Appearances#appearance-fields) for that exact item damage/metadata value. It applies in inventory, held, and dropped contexts.
+
+- A table completely replaces the top-level `appearance`; nested fields are not merged.
+- Omit it to inherit the top-level appearance.
+- Set it to `false` to use the ordinary item icon, including the variant's `icon` and `color`.
+
+```lua
+-- Fields inside an item declaration; register the named assets first:
+hasSubtypes = true,
+appearance = { model = "example:item/token", texture = "example:item/token" },
+render = {
+    variants = {
+        [1] = { appearance = {
+            model = "example:item/charged_token", texture = "example:item/charged_token"
+        } },
+        [2] = { appearance = false, icon = 12 }
+    }
+}
+```
+
+Unlisted metadata uses the default model. For material, animation, and pose callback fields, see [model appearances](API-Model-Appearances).
+
 ## Callbacks and errors
 
 See [Item callbacks](API-Item-Callbacks) for every callback including inventory ticks. Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved required resources fail initialization.
 
-**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_03_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_item_subtypes.lua).
+**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_03_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_20_item_subtypes.lua).

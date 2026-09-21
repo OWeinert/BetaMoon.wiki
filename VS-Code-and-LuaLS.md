@@ -2,14 +2,14 @@
 
 [Home](Home) / [Getting started](Getting-Started) / VS Code and LuaLS
 
-The **BetaMoon Lua API** extension supplies definitions for BetaMoon 0.6.0 on Minecraft Beta 1.7.3.
+The **BetaMoon Lua API** extension supplies definitions for BetaMoon on Minecraft Beta 1.7.3.
 LuaLS uses them for API completion, hover documentation, signatures and type checking.
 This is development tooling: the extension can be packaged locally and has not been published to the Marketplace.
 
 ## Install and enable
 
-1. Build the `.vsix` following the [addon repository README](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon#maintain-and-package).
-2. Run **Extensions: Install from VSIX...** in VS Code and select `betamoon-lua-api-0.6.0.vsix`.
+1. Download the `.vsix` from the [Addon Repository](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/releases) or build it yourself following the [README Instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon#maintain-and-package).
+2. Run **Extensions: Install from VSIX...** in VS Code and select the downloaded BetaMoon `.vsix` file.
    The extension declares [Lua by LuaLS](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) as a dependency.
    Offline installations need both extensions installed manually.
 3. Open the folder containing your scripts and run **BetaMoon: Enable API for Workspace Folder**.
@@ -55,5 +55,5 @@ Its optional `scripts/check-luals.py` check validates the packaged definitions w
 checks completion and hover types, including `betamoon.mc` and `betamoon.worldgen.treeModes`.
 The [definition file index](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon#definition-files) maps categories to files.
 
-The definitions target BetaMoon 0.6.0. Use the matching runtime and consult the [API reference](API-Documentation)
+Use definitions that match your BetaMoon runtime and consult the [API reference](API-Documentation)
 for supported fields and limitations. Editor type checks cannot verify runtime IDs, resources or world state.

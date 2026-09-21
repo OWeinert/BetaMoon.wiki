@@ -1,4 +1,4 @@
-**[BetaMoon 0.6.0](Home)**
+**[BetaMoon](Home)**
 
 - [Installation](Install-Instructions)
 - [Install scripts](Install-Scripts)
@@ -32,8 +32,19 @@
 - [Materials](API-Materials)
 - [Textures](API-Textures)
 
+**Assets and audio**
+
+- [Assets](API-Assets)
+- [Models and animations](API-Models-and-Animations)
+- [Built-in Minecraft models](Built-in-Minecraft-Models)
+- [Model appearances](API-Model-Appearances)
+- [Blockbench workflow](Models-and-Animations)
+- [Audio](API-Audio)
+- [Texture-pack overrides](Asset-Texture-Packs)
+
 **Runtime behavior**
 
+- [Entities](API-Entities)
 - [Block callbacks](API-Block-Callbacks)
 - [Item callbacks](API-Item-Callbacks)
 - [Action contexts](API-Action-Contexts)
