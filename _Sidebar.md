@@ -22,6 +22,7 @@
 - [Queries](API-Queries)
 - [Minecraft constants](API-Minecraft-Constants)
 - [Chat and positions](API-Chat-and-Positions)
+- [Structured data](API-Structured-Data)
 
 **Blocks and items**
 
@@ -54,6 +55,9 @@
 - [Overrides](API-Overrides)
 - [Events](API-Events)
 - [World generation](API-World-Generation)
+- [Capabilities](API-Capabilities)
+- [Logical networks](API-Logical-Networks)
+- [World services and data views](API-World-Services-and-Data)
 
 **Inventories and screens**
 

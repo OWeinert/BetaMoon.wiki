@@ -12,6 +12,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Queries](API-Queries) | Resource filters and result-list methods. |
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
 | [Chat and positions](API-Chat-and-Positions) | Message formatting and position values. |
+| [Structured data](API-Structured-Data) | Shared declared types, bounds, persistence and compatibility. |
 
 ## Blocks and items
 
@@ -48,6 +49,9 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Overrides](API-Overrides) | Conditional property and callback layers. |
 | [Events](API-Events) | Subscriptions and global event contexts. |
 | [World generation](API-World-Generation) | Ore and biome declarations. |
+| [Capabilities](API-Capabilities) | Reusable typed behavior contracts on tile entities. |
+| [Logical networks](API-Logical-Networks) | Adjacent, wireless, explicit and hybrid loaded-node topology. |
+| [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
 
 ## Inventories and screens
 

@@ -180,6 +180,11 @@ The world handle is scoped to the current callback's world. These read methods a
 | `isPowered(x, y, z)` | Whether the position receives indirect redstone power; coordinates default to the callback origin. Explicit unloaded coordinates return false. |
 | `getClosestPlayer(radius)` | Closest player within 64 blocks of the callback origin, or `nil`. |
 | `getNearbyEntities(radius)` | Up to 256 live entity handles within a true radius of at most 32 around the callback block center. |
+| `getInfo()` | Detached current world information. |
+| `getBlockView(...)`, `getTile(...)`, `getBiomeData(...)`, `getChunk(...)` | Rich detached [world data views](API-World-Services-and-Data#block-tile-biome-and-chunk-views). |
+| `getPlayers(options)` | Bounded nearest-first loaded players. |
+| `getSystemData(system)` | Detached [world-service data](API-World-Services-and-Data#ctxworldgetsystemdatasystem). |
+| `getCapability(...)` | Operation-only [external capability proxy](API-Capabilities#external-access). |
 
 X/Z coordinates are integers in -30000000–30000000. `getHeight`, `getLight`, and `getBlock` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
 
