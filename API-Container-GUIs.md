@@ -20,6 +20,8 @@
 - [type = "tooltip"](#type--tooltip)
 - [type = "item"](#type--item)
 - [type = "group"](#type--group)
+- [Interactive controls](#interactive-controls)
+- [Control visuals](#control-visuals)
 - [visibleWhen](#visiblewhen)
 - [Colors](#colors)
 - [Synchronized presentation](#synchronized-presentation)
@@ -165,9 +167,43 @@ Groups child `elements` with inherited `x`, `y` offsets and `visibleWhen`. Child
   elements = { { type = "text", text = "Status" } } }
 ```
 
+## Interactive controls
+
+Interactive elements reference behavior declared in the container's `controls` table. Their type must match the control: `button`/`action`, `toggle`/`toggle`, `slider`/`number`, `text_box`/`text`, `choice`/`choice`, or `interactive`/`custom`.
+
+All require `control`, positive `width` and `height` (with practical defaults), and accept `text`, `focusable`, and `visuals`. Slider supports `orientation = "horizontal"|"vertical"`; slider and custom elements capture dragging by default. Interactive elements consume their mouse action before Minecraft slot handling, so a slot underneath is not clicked.
+
+- Buttons and toggles activate after a primary press and release inside the element.
+- Choice selectors move forward with primary click and backward with secondary click.
+- Sliders clamp and snap while dragging; arrows change one step and Page Up/Down use `pageStep`.
+- Text boxes accept mouse caret placement, horizontally scroll long values, and support keyboard selection, copy/cut/paste, editing, navigation, Enter commit, Escape revert, and commit on focus loss. If tile text changed while focused, the external value wins and `ctx.input.conflicted` is true.
+- Tab and Shift+Tab move focus through visible, enabled, focusable controls.
+- Custom controls receive `press`, `drag`, `release`, `scroll`, `focus`, and `blur` phases through `onInput`. Pointer input provides element-local `x`/`y`; captured drag and release input also provides `deltaX`/`deltaY`.
+
+```lua
+elements = {
+    { type = "toggle", control = "enabled", x = 8, y = 18, text = "Enabled" },
+    { type = "slider", control = "speed", x = 8, y = 44, width = 120 },
+    { type = "text_box", control = "label", x = 8, y = 70, width = 120 }
+}
+```
+
+Interactive elements in the same layer may not overlap. Hidden or disabled controls release pending interaction ownership.
+
+## Control visuals
+
+Every control has a generated Minecraft-style default. Override individual states with `visuals`: `normal`, `hovered`, `pressed`, `focused`, `disabled`, `selected`, and `invalid`. Rejected value changes briefly use the invalid state. A state accepts a texture asset/key/path, or `{ texture = asset, border = pixels }` for nine-slice scaling. Asset overrides follow the normal [`bm_assets/` texture-pack rules](Asset-Texture-Packs).
+
+```lua
+visuals = {
+    normal = { texture = "mymod:gui/button", border = 3 },
+    hovered = { texture = "mymod:gui/button_hovered", border = 3 }
+}
+```
+
 ## visibleWhen
 
-Single comparison: required `field` (synced tile field) and exactly one of `equals`, `notEquals`, `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`. Ordered comparisons require an integer field and numeric operand.
+Single comparison: exactly one of `field` (synced tile field) or `session` (container-session field), plus exactly one of `equals`, `notEquals`, `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`. Ordered comparisons require numeric data and a numeric operand.
 
 Compound conditions use either `all = { ... }` or `any = { ... }`, never both. Groups must be nonempty.
 

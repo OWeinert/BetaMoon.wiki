@@ -100,3 +100,4 @@ together and read its dependency comments before loading it.
 | 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua) | Wireless channel state, roles, and rising-edge pulses |
 | 17 | [03_adv_17_hybrid_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_hybrid_network.lua) | Adjacent local segments bridged by wireless gateways |
 | 18 | [03_adv_18_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_world_service_and_data.lua) | Persistent world service and bounded world data views |
+| 19 | [03_adv_19_interactive_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_interactive_machine.lua) | Container controls, temporary session state, focus, dragging, and custom input |
