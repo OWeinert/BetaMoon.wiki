@@ -48,6 +48,7 @@
 - [Entities](API-Entities)
 - [Block callbacks](API-Block-Callbacks)
 - [Item callbacks](API-Item-Callbacks)
+- [Explosions](API-Explosions)
 - [Action contexts](API-Action-Contexts)
 - [Block ticks and redstone](API-Block-Ticks-and-Redstone)
 - [Overrides](API-Overrides)

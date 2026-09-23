@@ -73,6 +73,7 @@ state, physical behavior, and event-driven logic.
 | 23 | [02_int_23_first_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) | Model-backed prop declaration and spawning from an item |
 | 24 | [02_int_24_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_24_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
 | 25 | [02_int_25_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_25_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
+| 26 | [02_int_26_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_26_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
 
 ## Advanced
 

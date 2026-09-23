@@ -22,8 +22,8 @@
 - [inventory:add(slot, stack)](#inventoryaddslot-stack)
 - [inventory:consumeFuel(slot, set)](#inventoryconsumefuelslot-set)
 - [ctx.entity:markDirty()](#ctxentitymarkdirty)
-- [ctx.world:isPowered()](#ctxworldispowered)
-- [ctx.world:notifyNeighbors()](#ctxworldnotifyneighbors)
+- [ctx.world:isPowered(x, y, z)](#ctxworldispoweredx-y-z)
+- [ctx.world:notifyNeighbors(x, y, z)](#ctxworldnotifyneighborsx-y-z)
 - [ctx.recipes:getSmeltingResult(stack)](#ctxrecipesgetsmeltingresultstack)
 - [ctx.recipes:match(query)](#ctxrecipesmatchquery)
 - [ctx.fuels:getBurnTime(stack, set)](#ctxfuelsgetburntimestack-set)
@@ -98,12 +98,12 @@ Optional `{ action = function(ctx) ... end }`. Notifies inventory changes with a
 | `entity.data` | Persistent data access. |
 | `entity.inventory` | Named inventory access below. |
 | `entity.markDirty` | Save-dirty notification method. |
-| `world` | Tile-specific power/neighbor access. |
+| `world` | Full [world action access](API-Action-Contexts#world-action-access), including power, block/entity actions, and [explosions](API-Explosions). |
 | `recipes` | Smelting lookup and bound recipe matching. |
 | `fuels` | Burn-time lookup. |
 | `state` | Scoped block-state access when the attached block has a callback definition. |
 
-Use this context for the current callback. It is not interchangeable with an ordinary block/item action context.
+Use this context for the current callback. Its tile data, inventory, recipe, and fuel helpers are tile-specific; its world handle follows the shared action-world contract.
 
 ## Data access
 
@@ -187,17 +187,18 @@ Marks the tile for saving. Data/inventory mutators already mark their own change
 ctx.entity:markDirty()
 ```
 
-## ctx.world:isPowered()
+## ctx.world:isPowered(x, y, z)
 
-Returns aggregate indirect power at the tile position. This method has no directional argument.
+Returns aggregate indirect power at the tile position when coordinates are omitted. Supply all three integer coordinates to inspect another loaded position. This method has no directional face argument.
 
 ```lua
 local powered = ctx.world:isPowered()
+local remotePowered = ctx.world:isPowered(ctx.x + 4, ctx.y, ctx.z)
 ```
 
-## ctx.world:notifyNeighbors()
+## ctx.world:notifyNeighbors(x, y, z)
 
-Notifies neighboring blocks of a change at the tile.
+Notifies neighboring blocks of a change at the tile when coordinates are omitted. Supply all three integer coordinates to notify another loaded position. Returns whether the notification was performed.
 
 ```lua
 ctx.world:notifyNeighbors()
