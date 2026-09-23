@@ -14,6 +14,7 @@
 - [Data access](#data-access)
 - [data:get(name)](#datagetname)
 - [data:set(name, value)](#datasetname-value)
+- [data:snapshot()](#datasnapshot)
 - [Inventory access](#inventory-access)
 - [inventory:get(slot)](#inventorygetslot)
 - [inventory:set(slot, stack)](#inventorysetslot-stack)
@@ -37,11 +38,12 @@ Registers a persistent tile definition and returns a tile handle with `name`. At
 | Field | Type | Requirement / default |
 | --- | --- | --- |
 | `name` | string | Required. Unqualified names receive a namespace derived from the script filename; qualified names are lowercased. |
-| `inventory` | table | Required; at least one slot. |
+| `inventory` | table | Optional. Omit for a data/capability-only tile with no slots. |
 | `inventory.name` | string | Defaults to qualified tile name; inventory display label. |
-| `inventory.slots` | map of names to tables | Required slot definitions. |
+| `inventory.slots` | map of names to tables | Optional slot definitions. |
 | `inventory.slots.<name>.index` | integer | Optional explicit persistent index, 0 through slot count minus one. Must be unique. |
 | `data` | map of names to field definitions | Optional persistent fields. |
+| `capabilities` | array of attachments | Optional reusable [capability implementations](API-Capabilities#tile-attachment). |
 | `onTick` | table | Optional tile ticking configuration. |
 | `onInventoryChanged` | table | Optional notification callback. |
 
@@ -59,11 +61,11 @@ local tile = betamoon.tileEntities:add {
 
 | Field | Meaning |
 | --- | --- |
-| `type` | Required: integer, number, boolean or string. |
-| `default` | Optional initial value: 0, 0.0, false or empty string respectively. |
+| `type` | Required [structured-data type](API-Structured-Data). |
+| `default` | Optional type-appropriate initial value. |
 | `sync` | Default false. Only integer and boolean fields may synchronize to container GUIs. |
 
-Values are saved per placed tile. GUI-bound fields must use sync=true. Schema changes require restart and a saved-world compatibility review.
+Values are saved per placed tile. Lists, records, vectors, block positions, item stacks, and content keys are supported. GUI-bound fields must use sync=true. Schema changes require restart and a saved-world compatibility review.
 
 ## onTick
 
@@ -97,6 +99,8 @@ Optional `{ action = function(ctx) ... end }`. Notifies inventory changes with a
 | `x`, `y`, `z` | Tile block coordinates. |
 | `entity.data` | Persistent data access. |
 | `entity.inventory` | Named inventory access below. |
+| `entity.capabilities` | Local [capability access](API-Capabilities#local-access). |
+| `entity.networks` | Local [logical-network node access](API-Logical-Networks#node-handle). |
 | `entity.markDirty` | Save-dirty notification method. |
 | `world` | Tile-specific power/neighbor access. |
 | `recipes` | Smelting lookup and bound recipe matching. |
@@ -109,7 +113,7 @@ Use this context for the current callback. It is not interchangeable with an ord
 
 ### data:get(name)
 
-Returns the saved field value, or nil when no value exists. Used as `ctx.entity.data:get(name)` in tile callbacks, or `ctx.tileEntity.data:get(name)` through scoped block access.
+Returns the saved field value. Used as `ctx.entity.data:get(name)` in tile callbacks, or `ctx.tileEntity.data:get(name)` through scoped block access. Structured values are detached.
 
 ```lua
 local progress = ctx.entity.data:get("progress")
@@ -123,9 +127,17 @@ Validates against the declared field type, updates the value and marks changed d
 ctx.entity.data:set("progress", 0)
 ```
 
+### data:snapshot()
+
+Returns a detached table of all declared values. Changing the table does not mutate the tile.
+
+```lua
+local saved = ctx.entity.data:snapshot()
+```
+
 ## Inventory access
 
-All methods use declared slot-name strings. Unknown names raise an error. Returned stacks are detached `{ id, count, damage }` descriptions.
+All methods use declared slot-name strings. Unknown names raise an error. Returned stacks are detached `{ id, count, damage }` descriptions. Inventory, data, recipe, fuel, capability, and network handles expire when the callback returns.
 
 ### inventory:get(slot)
 

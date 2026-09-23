@@ -94,3 +94,7 @@ together and read its dependency comments before loading it.
 | 12 | [03_adv_12_entity_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_12_entity_data.lua) | Model-backed entity with persistent interaction data |
 | 13 | [03_adv_13_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_13_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
 | 14 | [03_adv_14_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_14_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
+| 15 | [03_adv_15_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) | Typed energy capability, adjacent network, persistence, and simulated/committed transfer |
+| 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua) | Wireless channel state, roles, and rising-edge pulses |
+| 17 | [03_adv_17_hybrid_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_hybrid_network.lua) | Adjacent local segments bridged by wireless gateways |
+| 18 | [03_adv_18_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_world_service_and_data.lua) | Persistent world service and bounded world data views |

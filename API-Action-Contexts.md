@@ -24,6 +24,7 @@ Live helpers below are valid only during their callback. Queries cannot mutate g
 - [World action access](#world-action-access)
 - [ctx.world:getBlock(x, y, z)](#ctxworldgetblockx-y-z)
 - [ctx.world:setBlock(x, y, z, block, damage)](#ctxworldsetblockx-y-z-block-damage)
+- [ctx.world:notifyNeighbors(x, y, z)](#ctxworldnotifyneighborsx-y-z)
 - [ctx.world:playSound(name, volume, pitch)](#ctxworldplaysoundname-volume-pitch)
 - [ctx.world:spawnParticle(name)](#ctxworldspawnparticlename)
 - [ctx.world:spawnEntity(type, options)](#ctxworldspawnentitytype-options)
@@ -175,9 +176,14 @@ The world handle is scoped to the current callback's world. These read methods a
 | `canSeeSky(x, y, z)` | Whether the loaded block position sees the sky; false if unloaded. |
 | `isRainingAt(x, y, z)` | Whether rain reaches this position in its biome; false if unloaded. |
 | `isLiquid(x, y, z)` | Whether the block material is liquid; false if unloaded. |
-| `isPowered(x, y, z)` | Whether the position receives indirect redstone power; false if unloaded. |
+| `isPowered(x, y, z)` | Whether the position receives indirect redstone power; coordinates default to the callback origin; false if unloaded. |
 | `getClosestPlayer(radius)` | Closest player within 64 blocks of the callback origin, or `nil`. |
 | `getNearbyEntities(radius)` | Up to 256 live entity handles within a true radius of at most 32 around the callback block center. |
+| `getInfo()` | Detached current world information. |
+| `getBlockView(...)`, `getTile(...)`, `getBiomeData(...)`, `getChunk(...)` | Rich detached [world data views](API-World-Services-and-Data#block-tile-biome-and-chunk-views). |
+| `getPlayers(options)` | Bounded nearest-first loaded players. |
+| `getSystemData(system)` | Detached [world-service data](API-World-Services-and-Data#ctxworldgetsystemdatasystem). |
+| `getCapability(...)` | Operation-only [external capability proxy](API-Capabilities#external-access). |
 
 X/Z coordinates are integers in -30000000–30000000. `getHeight`, `getLight`, and `getBlock` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
 
@@ -198,6 +204,14 @@ Mutable. Replaces a block and notifies the world. X/Z range -30000000–30000000
 
 ```lua
 local changed = ctx.world:setBlock(ctx.x, ctx.y + 1, ctx.z, 0)
+```
+
+### ctx.world:notifyNeighbors(x, y, z)
+
+Mutable. Notifies blocks around the supplied loaded position. Coordinates default to the callback origin. Returns false when explicit coordinates are unloaded.
+
+```lua
+ctx.world:notifyNeighbors()
 ```
 
 ### ctx.world:playSound(name, volume, pitch)
