@@ -138,12 +138,13 @@ onBroken = {
 
 ## onExploded
 
-Notifies destruction by an explosion. No player is implied. Use `getDrops` for queried drops.
+Notifies destruction by an explosion. No player is implied. Use `getDrops` for queried drops. A [BetaMoon-created explosion](API-Explosions) adds `ctx.explosion`, a detached request snapshot with `position`, `strength`, resolved option values, and `source` when a live native source exists. Native Minecraft explosions leave this field nil.
 
 ```lua
 onExploded = {
     action = function(ctx)
-        betamoon.chat:send("Exploded block %d", ctx.id)
+        local strength = ctx.explosion and ctx.explosion.strength or 0
+        betamoon.chat:send("Exploded block %d at strength %.1f", ctx.id, strength)
     end
 }
 ```

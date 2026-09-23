@@ -39,6 +39,7 @@ used by later examples.
 | 24 | [01_beg_24_first_block_interaction.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_first_block_interaction.lua) | Handling a block activation |
 | 25 | [01_beg_25_first_item_use.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_25_first_item_use.lua) | Handling a consumable item's right-click action |
 | 26 | [01_beg_26_click_sound.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_26_click_sound.lua) | Registered WAV and local playback from item use |
+| 27 | [01_beg_27_custom_fuel.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_27_custom_fuel.lua) | Registering an item as vanilla furnace fuel |
 
 ## Intermediate
 
@@ -72,6 +73,7 @@ state, physical behavior, and event-driven logic.
 | 23 | [02_int_23_first_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) | Model-backed prop declaration and spawning from an item |
 | 24 | [02_int_24_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_24_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
 | 25 | [02_int_25_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_25_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
+| 26 | [02_int_26_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_26_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
 
 ## Advanced
 
@@ -83,7 +85,7 @@ together and read its dependency comments before loading it.
 | 01 | [03_adv_01_animated_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua) | Animation JSON combined with Lua pose control |
 | 02 | [03_adv_02_redstone_timer.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_02_redstone_timer.lua) | Input-edge observation and scheduled output pulses |
 | 03a–03c | [03_adv_03a_basic_storage_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03a_basic_storage_data.lua), [03_adv_03b_basic_storage_layout.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03b_basic_storage_layout.lua), [03_adv_03c_basic_storage_block.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03c_basic_storage_block.lua) | Modular declarations combined into saved storage, a container, and a GUI |
-| 04 | [03_adv_04_custom_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua) | A complete fuel-burning vanilla-smelting machine |
+| 04 | [03_adv_04_custom_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua) | A complete smelting machine with a composed private fuel set |
 | 05 | [03_adv_05_tile_redstone_controller.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_05_tile_redstone_controller.lua) | Persistent tile data controlling redstone output |
 | 06 | [03_adv_06_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) | Container GUI elements and synchronized presentation |
 | 07 | [03_adv_07_animated_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_animated_machine.lua) | Animated block variants, material slots, glow, and sound |

@@ -53,6 +53,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 
 | Reference | Covers |
 | --- | --- |
+| [Fuels](API-Fuels) | Furnace fuels, named sets, composition, queries and machine consumption. |
 | [Tile entities](API-Tile-Entities) | Persistent data, slots, callbacks and inventory helpers. |
 | [Containers](API-Containers) | Interactive slot layouts. |
 | [Container GUIs](API-Container-GUIs) | Screen layout, elements and synced presentation. |

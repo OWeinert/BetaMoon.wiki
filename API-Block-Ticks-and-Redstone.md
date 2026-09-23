@@ -80,7 +80,7 @@ Display callbacks are driven by client display sampling. Errors disable the disp
 | `state` | Scoped state access; writes only in gameplay ticks. |
 | `redstone` | Scoped input/notification access; writes only in gameplay ticks. |
 | `tileEntity` | Scoped tile data access when available. |
-| `world` | Tick world methods below. |
+| `world` | Full [world action access](API-Action-Contexts#world-action-access) in gameplay ticks; read/presentation subset in display ticks. |
 
 ### ctx:random()
 
@@ -100,7 +100,7 @@ ctx:schedule(20)
 
 ### ctx.world:getBlock(x, y, z)
 
-Returns `{ id, damage }` at integer coordinates. Available in gameplay and display ticks.
+Returns `{ id, damage }` at integer coordinates, or `nil` when the chunk is unloaded. Available in gameplay and display ticks.
 
 ```lua
 local above = ctx.world:getBlock(ctx.x, ctx.y + 1, ctx.z)
@@ -116,7 +116,7 @@ ctx.world:setBlock(ctx.x, ctx.y + 1, ctx.z, 0)
 
 ### ctx.world:spawnParticle(name, options)
 
-Spawns a visual particle. Required options: numeric `x`, `y`, `z`. Optional `velocityX`, `velocityY`, `velocityZ` default to 0. Available in both tick kinds.
+Spawns a visual particle. The optional table accepts numeric `x`, `y`, `z`, `velocityX`, `velocityY`, and `velocityZ`. Coordinates default to the callback block center and velocities default to 0. Available in both tick kinds.
 
 ```lua
 ctx.world:spawnParticle("smoke", { x = ctx.x, y = ctx.y + 1, z = ctx.z })
@@ -124,13 +124,13 @@ ctx.world:spawnParticle("smoke", { x = ctx.x, y = ctx.y + 1, z = ctx.z })
 
 ### ctx.world:playSound(name, options)
 
-Plays a sound. Required options: numeric `x`, `y`, `z`. Optional `volume` and `pitch` default to 1. Available in both tick kinds.
+Plays a sound. The optional table accepts numeric `x`, `y`, `z`, `volume`, and `pitch`. Coordinates default to the callback block center; volume and pitch default to 1. The ordinary `(name, volume, pitch)` form also works. Available in both tick kinds.
 
 ```lua
 ctx.world:playSound("random.pop", { x = ctx.x, y = ctx.y, z = ctx.z })
 ```
 
-These table signatures differ from [ordinary action world methods](API-Action-Contexts#world-action-access).
+Gameplay ticks also support every mutable world action, including entity spawning, neighbor notification, and [configurable explosions](API-Explosions). Display ticks reject gameplay mutations.
 
 ## redstone.weakPower
 

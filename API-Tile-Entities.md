@@ -20,13 +20,13 @@
 - [inventory:remove(slot, count)](#inventoryremoveslot-count)
 - [inventory:canAdd(slot, stack)](#inventorycanaddslot-stack)
 - [inventory:add(slot, stack)](#inventoryaddslot-stack)
-- [inventory:consumeFuel(slot)](#inventoryconsumefuelslot)
+- [inventory:consumeFuel(slot, set)](#inventoryconsumefuelslot-set)
 - [ctx.entity:markDirty()](#ctxentitymarkdirty)
-- [ctx.world:isPowered()](#ctxworldispowered)
-- [ctx.world:notifyNeighbors()](#ctxworldnotifyneighbors)
+- [ctx.world:isPowered(x, y, z)](#ctxworldispoweredx-y-z)
+- [ctx.world:notifyNeighbors(x, y, z)](#ctxworldnotifyneighborsx-y-z)
 - [ctx.recipes:getSmeltingResult(stack)](#ctxrecipesgetsmeltingresultstack)
 - [ctx.recipes:match(query)](#ctxrecipesmatchquery)
-- [ctx.fuels:getBurnTime(stack)](#ctxfuelsgetburntimestack)
+- [ctx.fuels:getBurnTime(stack, set)](#ctxfuelsgetburntimestack-set)
 
 </details>
 
@@ -98,12 +98,12 @@ Optional `{ action = function(ctx) ... end }`. Notifies inventory changes with a
 | `entity.data` | Persistent data access. |
 | `entity.inventory` | Named inventory access below. |
 | `entity.markDirty` | Save-dirty notification method. |
-| `world` | Tile-specific power/neighbor access. |
+| `world` | Full [world action access](API-Action-Contexts#world-action-access), including power, block/entity actions, and [explosions](API-Explosions). |
 | `recipes` | Smelting lookup and bound recipe matching. |
 | `fuels` | Burn-time lookup. |
 | `state` | Scoped block-state access when the attached block has a callback definition. |
 
-Use this context for the current callback. It is not interchangeable with an ordinary block/item action context.
+Use this context for the current callback. Its tile data, inventory, recipe, and fuel helpers are tile-specific; its world handle follows the shared action-world contract.
 
 ## Data access
 
@@ -167,13 +167,17 @@ Adds to one slot and returns true, or false if incompatible/full/nil. Empty-slot
 local added = ctx.entity.inventory:add("output", betamoon.stack(265))
 ```
 
-### inventory:consumeFuel(slot)
+### inventory:consumeFuel(slot, set)
 
-Consumes one usable fuel and returns its burn duration in ticks, or 0 if unusable. A container-item fuel leaves its container in the fuel slot.
+Resolves and consumes one accepted fuel atomically, returning its duration in ticks or 0 without changing the slot.
+`set` is an optional fuel-set reference or key and defaults to `betamoon.mc.fuels.furnace`. A native container-item
+fuel leaves its container in the slot.
 
 ```lua
-local burnTime = ctx.entity.inventory:consumeFuel("input")
+local burnTime = ctx.entity.inventory:consumeFuel("fuel", boilerFuels)
 ```
+
+See [Fuels](API-Fuels) for set declarations, matching order and reload behavior.
 
 ## ctx.entity:markDirty()
 
@@ -183,17 +187,18 @@ Marks the tile for saving. Data/inventory mutators already mark their own change
 ctx.entity:markDirty()
 ```
 
-## ctx.world:isPowered()
+## ctx.world:isPowered(x, y, z)
 
-Returns aggregate indirect power at the tile position. This method has no directional argument.
+Returns aggregate indirect power at the tile position when coordinates are omitted. Supply all three integer coordinates to inspect another loaded position. This method has no directional face argument.
 
 ```lua
 local powered = ctx.world:isPowered()
+local remotePowered = ctx.world:isPowered(ctx.x + 4, ctx.y, ctx.z)
 ```
 
-## ctx.world:notifyNeighbors()
+## ctx.world:notifyNeighbors(x, y, z)
 
-Notifies neighboring blocks of a change at the tile.
+Notifies neighboring blocks of a change at the tile when coordinates are omitted. Supply all three integer coordinates to notify another loaded position. Returns whether the notification was performed.
 
 ```lua
 ctx.world:notifyNeighbors()
@@ -211,12 +216,15 @@ local output = ctx.recipes:getSmeltingResult(ctx.entity.inventory:get("input"))
 
 Matches against this tile's bound inventory. Returns a match object with `canApply` and `apply`, or nil. See [Recipe matching](API-Recipe-Matching).
 
-## ctx.fuels:getBurnTime(stack)
+## ctx.fuels:getBurnTime(stack, set)
 
-Returns fuel duration in ticks without consuming anything; 0 for nil/non-fuel. Recognizes wood blocks (300), sticks (100), coal (1600), lava buckets (20000), saplings (100), and additional registered ModLoader fuel.
+Returns the matching duration without consuming anything, or 0. `set` defaults to the built-in furnace set and can
+be a fuel-set reference or key.
 
 ```lua
-local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("input"))
+local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("fuel"), boilerFuels)
 ```
+
+See [Fuels](API-Fuels).
 
 **Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03c_basic_storage_block.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).
