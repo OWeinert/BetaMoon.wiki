@@ -2,7 +2,9 @@
 
 [Lua API](API-Documentation) / Assets
 
-Register reusable textures, sound clips, models, and animations in `modInit()` or `modReload()`. Use their references or exact namespaced keys in supported texture and sound fields. Put default files beneath the instance's `lua_scripts` directory.
+Register reusable textures, sound clips, models, and animations in `modInit()` or `modReload()`. Use their references
+or exact namespaced keys in supported texture and sound fields. A single-file mod resolves defaults beneath
+`lua_scripts`; a [packaged mod](Packaged-Lua-Mods) resolves them from its package root.
 
 ## Register a texture
 
@@ -11,7 +13,7 @@ Register reusable textures, sound clips, models, and animations in `modInit()` o
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
-| `path` | string? | Optional PNG path relative to `lua_scripts`. Omit it to use `<namespace>/textures/<key-path>.png`. |
+| `path` | string? | Optional PNG path relative to the mod's asset root. Omit it to use `<namespace>/textures/<key-path>.png`. |
 
 ```lua
 local slate = betamoon.assets.textures:add {
@@ -24,7 +26,10 @@ betamoon.blocks:add {
 }
 ```
 
-This looks for `lua_scripts/example/textures/block/slate.png`. To keep a different folder layout, supply `path`, for example `path = "art/slate.png"`. Then the script's texture is at `lua_scripts/art/slate.png` and the pack override is at `bm_assets/art/slate.png`. Do not include `bm_assets/` in `path`. The key remains `example:block/slate` in either case.
+For a single-file mod this looks for `lua_scripts/example/textures/block/slate.png`; a packaged mod looks for the same
+relative path inside its directory or ZIP. To keep a different layout, supply `path = "art/slate.png"`. The pack
+override is then `bm_assets/art/slate.png`. Do not include `bm_assets/` in `path`. The key remains
+`example:block/slate` in either case.
 
 Every registration needs a usable script default; a pack alone cannot provide it. Always provide the key without file extension, such as `example:block/slate` rather than `example:block/slate.png`.
 

@@ -12,7 +12,10 @@ BetaMoon's warning provides the Java-agent argument for the installed JAR. Add i
 
 ## A script is missing from the list
 
-Place the file directly in the active instance's `lua_scripts` folder with a lowercase `.lua` extension. Verify that it has a unique `name` and a `modInit()` function. The Scripts screen and launcher console report metadata, syntax and dependency errors.
+Place a single `.lua` file directly in the active instance's `lua_scripts` folder, or install a
+[packaged mod](Packaged-Lua-Mods) with `betamoon.mod.json` at its directory or ZIP root. Verify that it has a unique
+`name` and a `modInit()` function. The Scripts screen and launcher console report manifest, metadata, syntax, and
+dependency errors.
 
 ## Registration reports an occupied ID
 

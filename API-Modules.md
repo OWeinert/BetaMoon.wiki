@@ -37,6 +37,11 @@ local settings = betamoon.modules:import("shared_settings")
 local multiplier = settings.multiplier
 ```
 
-The dependency names the exporter script's `name`, not its module name or filename. Do not rely on ordinary `require` to establish BetaMoon dependency order.
+The dependency names the exporter script's `name`, not its module name or filename. Do not rely on ordinary `require`
+to establish BetaMoon dependency order.
+
+Packaged mods may use ordinary `require("path.to.module")` for private files inside the same package. Those modules are
+isolated and cached per mod generation. They are not published to other mods. Use `betamoon.modules:export` and
+`betamoon.modules:import` for cross-mod sharing. See [Packaged Lua mods](Packaged-Lua-Mods#private-modules).
 
 **Examples:** [Export](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19a_module_export.lua), [import](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19b_module_import.lua).

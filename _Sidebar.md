@@ -16,6 +16,7 @@
 **Scripts and shared values**
 
 - [Script lifecycle](API-Script-Lifecycle)
+- [Packaged Lua mods](Packaged-Lua-Mods)
 - [Modules](API-Modules)
 - [References and stacks](API-References-and-Stacks)
 - [Queries](API-Queries)
