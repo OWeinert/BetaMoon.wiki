@@ -20,13 +20,13 @@
 - [inventory:remove(slot, count)](#inventoryremoveslot-count)
 - [inventory:canAdd(slot, stack)](#inventorycanaddslot-stack)
 - [inventory:add(slot, stack)](#inventoryaddslot-stack)
-- [inventory:consumeFuel(slot)](#inventoryconsumefuelslot)
+- [inventory:consumeFuel(slot, set)](#inventoryconsumefuelslot-set)
 - [ctx.entity:markDirty()](#ctxentitymarkdirty)
 - [ctx.world:isPowered()](#ctxworldispowered)
 - [ctx.world:notifyNeighbors()](#ctxworldnotifyneighbors)
 - [ctx.recipes:getSmeltingResult(stack)](#ctxrecipesgetsmeltingresultstack)
 - [ctx.recipes:match(query)](#ctxrecipesmatchquery)
-- [ctx.fuels:getBurnTime(stack)](#ctxfuelsgetburntimestack)
+- [ctx.fuels:getBurnTime(stack, set)](#ctxfuelsgetburntimestack-set)
 
 </details>
 
@@ -167,13 +167,17 @@ Adds to one slot and returns true, or false if incompatible/full/nil. Empty-slot
 local added = ctx.entity.inventory:add("output", betamoon.stack(265))
 ```
 
-### inventory:consumeFuel(slot)
+### inventory:consumeFuel(slot, set)
 
-Consumes one usable fuel and returns its burn duration in ticks, or 0 if unusable. A container-item fuel leaves its container in the fuel slot.
+Resolves and consumes one accepted fuel atomically, returning its duration in ticks or 0 without changing the slot.
+`set` is an optional fuel-set reference or key and defaults to `betamoon.mc.fuels.furnace`. A native container-item
+fuel leaves its container in the slot.
 
 ```lua
-local burnTime = ctx.entity.inventory:consumeFuel("input")
+local burnTime = ctx.entity.inventory:consumeFuel("fuel", boilerFuels)
 ```
+
+See [Fuels](API-Fuels) for set declarations, matching order and reload behavior.
 
 ## ctx.entity:markDirty()
 
@@ -211,12 +215,15 @@ local output = ctx.recipes:getSmeltingResult(ctx.entity.inventory:get("input"))
 
 Matches against this tile's bound inventory. Returns a match object with `canApply` and `apply`, or nil. See [Recipe matching](API-Recipe-Matching).
 
-## ctx.fuels:getBurnTime(stack)
+## ctx.fuels:getBurnTime(stack, set)
 
-Returns fuel duration in ticks without consuming anything; 0 for nil/non-fuel. Recognizes wood blocks (300), sticks (100), coal (1600), lava buckets (20000), saplings (100), and additional registered ModLoader fuel.
+Returns the matching duration without consuming anything, or 0. `set` defaults to the built-in furnace set and can
+be a fuel-set reference or key.
 
 ```lua
-local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("input"))
+local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("fuel"), boilerFuels)
 ```
+
+See [Fuels](API-Fuels).
 
 **Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03c_basic_storage_block.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).

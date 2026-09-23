@@ -56,6 +56,7 @@
 
 **Inventories and screens**
 
+- [Fuels](API-Fuels)
 - [Tile entities](API-Tile-Entities)
 - [Containers](API-Containers)
 - [Container GUIs](API-Container-GUIs)
