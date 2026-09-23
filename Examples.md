@@ -94,3 +94,4 @@ together and read its dependency comments before loading it.
 | 12 | [03_adv_12_entity_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_12_entity_data.lua) | Model-backed entity with persistent interaction data |
 | 13 | [03_adv_13_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_13_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
 | 14 | [03_adv_14_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_14_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
+| 15 | [03_adv_15_interactive_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_interactive_machine.lua) | Container controls, temporary session state, focus, dragging, and custom input |
