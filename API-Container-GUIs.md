@@ -169,12 +169,24 @@ Groups child `elements` with inherited `x`, `y` offsets and `visibleWhen`. Child
 
 ## Interactive controls
 
-Interactive elements reference behavior declared in the container's `controls` table. Their type must match the control: `button`/`action`, `toggle`/`toggle`, `slider`/`number`, `text_box`/`text`, `choice`/`choice`, or `interactive`/`custom`.
+Interactive elements reference behavior declared in the container's `controls` table. The seven built-in elements are:
 
-All require `control`, positive `width` and `height` (with practical defaults), and accept `text`, `focusable`, and `visuals`. Slider supports `orientation = "horizontal"|"vertical"`; slider and custom elements capture dragging by default. Interactive elements consume their mouse action before Minecraft slot handling, so a slot underneath is not clicked.
+| GUI element | Container control | Purpose and default size |
+| --- | --- | --- |
+| `button` | `action` | Text action button, 100 x 20. |
+| `icon_button` | `action` | Compact icon action button, 20 x 20. |
+| `checkbox` | `toggle` | 12 x 12 checkbox, optionally followed by `text`. |
+| `toggle_button` | `toggle` | Text button with selected and unselected states, 100 x 20. |
+| `slider` | `number` | Horizontal or vertical numeric control, 100 x 20. |
+| `text_box` | `text` | Editable text field, 100 x 16. |
+| `choice` | `choice` | Previous/value/next selector, 100 x 20. |
 
-- Buttons and toggles activate after a primary press and release inside the element.
-- Choice selectors move forward with primary click and backward with secondary click.
+`toggle` remains a compatibility alias for `toggle_button`. The advanced `interactive` element binds to a `custom` control and provides a blank surface for custom pointer logic.
+
+All require `control`, accept positive `width` and `height`, and accept `text`, `focusable`, `style`, and `visuals`. The default style is `betamoon:classic`. Slider supports `orientation = "horizontal"|"vertical"`; slider and custom elements capture dragging by default. Interactive elements consume their mouse action before Minecraft slot handling, so a slot underneath is not clicked.
+
+- Buttons, icon buttons, checkboxes, and toggle buttons activate after a primary press and release inside the element.
+- Choice selectors move backward or forward through their left and right arrow regions. Keyboard arrows also change the value; secondary click remains a backward shortcut.
 - Sliders clamp and snap while dragging; arrows change one step and Page Up/Down use `pageStep`.
 - Text boxes accept mouse caret placement, horizontally scroll long values, and support keyboard selection, copy/cut/paste, editing, navigation, Enter commit, Escape revert, and commit on focus loss. If tile text changed while focused, the external value wins and `ctx.input.conflicted` is true.
 - Tab and Shift+Tab move focus through visible, enabled, focusable controls.
@@ -182,17 +194,24 @@ All require `control`, positive `width` and `height` (with practical defaults), 
 
 ```lua
 elements = {
-    { type = "toggle", control = "enabled", x = 8, y = 18, text = "Enabled" },
-    { type = "slider", control = "speed", x = 8, y = 44, width = 120 },
-    { type = "text_box", control = "label", x = 8, y = 70, width = 120 }
+    { type = "button", control = "reset", x = 8, y = 18, text = "Reset" },
+    { type = "icon_button", control = "reset", x = 112, y = 18, iconBuiltin = "confirm" },
+    { type = "checkbox", control = "enabled", x = 8, y = 44, text = "Enabled" },
+    { type = "toggle_button", control = "enabled", x = 8, y = 62, text = "Power" },
+    { type = "slider", control = "speed", x = 8, y = 88, width = 120 },
+    { type = "text_box", control = "label", x = 8, y = 114, width = 120 }
 }
 ```
+
+An icon button requires either `icon`, using a texture asset/key/path, or `iconBuiltin`. Built-in icon names are `close`, `confirm`, `plus`, and `minus`.
 
 Interactive elements in the same layer may not overlap. Hidden or disabled controls release pending interaction ownership.
 
 ## Control visuals
 
-Every control has a generated Minecraft-style default. Override individual states with `visuals`: `normal`, `hovered`, `pressed`, `focused`, `disabled`, `selected`, and `invalid`. Rejected value changes briefly use the invalid state. A state accepts a texture asset/key/path, or `{ texture = asset, border = pixels }` for nine-slice scaling. Asset overrides follow the normal [`bm_assets/` texture-pack rules](Asset-Texture-Packs).
+Every control uses bundled Minecraft-style sprites from `style = "betamoon:classic"`. The sprites support normal, hovered, pressed, focused, disabled, and invalid interaction states; checkboxes and toggle buttons also show their selected state. Rejected value changes briefly use the invalid state.
+
+Override individual states with `visuals`: `normal`, `hovered`, `pressed`, `focused`, `disabled`, `selected`, `invalid`, or a selected interaction state such as `selected_hovered`. A state accepts a texture asset/key/path, or `{ texture = asset, border = pixels }` for nine-slice scaling. Omitted states keep the built-in style. Asset overrides follow the normal [`bm_assets/` texture-pack rules](Asset-Texture-Packs).
 
 ```lua
 visuals = {
@@ -200,6 +219,8 @@ visuals = {
     hovered = { texture = "mymod:gui/button_hovered", border = 3 }
 }
 ```
+
+Texture packs can restyle the built-in controls under `bm_assets/betamoon/textures/gui/controls/`. For example, the normal button frame is `bm_assets/betamoon/textures/gui/controls/button/normal.png`. Keep each replacement image's dimensions and nine-slice border layout compatible with the original.
 
 ## visibleWhen
 
