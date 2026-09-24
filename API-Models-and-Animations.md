@@ -28,7 +28,10 @@ local animation = betamoon.assets.animations:add {
 }
 ```
 
-These defaults belong at `lua_scripts/mymod/models/robot.json` and `lua_scripts/mymod/animations/robot.animation.json`. Supply `path` when using another script folder; the pack then looks at that same relative path beneath `bm_assets/`.
+For a single-file mod, these defaults belong at `lua_scripts/mymod/models/robot.json` and
+`lua_scripts/mymod/animations/robot.animation.json`. In a packaged mod, put the same relative paths beneath the
+package's `assets/` directory. Supply `path` for another layout; the pack then looks at that same logical path beneath
+`bm_assets/`.
 
 Both references expose `getKey`, `getKind`, `getPath`, `getOverridePath`, and `getSource`. `getKind()` returns `"models"` or `"animations"` respectively. Use `betamoon.assets:refresh()` after editing files.
 

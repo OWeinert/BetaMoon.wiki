@@ -20,9 +20,9 @@
 ## Resource paths
 
 Custom textures are PNG files relative to `lua_scripts` for a single-file mod or relative to a
-[packaged mod](Packaged-Lua-Mods) root. Keep required asset subdirectories when installing a mod. Texture fields also
+[packaged mod](Packaged-Lua-Mods) `assets/` directory. Keep required asset subdirectories when installing a mod. Texture fields also
 accept [registered texture assets](API-Assets) or their exact namespaced keys. Direct paths and registered assets use
-their mod-relative file path beneath `bm_assets/` for [texture-pack overrides](Asset-Texture-Packs).
+their logical mod-relative file path beneath `bm_assets/` for [texture-pack overrides](Asset-Texture-Packs).
 
 ## Block texture
 

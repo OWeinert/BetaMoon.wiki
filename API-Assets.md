@@ -4,7 +4,7 @@
 
 Register reusable textures, sound clips, models, and animations in `modInit()` or `modReload()`. Use their references
 or exact namespaced keys in supported texture and sound fields. A single-file mod resolves defaults beneath
-`lua_scripts`; a [packaged mod](Packaged-Lua-Mods) resolves them from its package root.
+`lua_scripts`; a [packaged mod](Packaged-Lua-Mods) resolves them from the `assets/` directory at its package root.
 
 ## Register a texture
 
@@ -13,7 +13,7 @@ or exact namespaced keys in supported texture and sound fields. A single-file mo
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
-| `path` | string? | Optional PNG path relative to the mod's asset root. Omit it to use `<namespace>/textures/<key-path>.png`. |
+| `path` | string? | Optional PNG path relative to `lua_scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
 
 ```lua
 local slate = betamoon.assets.textures:add {
@@ -26,10 +26,11 @@ betamoon.blocks:add {
 }
 ```
 
-For a single-file mod this looks for `lua_scripts/example/textures/block/slate.png`; a packaged mod looks for the same
-relative path inside its directory or ZIP. To keep a different layout, supply `path = "art/slate.png"`. The pack
-override is then `bm_assets/art/slate.png`. Do not include `bm_assets/` in `path`. The key remains
-`example:block/slate` in either case.
+For a single-file mod this looks for `lua_scripts/example/textures/block/slate.png`. A directory package looks for
+`<package>/assets/example/textures/block/slate.png`, and a ZIP package looks for the entry
+`assets/example/textures/block/slate.png`. To keep a different layout, supply `path = "art/slate.png"`; a packaged
+default then lives at `assets/art/slate.png`. The pack override is `bm_assets/art/slate.png`. Do not include `assets/`
+or `bm_assets/` in `path`. The key remains `example:block/slate` in every layout.
 
 Every registration needs a usable script default; a pack alone cannot provide it. Always provide the key without file extension, such as `example:block/slate` rather than `example:block/slate.png`.
 
@@ -43,7 +44,10 @@ PNG files may contain up to 262,144 pixels and occupy up to 8 MiB. Block/item at
 
 `betamoon.assets.sounds:add(definition)` → sound reference
 
-`key` is required; `path` is optional. Without `path`, BetaMoon looks for both `<namespace>/sounds/<key-path>.ogg` and `.wav` beneath `lua_scripts`. Exactly one must exist. If both exist, remove one or supply `path`; if neither exists, registration fails. The selected script file's extension also determines the pack override's extension. A pack cannot switch the format by providing the other extension. An explicit `path` must end in `.ogg` or `.wav`.
+`key` is required; `path` is optional. Without `path`, BetaMoon looks for both `<namespace>/sounds/<key-path>.ogg` and
+`.wav` beneath the mod's asset root. Exactly one must exist. If both exist, remove one or supply `path`; if neither
+exists, registration fails. The selected script file's extension also determines the pack override's extension. A
+pack cannot switch the format by providing the other extension. An explicit `path` must end in `.ogg` or `.wav`.
 
 ```lua
 local click = betamoon.assets.sounds:add {
@@ -55,7 +59,11 @@ Clips support mono or stereo, with 8-bit or 16-bit decoded samples. Positional p
 
 ## Register models and animations
 
-Use `betamoon.assets.models:add { key, path? }` for geometry and `betamoon.assets.animations:add { key, path? }` for clips. Without `path`, model defaults use `<namespace>/models/<key-path>.json` and animation defaults use `<namespace>/animations/<key-path>.animation.json` beneath `lua_scripts`. See [model asset registration](API-Models-and-Animations#register-and-look-up) and [supported exports](Models-and-Animations#supported-exports).
+Use `betamoon.assets.models:add { key, path? }` for geometry and `betamoon.assets.animations:add { key, path? }` for
+clips. Without `path`, model defaults use `<namespace>/models/<key-path>.json` and animation defaults use
+`<namespace>/animations/<key-path>.animation.json` beneath the mod's asset root. See
+[model asset registration](API-Models-and-Animations#register-and-look-up) and
+[supported exports](Models-and-Animations#supported-exports).
 
 ## Look up an asset
 

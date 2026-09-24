@@ -17,9 +17,10 @@ lua_scripts/
     content/
       items.lua
       machines.lua
-    clockwork/
-      textures/
-      models/
+    assets/
+      clockwork/
+        textures/
+        models/
 ```
 
 The entrypoint may have any filename or nested path. It does not need to be `main.lua`.
@@ -79,9 +80,9 @@ A packaged mod may be distributed as one ZIP directly inside `lua_scripts`:
 lua_scripts/
   clockwork.zip
     betamoon.mod.json
-    clockwork.lua
-    content/items.lua
-    clockwork/textures/...
+  clockwork.lua
+  content/items.lua
+  assets/clockwork/textures/...
 ```
 
 The manifest must be at the ZIP root. Do not wrap the package in an extra top-level directory. ZIP entry names are
@@ -92,7 +93,8 @@ archive as one package on the next manual or automatic reload.
 
 ## Assets
 
-Asset paths are relative to the package root. A packaged mod can keep its code and assets together:
+Game asset paths are relative to the package's `assets/` directory. A packaged mod can keep its code and assets
+together while separating them from Lua modules and manifest metadata:
 
 ```lua
 betamoon.assets.textures:add {
@@ -101,12 +103,16 @@ betamoon.assets.textures:add {
 }
 ```
 
-For the directory example, the default is `clockwork/clockwork/textures/gearbox.png`; inside the ZIP it is the entry
-`clockwork/textures/gearbox.png`. The texture-pack override remains
+For the directory example, the default is `clockwork/assets/clockwork/textures/gearbox.png`; inside the ZIP it is the
+entry `assets/clockwork/textures/gearbox.png`. The texture-pack override remains
 `bm_assets/clockwork/textures/gearbox.png` because explicit asset paths retain their structure beneath `bm_assets/`.
 
 Assets registered without `path` use their ordinary key-derived package path. See [Assets](API-Assets) and
 [texture-pack overrides](Asset-Texture-Packs).
+
+Each package resolves defaults only from its own `assets/` directory. Different packages may use the same relative
+path without colliding. Files beside `betamoon.mod.json`, Lua modules, and manifest images are not implicitly exposed
+as game assets.
 
 ## Identity and conflicts
 
