@@ -21,6 +21,7 @@ Supported categories are `textures`, `sounds`, `models`, and `animations`. For a
 | Sound `example:block/machine/alarm` with WAV default | `bm_assets/example/sounds/block/machine/alarm.wav` |
 | Model `example:item/robot` | `bm_assets/example/models/item/robot.json` |
 | Built-in model `minecraft:block/torch` | `bm_assets/minecraft/models/block/torch.json` |
+| Built-in normal GUI button | `bm_assets/betamoon/textures/gui/controls/button/normal.png` |
 | Animation `example:item/robot` | `bm_assets/example/animations/item/robot.animation.json` |
 
 If a script supplies `path` when registering an asset, that path determines the override instead. For
