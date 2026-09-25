@@ -48,7 +48,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Block ticks and redstone](API-Block-Ticks-and-Redstone) | Gameplay/display ticks and directional power. |
 | [Overrides](API-Overrides) | Conditional property and callback layers. |
 | [Events](API-Events) | Subscriptions and global event contexts. |
-| [World generation](API-World-Generation) | Ore and biome declarations. |
+| [World generation](API-World-Generation) | Reusable features, deterministic placements, ores and biome declarations. |
 | [Capabilities](API-Capabilities) | Reusable typed behavior contracts on tile entities. |
 | [Logical networks](API-Logical-Networks) | Adjacent, wireless, explicit and hybrid loaded-node topology. |
 | [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
