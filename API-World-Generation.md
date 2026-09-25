@@ -4,7 +4,8 @@
 
 Generation changes affect newly generated terrain, not existing chunks.
 Feature and placement declarations currently run after vanilla population. The named stages establish deterministic
-ordering now and are reserved for precise provider hooks in later releases.
+ordering now and are reserved for more precise population hooks in later releases. Compiled surfaces are the
+exception: they run against the raw overworld chunk buffer immediately after vanilla builds its surface.
 
 <!-- page-contents -->
 <details>
@@ -19,10 +20,13 @@ ordering now and are reserved for precise provider hooks in later releases.
 - [Structure processors and transforms](#structure-processors-and-transforms)
 - [Structure export](#structure-export)
 - [Ore compatibility API](#ore-compatibility-api)
-- [betamoon.worldgen.biomes:add(definition)](#betamoonworldgenbiomesadddefinition)
-- [Climate ranges](#climate-ranges)
+- [Surfaces](#surfaces)
+- [Keyed biomes](#keyed-biomes)
+- [Biome decorators](#biome-decorators)
+- [Biome sources](#biome-sources)
+- [Legacy biome compatibility](#legacy-biome-compatibility)
 - [weather.rain and weather.snow](#weatherrain-and-weathersnow)
-- [spawns](#spawns)
+- [Vanilla spawn lists](#vanilla-spawn-lists)
 
 </details>
 
@@ -71,13 +75,13 @@ to `namespace:placement/path`. Placement references expose `getKey()` and `getFe
 | --- | --- |
 | `key` | Required stable key. |
 | `feature` | Required feature reference or key. Tree and structure references are also accepted where available. |
-| `stage` | `surface_features`; accepted names: `underground_features`, `surface_features`, `vegetation`, `structures`, `entities`, `post_process`. |
+| `stage` | `surface_features`; accepted names: `underground_features`, `surface_features`, `entities`, `post_process`. All currently execute after vanilla population. |
 | `dimensions` | `{ "minecraft:overworld" }`; Nether and the short aliases `overworld`, `nether`, `hell`, `both`, `all` are accepted. |
 | `attempts` | `1`; integer, range, or `{ perChunk = ..., extraChance = ..., probability = ... }`. `rarity = n` is shorthand for probability `1/n`. |
 | `position.height` | Uniform 0–127. See height providers below. |
 | `position.horizontal` | `chunk`, or `grid` with `gridSpacing` 1–16. |
 | `conditions` | Optional ground, sky, air/fluid and light filters. |
-| `biomes` | Optional list, or `{ include = {...}, exclude = {...} }`. |
+| `biomes` | Optional list, or `{ include = {...}, exclude = {...}, includeTags = {...}, excludeTags = {...} }`. Lists accept display names and keyed biome IDs; tag fields omit the leading `#`. |
 | `before`, `after` | Placement references/keys in the same stage. Cycles and cross-stage ordering are rejected. |
 | `priority` | `0`; lower values run first after explicit dependencies. |
 | `salt` | `0`; additional deterministic seed input. |
@@ -309,28 +313,165 @@ betamoon.worldgen.ores:add {
 
 Use valid world heights and positive attempt/size values. Invalid height ordering, unknown replacement blocks and invalid biome lists raise errors. No finish/commit method is needed.
 
-## betamoon.worldgen.biomes:add(definition)
+## Surfaces
 
-Registers a custom biome configuration. Required table.
+`betamoon.worldgen.surfaces:add(definition)` compiles a reusable top-to-bottom layer stack and returns a reference.
+Surface keys normalize to `namespace:surface/path`; `get` returns nil when absent and `getRequired` raises an error.
 
-| Field | Type | Default / requirement |
-| --- | --- | --- |
-| `name` | string | Required custom biome name. |
-| `basedOn` | string | Optional known vanilla biome to copy. |
-| `color` | integer RGB | Optional biome tint. |
-| `foliageColor` | integer RGB | Optional foliage tint. |
-| `surface.top` | block ID/reference/table | Optional registered surface block. |
-| `surface.filler` | block ID/reference/table | Optional registered filler block. |
-| `range.temperature` | range table | Defaults 0–1. |
-| `range.humidity` | range table | Defaults 0–1. |
-| `trees.type` | string | Optional default/normal/big/none tree policy. |
-| `trees.bigTreeChance` | integer | Optional value at least 1; lower means more frequent large-tree selection in default policy. |
-| `weather` | table | Omitted inherits initial weather. |
-| `spawns` | map of spawn-group names to lists | Omitted groups retain initial lists; supplied groups replace their lists. |
+| Field | Default / behavior |
+| --- | --- |
+| `key` | Required stable key. |
+| `layers` | Required list of 1–16 `{ block = ..., depth = ... }` entries. Depth is an integer or 1–32 range; combined maximum depth is 64. |
+| `replace` | Stone, dirt, grass, sand and gravel. A block or list of existing base blocks that may be replaced. |
+| `underwaterBlock` | Optional replacement for the first layer when its surface is below `seaLevel`. |
+| `seaLevel` | `64`, from 0 through 127. |
 
-### Climate ranges
+Layer depths are sampled deterministically for each column from the world seed, chunk, column and surface key. The
+compiled pass writes directly to the current raw overworld chunk; it does not call Lua per block or load neighboring
+chunks. Surface block metadata is currently zero. Conditional slope/noise surface pipelines remain future work.
 
-Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. These are selection ranges, not copied vanilla climate-selection boundaries.
+```lua
+local moonSoil = betamoon.worldgen.surfaces:add {
+    key = "mymod:moon_soil",
+    replace = { 1, 2, 3, 12, 13 },
+    layers = {
+        { block = moonGrass, depth = 1 },
+        { block = moonDirt, depth = { min = 2, max = 4 } }
+    },
+    underwaterBlock = moonSand,
+    seaLevel = 64
+}
+```
+
+## Keyed biomes
+
+`betamoon.worldgen.biomes:add(definition)` now returns a stable biome reference. A supplied `key` normalizes to
+`namespace:biome/path`; `get` and `getRequired` perform keyed lookup. `name` remains the display name and is separate
+from identity.
+
+| Field | Default / behavior |
+| --- | --- |
+| `key` | Recommended stable key. Omit only for the legacy climate-range facade below. |
+| `name` | Required display name. |
+| `basedOn` | Optional vanilla biome name to copy before applying overrides. |
+| `color`, `foliageColor` | Optional integer colors. |
+| `tags` | Up to 64 case-insensitive tags. A leading `#` is optional in the declaration. |
+| `surface` | Surface reference/key, or the legacy `{ top, filler, rule }` table. |
+| `surfaceRule` | Surface reference/key alias, useful beside legacy `surface.top`/`surface.filler`. |
+| `decorator.placements` | Placement references/keys and/or inline placement definitions. See below. |
+| `decorators` | Compact alias for `decorator.placements`. |
+| `weather` | Omitted inherits initial weather. |
+| `spawns` | Vanilla spawn-list overrides; BetaMoon entities use their own `spawning` definition. |
+
+```lua
+local moonGrove = betamoon.worldgen.biomes:add {
+    key = "mymod:moon_grove",
+    name = "Moon Grove",
+    basedOn = betamoon.mc.world.biomes.forest,
+    tags = { "mymod:forest", "mymod:moon" },
+    surface = moonSoil,
+    weather = { rain = true }
+}
+
+assert(moonGrove:getKey() == "mymod:biome/moon_grove")
+```
+
+Tags are accepted by placements through `biomes.includeTags`/`excludeTags`. String selectors in `include` and
+`exclude` may use a biome display name, a full keyed ID, or `#tag`. BetaMoon natural entity spawn definitions accept
+the same three string forms in their `biomes` list.
+
+## Biome decorators
+
+A keyed biome uses compiled placement lists for custom tree density. Its native custom-biome tree selector is
+disabled even when the decorator list is empty; add tree feature references through placements instead. This avoids
+the old hardcoded one-tree-per-chunk behavior.
+
+An inline entry has the same fields as `worldgen.placements:add`, except `key` and `stage` may be omitted. BetaMoon
+derives a stable key from the biome and list position, defaults the stage to `surface_features`, and forces the biome
+filter to that biome. A referenced placement becomes a decorator template: its feature, sampling, conditions,
+ordering and salt are copied into a biome-scoped placement, and the template itself is not generated globally.
+This allows one authored placement to be attached to more than one biome without duplicate global generation.
+
+```lua
+local groveTrees = betamoon.worldgen.placements:add {
+    key = "mymod:grove_trees",
+    feature = silverwood,
+    attempts = { perChunk = 3, extraChance = 0.25 },
+    position = { height = { type = "surface" } },
+    conditions = { ground = { 2, 3 }, requireSky = true }
+}
+
+local moonGrove = betamoon.worldgen.biomes:add {
+    key = "mymod:moon_grove",
+    name = "Moon Grove",
+    surface = moonSoil,
+    tags = { "mymod:forest" },
+    decorator = {
+        placements = {
+            groveTrees,
+            { feature = blueFlowerPatch, attempts = 2 }
+        }
+    }
+}
+```
+
+Decorator list positions are encoded into their derived keys, so unrelated entries retain list order. As with
+ordinary placements, explicit `before`/`after` edges take precedence.
+
+## Biome sources
+
+Biome sources decide where keyed biomes appear, independently of biome identity. `biomeSources:add` returns a
+reference; `get` returns nil when absent and `getRequired` raises an error. Set `active = true` to select a source.
+When several active sources exist, the highest source `priority` wins; equal winning priorities are rejected instead
+of depending on script load order.
+
+### Fixed source
+
+```lua
+betamoon.worldgen.biomeSources:add {
+    key = "mymod:moon_everywhere",
+    type = "fixed",
+    biome = moonGrove,
+    active = true
+}
+```
+
+A fixed source selects one registered keyed biome for every vanilla climate-table cell.
+
+### Vanilla-climate source
+
+```lua
+betamoon.worldgen.biomeSources:add {
+    key = "mymod:moon_climate",
+    type = "vanilla_climate",
+    active = true,
+    entries = {
+        {
+            biome = moonGrove,
+            temperature = { min = 0.35, max = 0.75 },
+            humidity = { min = 0.55, max = 1 },
+            priority = 10
+        }
+    }
+}
+```
+
+`entries` accepts 1–256 records. Temperature and humidity ranges are inclusive and constrained to 0–1. Entry
+priority resolves overlaps; equal entry priorities use canonical biome-key order, so output remains deterministic.
+Uncovered cells retain vanilla selection. The World content debug export writes `worldgen_biome_sources.txt` with
+the selected source plus 64×64 overlap and uncovered-cell counts. It also writes `worldgen_surfaces.txt`; `biomes.txt`
+includes keyed identity, tags, surface and decorator counts.
+
+Beta 1.7.3 recomputes biomes instead of storing a biome array in each chunk. Changing an active source can therefore
+change future weather, colors, spawn filtering and decoration decisions over existing terrain; it does not rewrite
+already generated blocks. Reopen a world after changing structural source assignments.
+
+## Legacy biome compatibility
+
+An unkeyed biome declaration still receives a deterministic private key internally and keeps the existing `range`,
+`trees`, top/filler and vanilla spawn-list behavior. Each range accepts `{ min = a, max = b }` or `{ a, b }`, with
+0 ≤ min ≤ max ≤ 1. A keyed declaration may temporarily include `range` as a migration aid, but new scripts should
+put climate selection in `biomeSources`.
 
 ```lua
 betamoon.worldgen.biomes:add {
@@ -349,7 +490,7 @@ betamoon.worldgen.biomes:add {
 
 Boolean flags. Snow wins if both true. A supplied table with neither true creates dry weather. An omitted weather table inherits the initial biome weather.
 
-### spawns
+### Vanilla spawn lists
 
 Each supplied group is a list of `{ entity = ..., weight = ... }`. Empty list clears that group. Entity must resolve to a living entity; prefer a named [entity constant](API-Minecraft-Constants). Weight is a positive integer.
 
@@ -362,4 +503,4 @@ spawns = {
 }
 ```
 
-**Examples:** [Ores](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_ore_generation.lua), [biomes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua).
+**Existing compatibility examples:** [ores](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_ore_generation.lua), [legacy biomes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua).

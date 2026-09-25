@@ -86,7 +86,7 @@ spawning = {
     light = { min = 9, max = 15 },
     height = { min = 50, max = 100 },
     dimensions = { 0 },
-    biomes = { "Forest", "Seasonal Forest" },
+    biomes = { "Forest", "mymod:biome/moon_grove", "#mymod:forest" },
     substrates = { grassBlock },
     despawn = "persistent"
 }
@@ -101,11 +101,15 @@ spawning = {
 | `light` | 0-15 | Accepted combined light range. |
 | `height` | 1-126 | Accepted block Y range. |
 | `dimensions` | Any | Up to 64 dimension IDs in -128-127. |
-| `biomes` | Any | Up to 64 biome display names; matching is case-insensitive. |
+| `biomes` | Any | Up to 64 biome display names, keyed biome IDs, or `#tag` selectors; matching is case-insensitive. |
 | `substrates` | Any solid block | Up to 64 registered block references or IDs directly beneath the entity. |
 | `despawn` | `living.despawn` | `"native"` uses vanilla distance despawning; `"persistent"` prevents it. |
 
-The position also needs solid support, clear body space, and no water or lava in the spawn block. The per-type cap counts loaded parent entities, including instances created explicitly. `onSpawn` receives `reason = "natural"` for a natural spawn and `"script"` for `spawnEntity` or an item-launched custom projectile. Native despawning requires `lifecycle = "native"`.
+The position also needs solid support, clear body space, and no water or lava in the spawn block. Key and tag
+selectors resolve against [keyed biome definitions](API-World-Generation#keyed-biomes) through the existing natural
+spawn pass. The per-type cap counts loaded parent entities, including instances created explicitly. `onSpawn`
+receives `reason = "natural"` for a natural spawn and `"script"` for `spawnEntity` or an item-launched custom
+projectile. Native despawning requires `lifecycle = "native"`.
 
 ## Persistent data and general callbacks
 

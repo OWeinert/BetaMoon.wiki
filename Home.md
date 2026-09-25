@@ -2,7 +2,8 @@
 
 **This wiki targets BetaMoon 0.7.2.**
 
-Fuel, capability, logical-network, interactive-control, and explosion APIs documented here are development features for 0.7.2.
+Fuel, capability, logical-network, interactive-control, explosion, and expanded world-generation APIs documented
+here are development features for 0.7.2.
 
 BetaMoon adds Lua scripting for custom blocks, items, recipes, world generation and interactive machines. Scripts can also react to events and change registered content through overrides.
 
