@@ -79,7 +79,9 @@ A packaged mod may be distributed as one ZIP directly inside `lua_scripts`:
 ```text
 lua_scripts/
   clockwork.zip
-    betamoon.mod.json
+
+clockwork.zip contents:
+  betamoon.mod.json
   clockwork.lua
   content/items.lua
   assets/clockwork/textures/...
@@ -125,7 +127,7 @@ and exported module names serve different purposes and do not replace one anothe
 ## Reload behavior
 
 Manual reload checks the manifest and all Lua sources before unloading the active generation. Directory package Lua
-files and assets participate in optional reload-on-save detection; changing a ZIP changes the complete package
-fingerprint. Required structural content still follows the ordinary
+files and assets participate in optional reload-on-save detection; a ZIP reloads as one package when its file changes.
+Required structural content still follows the ordinary
 [hot-reload compatibility rules](Hot-Reload-and-Compatibility).
 

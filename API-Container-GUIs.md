@@ -181,7 +181,7 @@ Interactive elements reference behavior declared in the container's `controls` t
 | `text_box` | `text` | Editable text field, 100 x 16. |
 | `choice` | `choice` | Previous/value/next selector, 100 x 20. |
 
-`toggle` remains a compatibility alias for `toggle_button`. The advanced `interactive` element binds to a `custom` control and provides a blank surface for custom pointer logic.
+`toggle` is also accepted as an alias for `toggle_button`. The advanced `interactive` element binds to a `custom` control and provides a blank surface for custom pointer logic.
 
 All require `control`, accept positive `width` and `height`, and accept `text`, `focusable`, `style`, and `visuals`. The default style is `betamoon:classic`. Slider supports `orientation = "horizontal"|"vertical"`; slider and custom elements capture dragging by default. Interactive elements consume their mouse action before Minecraft slot handling, so a slot underneath is not clicked.
 

@@ -4,11 +4,11 @@
 
 The **BetaMoon Lua API** extension supplies definitions for BetaMoon on Minecraft Beta 1.7.3.
 LuaLS uses them for API completion, hover documentation, signatures and type checking.
-This is development tooling: the extension can be packaged locally and has not been published to the Marketplace.
+This editor extension can be packaged locally and has not been published to the Marketplace.
 
 ## Install and enable
 
-1. Download the `.vsix` from the [Addon Repository](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/releases) or build it yourself following the [README Instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon#maintain-and-package).
+1. Download the [addon repository](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon) and build its `.vsix` by following the [README instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon#maintain-and-package).
 2. Run **Extensions: Install from VSIX...** in VS Code and select the downloaded BetaMoon `.vsix` file.
    The extension declares [Lua by LuaLS](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) as a dependency.
    Offline installations need both extensions installed manually.
@@ -39,21 +39,7 @@ The [addon repository](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon) also 
 [LuaLS addon](https://luals.github.io/wiki/addons/). Add the checkout's `library` directory to your project's
 LuaLS `workspace.library` setting. Use one installation method per project to avoid duplicate definitions.
 
-## API compatibility
+### Choosing a version
 
-The bundled `library/betamoon/` files are generated from the 13 API categories in the addon repository's local
-`internal/api.lua` reference. That reference is edited directly, ignored by Git and excluded from the VSIX.
-No monolithic definition file in the BetaMoon repository is needed. Each category keeps its declarations, annotations and documentation;
-imports and exports connect shared handles and registries. `public_module.lua` declares the global `betamoon`.
-The definitions cover the current public API, including declarations, references,
-callbacks, recipes, world generation, events, tile entities, containers and container GUIs.
-The addon's `sync-api` and `check-api` npm commands use that local reference by default and keep every category synchronized.
-The reference and generator scripts are local maintenance files; restore them separately when setting up a maintainer checkout.
-The addon checkout's `.luarc.json` excludes `internal/`. Its VS Code settings open `internal/api.lua` as plain text,
-so editing the reference does not feed duplicate definitions to LuaLS. The public files retain normal Lua editor support.
-Its optional `scripts/check-luals.py` check validates the packaged definitions with LuaLS diagnostics and
-checks completion and hover types, including `betamoon.mc` and `betamoon.worldgen.treeModes`.
-The [definition file index](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon#definition-files) maps categories to files.
-
-Use definitions that match your BetaMoon runtime and consult the [API reference](API-Documentation)
+Use a definition version that matches your BetaMoon runtime and consult the [API reference](API-Documentation)
 for supported fields and limitations. Editor type checks cannot verify runtime IDs, resources or world state.

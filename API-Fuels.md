@@ -166,11 +166,11 @@ Resolution is deterministic within each set:
 4. for the built-in furnace set, Minecraft and ModLoader fuel behavior.
 
 This lets a machine-specific direct rule override an included furnace duration. An explicit BetaMoon registration in
-the furnace set similarly overrides the native duration for that item. Native fuels cannot currently be disabled.
+the furnace set similarly overrides the native duration for that item. Native fuels remain enabled.
 
 ## Using sets in machines
 
-Tile callbacks use the same central resolver. Passing a set to `consumeFuel` validates and consumes exactly one item,
+Passing a set to `consumeFuel` validates and consumes exactly one item,
 leaves a native container item such as an empty bucket, and returns the duration. It changes nothing and returns 0
 when the item is not accepted.
 
@@ -196,12 +196,9 @@ See [Tile entities](API-Tile-Entities) and [Containers](API-Containers).
 Fuel sets and registrations are owned by the declaring script and removed when that reloadable script unloads. A
 machine keeps the remaining ticks from fuel it already acquired; its next acquisition uses the current rules.
 
-With the BetaMoon instrumentation agent active, vanilla furnace lookup receives the full stack and supports exact
-damage rules. The ModLoader compatibility fallback accepts furnace-set rules that match every damage value; it cannot
-represent exact damage. BetaMoon machines always use the full fuel-set resolver.
-
-BetaMoon fuels work directly with vanilla furnaces and BetaMoon machines. Another mod's machine inherits them only if
-it delegates to vanilla or ModLoader fuel lookup; machines with independent fuel logic need a dedicated adapter.
+Vanilla furnaces and BetaMoon machines support both exact-damage and any-damage fuel rules. Other mods' machines use
+BetaMoon fuel registrations only when they use Minecraft or ModLoader furnace fuel behavior; machines with separate
+fuel rules are unaffected.
 
 **Examples:** [custom furnace fuel](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_27_custom_fuel.lua),
 [machine-specific composed set](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).
