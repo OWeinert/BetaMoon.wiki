@@ -93,7 +93,7 @@ A game tick occurs. Context: `worldName` and `worldInfo` when world information 
 
 ### screen_changed
 
-The current screen changes. Context: `name` and `previousName`; nil denotes no screen. Identifiers are screen class names, not visible title strings.
+The current screen changes. Context: `name` and `previousName`; nil denotes no screen. These values are diagnostic screen identifiers rather than visible titles or stable public IDs.
 
 ### key_input
 

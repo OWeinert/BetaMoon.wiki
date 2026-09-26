@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation) / Entities
 
-`betamoon.entities:add(definition)` declares a custom entity type during `modInit()` or `modReload()` and returns a type reference. `kind` chooses `"prop"` (default), `"projectile"`, `"living"`, or `"pickup"`. These types work in local singleplayer worlds; multiplayer entity synchronization is not available yet. Entity instances and declared data are saved with the world.
+`betamoon.entities:add(definition)` declares a custom entity type during `modInit()` or `modReload()` and returns a type reference. `kind` chooses `"prop"` (default), `"projectile"`, `"living"`, or `"pickup"`. These types work in local singleplayer worlds and are not synchronized in multiplayer. Entity instances and declared data are saved with the world.
 
 ## Declare an entity
 
@@ -225,7 +225,7 @@ Props and living entities can declare `relations = { ownership = true }`, a defa
 | `setTeam(team)` | Set an instance override; pass `nil` to restore the declaration default. |
 | `isAlliedWith(other)` | True for self, the direct owner, matching non-empty teams, or two entities with the same owner. |
 
-Native and modded non-player entities do not have a stable Beta 1.7.3 identity that BetaMoon can safely save, so they cannot currently be assigned as owners. A BetaMoon entity owner resolves only while that instance is loaded; use `getOwnerIdentity()` when the stable relationship matters across chunks.
+Persistent `relations.ownership` accepts players and BetaMoon entities. Native and modded non-player entities cannot be stored as persistent relationship owners. A BetaMoon entity owner resolves only while that instance is loaded; use `getOwnerIdentity()` when the stable relationship matters across chunks. Projectile launch attribution can separately use any loaded entity for that projectile's lifetime, as described below.
 
 ## Mounts and passengers
 
@@ -233,7 +233,7 @@ Native and modded non-player entities do not have a stable Beta 1.7.3 identity t
 
 `addPassenger(passenger)` mounts one allowed, live passenger when both entities are in the same world and neither is already involved in an incompatible riding relationship. Cycles are rejected. `removePassenger()` clears the seat. Every entity handle can inspect `getPassenger()` and `getVehicle()` and call `dismount()`.
 
-Riding uses Minecraft's native one-passenger relationship and is transient across save/load. This capability does not provide multiple seats, rider input, or moving-platform physics.
+Riding supports one passenger and is transient across save/load.
 
 ## States and simulation-time timers
 
@@ -293,8 +293,8 @@ local bolt, reason = ctx.world:spawnEntity(boltType, {
 
 `ownerGraceTicks`, `onImpact(ctx).owner`, `projectile:getOwner()`, and damage attribution use that owner. Players and
 BetaMoon entities also expose a stable `player:<name>` or `entity:<identity>` value through `getOwnerIdentity()` and
-resolve again after save/load when loaded in the same world. An arbitrary native or modded entity can be a runtime
-owner, but cannot yet be restored after reload because Beta 1.7.3 provides no general stable identity for it.
+resolve again after save/load when loaded in the same world. A loaded native or modded entity can provide transient
+projectile attribution, but that relationship is not persisted across reloads.
 
 ```lua
 local bolt = betamoon.entities:add {
@@ -392,7 +392,7 @@ betamoon.entities:add {
 }
 ```
 
-`entity:playSound(event, options?)` emits a registered sound event once at the entity's current position. Its optional `volume`, `pitch`, and `range` fields replace event defaults. It works on any entity handle and returns false if the entity is already dead or detached from its world. A true result means the presentation request was accepted; it does not guarantee audible output. Playback is client-side presentation, so unavailable or muted audio does not prevent gameplay callbacks from running. Multiplayer delivery is not available yet.
+`entity:playSound(event, options?)` emits a registered sound event once at the entity's current position. Its optional `volume`, `pitch`, and `range` fields replace event defaults. It works on any entity handle and returns false if the entity is already dead or detached from its world. A true result means the presentation request was accepted; it does not guarantee audible output. Playback is client-local, so unavailable or muted audio does not prevent gameplay callbacks from running and the sound is not sent to remote players.
 
 ## Living entities and AI
 
@@ -423,7 +423,7 @@ living = {
 
 ### Compose AI decisions
 
-For a creature that needs only some decisions in Lua, use `living.ai.stages` with native AI mode. Its optional `target`, `path`, `attack`, and `movement` entries each default to `{ mode = "native" }`; set one to `{ mode = "manual", routine = function(ctx) ... end }` to replace that decision. Manual stages accept `intervalTicks` from 1 to 1200 (default 1) and require their own routine. The older `living.ai.routine` still runs before these stages, so it can maintain shared state. `living.ai.mode = "manual"` remains the whole-AI option and cannot be combined with `stages`.
+For a creature that needs only some decisions in Lua, use `living.ai.stages` with native AI mode. Its optional `target`, `path`, `attack`, and `movement` entries each default to `{ mode = "native" }`; set one to `{ mode = "manual", routine = function(ctx) ... end }` to replace that decision. Manual stages accept `intervalTicks` from 1 to 1200 (default 1) and require their own routine. `living.ai.routine` runs before these stages, so it can maintain shared state. `living.ai.mode = "manual"` remains the whole-AI option and cannot be combined with `stages`.
 
 ```lua
 living = {

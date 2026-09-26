@@ -22,7 +22,7 @@ A BetaMoon declaration configures content, a reference identifies registered con
 
 Unless shown as a complete script, declaration and registration snippets belong inside `modInit()`. Callback snippets belong in the named declaration. Variables such as `ctx`, `match`, or `tile` mean the object described by that entry, not globals supplied to every script.
 
-IDs in examples may be in use by other mods, so you maybe need to change them in the scripts when you try them out.\
+IDs in examples may be in use by other mods, so you may need to change them in the scripts when you try them out.\
 Registration does not give items to the player.\
 Texture indices and block/item IDs are different values.
 
@@ -46,4 +46,4 @@ return betamoon.callbackResults.handled
 
 ## Lua environment
 
-Each discovered script receives its own LuaJ standard environment with `betamoon` installed globally and registered as a loaded module. `require("betamoon")` returns that module. Cross-script sharing uses [BetaMoon modules](API-Modules).
+Each discovered script receives its own isolated Lua environment with `betamoon` installed globally and registered as a loaded module. `require("betamoon")` returns that module. Cross-script sharing uses [BetaMoon modules](API-Modules).

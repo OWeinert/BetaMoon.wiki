@@ -10,7 +10,7 @@ Replace `<version>` in the example JAR paths with the version you installed.
 
 - Java 8, selected for the Minecraft instance.
 - Risugami's ModLoader for Beta 1.7.3.
-- MinecraftForge for Beta 1.7.3; the project setup uses Forge 1.0.6.
+- MinecraftForge 1.0.6 for Beta 1.7.3.
 - The BetaMoon JAR for the version shown on [Home](Home).
 
 The packaged BetaMoon JAR includes LuaJ 3.0.1 and the Java agent's runtime dependencies.
@@ -30,7 +30,7 @@ These steps use MultiMC's instance controls.
 
 ## Java agent
 
-The BetaMoon JAR also supplies the Java agent used for engine hooks, including callbacks on existing content and global block/item interaction events. Add the following to the instance's **JVM arguments**, using the actual absolute path:
+The BetaMoon JAR also supplies the Java agent required for callbacks on existing content and global block/item interaction events. Add the following to the instance's **JVM arguments**, using the actual absolute path:
 
 ```text
 -javaagent:"F:/Games/MultiMC/instances/BetaMoon/.minecraft/mods/betamoon-<version>.jar"
