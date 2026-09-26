@@ -32,7 +32,7 @@ If a script supplies `path` when registering an asset, that path determines the 
 sounds, models, and animations; the path's case and directories are preserved. Several keys using the same path share
 one pack entry.
 
-Existing packs that used a key-derived entry for an explicit-path registration must move it to `bm_assets/<path>`; the old entry is no longer consulted. [Built-in Minecraft models](Built-in-Minecraft-Models) keep their catalog paths and use the same Bedrock geometry JSON format for bundled files and replacements.
+[Built-in Minecraft models](Built-in-Minecraft-Models) keep their catalog paths and use the same Bedrock geometry JSON format for bundled files and replacements.
 
 ## Direct file paths
 
@@ -69,6 +69,6 @@ After changing files in the selected ZIP, call `betamoon.assets:refresh()` from 
 
 If an override cannot be read or decoded, BetaMoon reports the asset and pack entry and tries the script default. If both replacement sources are unusable, an already loaded asset retains its previous content. Check warnings in the Scripts screen or launcher console, and inspect `asset:getSource()` to see the source actually in use.
 
-Install BetaMoon's [Java agent as described in the installation guide](Install-Instructions) for standalone texture loading and native texture refresh integration. Packs supply textures, sounds, models, and numeric animation clips; they do not replace scripts or gameplay definitions.
+Install BetaMoon's [Java agent as described in the installation guide](Install-Instructions) so custom textures load and refresh correctly. Packs supply textures, sounds, models, and numeric animation clips; they do not replace scripts or gameplay definitions.
 
 Model/animation replacements must preserve the bundled names and material requirements used by scripts. Incompatible combinations fall back together. See [model compatibility](API-Model-Appearances#refresh-and-compatibility) and [supported export formats](Models-and-Animations#supported-exports).

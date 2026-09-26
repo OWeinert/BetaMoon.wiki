@@ -4,7 +4,7 @@
 
 Each declaration below is an optional table with a required `action = function(ctx) ... end`. The argument is a [block action context](API-Action-Contexts#block-context). Queries cannot mutate gameplay. Handler errors are reported and disable that handler for its current registration; query fallbacks preserve engine behavior, and failed interactions are denied.
 
-Custom blocks dispatch their own callbacks. Engine callback overrides on existing content require the Java agent. Overrides additionally expose [ctx:base()](API-Overrides#ctxbase).
+Custom blocks dispatch their own callbacks. Callback overrides on existing Minecraft or mod content require the Java agent. Overrides additionally expose [ctx:base()](API-Overrides#ctxbase).
 
 <!-- page-contents -->
 <details>

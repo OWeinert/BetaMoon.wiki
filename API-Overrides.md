@@ -52,7 +52,7 @@ local handle = betamoon.overrides:add {
 
 ## Block properties
 
-Supported changes: `displayName` (string), `hardness` and `resistance` (numbers), `texture` (index, texture asset reference/key, or PNG path), `light` and `lightOpacity` (integers). Resistance overrides write the stored native value; do not assume declaration setter scaling applies.
+Supported changes: `displayName` (string), `hardness` and `resistance` (numbers), `texture` (index, texture asset reference/key, or PNG path), `light` and `lightOpacity` (integers). A resistance override uses the supplied value directly.
 
 All [BlockCallback entries](API-Block-Callbacks), including `onTick` and `onInputChanged`, and `onDisplayTick` may be overridden. Here `onInputChanged` is a top-level change name; block declarations put it inside `redstone`.
 
@@ -66,7 +66,7 @@ Every [item callback](API-Item-Callbacks) can be overridden. These are override 
 
 Use `{ action = function(ctx) ... end }`. Inventory tick overrides also accept `interval` (1–1000000, default 1) and `when` (`always`/ `selected`, default always).
 
-Tick/display overrides follow the engine's existing cadence. Engine callback interception on existing content requires the Java agent.
+Tick/display overrides follow the content's normal cadence. Callback overrides on existing Minecraft or mod content require the Java agent.
 
 ### ctx:base()
 

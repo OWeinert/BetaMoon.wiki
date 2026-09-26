@@ -67,7 +67,7 @@ Returns the sole matching reference; returns `nil` for no match; raises an error
 local stone = betamoon.blocks:one { id = 1 }
 ```
 
-Tool and armor registries filter searches to their respective categories. Their direct `get`/ `getRequired` lookups use the item registry and do not apply the search category filter.
+Tool and armor registries filter searches to their respective categories. Their direct `get` / `getRequired` lookups use the item registry and do not apply the search category filter.
 
 ## Common reference properties
 

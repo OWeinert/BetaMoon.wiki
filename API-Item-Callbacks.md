@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation) / [Items](API-Items) / Callbacks
 
-Each callback is an optional table with `action = function(ctx) ... end`. Use the [item action context](API-Action-Contexts#item-context), except harvest and mining-speed queries, which use the small query context documented below. Overrides expose [ctx:base()](API-Overrides#ctxbase) and require the Java agent for engine routing on existing content.
+Each callback is an optional table with `action = function(ctx) ... end`. Use the [item action context](API-Action-Contexts#item-context), except harvest and mining-speed queries, which use the small query context documented below. Overrides expose [ctx:base()](API-Overrides#ctxbase) and require the Java agent on existing Minecraft or mod content.
 
 <!-- page-contents -->
 <details>

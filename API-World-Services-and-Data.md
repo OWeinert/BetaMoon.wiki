@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation) / World services and data views
 
-World services hold declared data once per saved world and run scheduled coordination outside individual blocks. World data views expose bounded, detached information through the existing callback `ctx.world`; no global current-world object is used.
+World services hold declared data once per saved world and run scheduled coordination outside individual blocks. World data views expose bounded, detached information through callback `ctx.world`.
 Service declarations are structural and require a restart after changes.
 
 ## betamoon.systems:add(definition)
@@ -29,7 +29,7 @@ local clock = betamoon.systems:add {
 }
 ```
 
-Service context contains `key`, `world`, and persistent `data:get/set/snapshot`. A callback failure disables that service runtime and reports one error. Current service/network gameplay execution is for integrated singleplayer worlds; dedicated-server delivery remains a later compatibility stage.
+Service context contains `key`, `world`, and persistent `data:get/set/snapshot`. A callback failure disables that service runtime and reports one error. World services and logical-network gameplay callbacks run in integrated singleplayer worlds and do not run on dedicated servers.
 
 ## ctx.world:getSystemData(system)
 
