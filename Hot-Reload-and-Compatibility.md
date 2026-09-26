@@ -12,7 +12,11 @@ inspect the result.
 
 For reloadable scripts, BetaMoon checks source syntax before unloading, calls the old `modUnload()`, cleans up tracked resources, initializes the replacement scripts in dependency order, and calls successful `modReload()` hooks. See the [lifecycle reference](API-Script-Lifecycle).
 
-Tracked resources include event subscriptions, overrides, exported modules, [asset registrations](API-Assets), and [sound events and active local sounds](API-Audio). Re-register them in `modInit()`. Changes to a shared script can require its dependent scripts to initialize again.
+Tracked resources include event subscriptions, overrides, exported modules, [asset registrations](API-Assets),
+[sound events and active local sounds](API-Audio), and compiled [world-generation declarations](API-World-Generation).
+Re-register them in `modInit()`. World-generation definitions publish as owner-scoped snapshots; a failed replacement
+keeps that owner's previous active snapshot. Changes to a shared script can require its dependent scripts to
+initialize again.
 
 ## Persistent registrations
 
@@ -24,7 +28,9 @@ Block and item identities can remain registered through compatible reloads. Beta
 
 Keep block/item IDs, metadata layouts, tile names, data field types and inventory slot indices stable for existing worlds. Explicit tile slot indices keep inventory mappings predictable. Back up a world before changing persistent schemas or removing content it uses.
 
-World-generation declarations affect newly generated chunks. Test terrain changes in a fresh area or world.
+Features, decorators and surfaces affect newly generated chunks. Test terrain changes in a fresh area or world.
+Beta 1.7.3 recomputes biome identity, so changing an active biome source can also change weather, colors and spawn
+filters over existing terrain after reopening the world; it does not rebuild existing blocks.
 
 ## Recovering from errors
 
