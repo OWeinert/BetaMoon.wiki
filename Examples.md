@@ -2,9 +2,9 @@
 
 [Home](Home) / Examples
 
-The linked examples are from the `main` branch. Check [Home](Home) for the documented version. Copy selected scripts into `.minecraft/lua_scripts`; keep every file from a lettered lesson together and preserve each lesson's asset folder. Select free content IDs when examples overlap other mods.
+The linked examples are from the `dev` branch for the documented development version. Check [Home](Home) for the documented version. Copy selected loose scripts or complete manifested example folders into `.minecraft/lua_scripts`, and preserve required asset folders. Select free content IDs when examples overlap other mods.
 
-The [example README](https://github.com/OWeinert/BetaMoon/blob/main/examples/README.md) includes crafting recipes, interactive instructions and dependency details. Individual API pages link directly to relevant lessons.
+The [example README](https://github.com/OWeinert/BetaMoon/blob/dev/examples/README.md) includes crafting recipes, interactive instructions and dependency details. Individual API pages link directly to relevant lessons.
 
 ## Beginner
 
@@ -13,32 +13,33 @@ used by later examples.
 
 | Lesson | File | Topic |
 | --- | --- | --- |
-| 01 | [01_beg_01_base.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_01_base.lua) | Script metadata and lifecycle hook signatures |
-| 02 | [01_beg_02_simple_block.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_02_simple_block.lua) | Registering a block |
-| 03 | [01_beg_03_simple_item.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_03_simple_item.lua) | Registering an item |
-| 04 | [01_beg_04_resource_references.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_04_resource_references.lua) | Optional/required lookup, references, and stacks |
-| 05 | [01_beg_05_block_query.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_05_block_query.lua) | Finding registered blocks and reading result lists |
-| 06 | [01_beg_06_item_query.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_06_item_query.lua) | Finding items, tools, and armor |
-| 07 | [01_beg_07_simple_override.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_07_simple_override.lua) | Changing one property of an existing resource |
-| 08 | [01_beg_08_textures.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_08_textures.lua) | Custom block and item textures |
-| 09 | [01_beg_09_registered_texture.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_09_registered_texture.lua) | Reusable registered PNG for a block and item |
-| 10 | [01_beg_10_food.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_10_food.lua) | Food properties |
-| 11 | [01_beg_11_drops.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_11_drops.lua) | Custom block drops |
-| 12 | [01_beg_12_vanilla_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_12_vanilla_recipes.lua) | Shaped, shapeless, and smelting recipes |
-| 13 | [01_beg_13_tool.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_tool.lua) | Tool materials and tool types |
-| 14 | [01_beg_14_armor.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_armor.lua) | Armor materials, pieces, and textures |
-| 15 | [01_beg_15_utilities.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_15_utilities.lua) | Stack and position utilities |
-| 16 | [01_beg_16_chat.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_16_chat.lua) | Chat output and formatting |
-| 17 | [01_beg_17_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_17_projectile.lua) | Projectile ammunition and cooldowns |
-| 18 | [01_beg_18_ore_generation.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_ore_generation.lua) | Ore generation in new chunks |
-| 19a–19b | [01_beg_19a_module_export.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19a_module_export.lua), [01_beg_19b_module_import.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19b_module_import.lua) | Sharing an exported table between scripts |
-| 20 | [01_beg_20_item_subtypes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_20_item_subtypes.lua) | Metadata subtypes and render variants |
-| 21 | [01_beg_21_builtin_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_21_builtin_model_item.lua) | Built-in slab model on an item |
-| 22 | [01_beg_22_biome_from_default.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22_biome_from_default.lua) | Adapting a vanilla biome |
-| 23 | [01_beg_23_first_event.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_23_first_event.lua) | Responding to one global game event |
-| 24 | [01_beg_24_first_block_interaction.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_first_block_interaction.lua) | Handling a block activation |
-| 25 | [01_beg_25_first_item_use.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_25_first_item_use.lua) | Handling a consumable item's right-click action |
-| 26 | [01_beg_26_click_sound.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_26_click_sound.lua) | Registered WAV and local playback from item use |
+| 01 | [01_beg_01_base.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_01_base.lua) | Script metadata and lifecycle hook signatures |
+| 02 | [01_beg_02_simple_block.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_02_simple_block.lua) | Registering a block |
+| 03 | [01_beg_03_simple_item.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_03_simple_item.lua) | Registering an item |
+| 04 | [01_beg_04_resource_references.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_04_resource_references.lua) | Optional/required lookup, references, and stacks |
+| 05 | [01_beg_05_block_query.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_05_block_query.lua) | Finding registered blocks and reading result lists |
+| 06 | [01_beg_06_item_query.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_06_item_query.lua) | Finding items, tools, and armor |
+| 07 | [01_beg_07_simple_override.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_07_simple_override.lua) | Changing one property of an existing resource |
+| 08 | [01_beg_08_textures.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_08_textures.lua) | Custom block and item textures |
+| 09 | [01_beg_09_registered_texture.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_09_registered_texture.lua) | Reusable registered PNG for a block and item |
+| 10 | [01_beg_10_food.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_10_food.lua) | Food properties |
+| 11 | [01_beg_11_drops.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_11_drops.lua) | Custom block drops |
+| 12 | [01_beg_12_vanilla_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_12_vanilla_recipes.lua) | Shaped, shapeless, and smelting recipes |
+| 13 | [01_beg_13_tool.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_13_tool.lua) | Tool materials and tool types |
+| 14 | [01_beg_14_armor.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_14_armor.lua) | Armor materials, pieces, and textures |
+| 15 | [01_beg_15_utilities.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_15_utilities.lua) | Stack and position utilities |
+| 16 | [01_beg_16_chat.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_16_chat.lua) | Chat output and formatting |
+| 17 | [01_beg_17_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_17_projectile.lua) | Projectile ammunition and cooldowns |
+| 18 | [01_beg_18_ore_generation.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_18_ore_generation.lua) | Ore generation in new chunks |
+| 19a–19b | [01_beg_19a_module_export.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_19a_module_export.lua), [01_beg_19b_module_import.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_19b_module_import.lua) | Sharing an exported table between scripts |
+| 20 | [01_beg_20_item_subtypes.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_20_item_subtypes.lua) | Metadata subtypes and render variants |
+| 21 | [01_beg_21_builtin_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_21_builtin_model_item.lua) | Built-in slab model on an item |
+| 22 | [01_beg_22_biome_from_default.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_22_biome_from_default.lua) | Adapting a vanilla biome |
+| 23 | [01_beg_23_first_event.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_23_first_event.lua) | Responding to one global game event |
+| 24 | [01_beg_24_first_block_interaction.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_24_first_block_interaction.lua) | Handling a block activation |
+| 25 | [01_beg_25_first_item_use.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_25_first_item_use.lua) | Handling a consumable item's right-click action |
+| 26 | [01_beg_26_click_sound.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_26_click_sound.lua) | Registered WAV and local playback from item use |
+| 27 | [01_beg_27_custom_fuel.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/01_beg_27_custom_fuel.lua) | Registering an item as vanilla furnace fuel |
 
 ## Intermediate
 
@@ -47,50 +48,56 @@ state, physical behavior, and event-driven logic.
 
 | Lesson | File | Topic |
 | --- | --- | --- |
-| 01 | [02_int_01_recipe_query.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_01_recipe_query.lua) | Querying and temporarily changing recipes |
-| 02 | [02_int_02_overrides.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_02_overrides.lua) | Direct, conditional, prioritized, and bulk overrides |
-| 03 | [02_int_03_display_overrides.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_03_display_overrides.lua) | Extending a vanilla display tick with `ctx:base()` |
-| 04 | [02_int_04_hot_reload_lifecycle.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua) | Script generations and explicit cleanup |
-| 05 | [02_int_05_biome_from_scratch.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua) | Declaring a biome from scratch |
-| 06 | [02_int_06_events.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_06_events.lua) | Global events and typed event contexts |
-| 07 | [02_int_07_input_shortcuts.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_07_input_shortcuts.lua) | Practical keyboard, mouse, and screen events |
-| 08 | [02_int_08_block_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_08_block_interactions.lua) | Activation, saved state, mining permission, and queried drops |
-| 09 | [02_int_09_attached_blocks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_09_attached_blocks.lua) | Floor, wall, and ceiling support |
-| 10 | [02_int_10_block_lifecycle.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_10_block_lifecycle.lua) | Placement queries and lifecycle callbacks |
-| 11 | [02_int_11_item_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua) | Item use, consumption, cooldowns, and inventory callbacks |
-| 12 | [02_int_12_blockbench_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_12_blockbench_model_item.lua) | Bedrock JSON model, texture, named parts, and item displays |
-| 13 | [02_int_13_targeted_item_actions.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_13_targeted_item_actions.lua) | Direct block/entity targets and explicit ray tracing |
-| 14 | [02_int_14_tool_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_14_tool_interactions.lua) | Wrench actions, orientation, and multiple tool classes |
-| 15 | [02_int_15_dynamic_tool_callbacks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_dynamic_tool_callbacks.lua) | Per-block harvesting and mining-speed queries |
-| 16 | [02_int_16_block_shapes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_16_block_shapes.lua) | Collision, selection, drawing bounds, and climbing |
-| 17 | [02_int_17_facing_model_block.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_17_facing_model_block.lua) | One built-in stair model rotated by placement state |
-| 18 | [02_int_18_launch_pad.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_18_launch_pad.lua) | Player filtering and motion-preserving launch behavior |
-| 19 | [02_int_19_special_blocks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_19_special_blocks.lua) | Replaceable, translucent, luminous, and unbreakable blocks |
-| 20 | [02_int_20_random_and_continuous_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_random_and_continuous_ticks.lua) | Default and vanilla random block ticks |
-| 21 | [02_int_21_scheduled_and_display_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_21_scheduled_and_display_ticks.lua) | Scheduled gameplay ticks and client display ticks |
-| 22 | [02_int_22_redstone_switch.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_22_redstone_switch.lua) | Directional digital redstone output |
-| 23 | [02_int_23_first_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) | Model-backed prop declaration and spawning from an item |
-| 24 | [02_int_24_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_24_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
-| 25 | [02_int_25_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_25_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
+| 01 | [02_int_01_recipe_query.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_01_recipe_query.lua) | Querying and temporarily changing recipes |
+| 02 | [02_int_02_overrides.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_02_overrides.lua) | Direct, conditional, prioritized, and bulk overrides |
+| 03 | [02_int_03_display_overrides.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_03_display_overrides.lua) | Extending a vanilla display tick with `ctx:base()` |
+| 04 | [02_int_04_hot_reload_lifecycle.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_04_hot_reload_lifecycle.lua) | Script generations and explicit cleanup |
+| 05 | [02_int_05_biome_from_scratch.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_05_biome_from_scratch.lua) | Declaring a biome from scratch |
+| 06 | [02_int_06_events.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_06_events.lua) | Global events and typed event contexts |
+| 07 | [02_int_07_input_shortcuts.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_07_input_shortcuts.lua) | Practical keyboard, mouse, and screen events |
+| 08 | [02_int_08_block_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_08_block_interactions.lua) | Activation, saved state, mining permission, and queried drops |
+| 09 | [02_int_09_attached_blocks.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_09_attached_blocks.lua) | Floor, wall, and ceiling support |
+| 10 | [02_int_10_block_lifecycle.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_10_block_lifecycle.lua) | Placement queries and lifecycle callbacks |
+| 11 | [02_int_11_item_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_11_item_interactions.lua) | Item use, consumption, cooldowns, and inventory callbacks |
+| 12 | [02_int_12_blockbench_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_12_blockbench_model_item.lua) | Bedrock JSON model, texture, named parts, and item displays |
+| 13 | [02_int_13_targeted_item_actions.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_13_targeted_item_actions.lua) | Direct block/entity targets and explicit ray tracing |
+| 14 | [02_int_14_tool_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_14_tool_interactions.lua) | Wrench actions, orientation, and multiple tool classes |
+| 15 | [02_int_15_dynamic_tool_callbacks.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_15_dynamic_tool_callbacks.lua) | Per-block harvesting and mining-speed queries |
+| 16 | [02_int_16_block_shapes.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_16_block_shapes.lua) | Collision, selection, drawing bounds, and climbing |
+| 17 | [02_int_17_facing_model_block.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_17_facing_model_block.lua) | One built-in stair model rotated by placement state |
+| 18 | [02_int_18_launch_pad.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_18_launch_pad.lua) | Player filtering and motion-preserving launch behavior |
+| 19 | [02_int_19_special_blocks.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_19_special_blocks.lua) | Replaceable, translucent, luminous, and unbreakable blocks |
+| 20 | [02_int_20_random_and_continuous_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_20_random_and_continuous_ticks.lua) | Default and vanilla random block ticks |
+| 21 | [02_int_21_scheduled_and_display_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_21_scheduled_and_display_ticks.lua) | Scheduled gameplay ticks and client display ticks |
+| 22 | [02_int_22_redstone_switch.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_22_redstone_switch.lua) | Directional digital redstone output |
+| 23 | [02_int_23_first_entity.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_23_first_entity.lua) | Model-backed prop declaration and spawning from an item |
+| 24 | [02_int_24_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_24_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
+| 25 | [02_int_25_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_25_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
+| 26 | [02_int_26_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_26_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
 
 ## Advanced
 
-Advanced lessons build complete systems. Keep every file from a lettered lesson
-together and read its dependency comments before loading it.
+Advanced lessons build complete systems. Lessons 03 and 08 through 11 are
+[packaged mods](Packaged-Lua-Mods) that organize private files with `require`.
 
 | Lesson | File | Topic |
 | --- | --- | --- |
-| 01 | [03_adv_01_animated_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua) | Animation JSON combined with Lua pose control |
-| 02 | [03_adv_02_redstone_timer.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_02_redstone_timer.lua) | Input-edge observation and scheduled output pulses |
-| 03a–03c | [03_adv_03a_basic_storage_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03a_basic_storage_data.lua), [03_adv_03b_basic_storage_layout.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03b_basic_storage_layout.lua), [03_adv_03c_basic_storage_block.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03c_basic_storage_block.lua) | Modular declarations combined into saved storage, a container, and a GUI |
-| 04 | [03_adv_04_custom_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua) | A complete fuel-burning vanilla-smelting machine |
-| 05 | [03_adv_05_tile_redstone_controller.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_05_tile_redstone_controller.lua) | Persistent tile data controlling redstone output |
-| 06 | [03_adv_06_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) | Container GUI elements and synchronized presentation |
-| 07 | [03_adv_07_animated_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_animated_machine.lua) | Animated block variants, material slots, glow, and sound |
-| 08a–08c | [03_adv_08a_simple_alloy_recipe_type.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08a_simple_alloy_recipe_type.lua), [03_adv_08b_simple_alloy_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08b_simple_alloy_recipes.lua), [03_adv_08c_simple_alloy_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08c_simple_alloy_furnace.lua) | Simple named-slot recipe types, recipes, and a processing machine |
-| 09a–09c | [03_adv_09a_contextual_recipe_type.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09a_contextual_recipe_type.lua), [03_adv_09b_contextual_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09b_contextual_recipes.lua), [03_adv_09c_contextual_processor.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09c_contextual_processor.lua) | Heat/power conditions and commit-time context revalidation |
-| 10a–10c | [03_adv_10a_advanced_fabrication_types.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10a_advanced_fabrication_types.lua), [03_adv_10b_advanced_fabrication_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10b_advanced_fabrication_recipes.lua), [03_adv_10c_advanced_fabricator.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10c_advanced_fabricator.lua) | Pools, grids, custom matching, bindings, and atomic processing |
-| 11a–11b | [03_adv_11a_matcher_cookbook_type.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11a_matcher_cookbook_type.lua), [03_adv_11b_matcher_cookbook_press.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11b_matcher_cookbook_press.lua) | A context-driven custom allocation policy in a working machine |
-| 12 | [03_adv_12_entity_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_12_entity_data.lua) | Model-backed entity with persistent interaction data |
-| 13 | [03_adv_13_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_13_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
-| 14 | [03_adv_14_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_14_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
+| 01 | [03_adv_01_animated_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_01_animated_model_item.lua) | Animation JSON combined with Lua pose control |
+| 02 | [03_adv_02_redstone_timer.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_02_redstone_timer.lua) | Input-edge observation and scheduled output pulses |
+| 03 | [03_adv_03_basic_storage](https://github.com/OWeinert/BetaMoon/tree/dev/examples/03_adv_03_basic_storage) | Private data and layout modules combined into saved storage, a container, and a GUI |
+| 04 | [03_adv_04_custom_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_04_custom_furnace.lua) | A complete smelting machine with a composed private fuel set |
+| 05 | [03_adv_05_tile_redstone_controller.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_05_tile_redstone_controller.lua) | Persistent tile data controlling redstone output |
+| 06 | [03_adv_06_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_06_gui_showcase.lua) | Container GUI elements and synchronized presentation |
+| 07 | [03_adv_07_animated_machine.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_07_animated_machine.lua) | Animated block variants, material slots, glow, and sound |
+| 08 | [03_adv_08_simple_alloy](https://github.com/OWeinert/BetaMoon/tree/dev/examples/03_adv_08_simple_alloy) | Simple named-slot recipe types, recipes, and a processing machine |
+| 09 | [03_adv_09_contextual_processor](https://github.com/OWeinert/BetaMoon/tree/dev/examples/03_adv_09_contextual_processor) | Heat/power conditions and commit-time context revalidation |
+| 10 | [03_adv_10_advanced_fabrication](https://github.com/OWeinert/BetaMoon/tree/dev/examples/03_adv_10_advanced_fabrication) | Pools, grids, custom matching, bindings, and atomic processing |
+| 11 | [03_adv_11_matcher_cookbook](https://github.com/OWeinert/BetaMoon/tree/dev/examples/03_adv_11_matcher_cookbook) | A context-driven custom allocation policy in a working machine |
+| 12 | [03_adv_12_entity_data.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_12_entity_data.lua) | Model-backed entity with persistent interaction data |
+| 13 | [03_adv_13_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_13_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
+| 14 | [03_adv_14_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_14_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
+| 15 | [03_adv_15_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_15_energy_network.lua) | Typed energy capability, adjacent network, persistence, and simulated/committed transfer |
+| 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_16_wireless_trigger.lua) | Wireless channel state, roles, and rising-edge pulses |
+| 17 | [03_adv_17_hybrid_network.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_17_hybrid_network.lua) | Adjacent local segments bridged by wireless gateways |
+| 18 | [03_adv_18_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_18_world_service_and_data.lua) | Persistent world service and bounded world data views |
+| 19 | [03_adv_19_interactive_machine.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_19_interactive_machine.lua) | Container controls, temporary session state, focus, dragging, and custom input |

@@ -2,9 +2,13 @@
 
 [Home](Home) / Installing scripts
 
-Place each script directly inside the active Minecraft instance's `.minecraft/lua_scripts` folder. BetaMoon creates this folder when it starts. Discovery includes regular files ending in lowercase `.lua` at that location.
+BetaMoon creates `.minecraft/lua_scripts` when it starts. It accepts:
 
-## Install a script package
+- a single `.lua` file directly in that folder;
+- a [packaged Lua mod](Packaged-Lua-Mods) directory containing `betamoon.mod.json`;
+- a packaged mod ZIP containing `betamoon.mod.json` at the ZIP root.
+
+## Install a single-file mod
 
 1. Copy the package's Lua files into `lua_scripts`.
 2. Copy accompanying assets, keeping their directory structure. Texture paths resolve from `lua_scripts`.
@@ -22,6 +26,9 @@ For example:
       state_on.png
       ...
 ```
+
+For a packaged mod, copy its complete directory or ZIP into `lua_scripts` without extracting or rearranging its
+internal paths. A ZIP must have `betamoon.mod.json` at its archive root. See [Packaged Lua mods](Packaged-Lua-Mods).
 
 Use **Reload** on the Scripts screen or Ctrl+Shift+R after editing. Reload on save is optional; enable it with `hotReloadOnFileChange=true` in `.minecraft/config/betamoon.config`. The setting defaults to disabled and is read at startup. Persistent structural content requires a restart after changes; see [Hot reload and compatibility](Hot-Reload-and-Compatibility).
 

@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation) / Action contexts
 
-Live helpers below are valid only during their callback. Queries cannot mutate gameplay. Methods marked mutable raise an error in a read-only context or after expiration. Tick, event and tile callbacks have separate interfaces: [ticks](API-Block-Ticks-and-Redstone), [events](API-Events), [tiles](API-Tile-Entities).
+Live helpers below are valid only during their callback. Queries cannot mutate gameplay. Methods marked mutable raise an error in a read-only context or after expiration. Gameplay tick and tile callbacks share the world actions below while retaining their own context fields: [ticks](API-Block-Ticks-and-Redstone), [events](API-Events), [tiles](API-Tile-Entities).
 
 <!-- page-contents -->
 <details>
@@ -24,9 +24,11 @@ Live helpers below are valid only during their callback. Queries cannot mutate g
 - [World action access](#world-action-access)
 - [ctx.world:getBlock(x, y, z)](#ctxworldgetblockx-y-z)
 - [ctx.world:setBlock(x, y, z, block, damage)](#ctxworldsetblockx-y-z-block-damage)
+- [ctx.world:notifyNeighbors(x, y, z)](#ctxworldnotifyneighborsx-y-z)
 - [ctx.world:playSound(name, volume, pitch)](#ctxworldplaysoundname-volume-pitch)
 - [ctx.world:spawnParticle(name)](#ctxworldspawnparticlename)
 - [ctx.world:spawnEntity(type, options)](#ctxworldspawnentitytype-options)
+- [ctx.world:createExplosion(options)](#ctxworldcreateexplosionoptions)
 - [Entity access](#entity-access)
 - [entity:isPlayer()](#entityisplayer)
 - [entity:isSneaking()](#entityissneaking)
@@ -175,11 +177,18 @@ The world handle is scoped to the current callback's world. These read methods a
 | `canSeeSky(x, y, z)` | Whether the loaded block position sees the sky; false if unloaded. |
 | `isRainingAt(x, y, z)` | Whether rain reaches this position in its biome; false if unloaded. |
 | `isLiquid(x, y, z)` | Whether the block material is liquid; false if unloaded. |
-| `isPowered(x, y, z)` | Whether the position receives indirect redstone power; false if unloaded. |
+| `isPowered(x, y, z)` | Whether the position receives indirect redstone power; coordinates default to the callback origin. Explicit unloaded coordinates return false. |
 | `getClosestPlayer(radius)` | Closest player within 64 blocks of the callback origin, or `nil`. |
 | `getNearbyEntities(radius)` | Up to 256 live entity handles within a true radius of at most 32 around the callback block center. |
+| `getInfo()` | Detached current world information. |
+| `getBlockView(...)`, `getTile(...)`, `getBiomeData(...)`, `getChunk(...)` | Rich detached [world data views](API-World-Services-and-Data#block-tile-biome-and-chunk-views). |
+| `getPlayers(options)` | Bounded nearest-first loaded players. |
+| `getSystemData(system)` | Detached [world-service data](API-World-Services-and-Data#ctxworldgetsystemdatasystem). |
+| `getCapability(...)` | Operation-only [external capability proxy](API-Capabilities#external-access). |
 
 X/Z coordinates are integers in -30000000–30000000. `getHeight`, `getLight`, and `getBlock` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
+
+Gameplay block ticks and tile callbacks expose this same world action interface. Client display ticks expose only safe block reads, particles, and sounds.
 
 ### ctx.world:getBlock(x, y, z)
 
@@ -200,20 +209,31 @@ Mutable. Replaces a block and notifies the world. X/Z range -30000000–30000000
 local changed = ctx.world:setBlock(ctx.x, ctx.y + 1, ctx.z, 0)
 ```
 
+### ctx.world:notifyNeighbors(x, y, z)
+
+Mutable. Notifies adjacent blocks about the block at the supplied integer coordinates. Omit all three coordinates to use the callback origin. Explicit unloaded coordinates return false; a performed notification returns true.
+
+```lua
+ctx.world:notifyNeighbors()
+ctx.world:notifyNeighbors(12, 64, -4)
+```
+
 ### ctx.world:playSound(name, volume, pitch)
 
-Mutable. Plays a sound at the context origin's block center. Name is required; volume/pitch default to 1. Tick callbacks use a different [table signature](API-Block-Ticks-and-Redstone#ctxworldplaysoundname-options).
+Mutable. Plays a sound at the context origin's block center. Name is required; volume/pitch default to 1. The second argument may instead be `{ x, y, z, volume, pitch }`; every field is optional and omitted coordinates use the origin.
 
 ```lua
 ctx.world:playSound(betamoon.mc.sounds.random.pop, 0.6, 1.2)
+ctx.world:playSound("random.pop", { x = 12.5, y = 65, z = -3.5 })
 ```
 
 ### ctx.world:spawnParticle(name)
 
-Mutable. Spawns a particle at the context origin's block center with zero velocity.
+Mutable. Spawns a particle at the context origin's block center with zero velocity. An optional table accepts `x`, `y`, `z`, `velocityX`, `velocityY`, and `velocityZ`; every field has the origin/zero default.
 
 ```lua
 ctx.world:spawnParticle(betamoon.mc.particles.smoke)
+ctx.world:spawnParticle("smoke", { y = ctx.y + 1, velocityY = 0.02 })
 ```
 
 ### ctx.world:spawnEntity(type, options)
@@ -239,6 +259,21 @@ local projectile, reason = ctx.world:spawnEntity("example:entity/bolt", {
 The owner is used for impact attribution and `ownerGraceTicks`. Player and BetaMoon-entity owners retain stable
 identity through save/load. Other native or modded entities work as owners while the original object remains loaded,
 but currently have no stable identity to restore after reload.
+
+### ctx.world:createExplosion(options)
+
+Mutable. Creates a configurable explosion and returns a detached result snapshot. `strength` is required. Block destruction, entity damage, knockback, drops, fire, sound, particles, source attribution, and affected-position output can be selected independently.
+
+```lua
+local result = ctx.world:createExplosion {
+    position = ctx.entity:getPosition(),
+    strength = 2.5,
+    source = ctx.entity,
+    blocks = "none"
+}
+```
+
+See [Explosions](API-Explosions) for all options, defaults, results, callback fields, and limits.
 
 ## Entity access
 

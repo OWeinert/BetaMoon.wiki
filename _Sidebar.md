@@ -16,11 +16,13 @@
 **Scripts and shared values**
 
 - [Script lifecycle](API-Script-Lifecycle)
+- [Packaged Lua mods](Packaged-Lua-Mods)
 - [Modules](API-Modules)
 - [References and stacks](API-References-and-Stacks)
 - [Queries](API-Queries)
 - [Minecraft constants](API-Minecraft-Constants)
 - [Chat and positions](API-Chat-and-Positions)
+- [Structured data](API-Structured-Data)
 
 **Blocks and items**
 
@@ -47,14 +49,19 @@
 - [Entities](API-Entities)
 - [Block callbacks](API-Block-Callbacks)
 - [Item callbacks](API-Item-Callbacks)
+- [Explosions](API-Explosions)
 - [Action contexts](API-Action-Contexts)
 - [Block ticks and redstone](API-Block-Ticks-and-Redstone)
 - [Overrides](API-Overrides)
 - [Events](API-Events)
 - [World generation](API-World-Generation)
+- [Capabilities](API-Capabilities)
+- [Logical networks](API-Logical-Networks)
+- [World services and data views](API-World-Services-and-Data)
 
 **Inventories and screens**
 
+- [Fuels](API-Fuels)
 - [Tile entities](API-Tile-Entities)
 - [Containers](API-Containers)
 - [Container GUIs](API-Container-GUIs)

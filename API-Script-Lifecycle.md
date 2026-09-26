@@ -7,6 +7,7 @@
 <summary>On this page</summary>
 
 - [Script discovery](#script-discovery)
+- [Packaged mods](#packaged-mods)
 - [Metadata](#metadata)
 - [modInit()](#modinit)
 - [modUnload()](#modunload)
@@ -17,18 +18,28 @@
 
 ## Script discovery
 
-BetaMoon scans regular files whose names end in `.lua` directly inside the instance's `.minecraft/lua_scripts` directory. Discovery is not recursive. Every discovered file is evaluated as a script and needs `name` and `modInit`.
+BetaMoon discovers single `.lua` files directly inside the instance's `.minecraft/lua_scripts` directory. It also
+discovers directories and ZIP archives with `betamoon.mod.json` at their root. Other directories and ZIPs are ignored.
+Every discovered mod has one entrypoint and needs `name` and `modInit` after manifest and entrypoint metadata are
+combined.
+
+## Packaged mods
+
+A packaged mod can select any contained `.lua` entrypoint and use private modules through ordinary Lua `require`.
+Package directories and ZIPs have the same lifecycle and dependency behavior as single-file mods. See
+[Packaged Lua mods](Packaged-Lua-Mods) for the manifest, layout, module, asset, and distribution rules.
 
 ## Metadata
 
-Declare metadata at the top level, before initialization.
+Declare metadata at the entrypoint's top level, before initialization. A packaged mod may instead put these fields in
+its manifest. When both locations declare a field, their values must match.
 
 | Field | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `name` | string | Required | Non-empty script name, unique among loaded scripts; used by dependencies and the Scripts screen. |
 | `version` | string | `"0.0.0"` | Display version. A semantic-version format is useful but not enforced. |
 | `description` | string | Absent | Description displayed in the Scripts screen. |
-| `image` | string | Absent | Script image path relative to `lua_scripts`. |
+| `image` | string | Absent | Image path relative to the loose-script root or packaged-mod root. |
 | `dependencies` | list of strings | `{}` | Names of scripts that must initialize first. Missing, failed or cyclic dependencies prevent dependent initialization. |
 
 ```lua

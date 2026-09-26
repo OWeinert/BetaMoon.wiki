@@ -14,19 +14,20 @@
 - [Data access](#data-access)
 - [data:get(name)](#datagetname)
 - [data:set(name, value)](#datasetname-value)
+- [data:snapshot()](#datasnapshot)
 - [Inventory access](#inventory-access)
 - [inventory:get(slot)](#inventorygetslot)
 - [inventory:set(slot, stack)](#inventorysetslot-stack)
 - [inventory:remove(slot, count)](#inventoryremoveslot-count)
 - [inventory:canAdd(slot, stack)](#inventorycanaddslot-stack)
 - [inventory:add(slot, stack)](#inventoryaddslot-stack)
-- [inventory:consumeFuel(slot)](#inventoryconsumefuelslot)
+- [inventory:consumeFuel(slot, set)](#inventoryconsumefuelslot-set)
 - [ctx.entity:markDirty()](#ctxentitymarkdirty)
-- [ctx.world:isPowered()](#ctxworldispowered)
-- [ctx.world:notifyNeighbors()](#ctxworldnotifyneighbors)
+- [ctx.world:isPowered(x, y, z)](#ctxworldispoweredx-y-z)
+- [ctx.world:notifyNeighbors(x, y, z)](#ctxworldnotifyneighborsx-y-z)
 - [ctx.recipes:getSmeltingResult(stack)](#ctxrecipesgetsmeltingresultstack)
 - [ctx.recipes:match(query)](#ctxrecipesmatchquery)
-- [ctx.fuels:getBurnTime(stack)](#ctxfuelsgetburntimestack)
+- [ctx.fuels:getBurnTime(stack, set)](#ctxfuelsgetburntimestack-set)
 
 </details>
 
@@ -37,11 +38,12 @@ Registers a persistent tile definition and returns a tile handle with `name`. At
 | Field | Type | Requirement / default |
 | --- | --- | --- |
 | `name` | string | Required. Unqualified names receive a namespace derived from the script filename; qualified names are lowercased. |
-| `inventory` | table | Required; at least one slot. |
+| `inventory` | table | Optional. Omit for a data/capability-only tile with no slots. |
 | `inventory.name` | string | Defaults to qualified tile name; inventory display label. |
-| `inventory.slots` | map of names to tables | Required slot definitions. |
+| `inventory.slots` | map of names to tables | Optional slot definitions. |
 | `inventory.slots.<name>.index` | integer | Optional explicit persistent index, 0 through slot count minus one. Must be unique. |
 | `data` | map of names to field definitions | Optional persistent fields. |
+| `capabilities` | array of attachments | Optional reusable [capability implementations](API-Capabilities#tile-attachment). |
 | `onTick` | table | Optional tile ticking configuration. |
 | `onInventoryChanged` | table | Optional notification callback. |
 
@@ -59,11 +61,11 @@ local tile = betamoon.tileEntities:add {
 
 | Field | Meaning |
 | --- | --- |
-| `type` | Required: integer, number, boolean or string. |
-| `default` | Optional initial value: 0, 0.0, false or empty string respectively. |
+| `type` | Required [structured-data type](API-Structured-Data). |
+| `default` | Optional type-appropriate initial value. |
 | `sync` | Default false. Only integer and boolean fields may synchronize to container GUIs. |
 
-Values are saved per placed tile. GUI-bound fields must use sync=true. Schema changes require restart and a saved-world compatibility review.
+Values are saved per placed tile. Lists, records, vectors, block positions, item stacks, and content keys are supported. GUI-bound fields must use sync=true. Schema changes require restart and a saved-world compatibility review.
 
 ## onTick
 
@@ -97,19 +99,21 @@ Optional `{ action = function(ctx) ... end }`. Notifies inventory changes with a
 | `x`, `y`, `z` | Tile block coordinates. |
 | `entity.data` | Persistent data access. |
 | `entity.inventory` | Named inventory access below. |
+| `entity.capabilities` | Local [capability access](API-Capabilities#local-access). |
+| `entity.networks` | Local [logical-network node access](API-Logical-Networks#node-handle). |
 | `entity.markDirty` | Save-dirty notification method. |
-| `world` | Tile-specific power/neighbor access. |
+| `world` | Full [world action access](API-Action-Contexts#world-action-access), including power, block/entity actions, and [explosions](API-Explosions). |
 | `recipes` | Smelting lookup and bound recipe matching. |
 | `fuels` | Burn-time lookup. |
 | `state` | Scoped block-state access when the attached block has a callback definition. |
 
-Use this context for the current callback. It is not interchangeable with an ordinary block/item action context.
+Use this context for the current callback. Its tile data, inventory, recipe, and fuel helpers are tile-specific; its world handle follows the shared action-world contract.
 
 ## Data access
 
 ### data:get(name)
 
-Returns the saved field value, or nil when no value exists. Used as `ctx.entity.data:get(name)` in tile callbacks, or `ctx.tileEntity.data:get(name)` through scoped block access.
+Returns the saved field value. Used as `ctx.entity.data:get(name)` in tile callbacks, or `ctx.tileEntity.data:get(name)` through scoped block access. Structured values are detached.
 
 ```lua
 local progress = ctx.entity.data:get("progress")
@@ -123,9 +127,17 @@ Validates against the declared field type, updates the value and marks changed d
 ctx.entity.data:set("progress", 0)
 ```
 
+### data:snapshot()
+
+Returns a detached table of all declared values. Changing the table does not mutate the tile.
+
+```lua
+local saved = ctx.entity.data:snapshot()
+```
+
 ## Inventory access
 
-All methods use declared slot-name strings. Unknown names raise an error. Returned stacks are detached `{ id, count, damage }` descriptions.
+All methods use declared slot-name strings. Unknown names raise an error. Returned stacks are detached `{ id, count, damage }` descriptions. Inventory, data, recipe, fuel, capability, and network handles expire when the callback returns.
 
 ### inventory:get(slot)
 
@@ -167,13 +179,17 @@ Adds to one slot and returns true, or false if incompatible/full/nil. Empty-slot
 local added = ctx.entity.inventory:add("output", betamoon.stack(265))
 ```
 
-### inventory:consumeFuel(slot)
+### inventory:consumeFuel(slot, set)
 
-Consumes one usable fuel and returns its burn duration in ticks, or 0 if unusable. A container-item fuel leaves its container in the fuel slot.
+Resolves and consumes one accepted fuel atomically, returning its duration in ticks or 0 without changing the slot.
+`set` is an optional fuel-set reference or key and defaults to `betamoon.mc.fuels.furnace`. A native container-item
+fuel leaves its container in the slot.
 
 ```lua
-local burnTime = ctx.entity.inventory:consumeFuel("input")
+local burnTime = ctx.entity.inventory:consumeFuel("fuel", boilerFuels)
 ```
+
+See [Fuels](API-Fuels) for set declarations, matching order and reload behavior.
 
 ## ctx.entity:markDirty()
 
@@ -183,17 +199,18 @@ Marks the tile for saving. Data/inventory mutators already mark their own change
 ctx.entity:markDirty()
 ```
 
-## ctx.world:isPowered()
+## ctx.world:isPowered(x, y, z)
 
-Returns aggregate indirect power at the tile position. This method has no directional argument.
+Returns aggregate indirect power at the tile position when coordinates are omitted. Supply all three integer coordinates to inspect another loaded position. This method has no directional face argument.
 
 ```lua
 local powered = ctx.world:isPowered()
+local remotePowered = ctx.world:isPowered(ctx.x + 4, ctx.y, ctx.z)
 ```
 
-## ctx.world:notifyNeighbors()
+## ctx.world:notifyNeighbors(x, y, z)
 
-Notifies neighboring blocks of a change at the tile.
+Notifies neighboring blocks of a change at the tile when coordinates are omitted. Supply all three integer coordinates to notify another loaded position. Returns whether the notification was performed.
 
 ```lua
 ctx.world:notifyNeighbors()
@@ -211,12 +228,15 @@ local output = ctx.recipes:getSmeltingResult(ctx.entity.inventory:get("input"))
 
 Matches against this tile's bound inventory. Returns a match object with `canApply` and `apply`, or nil. See [Recipe matching](API-Recipe-Matching).
 
-## ctx.fuels:getBurnTime(stack)
+## ctx.fuels:getBurnTime(stack, set)
 
-Returns fuel duration in ticks without consuming anything; 0 for nil/non-fuel. Recognizes wood blocks (300), sticks (100), coal (1600), lava buckets (20000), saplings (100), and additional registered ModLoader fuel.
+Returns the matching duration without consuming anything, or 0. `set` defaults to the built-in furnace set and can
+be a fuel-set reference or key.
 
 ```lua
-local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("input"))
+local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("fuel"), boilerFuels)
 ```
 
-**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03c_basic_storage_block.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).
+See [Fuels](API-Fuels).
+
+**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/dev/examples/03_adv_03_basic_storage/main.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).

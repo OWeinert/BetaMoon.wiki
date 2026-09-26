@@ -24,6 +24,7 @@ local biome = betamoon.mc.world.biomes.desert
 - [betamoon.mc.sounds.random](#betamoonmcsoundsrandom)
 - [betamoon.mc.gui.backgrounds](#betamoonmcguibackgrounds)
 - [betamoon.mc.gui.sprites](#betamoonmcguisprites)
+- [betamoon.mc.fuels](#betamoonmcfuels)
 - [betamoon.mc.world.dimensions](#betamoonmcworlddimensions)
 - [betamoon.mc.world.spawnGroups](#betamoonmcworldspawngroups)
 - [betamoon.mc.blockFaces](#betamoonmcblockfaces)
@@ -205,6 +206,14 @@ local biome = betamoon.mc.world.biomes.desert
 | `crafting_arrow` | `"minecraft:crafting_arrow"` |
 | `slot` | `"minecraft:slot"` |
 | `output_slot` | `"minecraft:output_slot"` |
+
+## betamoon.mc.fuels
+
+| Key | Value |
+| --- | --- |
+| `furnace` | `"minecraft:fuel/furnace"` |
+
+Use this set key with [fuel registrations, queries and machines](API-Fuels).
 
 ## betamoon.mc.world.dimensions
 
