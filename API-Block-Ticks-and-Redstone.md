@@ -52,12 +52,6 @@ onTick = {
 
 Optional client display callback. Does not change gameplay state.
 
-| Field | Type | Default / meaning |
-| --- | --- | --- |
-| `action` | function(ctx) | Required. |
-| `chance` | number 0–1 | 1; probability per attempt. |
-| `attempts` | integer 1–64 | 1; attempts per display invocation. |
-
 ```lua
 onDisplayTick = {
     chance = 0.25,
@@ -68,6 +62,12 @@ onDisplayTick = {
     end
 }
 ```
+
+| Field | Type | Default / meaning |
+| --- | --- | --- |
+| `action` | function(ctx) | Required. |
+| `chance` | number 0–1 | 1; probability per attempt. |
+| `attempts` | integer 1–64 | 1; attempts per display invocation. |
 
 Display callbacks are driven by client display sampling. Errors disable the display handler.
 
@@ -136,6 +136,10 @@ Gameplay ticks also support every mutable world action, including entity spawnin
 
 Optional digital output: boolean constant, tile-data field-name string, or table specifying exactly one of `state` / `data` and optional `sides`.
 
+```lua
+redstone = { weakPower = { state = "active", sides = { "south" } } }
+```
+
 | Field | Requirement |
 | --- | --- |
 | `state` | Name of a declared boolean metadata field. |
@@ -143,10 +147,6 @@ Optional digital output: boolean constant, tile-data field-name string, or table
 | `sides` | Face list; defaults to all six faces. |
 
 A boolean field is active when true; an integer field is active when greater than zero. Output is digital.
-
-```lua
-redstone = { weakPower = { state = "active", sides = { "south" } } }
-```
 
 ## redstone.strongPower
 

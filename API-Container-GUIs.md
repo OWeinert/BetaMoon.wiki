@@ -7,24 +7,28 @@
 <summary>On this page</summary>
 
 - [betamoon.containerGuis:add(definition)](#betamooncontainerguisadddefinition)
-- [layout](#layout)
-- [Labels](#labels)
-- [background](#background)
-- [Common element fields](#common-element-fields)
-- [Image sources](#image-sources)
-- [type = "image"](#type--image)
-- [type = "text"](#type--text)
-- [type = "progress"](#type--progress)
-- [type = "state_image"](#type--state_image)
-- [type = "rectangle"](#type--rectangle)
-- [type = "tooltip"](#type--tooltip)
-- [type = "item"](#type--item)
-- [type = "group"](#type--group)
-- [Interactive controls](#interactive-controls)
-- [Control visuals](#control-visuals)
-- [visibleWhen](#visiblewhen)
-- [Colors](#colors)
-- [Synchronized presentation](#synchronized-presentation)
+- [Field definitions](#field-definitions)
+  - [layout](#layout)
+    - [Labels](#labels)
+  - [background](#background)
+  - [Common element fields](#common-element-fields)
+  - [Image sources](#image-sources)
+  - [type = "image"](#type--image)
+  - [type = "text"](#type--text)
+  - [type = "progress"](#type--progress)
+  - [type = "state_image"](#type--state_image)
+  - [type = "rectangle"](#type--rectangle)
+  - [type = "tooltip"](#type--tooltip)
+  - [type = "item"](#type--item)
+  - [type = "group"](#type--group)
+  - [Interactive controls](#interactive-controls)
+  - [Control visuals](#control-visuals)
+  - [visibleWhen](#visiblewhen)
+  - [Colors](#colors)
+  - [Synchronized presentation](#synchronized-presentation)
+- [GUI lookup](#gui-lookup)
+- [GUI handle](#gui-handle)
+  - [gui:override(definition)](#guioverridedefinition)
 
 </details>
 
@@ -40,7 +44,9 @@ local gui = betamoon.containerGuis:add {
 }
 ```
 
-## layout
+## Field definitions
+
+### layout
 
 | Field | Type | Default / meaning |
 | --- | --- | --- |
@@ -52,11 +58,11 @@ local gui = betamoon.containerGuis:add {
 | `playerInventoryLabel` | label | `Inventory` at x=8,y=height−94. |
 | `pauseGame` | boolean | Default false. |
 
-### Labels
+#### Labels
 
 A label can be a string, false to hide it, or a table: `text`, `x`, `y`, `width`, `color`, `align`, `shadow`. Omitted coordinates/text use the defaults above; width defaults to GUI width−16; color defaults 0x404040; align defaults left and shadow false.
 
-## background
+### background
 
 Optional table.
 
@@ -69,7 +75,7 @@ Optional table.
 
 Without an explicit image/builtin/style, layout preset selects the background. Built-ins: minecraft:container, minecraft:chest, minecraft:dispenser, minecraft:furnace, minecraft:crafting, minecraft:inventory. Custom image takes precedence over builtin.
 
-## Common element fields
+### Common element fields
 
 `elements` is a list of declarations. Non-group elements accept:
 
@@ -84,7 +90,7 @@ Without an explicit image/builtin/style, layout preset selects the background. B
 
 Fixed-size elements must fit the canvas. Item previews occupy 16×16 pixels. Anchors: top_left, top_center, top_right, center, bottom_left, bottom_center, bottom_right.
 
-## Image sources
+### Image sources
 
 Image/progress elements choose `image` (texture reference/key or relative PNG path) or `builtin`, not both. Progress backgrounds choose `background` (texture reference/key or PNG path) or `backgroundBuiltin`, not both. Absolute engine texture paths are rejected for element images.
 
@@ -96,7 +102,7 @@ Image/progress elements choose `image` (texture reference/key or relative PNG pa
 | minecraft:slot | 18×18 |
 | minecraft:output_slot | 26×26 |
 
-## type = "image"
+### type = "image"
 
 Draws an image. Required image/builtin source. Optional positive `width`, `height` default to source dimensions.
 
@@ -104,7 +110,7 @@ Draws an image. Required image/builtin source. Optional positive `width`, `heigh
 { type = "image", builtin = "minecraft:slot", x = 20, y = 20 }
 ```
 
-## type = "text"
+### type = "text"
 
 Draws text or a synchronized field value. Requires `text` or `value`. `value` is a synchronized tile field name; `format` formats that one value: for example, `"Progress: %d"` for an integer or `"Active: %s"` for a boolean. An invalid format falls back to the plain value. Optional `align` (left/center/right), `width` (default 0), `color` (default 0x404040), `shadow` (false).
 
@@ -112,7 +118,7 @@ Draws text or a synchronized field value. Requires `text` or `value`. `value` is
 { type = "text", value = "progress", x = 8, y = 60 }
 ```
 
-## type = "progress"
+### type = "progress"
 
 Draws a clipped progress image. Required `value` (synced field), `maximum` (positive integer or synced field name), and image/builtin source.
 
@@ -123,7 +129,7 @@ Optional `direction`: left_to_right (default), right_to_left, top_to_bottom, bot
   builtin = "minecraft:furnace_arrow", x = 76, y = 35 }
 ```
 
-## type = "state_image"
+### type = "state_image"
 
 Selects an image by synchronized `value` field. Supply `states` mapping stringified field values to texture references/keys or PNG paths, or `whenTrue` / `whenFalse` texture references/keys or PNG paths. Those boolean shortcuts override corresponding state entries. Optional `default` texture reference/key or PNG is used when no state matches; otherwise nothing is drawn.
 
@@ -132,7 +138,7 @@ Selects an image by synchronized `value` field. Supply `states` mapping stringif
   whenTrue = "on.png", whenFalse = "off.png", x = 8, y = 20 }
 ```
 
-## type = "rectangle"
+### type = "rectangle"
 
 Draws a solid rectangle. Requires positive `width`, `height`, and `color`.
 
@@ -140,7 +146,7 @@ Draws a solid rectangle. Requires positive `width`, `height`, and `color`.
 { type = "rectangle", width = 40, height = 2, color = "gray", x = 8, y = 20 }
 ```
 
-## type = "tooltip"
+### type = "tooltip"
 
 Adds a hover region. Requires positive `width` and `height`; provide `tooltip` or fallback `text` as text/list.
 
@@ -148,7 +154,7 @@ Adds a hover region. Requires positive `width` and `height`; provide `tooltip` o
 { type = "tooltip", width = 24, height = 16, text = "Progress", x = 76, y = 35 }
 ```
 
-## type = "item"
+### type = "item"
 
 Draws a non-interactive item preview. Exactly one of `slot` (declared inventory slot name) and `item` (fixed stack) is required. `showCount` defaults true.
 
@@ -158,7 +164,7 @@ Draws a non-interactive item preview. Exactly one of `slot` (declared inventory 
 
 Interactive slots belong to the container declaration, not this preview element.
 
-## type = "group"
+### type = "group"
 
 Groups child `elements` with inherited `x`, `y` offsets and `visibleWhen`. Child conditions are ANDed with the group condition.
 
@@ -167,7 +173,7 @@ Groups child `elements` with inherited `x`, `y` offsets and `visibleWhen`. Child
   elements = { { type = "text", text = "Status" } } }
 ```
 
-## Interactive controls
+### Interactive controls
 
 Interactive elements reference behavior declared in the container's `controls` table. The seven built-in elements are:
 
@@ -183,14 +189,18 @@ Interactive elements reference behavior declared in the container's `controls` t
 
 `toggle` is also accepted as an alias for `toggle_button`. The advanced `interactive` element binds to a `custom` control and provides a blank surface for custom pointer logic.
 
-All require `control`, accept positive `width` and `height`, and accept `text`, `focusable`, `style`, and `visuals`. The default style is `betamoon:classic`. Slider supports `orientation = "horizontal"|"vertical"`; slider and custom elements capture dragging by default. Interactive elements consume their mouse action before Minecraft slot handling, so a slot underneath is not clicked.
+All require `control`, accept positive `width` and `height`, and accept `text`, `focusable`, `style`, and `visuals`. The
+default style is `betamoon:classic`. Slider supports `orientation = "horizontal"|"vertical"`. Slider and custom
+interactive elements accept `captureDrag`; it defaults to true. Set it to false when the control should receive the
+normal press and release without receiving captured drag updates while the primary button is held. Interactive elements
+consume their mouse action before Minecraft slot handling, so a slot underneath is not clicked.
 
 - Buttons, icon buttons, checkboxes, and toggle buttons activate after a primary press and release inside the element.
 - Choice selectors move backward or forward through their left and right arrow regions. Keyboard arrows also change the value; secondary click remains a backward shortcut.
 - Sliders clamp and snap while dragging; arrows change one step and Page Up/Down use `pageStep`.
 - Text boxes accept mouse caret placement, horizontally scroll long values, and support keyboard selection, copy/cut/paste, editing, navigation, Enter commit, Escape revert, and commit on focus loss. If tile text changed while focused, the external value wins and `ctx.input.conflicted` is true.
 - Tab and Shift+Tab move focus through visible, enabled, focusable controls.
-- Custom controls receive `press`, `drag`, `release`, `scroll`, `focus`, and `blur` phases through `onInput`. Pointer input provides element-local `x`/`y`; captured drag and release input also provides `deltaX`/`deltaY`.
+- Custom controls receive `press`, `drag`, `release`, `scroll`, `focus`, and `blur` phases through `onInput`. Pointer input provides element-local `x`/`y`; captured drag and release input also provides `deltaX`/`deltaY`. The complete callback input table is documented under [container controls](API-Containers#controls).
 
 ```lua
 elements = {
@@ -207,7 +217,7 @@ An icon button requires either `icon`, using a texture asset/key/path, or `iconB
 
 Interactive elements in the same layer may not overlap. Hidden or disabled controls release pending interaction ownership.
 
-## Control visuals
+### Control visuals
 
 Every control uses bundled Minecraft-style sprites from `style = "betamoon:classic"`. The sprites support normal, hovered, pressed, focused, disabled, and invalid interaction states; checkboxes and toggle buttons also show their selected state. Rejected value changes briefly use the invalid state.
 
@@ -222,7 +232,7 @@ visuals = {
 
 Texture packs can restyle the built-in controls under `bm_assets/betamoon/textures/gui/controls/`. For example, the normal button frame is `bm_assets/betamoon/textures/gui/controls/button/normal.png`. Keep each replacement image's dimensions and nine-slice border layout compatible with the original.
 
-## visibleWhen
+### visibleWhen
 
 Single comparison: exactly one of `field` (synced tile field) or `session` (container-session field), plus exactly one of `equals`, `notEquals`, `greaterThan`, `greaterOrEqual`, `lessThan`, `lessOrEqual`. Ordered comparisons require numeric data and a numeric operand.
 
@@ -232,14 +242,34 @@ Compound conditions use either `all = { ... }` or `any = { ... }`, never both. G
 visibleWhen = { field = "progress", greaterThan = 0 }
 ```
 
-## Colors
+### Colors
 
 Accept an integer color or named Minecraft color: black, dark_blue, dark_green, dark_aqua, dark_red, dark_purple, gold, gray, dark_gray, blue, green, aqua, red, light_purple, yellow, white.
 
-## Synchronized presentation
+### Synchronized presentation
 
 Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) for presentation combinations.
 
 **Example assets:** [GUI showcase assets and installation](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/README.md).
 
 The showcase PNG assets are available under the [MIT License](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/LICENSE.md).
+
+## GUI lookup
+
+| Method | Result |
+| --- | --- |
+| `betamoon.containerGuis:get(name)` | GUI handle, or `nil` when absent. |
+| `betamoon.containerGuis:getRequired(name)` | GUI handle; raises an error when absent. |
+| `betamoon.containerGuis:find(query)` | Result list filtered by optional `name`, `owner`, and `container`. |
+| `betamoon.containerGuis:first(query)` | First match, or `nil`. |
+| `betamoon.containerGuis:one(query)` | Sole match, `nil` for none, or an error for multiple matches. |
+
+## GUI handle
+
+A live handle exposes `name`, `owner`, `exists`, `container`, effective `width` and `height`, `pauseGame`, and
+`elementCount`.
+
+### gui:override(definition)
+
+Replaces the complete validated presentation while retaining the original container and its slots/control schema. New
+screens use the effective definition. Removing the returned override handle restores the previous presentation.

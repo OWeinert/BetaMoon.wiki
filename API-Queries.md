@@ -22,6 +22,14 @@ Resource registry search methods are documented in [References](API-References-a
 
 All specified filters must match. Missing criteria mean no filter.
 
+```lua
+local matches = betamoon.items:find {
+    nameContains = "pickaxe",
+    ignoreCase = true,
+    where = function(item) return item.maxDamage > 100 end
+}
+```
+
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `id` | integer | Exact numeric ID. |
@@ -33,14 +41,6 @@ All specified filters must match. Missing criteria mean no filter.
 | `type` | string | Item type, compared case-insensitively. |
 | `owner` | string | Owner comparison, case-insensitive. |
 | `where` | function(reference) | Additional predicate; a truthy result includes the reference. |
-
-```lua
-local matches = betamoon.items:find {
-    nameContains = "pickaxe",
-    ignoreCase = true,
-    where = function(item) return item.maxDamage > 100 end
-}
-```
 
 ## Result lists
 
@@ -90,4 +90,4 @@ local handles = betamoon.blocks:find { id = 3 }:overrideAll {
 
 See [Overrides](API-Overrides) for conditions and handle removal.
 
-**Examples:** [Block queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_05_block_query.lua), [item queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_06_item_query.lua).
+**Examples:** [Block queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_06_block_query.lua), [item queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_07_item_query.lua).

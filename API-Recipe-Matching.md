@@ -13,13 +13,14 @@
 - [match:apply(options)](#matchapplyoptions)
 - [Failure reasons](#failure-reasons)
 - [betamoon.recipeBindings:pool(definition)](#betamoonrecipebindingspooldefinition)
-- [pool:toTable()](#pooltotable)
+  - [pool:toTable()](#pooltotable)
 - [betamoon.recipeBindings:grid(definition)](#betamoonrecipebindingsgriddefinition)
-- [grid:toTable()](#gridtotable)
+  - [grid:toTable()](#gridtotable)
 - [betamoon.recipeMatchers:add(definition)](#betamoonrecipematchersadddefinition)
-- [match(recipe, inputs, context, plan)](#matchrecipe-inputs-context-plan)
-- [plan:use(definition)](#planusedefinition)
-- [betamoon.recipeMatchers:get(name)](#betamoonrecipematchersgetname)
+  - [match(recipe, inputs, context, plan)](#matchrecipe-inputs-context-plan)
+  - [plan:use(definition)](#planusedefinition)
+- [Matcher lookup](#matcher-lookup)
+  - [betamoon.recipeMatchers:get(name)](#betamoonrecipematchersgetname)
 - [Matcher handle](#matcher-handle)
 
 </details>
@@ -173,6 +174,10 @@ Mutating snapshots does not mutate inventory. Errors or invalid plans disable th
 
 Adds a proposed allocation and returns the plan builder.
 
+```lua
+plan:use { role = "materials", slot = 1, requirement = 1, count = 4 }
+```
+
 | Field | Meaning |
 | --- | --- |
 | `role` | Required ingredient role name. |
@@ -180,13 +185,11 @@ Adds a proposed allocation and returns the plan builder.
 | `requirement` | Omit for item roles; pool requirement index for pools; recipe character for grids. |
 | `count` | Optional positive count; defaults to that ingredient requirement's count. |
 
-```lua
-plan:use { role = "materials", slot = 1, requirement = 1, count = 4 }
-```
-
 Allocation must reference the role's slots, satisfy item/damage constraints, avoid over-allocation, meet exact required counts, and respect empty/extra-slot rules. It cannot invent outputs or bypass retained ingredient rules. Using a finalized plan raises an error.
 
-## betamoon.recipeMatchers:get(name)
+## Matcher lookup
+
+### betamoon.recipeMatchers:get(name)
 
 Returns the registered matcher handle or nil. Accepts name or matcher handle. Handle properties are documented below.
 

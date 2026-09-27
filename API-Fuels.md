@@ -11,9 +11,20 @@ BetaMoon machines. Durations use game ticks; Minecraft normally runs 20 ticks pe
 
 - [Built-in furnace set](#built-in-furnace-set)
 - [betamoon.fuels:add(definition)](#betamoonfuelsadddefinition)
+  - [Fuel registration fields](#fuel-registration-fields)
 - [Registration references](#registration-references)
+  - [registration:override(definition)](#registrationoverridedefinition)
+  - [registration:remove()](#registrationremove)
 - [betamoon.fuels.sets:add(definition)](#betamoonfuelssetsadddefinition)
+  - [Fuel-set field definitions](#fuel-set-field-definitions)
+- [Fuel-set lookup](#fuel-set-lookup)
+  - [betamoon.fuels.sets:get(key)](#betamoonfuelssetsgetkey)
+  - [betamoon.fuels.sets:getRequired(key)](#betamoonfuelssetsgetrequiredkey)
+  - [betamoon.fuels.sets:list()](#betamoonfuelssetslist)
 - [Fuel-set references](#fuel-set-references)
+  - [set:getBurnTime(stack)](#setgetburntimestack)
+  - [set:contains(stack)](#setcontainsstack)
+  - [set:remove()](#setremove)
 - [Fuel queries](#fuel-queries)
 - [Matching order](#matching-order)
 - [Using sets in machines](#using-sets-in-machines)
@@ -50,6 +61,8 @@ local registration = betamoon.fuels:add {
 }
 ```
 
+### Fuel registration fields
+
 | Field | Type | Requirement / default |
 | --- | --- | --- |
 | `item` | item reference, canonical key, numeric ID or stack descriptor | Required registered item. A plain reference/key/ID matches every damage value. |
@@ -71,7 +84,12 @@ one whole item when a machine acquires it.
 
 ## Registration references
 
-The returned reference exposes `item`, `damage`, `burnTime`, `set`, `owner` and `exists`.
+The returned reference exposes `item`, `damage`, `burnTime`, `enabled`, `set`, `owner` and `exists`.
+
+### registration:override(definition)
+
+Overrides `burnTime` and/or `enabled` and returns a removable handle. Disabling a rule keeps its stable reference but
+removes it from effective matching until the layer is removed.
 
 ### registration:remove()
 
@@ -102,6 +120,8 @@ betamoon.fuels:add {
 }
 ```
 
+### Fuel-set field definitions
+
 A set without `include` accepts only its own registrations:
 
 ```lua
@@ -112,6 +132,8 @@ local arcaneFuels = betamoon.fuels.sets:add {
 
 Unknown includes, repeated includes, duplicate keys, self-inclusion and inclusion cycles are
 errors.
+
+## Fuel-set lookup
 
 ### betamoon.fuels.sets:get(key)
 
@@ -127,7 +149,8 @@ Returns all current set references in stable registration order, including the b
 
 ## Fuel-set references
 
-A set reference exposes `key`, `owner` and `exists`.
+A set reference exposes `key`, `owner`, `exists`, and its live `include` list. `set:override { include = {...} }`
+replaces the complete include list after validating missing sets, duplicates, and cycles.
 
 ### set:getBurnTime(stack)
 
@@ -155,6 +178,9 @@ local acceptedByBoiler = betamoon.fuels:isFuel(stack, boilerFuels)
 ```
 
 `getBurnTime` returns 0 for an unaccepted stack. Queries do not consume or alter the supplied stack.
+
+`betamoon.fuels:find(query)`, `first(query)`, and `one(query)` find registration references by `owner`, `set`,
+`item`, `damage`, and `enabled`. The `find` result supports `overrideAll`.
 
 ## Matching order
 
@@ -200,5 +226,5 @@ Vanilla furnaces and BetaMoon machines support both exact-damage and any-damage 
 BetaMoon fuel registrations only when they use Minecraft or ModLoader furnace fuel behavior; machines with separate
 fuel rules are unaffected.
 
-**Examples:** [custom furnace fuel](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_27_custom_fuel.lua),
+**Examples:** [custom furnace fuel](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_28_custom_fuel.lua),
 [machine-specific composed set](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).

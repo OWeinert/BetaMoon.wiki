@@ -7,19 +7,21 @@
 <summary>On this page</summary>
 
 - [betamoon.recipes:add(definition)](#betamoonrecipesadddefinition)
-- [Shaped declaration](#shaped-declaration)
-- [Shapeless declaration](#shapeless-declaration)
-- [Smelting declaration](#smelting-declaration)
-- [Custom declaration](#custom-declaration)
-- [betamoon.recipes:get(key)](#betamoonrecipesgetkey)
-- [betamoon.recipes:getRequired(key)](#betamoonrecipesgetrequiredkey)
-- [betamoon.recipes:find(criteria)](#betamoonrecipesfindcriteria)
-- [betamoon.recipes:first(criteria)](#betamoonrecipesfirstcriteria)
-- [betamoon.recipes:one(criteria)](#betamoonrecipesonecriteria)
-- [Recipe query criteria](#recipe-query-criteria)
+- [Field definitions](#field-definitions)
+  - [Shaped declaration](#shaped-declaration)
+  - [Shapeless declaration](#shapeless-declaration)
+  - [Smelting declaration](#smelting-declaration)
+  - [Custom declaration](#custom-declaration)
+- [Recipe lookup](#recipe-lookup)
+  - [betamoon.recipes:get(key)](#betamoonrecipesgetkey)
+  - [betamoon.recipes:getRequired(key)](#betamoonrecipesgetrequiredkey)
+  - [betamoon.recipes:find(criteria)](#betamoonrecipesfindcriteria)
+  - [betamoon.recipes:first(criteria)](#betamoonrecipesfirstcriteria)
+  - [betamoon.recipes:one(criteria)](#betamoonrecipesonecriteria)
+  - [Recipe query criteria](#recipe-query-criteria)
 - [Recipe reference](#recipe-reference)
-- [recipe:override(definition)](#recipeoverridedefinition)
-- [recipe:disable()](#recipedisable)
+  - [recipe:override(definition)](#recipeoverridedefinition)
+  - [recipe:disable()](#recipedisable)
 - [betamoon.recipes:match(query)](#betamoonrecipesmatchquery)
 
 </details>
@@ -27,6 +29,8 @@
 ## betamoon.recipes:add(definition)
 
 Registers a native or custom recipe and returns a recipe reference. Required `type` selects a registered recipe type. Native aliases: shaped, shapeless, smelting (also minecraft:shaped, minecraft:shapeless, minecraft:smelting). Custom types accept a [type handle](API-Recipe-Types) or name.
+
+## Field definitions
 
 ### Shaped declaration
 
@@ -63,6 +67,17 @@ betamoon.recipes:add { type = "smelting", input = 3, output = betamoon.stack(4) 
 
 ### Custom declaration
 
+Defines a recipe for a registered custom recipe type.
+
+```lua
+betamoon.recipes:add {
+    key = "example:recipe/compress_stone", type = pressing,
+    input = { item = 4, count = 4 },
+    output = betamoon.stack(1),
+    data = { duration = 40 }
+}
+```
+
 | Field | Type | Default / meaning |
 | --- | --- | --- |
 | `type` | name/type handle | Required registered custom type. |
@@ -78,18 +93,11 @@ betamoon.recipes:add { type = "smelting", input = 3, output = betamoon.stack(4) 
 
 Required roles must be supplied; omitted optional ingredient roles require their bound input to be empty. Optional outputs may be omitted. Every output stack must fit its item/inventory constraints. See [ingredient formats](API-Recipe-Types#ingredient-values).
 
-```lua
-betamoon.recipes:add {
-    key = "example:recipe/compress_stone", type = pressing,
-    input = { item = 4, count = 4 },
-    output = betamoon.stack(1),
-    data = { duration = 40 }
-}
-```
-
 Recipe data does not create automatic machine processing: the machine decides how duration or other fields are used. Native declarations do not accept the entire custom schema.
 
-## betamoon.recipes:get(key)
+## Recipe lookup
+
+### betamoon.recipes:get(key)
 
 Returns a recipe reference by exact registry key, or nil. Use the key returned by a reference; native keys are generated registry identities, not display names or output IDs.
 
@@ -97,7 +105,7 @@ Returns a recipe reference by exact registry key, or nil. Use the key returned b
 local recipe = betamoon.recipes:get("example:recipe/compress_stone")
 ```
 
-## betamoon.recipes:getRequired(key)
+### betamoon.recipes:getRequired(key)
 
 Same lookup, but raises a Lua error when missing.
 
@@ -105,7 +113,7 @@ Same lookup, but raises a Lua error when missing.
 local recipe = betamoon.recipes:getRequired("example:recipe/compress_stone")
 ```
 
-## betamoon.recipes:find(criteria)
+### betamoon.recipes:find(criteria)
 
 Returns a [result list](API-Queries#result-lists) of matching recipes. Criteria default to `{}`, which selects enabled recipes.
 
@@ -113,7 +121,7 @@ Returns a [result list](API-Queries#result-lists) of matching recipes. Criteria 
 local recipes = betamoon.recipes:find { type = "smelting", output = 265 }
 ```
 
-## betamoon.recipes:first(criteria)
+### betamoon.recipes:first(criteria)
 
 Returns first matching recipe or nil; multiple results allowed. Criteria default to `{}`. Do not use registry query order as machine candidate priority.
 
@@ -121,7 +129,7 @@ Returns first matching recipe or nil; multiple results allowed. Criteria default
 local recipe = betamoon.recipes:first { type = "smelting", input = 15 }
 ```
 
-## betamoon.recipes:one(criteria)
+### betamoon.recipes:one(criteria)
 
 Returns sole matching recipe, nil for none, or raises an error for multiple. Criteria default to `{}`.
 
@@ -129,7 +137,7 @@ Returns sole matching recipe, nil for none, or raises an error for multiple. Cri
 local recipe = betamoon.recipes:one { type = "smelting", input = 15 }
 ```
 
-## Recipe query criteria
+### Recipe query criteria
 
 | Field | Meaning |
 | --- | --- |
@@ -148,15 +156,35 @@ Unknown query fields and invalid predicates raise errors.
 
 ## Recipe reference
 
-Common properties: `key` (string), `type` (native short name/custom qualified name), `output` (primary stack), `owner`, `exists`.
+All references expose these live properties:
 
-Custom references additionally expose `recipeType` (type handle), `ingredients`, `outputs`, `data`, `conditions`, `priority`, `enabled`. These describe the effective declaration; returned custom definition tables are copies.
+| Property | Meaning |
+| --- | --- |
+| `key` | Stable registry identity. |
+| `type` | Native short name or custom qualified type name. |
+| `output` | Detached primary output stack. |
+| `owner` | Declaring script filename, or `minecraft` for untracked native recipes. |
+| `exists` | Whether the registration still exists. |
+| `enabled` | Whether the effective registration participates in matching. |
+| `recipeType` | Type reference for custom and recognized native recipes; `nil` for unknown third-party native implementations. |
+
+Native references additionally expose `input`. A shaped input is `{ pattern = {...}, key = {...} }`, a shapeless
+input is a dense ingredient list, and a smelting input is one ingredient descriptor. Returned tables are detached.
+
+Custom references additionally expose `ingredients`, `outputs`, `data`, `conditions`, and `priority`. These describe
+the effective declaration; returned custom definition tables are copies.
 
 ### recipe:override(definition)
 
 Applies a reversible patch and returns an [override handle](API-Overrides#override-handle).
 
-Native changes: `output`, `enabled`. Custom changes: `ingredients`, `outputs`, `output`, `data`, `conditions`, `enabled`, and `priority` inside changes. Schema/identity/type cannot be changed. Custom patches are validated after combination with the existing definition.
+Native changes: `output`, `enabled`, and `input` for recognized shaped, shapeless, and smelting recipes. Shaped input
+uses `{ pattern = {...}, key = {...} }`; shapeless input is a dense ingredient list; smelting input is one ingredient.
+Input replacement keeps the recipe reference identity and rebuilds the relevant lookup index. Unknown third-party
+recipe implementations continue to support only `output` and `enabled`.
+
+Custom changes: `ingredients`, `outputs`, `output`, `data`, `conditions`, `enabled`, and `priority` inside changes.
+Schema/identity/type cannot be changed. Custom patches are validated after combination with the existing definition.
 
 Envelope options: `changes`, `priority` (patch precedence, default 0), `when.owner`, `when.type`, `when.properties`. A failed condition creates an inactive handle. Output property conditions use stack matching; other custom properties use structural comparison.
 
@@ -176,4 +204,4 @@ local disabled = recipe:disable()
 
 Direct matching against supplied ingredient snapshots. See [Recipe matching](API-Recipe-Matching). Supports custom types and native smelting.
 
-**Examples:** [Native recipes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_12_vanilla_recipes.lua), [queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_01_recipe_query.lua).
+**Examples:** [Native recipes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_vanilla_recipes.lua), [queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_01_recipe_query.lua).

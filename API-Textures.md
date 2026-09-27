@@ -74,4 +74,4 @@ icon = { x = 7, y = 3 }
 
 Container GUI background and element images accept texture references/keys or PNG paths and use their own pixel dimensions. See [Container GUIs](API-Container-GUIs).
 
-**Example:** [Custom textures](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_08_textures.lua).
+**Example:** [Custom textures](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_09_textures.lua).

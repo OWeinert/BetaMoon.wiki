@@ -9,15 +9,6 @@ Capabilities define reusable typed behavior contracts for BetaMoon tile entities
 Registers during `modInit()` and returns a capability reference with `key`.
 Capability contracts and attachments are structural registrations; changes require a restart.
 
-| Field | Meaning |
-| --- | --- |
-| `key` | Required `namespace:capability/name`. |
-| `state` | Optional [structured fields](API-Structured-Data), saved separately on every attached tile. |
-| `config` | Optional structured fields supplied by each attachment. Fields without declared defaults are required. |
-| `operations` | Optional map of operation names to typed definitions. |
-
-An operation accepts optional `request` and `response` field maps. `mode = "query"` is the default and prevents gameplay mutation. `mode = "action"` permits mutation when its caller is also in a mutable callback.
-
 ```lua
 local energy = betamoon.capabilities:add {
     key = "mymod:capability/energy",
@@ -37,7 +28,48 @@ local energy = betamoon.capabilities:add {
 }
 ```
 
-`betamoon.capabilities:get(key)` returns a reference or nil. `getRequired(key)` returns one or raises an error.
+## Field definitions
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Required `namespace:capability/name`. |
+| `state` | Optional [structured fields](API-Structured-Data), saved separately on every attached tile. |
+| `config` | Optional structured fields supplied by each attachment. Fields without declared defaults are required. |
+| `operations` | Optional map of operation names to typed definitions. |
+
+An operation accepts optional `request` and `response` field maps. `mode = "query"` is the default and prevents gameplay mutation. `mode = "action"` permits mutation when its caller is also in a mutable callback.
+
+## Capability lookup
+
+| Method | Result |
+| --- | --- |
+| `betamoon.capabilities:get(key)` | Capability reference, or `nil` when absent. |
+| `betamoon.capabilities:getRequired(key)` | Capability reference; raises an error when absent. |
+| `betamoon.capabilities:find(query)` | Result list filtered by optional `key` and `owner`. |
+| `betamoon.capabilities:first(query)` | First match, or `nil`. |
+| `betamoon.capabilities:one(query)` | Sole match, `nil` for none, or an error for multiple matches. |
+
+## Capability reference
+
+A live reference exposes `key`, `owner`, and `exists`.
+
+### capability:override(definition)
+
+Overrides implementations of already declared operations through `changes.operations`. Schemas and attachment
+configuration remain unchanged. An override receives the normal `(ctx, request)` arguments and can call
+`ctx:base()` to invoke the next lower implementation once.
+
+```lua
+local patch = energy:override {
+    changes = { operations = {
+        status = function(ctx, request)
+            local result = ctx:base()
+            result.stored = math.min(result.stored, 1000)
+            return result
+        end
+    } }
+}
+```
 
 ## Tile attachment
 
@@ -64,7 +96,18 @@ capabilities = {{
 
 Every declared operation needs an implementation. `ports` accepts the six absolute faces and `front`, `back`, `left`, `right` on horizontally facing blocks. Values may be a port name or `false` to close that face. Omitted ports use the default port.
 
-Operation callbacks receive `ctx.capability.data`, detached `ctx.capability.config`, `ctx.world`, position fields, and `ctx.entity.data/capabilities`. Requests and responses must exactly match their schemas. A callback error, illegal query mutation, or invalid response rolls state back and disables that operation for the instance to prevent repeated corruption.
+Operation callbacks receive `ctx.world`, integer `x/y/z`, a detached `position`, `ctx.entity.data/capabilities`, and:
+
+| `ctx.capability` field | Meaning |
+| --- | --- |
+| `key` | Exact capability key. |
+| `data` | Persistent local capability state with `get`, `set`, and `snapshot`. Query operations cannot mutate it. |
+| `config` | Detached immutable attachment configuration. |
+| `face` | Requested physical face for external access, when one was supplied. |
+| `port` | Attachment port name, `false` for a closed face, or absent when no face was selected. |
+
+Requests and responses must exactly match their schemas. A callback error, illegal query mutation, or invalid response
+rolls state back and disables that operation for the instance to prevent repeated corruption.
 
 ## Local access
 
@@ -77,7 +120,19 @@ required.data:set("stored", 20)
 local response = required:call("status", {})
 ```
 
-Local proxies expose `key`, `position`, `config`, `data`, and `call(operation, request)`. `data:get`, `data:set`, and `data:snapshot` operate on persistent capability state.
+Local proxies expose:
+
+| Field/method | Meaning |
+| --- | --- |
+| `key` | Exact capability key. |
+| `position` | Detached tile position. |
+| `face` | Selected physical face, when applicable. |
+| `port` | Resolved port name, `false` for a closed face, or absent without a selected face. |
+| `config` | Detached attachment configuration. |
+| `data` | Persistent local state access; only local proxies expose it. |
+| `call(operation, request)` | Invoke one declared operation and return its validated response table. |
+
+`data:get`, `data:set`, and `data:snapshot` operate on persistent capability state.
 
 ## External access
 
@@ -91,5 +146,11 @@ end
 ```
 
 External callers cannot read or write capability state directly. Proxies and callback contexts expire when the callback returns, and stale proxies reject calls after a tile is removed or replaced. Calls are bounded by nesting depth and a per-world tick budget.
+
+At most 16 capability calls may be nested. Across all scripts, callbacks, and logical networks in one world, at most
+4,096 capability calls may begin during one world tick. The shared counter resets when that world's time advances to
+the next tick. Exceeding either bound raises an error before the requested operation callback begins; it does not by
+itself disable that operation. Avoid all-to-all network loops, cache repeated query results inside one callback, and
+limit work per tick when processing large node collections.
 
 **Example:** [Energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua).

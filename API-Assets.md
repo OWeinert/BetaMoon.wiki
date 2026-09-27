@@ -10,10 +10,7 @@ or exact namespaced keys in supported texture and sound fields. A single-file mo
 
 `betamoon.assets.textures:add(definition)` → texture reference
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
-| `path` | string? | Optional PNG path relative to `lua_scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
+Registers a reusable PNG texture asset for block, item, model, armor, override, and container-GUI fields.
 
 ```lua
 local slate = betamoon.assets.textures:add {
@@ -26,6 +23,11 @@ betamoon.blocks:add {
 }
 ```
 
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
+| `path` | string? | Optional PNG path relative to `lua_scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
+
 For a single-file mod this looks for `lua_scripts/example/textures/block/slate.png`. A directory package looks for
 `<package>/assets/example/textures/block/slate.png`, and a ZIP package looks for the entry
 `assets/example/textures/block/slate.png`. To keep a different layout, supply `path = "art/slate.png"`; a packaged
@@ -36,7 +38,7 @@ Every registration needs a usable script default; a pack alone cannot provide it
 
 Declare the texture before using it. Block `texture`/`textures`, item `texture`, armor `modelTexture`, texture overrides, and container GUI image fields accept texture references, registered texture keys, or relative PNG paths. Numeric atlas options keep their documented meanings. See [Textures](API-Textures).
 
-For a block and item sharing one reference, see [Registered Texture](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_09_registered_texture.lua).
+For a block and item sharing one reference, see [Registered Texture](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_10_registered_texture.lua).
 
 PNG files may contain up to 262,144 pixels and occupy up to 8 MiB. Block/item atlas images are scaled to 16×16; model appearance textures, worn armor, and GUI images retain their dimensions.
 
@@ -62,7 +64,7 @@ Clips support mono or stereo, with 8-bit or 16-bit decoded samples. Positional p
 Use `betamoon.assets.models:add { key, path? }` for geometry and `betamoon.assets.animations:add { key, path? }` for
 clips. Without `path`, model defaults use `<namespace>/models/<key-path>.json` and animation defaults use
 `<namespace>/animations/<key-path>.animation.json` beneath the mod's asset root. See
-[model asset registration](API-Models-and-Animations#register-and-look-up) and
+[model asset registration](API-Models-and-Animations#register-models-and-animations) and
 [supported exports](Models-and-Animations#supported-exports).
 
 ## Look up an asset
