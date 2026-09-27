@@ -87,7 +87,7 @@ Advanced lessons build complete systems. Lessons 03 and 08 through 11 are
 | 03 | [03_adv_03_basic_storage](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_03_basic_storage) | Private data and layout modules combined into saved storage, a container, and a GUI |
 | 04 | [03_adv_04_custom_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua) | A complete smelting machine with a composed private fuel set |
 | 05 | [03_adv_05_tile_redstone_controller.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_05_tile_redstone_controller.lua) | Persistent tile data controlling redstone output |
-| 06 | [03_adv_06_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) | Container GUI elements and synchronized presentation |
+| 06 | [03_adv_06_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) | Container GUI elements, interactive controls, session state, and synchronized presentation |
 | 07 | [03_adv_07_animated_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_animated_machine.lua) | Animated block variants, material slots, glow, and sound |
 | 08 | [03_adv_08_simple_alloy](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_08_simple_alloy) | Simple named-slot recipe types, recipes, and a processing machine |
 | 09 | [03_adv_09_contextual_processor](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_09_contextual_processor) | Heat/power conditions and commit-time context revalidation |
@@ -97,7 +97,6 @@ Advanced lessons build complete systems. Lessons 03 and 08 through 11 are
 | 13 | [03_adv_13_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_13_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
 | 14 | [03_adv_14_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_14_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
 | 15 | [03_adv_15_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) | Typed energy capability, adjacent network, persistence, and simulated/committed transfer |
-| 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua) | Wireless channel state, roles, and rising-edge pulses |
-| 17 | [03_adv_17_hybrid_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_hybrid_network.lua) | Adjacent local segments bridged by wireless gateways |
+| 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
+| 17 | [03_adv_17_hybrid_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_hybrid_network.lua) | Edge-driven adjacent segments bridged by wireless gateways |
 | 18 | [03_adv_18_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_world_service_and_data.lua) | Persistent world service and bounded world data views |
-| 19 | [03_adv_19_interactive_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_interactive_machine.lua) | Container controls, temporary session state, focus, dragging, and custom input |
