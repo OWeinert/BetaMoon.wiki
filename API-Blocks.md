@@ -73,6 +73,13 @@ local slate = betamoon.blocks:add {
 
 Optional list replacing normal drops. An empty list means no declared drops. Entries have the following fields:
 
+```lua
+-- Inside a block declaration:
+drops = {
+    { item = 4, min = 1, max = 3, chance = 0.5 }
+}
+```
+
 | Field | Type | Default / restriction |
 | --- | --- | --- |
 | `item` | integer or reference | Required registered item/block identity; a block may reference itself. |
@@ -80,13 +87,6 @@ Optional list replacing normal drops. An empty list means no declared drops. Ent
 | `max` | integer | Dynamic drop entries default to min; 0–64 and at least min. Supply both bounds in static declarations. |
 | `chance` | number | 1; range 0–1, multiplied by engine drop chance. |
 | `damage` | integer | 0; range 0–32767. |
-
-```lua
--- Inside a block declaration:
-drops = {
-    { item = 4, min = 1, max = 3, chance = 0.5 }
-}
-```
 
 Counts and chance are sampled when drops are requested. See [getDrops](API-Block-Callbacks#getdrops) for dynamic drops.
 

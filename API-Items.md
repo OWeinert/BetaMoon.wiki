@@ -58,22 +58,26 @@ See [Tools and armor](API-Tools-and-Armor) for `material`, `slot`, `modelTexture
 
 Set `type = "food"`.
 
+```lua
+type = "food",
+food = { healing = 4, wolfFood = true }
+```
+
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `food.healing` | integer | Required healing amount when `food` is a table. |
 | `healing` | integer | Alternative required healing field when no `food` table is supplied. |
 | `food.wolfFood` | boolean | Default false; permits feeding wolves. |
 
-```lua
-type = "food",
-food = { healing = 4, wolfFood = true }
-```
-
 Food consumes exactly one item. Explicit `use.consume` must therefore be 1, and food cannot also fire a projectile.
 
 ### use
 
 Optional policy table for item use.
+
+```lua
+use = { projectile = "snowball", ammunition = 332, cooldown = 20 }
+```
 
 | Field | Type | Default / meaning |
 | --- | --- | --- |
@@ -85,15 +89,15 @@ Optional policy table for item use.
 
 A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding. If projectile insertion fails, ammunition is not spent and no cooldown starts. See [custom projectiles](API-Entities#projectiles).
 
-```lua
-use = { projectile = "snowball", ammunition = 332, cooldown = 20 }
-```
-
 Use callbacks and their outcomes are documented in [Item callbacks](API-Item-Callbacks).
 
 ### tool
 
 Adds tool classes and durability policy independently of the item's vanilla kind.
+
+```lua
+tool = { classes = { pickaxe = 2, shovel = 2 }, efficiency = 6 }
+```
 
 | Field | Type | Default / meaning |
 | --- | --- | --- |
@@ -101,10 +105,6 @@ Adds tool classes and durability policy independently of the item's vanilla kind
 | `efficiency` | number, greater than 0 and at most 100000 | Optional speed for effective blocks; cannot also specify top-level `efficiency`. |
 | `durabilityCost.mine` | integer 0–32767 | Omitted uses normal mining cost; zero disables that cost. |
 | `durabilityCost.hit` | integer 0–32767 | Omitted uses normal hit cost; zero disables that cost. |
-
-```lua
-tool = { classes = { pickaxe = 2, shovel = 2 }, efficiency = 6 }
-```
 
 ### render.variants
 

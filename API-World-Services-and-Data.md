@@ -7,16 +7,7 @@ Service declarations are structural and require a restart after changes.
 
 ## betamoon.systems:add(definition)
 
-## Definition fields
-
-| Field | Meaning |
-| --- | --- |
-| `key` | Required `namespace:system/name`. |
-| `data` | Optional persistent [structured fields](API-Structured-Data). |
-| `tick.interval` | Optional interval from 1–1200 ticks; required with `onTick`. |
-| `onLoad(ctx)` | Called when the gameplay world runtime loads. |
-| `onTick(ctx)` | Called on matching world ticks. |
-| `onUnload(ctx)` | Called before the runtime releases the world. |
+Registers a structural world service with persistent data and optional lifecycle callbacks.
 
 ```lua
 local clock = betamoon.systems:add {
@@ -28,6 +19,17 @@ local clock = betamoon.systems:add {
     end
 }
 ```
+
+## Definition fields
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Required `namespace:system/name`. |
+| `data` | Optional persistent [structured fields](API-Structured-Data). |
+| `tick.interval` | Optional interval from 1–1200 ticks; required with `onTick`. |
+| `onLoad(ctx)` | Called when the gameplay world runtime loads. |
+| `onTick(ctx)` | Called on matching world ticks. |
+| `onUnload(ctx)` | Called before the runtime releases the world. |
 
 ## Service callbacks
 

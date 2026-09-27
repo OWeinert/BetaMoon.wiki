@@ -67,6 +67,17 @@ betamoon.recipes:add { type = "smelting", input = 3, output = betamoon.stack(4) 
 
 ### Custom declaration
 
+Defines a recipe for a registered custom recipe type.
+
+```lua
+betamoon.recipes:add {
+    key = "example:recipe/compress_stone", type = pressing,
+    input = { item = 4, count = 4 },
+    output = betamoon.stack(1),
+    data = { duration = 40 }
+}
+```
+
 | Field | Type | Default / meaning |
 | --- | --- | --- |
 | `type` | name/type handle | Required registered custom type. |
@@ -81,15 +92,6 @@ betamoon.recipes:add { type = "smelting", input = 3, output = betamoon.stack(4) 
 | `enabled` | boolean | True; false excludes from matching. |
 
 Required roles must be supplied; omitted optional ingredient roles require their bound input to be empty. Optional outputs may be omitted. Every output stack must fit its item/inventory constraints. See [ingredient formats](API-Recipe-Types#ingredient-values).
-
-```lua
-betamoon.recipes:add {
-    key = "example:recipe/compress_stone", type = pressing,
-    input = { item = 4, count = 4 },
-    output = betamoon.stack(1),
-    data = { duration = 40 }
-}
-```
 
 Recipe data does not create automatic machine processing: the machine decides how duration or other fields are used. Native declarations do not accept the entire custom schema.
 

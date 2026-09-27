@@ -23,6 +23,13 @@ Block materials are [named constants](API-Minecraft-Constants#betamoonmcblockmat
 
 Registers a reusable tool material and returns an opaque material handle accepted by tool declarations.
 
+```lua
+local alloy = betamoon.materials.tools:add {
+    key = "example:tool_material/alloy", harvestLevel = 2,
+    durability = 600, efficiency = 6, damage = 2
+}
+```
+
 | Field | Type | Requirement |
 | --- | --- | --- |
 | `key` | string | Required material name. |
@@ -31,25 +38,18 @@ Registers a reusable tool material and returns an opaque material handle accepte
 | `efficiency` | number | Required mining efficiency. |
 | `damage` | integer | Required attack-damage contribution. |
 
-```lua
-local alloy = betamoon.materials.tools:add {
-    key = "example:tool_material/alloy", harvestLevel = 2,
-    durability = 600, efficiency = 6, damage = 2
-}
-```
-
 ## betamoon.materials.armor:add(definition)
 
 Registers a reusable armor material and returns an opaque material handle accepted by armor declarations.
+
+```lua
+local alloy = betamoon.materials.armor:add { key = "example:armor_material/alloy_armor", protection = 2 }
+```
 
 | Field | Type | Requirement |
 | --- | --- | --- |
 | `key` | string | Required material name. |
 | `protection` | integer | Required nonnegative armor material value. |
-
-```lua
-local alloy = betamoon.materials.armor:add { key = "example:armor_material/alloy_armor", protection = 2 }
-```
 
 ## Material lookup
 

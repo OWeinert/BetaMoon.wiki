@@ -28,6 +28,14 @@ Generation changes affect newly generated terrain, not existing chunks.
 
 Adds an ore-generation rule. Required table.
 
+```lua
+local rule = betamoon.worldgen.ores:add {
+    key = "example:worldgen/copper_ore",
+    block = ore, veinsPerChunk = 8, veinSize = 6,
+    height = { min = 0, max = 60 }
+}
+```
+
 ### Ore definition fields
 
 | Field | Type | Default / requirement |
@@ -41,14 +49,6 @@ Adds an ore-generation rule. Required table.
 | `dimension` | string | `overworld` default; also nether/hell, both/all. |
 | `replace` | block ID/reference/table | Optional replacement target; defaults to stone in overworld and netherrack in Nether. |
 | `biomes` | list of biome names | Omitted or empty allows all biomes. |
-
-```lua
-local rule = betamoon.worldgen.ores:add {
-    key = "example:worldgen/copper_ore",
-    block = ore, veinsPerChunk = 8, veinSize = 6,
-    height = { min = 0, max = 60 }
-}
-```
 
 Use valid world heights and positive attempt/size values. Invalid height ordering, unknown replacement blocks and invalid biome lists raise errors. No finish/commit method is needed.
 
@@ -91,6 +91,19 @@ change. Changes affect only chunks generated afterward. Removing the returned ha
 
 Registers a custom biome configuration. Required table.
 
+```lua
+local biome = betamoon.worldgen.biomes:add {
+    name = "Gravel Desert",
+    basedOn = betamoon.mc.world.biomes.desert,
+    surface = { top = 13 },
+    range = {
+        temperature = { min = 0.95, max = 1 },
+        humidity = { min = 0, max = 0.2 }
+    },
+    trees = { type = betamoon.worldgen.treeModes.none }
+}
+```
+
 ### Biome definition fields
 
 | Field | Type | Default / requirement |
@@ -111,19 +124,6 @@ Registers a custom biome configuration. Required table.
 ### Climate ranges
 
 Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. These are selection ranges, not copied vanilla climate-selection boundaries.
-
-```lua
-local biome = betamoon.worldgen.biomes:add {
-    name = "Gravel Desert",
-    basedOn = betamoon.mc.world.biomes.desert,
-    surface = { top = 13 },
-    range = {
-        temperature = { min = 0.95, max = 1 },
-        humidity = { min = 0, max = 0.2 }
-    },
-    trees = { type = betamoon.worldgen.treeModes.none }
-}
-```
 
 ### weather.rain and weather.snow
 

@@ -252,6 +252,18 @@ After a definition reload, a current state that no longer exists resets to the n
 
 Use `kind = "projectile"` with an optional `projectile` table:
 
+```lua
+local bolt = betamoon.entities:add {
+    key = "example:entity/bolt",
+    kind = "projectile",
+    appearance = { model = "example:entity/bolt", texture = "example:entity/bolt" },
+    projectile = { speed = 2, gravity = 0.01, damage = 4, lifetimeTicks = 100 },
+    onImpact = function(ctx)
+        return "default"
+    end
+}
+```
+
 | Field | Default | Meaning |
 | --- | --- | --- |
 | `speed` | 1.5 | Initial blocks per tick, greater than zero and at most 16. |
@@ -278,18 +290,6 @@ local bolt, reason = ctx.world:spawnEntity(boltType, {
 BetaMoon entities also expose a stable `player:<name>` or `entity:<identity>` value through `getOwnerIdentity()` and
 resolve again after save/load when loaded in the same world. A loaded native or modded entity can provide transient
 projectile attribution, but that relationship is not persisted across reloads.
-
-```lua
-local bolt = betamoon.entities:add {
-    key = "example:entity/bolt",
-    kind = "projectile",
-    appearance = { model = "example:entity/bolt", texture = "example:entity/bolt" },
-    projectile = { speed = 2, gravity = 0.01, damage = 4, lifetimeTicks = 100 },
-    onImpact = function(ctx)
-        return "default"
-    end
-}
-```
 
 ### Pickups
 
@@ -344,15 +344,6 @@ end
 
 Use `sounds` to bind registered [sound events](API-Audio) to entity behavior. A binding can be a sound-event reference or key, `false`, or a table with `event` and optional `volume` (0–1), `pitch` (0.01–4), and `range` (0.01–1024 blocks) overrides. Register the sound event before the entity. Entity sounds are positional and require mono OGG or WAV clips.
 
-| Binding | Trigger | Additional options |
-| --- | --- | --- |
-| `ambient` | Repeated while the entity simulates. | `intervalTicks`: fixed integer or `{ min, max }`, default 80–160, bounds 1–72000. |
-| `hurt` | Accepted nonfatal damage that loses health, or accepted nonfatal native damage when health is unavailable. | — |
-| `death` | Fatal damage, once. | — |
-| `step` | Grounded horizontal travel. | `distance`: blocks between sounds, default 1, range 0.1–16. |
-| `impact` | Each projectile collision before `onImpact`. | — |
-| `pickup` | Full pickup collection before `onPickup`. | — |
-
 ```lua
 local machineHum = betamoon.soundEvents:add {
     key = "example:entity/machine/hum",
@@ -374,6 +365,15 @@ betamoon.entities:add {
     }
 }
 ```
+
+| Binding | Trigger | Additional options |
+| --- | --- | --- |
+| `ambient` | Repeated while the entity simulates. | `intervalTicks`: fixed integer or `{ min, max }`, default 80–160, bounds 1–72000. |
+| `hurt` | Accepted nonfatal damage that loses health, or accepted nonfatal native damage when health is unavailable. | — |
+| `death` | Fatal damage, once. | — |
+| `step` | Grounded horizontal travel. | `distance`: blocks between sounds, default 1, range 0.1–16. |
+| `impact` | Each projectile collision before `onImpact`. | — |
+| `pickup` | Full pickup collection before `onPickup`. | — |
 
 `entity:playSound(event, options?)` emits a registered sound event once at the entity's current position. Its optional `volume`, `pitch`, and `range` fields replace event defaults. It works on any entity handle and returns false if the entity is already dead or detached from its world. A true result means the presentation request was accepted; it does not guarantee audible output. Playback is client-local, so unavailable or muted audio does not prevent gameplay callbacks from running and the sound is not sent to remote players.
 

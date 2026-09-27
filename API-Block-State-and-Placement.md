@@ -20,17 +20,17 @@
 
 Maps field names to saved metadata definitions. Fields are allocated in sorted name order. Their encoded widths must fit in four metadata bits; enum widths round up to a whole number of bits.
 
-| Field | Type | Default / requirement |
-| --- | --- | --- |
-| `state.<name>.type` | string | Required: `boolean` or `enum`. |
-| `state.<name>.values` | list of strings | Required for enums; 2–16 distinct values. Not permitted for booleans. |
-| `state.<name>.default` | boolean or enum string | False for booleans; first enum value for enums. Must belong to the field. |
-
 ```lua
 state = {
     active = { type = "boolean", default = false }
 }
 ```
+
+| Field | Type | Default / requirement |
+| --- | --- | --- |
+| `state.<name>.type` | string | Required: `boolean` or `enum`. |
+| `state.<name>.values` | list of strings | Required for enums; 2–16 distinct values. Not permitted for booleans. |
+| `state.<name>.default` | boolean or enum string | False for booleans; first enum value for enums. Must belong to the field. |
 
 Use `ctx.state:get(name)` and `ctx.state:set(name, value)` from an eligible [action context](API-Action-Contexts). Unknown fields and incompatible values are errors. Use [tile data](API-Tile-Entities) for larger persistent values.
 

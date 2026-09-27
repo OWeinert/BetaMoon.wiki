@@ -39,6 +39,14 @@
 
 Registers a persistent tile definition and returns a tile handle with `name`. Attach it through a block's `tileEntity` field. Register from `modInit()`; the owning script is retained on hot reload and changes require restart.
 
+```lua
+local tile = betamoon.tileEntities:add {
+    name = "example:block/storage",
+    inventory = { slots = { input = { index = 0 }, output = { index = 1 } } },
+    data = { progress = { type = "integer", default = 0, sync = true } }
+}
+```
+
 ## Definition fields
 
 | Field | Type | Requirement / default |
@@ -54,14 +62,6 @@ Registers a persistent tile definition and returns a tile handle with `name`. At
 | `onInventoryChanged` | table | Optional notification callback. |
 
 Explicit slot indices preserve saved inventory layout. Missing indices receive free indices in sorted slot-name order. Re-registering an existing qualified name returns its retained definition.
-
-```lua
-local tile = betamoon.tileEntities:add {
-    name = "example:block/storage",
-    inventory = { slots = { input = { index = 0 }, output = { index = 1 } } },
-    data = { progress = { type = "integer", default = 0, sync = true } }
-}
-```
 
 ### data fields
 

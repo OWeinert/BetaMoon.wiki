@@ -32,6 +32,15 @@
 
 Registers a schema for custom recipes and returns a type reference. Requires script initialization ownership. A retained schema may be redeclared identically by its owner; schema changes require restart.
 
+```lua
+local pressing = betamoon.recipeTypes:add {
+    name = "example:recipe_type/pressing",
+    ingredients = { input = {} },
+    outputs = { output = {} },
+    data = { duration = { type = "integer", min = 1, default = 40 } }
+}
+```
+
 ## Definition fields
 
 | Field | Type | Requirement / default |
@@ -45,20 +54,18 @@ Registers a schema for custom recipes and returns a type reference. Requires scr
 | `context` | map of field schemas | Optional machine-condition schema. |
 | `matcher` | name/matcher handle | Optional [custom allocation matcher](API-Recipe-Matching#betamoonrecipematchersadddefinition). |
 
-```lua
-local pressing = betamoon.recipeTypes:add {
-    name = "example:recipe_type/pressing",
-    ingredients = { input = {} },
-    outputs = { output = {} },
-    data = { duration = { type = "integer", min = 1, default = 40 } }
-}
-```
-
 Names normalize to lowercase and use namespace:name syntax; namespaces contain letters, digits and underscores, while local names additionally permit dot, slash and hyphen. Use qualified names for lookup outside initialization.
 
 ### Ingredient roles
 
 Role names contain letters/digits/underscores and start with a letter or underscore.
+
+```lua
+ingredients = {
+    materials = { type = "item_pool", allowExtra = false },
+    mold = { type = "item", optional = true, consume = false }
+}
+```
 
 | Field | Default / meaning |
 | --- | --- |
@@ -73,13 +80,6 @@ Role names contain letters/digits/underscores and start with a letter or undersc
 | `emptyCells` | Grid only, required (default) or ignored. |
 
 Transforms: mirror_horizontal, mirror_vertical, rotate_90, rotate_180, rotate_270. Original orientation remains available. Duplicates normalize away. Pool/grid options on unrelated role kinds are errors.
-
-```lua
-ingredients = {
-    materials = { type = "item_pool", allowExtra = false },
-    mold = { type = "item", optional = true, consume = false }
-}
-```
 
 ### Output roles
 
@@ -111,6 +111,10 @@ context = {
 
 A stack description specifies exact item/damage and count. An ingredient descriptor supports alternatives:
 
+```lua
+{ anyOf = { 3, 4 }, count = 4, damage = "any" }
+```
+
 | Field | Meaning |
 | --- | --- |
 | `item` | Single item/stack alternative; mutually exclusive with anyOf. |
@@ -120,10 +124,6 @@ A stack description specifies exact item/damage and count. An ingredient descrip
 | `remainder` | Optional explicit remainder descriptor for a consumed ingredient. |
 
 Do not combine descriptor-only fields with a top-level stack `id`.
-
-```lua
-{ anyOf = { 3, 4 }, count = 4, damage = "any" }
-```
 
 #### Remainder
 

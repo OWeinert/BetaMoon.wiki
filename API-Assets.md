@@ -10,10 +10,7 @@ or exact namespaced keys in supported texture and sound fields. A single-file mo
 
 `betamoon.assets.textures:add(definition)` → texture reference
 
-| Field | Type | Meaning |
-| --- | --- | --- |
-| `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
-| `path` | string? | Optional PNG path relative to `lua_scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
+Registers a reusable PNG texture asset for block, item, model, armor, override, and container-GUI fields.
 
 ```lua
 local slate = betamoon.assets.textures:add {
@@ -25,6 +22,11 @@ betamoon.blocks:add {
     texture = slate
 }
 ```
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
+| `path` | string? | Optional PNG path relative to `lua_scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
 
 For a single-file mod this looks for `lua_scripts/example/textures/block/slate.png`. A directory package looks for
 `<package>/assets/example/textures/block/slate.png`, and a ZIP package looks for the entry

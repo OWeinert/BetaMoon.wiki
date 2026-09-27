@@ -6,6 +6,18 @@
 
 Registers the interactive slot layout connecting a tile inventory to a player inventory. Returns a handle with qualified `name`. Requires the same owner script as the tile definition. Retained across reload; changes require restart.
 
+```lua
+local container = betamoon.containers:add {
+    name = "example:block/storage", tileEntity = tile,
+    slots = {
+        { slot = "input", x = 44, y = 17 },
+        { slot = "fuel", x = 44, y = 53, acceptsFuel = betamoon.mc.fuels.furnace },
+        { slot = "output", x = 116, y = 35, outputOnly = true }
+    },
+    playerInventory = { x = 8, y = 84, includeHotbar = true }
+}
+```
+
 ## Definition fields
 
 | Field | Type | Requirement / default |
@@ -34,18 +46,6 @@ A physical tile slot cannot appear twice. Unknown slot names are errors. `accept
 machine logic must still validate through `consumeFuel` because scripts, saved inventories and other mods can bypass a
 GUI slot. The container establishes interaction; a GUI definition establishes presentation. See [Fuels](API-Fuels).
 
-```lua
-local container = betamoon.containers:add {
-    name = "example:block/storage", tileEntity = tile,
-    slots = {
-        { slot = "input", x = 44, y = 17 },
-        { slot = "fuel", x = 44, y = 53, acceptsFuel = betamoon.mc.fuels.furnace },
-        { slot = "output", x = 116, y = 35, outputOnly = true }
-    },
-    playerInventory = { x = 8, y = 84, includeHotbar = true }
-}
-```
-
 ### Session state
 
 Use tile data for saved machine state and `session` for temporary screen state such as tabs, searches, and drafts. Session fields support `integer`, `number`, `boolean`, and `string`, with `default`; strings also accept `maxLength` from 1 to 1024. Callbacks use `ctx.session:get(name)` and `ctx.session:set(name, value)`. Stored session handles expire when the screen closes.
@@ -60,6 +60,20 @@ session = {
 ### Controls
 
 A control owns behavior while its matching [GUI element](API-Container-GUIs#interactive-controls) owns position and visuals. A value control binds to exactly one tile or session field with `bind = { data = "name" }` or `bind = { session = "name" }`.
+
+```lua
+controls = {
+    enabled = { type = "toggle", bind = { data = "enabled" } },
+    speed = {
+        type = "number", bind = { data = "speed" },
+        minimum = 0, maximum = 100, step = 5
+    },
+    tab = {
+        type = "choice", bind = { session = "selectedTab" },
+        values = { 1, 2, 3 }
+    }
+}
+```
 
 | Type | Binding and behavior |
 | --- | --- |
@@ -102,20 +116,6 @@ detached values:
 
 Fields that do not apply to the current source/phase are absent. A callback error cancels that action and disables the
 failing callback while leaving other controls usable.
-
-```lua
-controls = {
-    enabled = { type = "toggle", bind = { data = "enabled" } },
-    speed = {
-        type = "number", bind = { data = "speed" },
-        minimum = 0, maximum = 100, step = 5
-    },
-    tab = {
-        type = "choice", bind = { session = "selectedTab" },
-        values = { 1, 2, 3 }
-    }
-}
-```
 
 ### Attaching a screen
 

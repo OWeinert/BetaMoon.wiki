@@ -52,8 +52,6 @@ Native Beta 1.7.3 durations are:
 Registers a fixed item/damage rule and returns a registration reference. Omitting `set` targets the built-in furnace
 set, which makes the item usable in vanilla furnaces and BetaMoon machines using that set.
 
-### Fuel registration fields
-
 ```lua
 local peat = betamoon.items:getRequired("mymod:item/peat")
 
@@ -62,6 +60,8 @@ local registration = betamoon.fuels:add {
     burnTime = 800
 }
 ```
+
+### Fuel registration fields
 
 | Field | Type | Requirement / default |
 | --- | --- | --- |
@@ -105,8 +105,6 @@ local removed = registration:remove()
 Creates a named fuel policy. A key must use `namespace:fuel/name`. `include` composes other sets in declaration order;
 it keeps a live relationship rather than copying their current entries.
 
-### Fuel-set definition fields
-
 ```lua
 local boilerFuels = betamoon.fuels.sets:add {
     key = "mymod:fuel/boiler",
@@ -121,6 +119,8 @@ betamoon.fuels:add {
     burnTime = 3200
 }
 ```
+
+### Fuel-set definition fields
 
 A set without `include` accepts only its own registrations:
 

@@ -132,14 +132,6 @@ end }
 
 Runs for stacks in an inventory at the configured interval.
 
-| Field | Type | Default / meaning |
-| --- | --- | --- |
-| `action` | function(ctx) | Required callback. |
-| `interval` | integer 1–1000000 | 1 tick; filters world tick cadence. |
-| `when` | string | `always` or `selected`; default `always`. |
-
-Adds `slot` (native inventory slot index), `selected` (boolean), and `entity` (inventory holder). Player access exists only for a player holder.
-
 ```lua
 onInventoryTick = {
     interval = 20, when = "selected",
@@ -148,5 +140,13 @@ onInventoryTick = {
     end
 }
 ```
+
+| Field | Type | Default / meaning |
+| --- | --- | --- |
+| `action` | function(ctx) | Required callback. |
+| `interval` | integer 1–1000000 | 1 tick; filters world tick cadence. |
+| `when` | string | `always` or `selected`; default `always`. |
+
+Adds `slot` (native inventory slot index), `selected` (boolean), and `entity` (inventory holder). Player access exists only for a player holder.
 
 **Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_13_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_dynamic_tool_callbacks.lua).

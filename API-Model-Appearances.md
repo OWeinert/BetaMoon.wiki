@@ -6,6 +6,16 @@
 
 Add `appearance` to a block, item, or [entity](API-Entities) declaration to configure its model presentation. Gameplay properties, collision, and selection use their existing fields.
 
+```lua
+local appearance = {
+    model = "example:item/robot", texture = "example:item/robot",
+    display = {
+        gui = { scale = 0.8, rotation = { x = 0, y = 15, z = 0 } },
+        held = { position = { x = 0, y = 2, z = 0 } }
+    }
+}
+```
+
 | Field | Meaning |
 | --- | --- |
 | `model` | Required [model reference](API-Models-and-Animations#register-models-and-animations), registered key, or relative geometry path. |
@@ -22,16 +32,6 @@ Add `appearance` to a block, item, or [entity](API-Entities) declaration to conf
 | `layers` | Up to seven additional model appearance tables. Layers require their own model/material bindings and can have their own clips/callbacks. They inherit the outer appearance transform. Nested layer lists are unsupported. |
 
 Base transforms apply before the context-specific transform. In block context the origin is at the block's bottom center; 16 model units equal one block. Inventory, held, and dropped contexts have default display transforms, adjustable through `display`.
-
-```lua
-local appearance = {
-    model = "example:item/robot", texture = "example:item/robot",
-    display = {
-        gui = { scale = 0.8, rotation = { x = 0, y = 15, z = 0 } },
-        held = { position = { x = 0, y = 2, z = 0 } }
-    }
-}
-```
 
 ## Metadata variants
 
@@ -69,18 +69,6 @@ Light blocking is a separate gameplay property. Set the block's `lightOpacity=0`
 an open model that should let world light pass through; changing its model or material
 does not automatically change light blocking.
 
-| Field | Supported values / default |
-| --- | --- |
-| `texture` | Texture reference/key/path; required unless the default slot uses `appearance.texture`. |
-| `blend` | `"opaque"`, `"cutout"` (default), `"alpha"`, or `"additive"`. Cutout uses alpha threshold 0.1. |
-| `lighting` | `"world"` (default) or `"unlit"`. Unlit appearance does not emit world light. |
-| `cull` | Hide back faces when true; default false. Zero-thickness planes keep their separately exported front/back faces directional. |
-| `tint` | Integer RGB color 0x000000–0xFFFFFF; default white. |
-| `opacity` | 0–1; default 1. |
-| `uv` | `{u=0,v=0,scaleU=1,scaleV=1}` in normalized texture coordinates; values within ±10,000. |
-
-Solid/cutout layers render before transparent layers. Transparent layers follow declaration/material order; overlapping transparent geometry can show ordering artifacts. Prefer cutout for sharp transparent edges and additive for simple glow overlays.
-
 ```lua
 local appearance = {
     model = "example:item/robot", texture = "example:item/robot",
@@ -92,6 +80,18 @@ local appearance = {
     }
 }
 ```
+
+| Field | Supported values / default |
+| --- | --- |
+| `texture` | Texture reference/key/path; required unless the default slot uses `appearance.texture`. |
+| `blend` | `"opaque"`, `"cutout"` (default), `"alpha"`, or `"additive"`. Cutout uses alpha threshold 0.1. |
+| `lighting` | `"world"` (default) or `"unlit"`. Unlit appearance does not emit world light. |
+| `cull` | Hide back faces when true; default false. Zero-thickness planes keep their separately exported front/back faces directional. |
+| `tint` | Integer RGB color 0x000000–0xFFFFFF; default white. |
+| `opacity` | 0–1; default 1. |
+| `uv` | `{u=0,v=0,scaleU=1,scaleV=1}` in normalized texture coordinates; values within ±10,000. |
+
+Solid/cutout layers render before transparent layers. Transparent layers follow declaration/material order; overlapping transparent geometry can show ordering artifacts. Prefer cutout for sharp transparent edges and additive for simple glow overlays.
 
 For a block using this layered appearance, add `mode="dynamic"` to the outer table.
 

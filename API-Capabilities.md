@@ -9,17 +9,6 @@ Capabilities define reusable typed behavior contracts for BetaMoon tile entities
 Registers during `modInit()` and returns a capability reference with `key`.
 Capability contracts and attachments are structural registrations; changes require a restart.
 
-## Definition fields
-
-| Field | Meaning |
-| --- | --- |
-| `key` | Required `namespace:capability/name`. |
-| `state` | Optional [structured fields](API-Structured-Data), saved separately on every attached tile. |
-| `config` | Optional structured fields supplied by each attachment. Fields without declared defaults are required. |
-| `operations` | Optional map of operation names to typed definitions. |
-
-An operation accepts optional `request` and `response` field maps. `mode = "query"` is the default and prevents gameplay mutation. `mode = "action"` permits mutation when its caller is also in a mutable callback.
-
 ```lua
 local energy = betamoon.capabilities:add {
     key = "mymod:capability/energy",
@@ -38,6 +27,17 @@ local energy = betamoon.capabilities:add {
     }
 }
 ```
+
+## Definition fields
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Required `namespace:capability/name`. |
+| `state` | Optional [structured fields](API-Structured-Data), saved separately on every attached tile. |
+| `config` | Optional structured fields supplied by each attachment. Fields without declared defaults are required. |
+| `operations` | Optional map of operation names to typed definitions. |
+
+An operation accepts optional `request` and `response` field maps. `mode = "query"` is the default and prevents gameplay mutation. `mode = "action"` permits mutation when its caller is also in a mutable callback.
 
 ## Capability lookup
 

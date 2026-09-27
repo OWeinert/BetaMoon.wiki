@@ -34,6 +34,12 @@ Package directories and ZIPs have the same lifecycle and dependency behavior as 
 Declare metadata at the entrypoint's top level, before initialization. A packaged mod may instead put these fields in
 its manifest. When both locations declare a field, their values must match.
 
+```lua
+name = "Example"
+version = "1.0.0"
+dependencies = { "Shared Materials" }
+```
+
 | Field | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `name` | string | Required | Non-empty script name, unique among loaded scripts; used by dependencies and the Scripts screen. |
@@ -41,12 +47,6 @@ its manifest. When both locations declare a field, their values must match.
 | `description` | string | Absent | Description displayed in the Scripts screen. |
 | `image` | string | Absent | Image path relative to the loose-script root or packaged-mod root. |
 | `dependencies` | list of strings | `{}` | Names of scripts that must initialize first. Missing, failed or cyclic dependencies prevent dependent initialization. |
-
-```lua
-name = "Example"
-version = "1.0.0"
-dependencies = { "Shared Materials" }
-```
 
 Numeric content IDs do not establish load order. Declare a dependency whenever initialization requires another script's content or exported module.
 

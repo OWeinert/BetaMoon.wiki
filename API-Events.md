@@ -121,6 +121,14 @@ A player dimension transition. Context: integers `oldId`, `newId`.
 
 ## Input context
 
+Read these fields directly from the keyboard or mouse event context.
+
+```lua
+betamoon.events:on("key_input", function(event)
+    if event.pressed then betamoon.chat:send("Key %d", event.keyCode) end
+end)
+```
+
 | Field | Type / meaning |
 | --- | --- |
 | `type` | `key` or `mouse`. |
@@ -130,14 +138,6 @@ A player dimension transition. Context: integers `oldId`, `newId`.
 | `x`, `y` | Mouse coordinates; interpret for mouse events. |
 | `pressed`, `released` | Boolean action flags. |
 | `action` | `pressed`, `held`, or `released`. |
-
-```lua
-betamoon.events:on("key_input", function(event)
-    if event.pressed then betamoon.chat:send("Key %d", event.keyCode) end
-end)
-```
-
-Read these fields directly from the event context.
 
 ## Block event context
 
@@ -159,6 +159,12 @@ end)
 
 A snapshot of world-save information. Editing it does not edit the world.
 
+```lua
+betamoon.events:on("world_join", function(event)
+    local spawn = event.info.spawnPos
+end)
+```
+
 | Field | Meaning |
 | --- | --- |
 | `name` | World name. |
@@ -172,11 +178,5 @@ A snapshot of world-save information. Editing it does not edit the world.
 | `saveVersion` | Save format version. |
 | `raining`, `thundering` | Weather flags. |
 | `rainTime`, `thunderTime` | Weather timers. |
-
-```lua
-betamoon.events:on("world_join", function(event)
-    local spawn = event.info.spawnPos
-end)
-```
 
 **Examples:** [All events](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_06_events.lua), [input](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_07_input_shortcuts.lua).
