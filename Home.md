@@ -1,6 +1,6 @@
 # BetaMoon wiki
 
-**This wiki targets BetaMoon 0.7.2.**
+**This wiki targets BetaMoon 0.7.3.**
 
 BetaMoon adds Lua scripting for custom blocks, items, recipes, world generation and interactive machines. Scripts can also react to events and change registered content through overrides.
 

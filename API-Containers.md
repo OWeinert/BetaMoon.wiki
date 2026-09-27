@@ -6,6 +6,11 @@
 
 Registers the interactive slot layout connecting a tile inventory to a player inventory. Returns a handle with qualified `name`. Requires the same owner script as the tile definition. Retained across reload; changes require restart.
 
+`get/getRequired(name)` and `find/first/one { name = ..., owner = ..., tileEntity = ... }` return live handles.
+`container:override(...)` can replace `onClose` and callbacks of existing controls through
+`changes.controls.<controlName>`. Callback layers can call `ctx:base()` once. Slots, session fields, bindings, and
+control types remain structural.
+
 | Field | Type | Requirement / default |
 | --- | --- | --- |
 | `name` | string | Required; qualified like tile names. |

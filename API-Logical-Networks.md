@@ -18,7 +18,11 @@ Network declarations are structural and require a restart after changes.
 | `onTick(ctx)` | Optional mutable component callback. |
 | `onPulse(ctx)` | Optional mutable pulse callback. Requires pulse/both signal mode. |
 
-`get(key)` and `getRequired(key)` look up registered network references.
+`get(key)` and `getRequired(key)` look up registered network references. References expose `key`, `owner`, `exists`,
+`topology`, and `tickInterval`. `find/first/one` accept those identity fields.
+
+`network:override(...)` can replace `canConnect`, `onTick`, `onPulse`, and `tickInterval`. Callback layers can call
+`ctx:base()` once. Capability, topology, compatibility, and signal schemas remain structural.
 
 ## Topologies
 
