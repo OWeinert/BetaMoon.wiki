@@ -32,6 +32,11 @@
 
 Registers a declarative screen for a container. Returns a handle with qualified `name`. Required `name` and `container` handle; the container must belong to the same script. Changes require restart.
 
+`get/getRequired(name)` and `find/first/one { name = ..., owner = ..., container = ... }` return live handles. A
+handle exposes its effective size, pause state, and element count. `gui:override(...)` replaces the complete validated
+presentation while retaining the original container and its slots/control schema. New screens use the effective
+definition; removing the handle restores the previous presentation.
+
 ```lua
 local gui = betamoon.containerGuis:add {
     name = "example:block/storage", container = container,

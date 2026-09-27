@@ -42,6 +42,22 @@ The first clip above must already be registered as a sound asset. For one clip, 
 - `betamoon.soundEvents:getRequired(key)` returns a reference or raises an error when absent.
 - `event:getKey()` returns its exact namespaced key.
 
+References are live views with `key`, `owner`, `exists`, `enabled`, `clips`, `volume`, `pitch`, and `range`.
+`find(query)`, `first(query)`, and `one(query)` accept `key`, `owner`, and `enabled`; `find` returns the normal result
+list with `overrideAll`.
+
+### event:override(definition)
+
+Overrides `clips` (or `sound`), `volume`, `pitch`, `range`, or `enabled`. The complete candidate is validated and its
+clips are acquired before it becomes visible. Removing the handle restores the next layer.
+
+```lua
+local muted = betamoon.soundEvents:getRequired("example:block/machine/tap"):override {
+    priority = 20,
+    changes = { enabled = false }
+}
+```
+
 Keys are unique within the event registry and owned by the declaring script. Events are removed with reloadable script cleanup and must be re-registered during initialization.
 
 ## Play a sound

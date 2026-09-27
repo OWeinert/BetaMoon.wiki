@@ -60,9 +60,20 @@ local turret = betamoon.entities:add {
 | --- | --- |
 | `betamoon.entities:get(key)` | Type reference, or `nil` if absent. |
 | `betamoon.entities:getRequired(key)` | Type reference, or an error if absent. |
+| `betamoon.entities:find/first/one(query)` | Query by `key`, `owner`, and/or `kind`. |
 | `type:getKey()` | Exact namespaced key. |
 
 References retain their key across script reloads. A removed type cannot be spawned until it is declared again.
+References also expose live `key`, `owner`, `exists`, `kind`, `displayName`, `width`, `height`, and `tickInterval`.
+
+### type:override(definition)
+
+Overrides non-structural type settings and supported top-level callbacks. Supported definition groups include body,
+render, sounds, physics, behavior, drops, and the applicable projectile/living/spawning/pickup/health group. Scalar
+fields include `displayName`, `width`, `height`, and `tickInterval`. Callback layers use `ctx:base()`.
+
+The entity key/kind, persistent data schemas, inventory/equipment layout, lifecycle ownership, and behavior-state
+schemas remain structural. Existing instances refresh the effective definition without changing their saved identity.
 
 Call `ctx.world:spawnEntity(type, options)` from a mutable callback. `type` is a reference or key. `options.position` is `{ x, y, z }`; optional `rotation` supplies `yaw` and `pitch` in degrees. Projectile types may also receive a live same-world `owner` handle for owner grace and damage attribution. Supplying `owner` for another kind raises an error. On success it returns an entity handle valid for the current callback. On placement failure it returns `nil, reason` (`"blocked"`, `"chunk_unloaded"`, `"outside_world"`, `"client_world"`, or `"removed_on_spawn"` when `onSpawn` removes it). Invalid arguments or an unknown type raise an error. Spawning does not load chunks.
 

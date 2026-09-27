@@ -38,6 +38,25 @@ local energy = betamoon.capabilities:add {
 ```
 
 `betamoon.capabilities:get(key)` returns a reference or nil. `getRequired(key)` returns one or raises an error.
+References expose `key`, `owner`, and `exists`. `find/first/one` accept `key` and `owner`.
+
+### capability:override(definition)
+
+Overrides implementations of already declared operations through `changes.operations`. Schemas and attachment
+configuration remain unchanged. An override receives the normal `(ctx, request)` arguments and can call
+`ctx:base()` to invoke the next lower implementation once.
+
+```lua
+local patch = energy:override {
+    changes = { operations = {
+        status = function(ctx, request)
+            local result = ctx:base()
+            result.stored = math.min(result.stored, 1000)
+            return result
+        end
+    } }
+}
+```
 
 ## Tile attachment
 

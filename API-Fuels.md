@@ -71,7 +71,12 @@ one whole item when a machine acquires it.
 
 ## Registration references
 
-The returned reference exposes `item`, `damage`, `burnTime`, `set`, `owner` and `exists`.
+The returned reference exposes `item`, `damage`, `burnTime`, `enabled`, `set`, `owner` and `exists`.
+
+### registration:override(definition)
+
+Overrides `burnTime` and/or `enabled` and returns a removable handle. Disabling a rule keeps its stable reference but
+removes it from effective matching until the layer is removed.
 
 ### registration:remove()
 
@@ -127,7 +132,8 @@ Returns all current set references in stable registration order, including the b
 
 ## Fuel-set references
 
-A set reference exposes `key`, `owner` and `exists`.
+A set reference exposes `key`, `owner`, `exists`, and its live `include` list. `set:override { include = {...} }`
+replaces the complete include list after validating missing sets, duplicates, and cycles.
 
 ### set:getBurnTime(stack)
 
@@ -155,6 +161,9 @@ local acceptedByBoiler = betamoon.fuels:isFuel(stack, boilerFuels)
 ```
 
 `getBurnTime` returns 0 for an unaccepted stack. Queries do not consume or alter the supplied stack.
+
+`betamoon.fuels:find(query)`, `first(query)`, and `one(query)` find registration references by `owner`, `set`,
+`item`, `damage`, and `enabled`. The `find` result supports `overrideAll`.
 
 ## Matching order
 

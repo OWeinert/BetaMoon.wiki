@@ -22,6 +22,7 @@ Adds an ore-generation rule. Required table.
 
 | Field | Type | Default / requirement |
 | --- | --- | --- |
+| `key` | namespaced string | Optional stable lookup key. Use one for rules intended to be targeted by other mods. |
 | `block` | block ID or ID-bearing reference/table | Required placed block. |
 | `veinsPerChunk` | integer | Required number of attempts per chunk. |
 | `veinSize` | integer | Required vein-generation size parameter; actual shape/count depends on terrain. |
@@ -32,13 +33,19 @@ Adds an ore-generation rule. Required table.
 | `biomes` | list of biome names | Omitted or empty allows all biomes. |
 
 ```lua
-betamoon.worldgen.ores:add {
+local rule = betamoon.worldgen.ores:add {
+    key = "example:worldgen/copper_ore",
     block = ore, veinsPerChunk = 8, veinSize = 6,
     height = { min = 0, max = 60 }
 }
 ```
 
 Use valid world heights and positive attempt/size values. Invalid height ordering, unknown replacement blocks and invalid biome lists raise errors. No finish/commit method is needed.
+
+The returned live reference exposes `key`, `owner`, `enabled`, `block`, `veinsPerChunk`, `veinSize`, `height`,
+`dimension`, `replace`, and `biomes`. `get/getRequired` use explicit keys. `find/first/one` accept `key`, `owner`,
+`enabled`, `block`, and `dimension`. `rule:override(...)` can change every exposed generation setting except identity;
+changes affect only chunks generated afterward.
 
 ## betamoon.worldgen.biomes:add(definition)
 
@@ -64,7 +71,7 @@ Registers a custom biome configuration. Required table.
 Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. These are selection ranges, not copied vanilla climate-selection boundaries.
 
 ```lua
-betamoon.worldgen.biomes:add {
+local biome = betamoon.worldgen.biomes:add {
     name = "Gravel Desert",
     basedOn = betamoon.mc.world.biomes.desert,
     surface = { top = 13 },
@@ -75,6 +82,11 @@ betamoon.worldgen.biomes:add {
     trees = { type = betamoon.worldgen.treeModes.none }
 }
 ```
+
+The returned reference is a live view. `get/getRequired` accept the biome display name, while `find/first/one` accept
+`name`, `owner`, and `vanilla`. `biome:override(...)` supports name/color/foliage, surface blocks, weather, spawn
+lists, and—where available—BetaMoon climate ranges and tree settings. Generation settings affect future chunks;
+colors and weather behavior can be visible immediately.
 
 ### weather.rain and weather.snow
 

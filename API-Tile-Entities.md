@@ -49,6 +49,12 @@ Registers a persistent tile definition and returns a tile handle with `name`. At
 
 Explicit slot indices preserve saved inventory layout. Missing indices receive free indices in sorted slot-name order. Re-registering an existing qualified name returns its retained definition.
 
+`get/getRequired(name)` and `find/first/one { name = ..., owner = ... }` return live handles. A handle exposes
+`name`, `owner`, `exists`, `tickMode`, `initialTickDelay`, `repeatTickDelay`, and `randomTickChance`.
+`tile:override(...)` accepts `onInventoryChanged` and `onTick`. An `onTick` table may replace the action, cadence, or
+both using the same `mode`, `schedule`, and `chance` fields as registration. Existing placed tiles restart their
+transient tick schedule when cadence changes. Inventory, data, and capability schemas remain fixed.
+
 ```lua
 local tile = betamoon.tileEntities:add {
     name = "example:block/storage",

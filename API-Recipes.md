@@ -156,7 +156,13 @@ Custom references additionally expose `recipeType` (type handle), `ingredients`,
 
 Applies a reversible patch and returns an [override handle](API-Overrides#override-handle).
 
-Native changes: `output`, `enabled`. Custom changes: `ingredients`, `outputs`, `output`, `data`, `conditions`, `enabled`, and `priority` inside changes. Schema/identity/type cannot be changed. Custom patches are validated after combination with the existing definition.
+Native changes: `output`, `enabled`, and `input` for recognized shaped, shapeless, and smelting recipes. Shaped input
+uses `{ pattern = {...}, key = {...} }`; shapeless input is a dense ingredient list; smelting input is one ingredient.
+Input replacement keeps the recipe reference identity and rebuilds the relevant lookup index. Unknown third-party
+recipe implementations continue to support only `output` and `enabled`.
+
+Custom changes: `ingredients`, `outputs`, `output`, `data`, `conditions`, `enabled`, and `priority` inside changes.
+Schema/identity/type cannot be changed. Custom patches are validated after combination with the existing definition.
 
 Envelope options: `changes`, `priority` (patch precedence, default 0), `when.owner`, `when.type`, `when.properties`. A failed condition creates an inactive handle. Output property conditions use stack matching; other custom properties use structural comparison.
 

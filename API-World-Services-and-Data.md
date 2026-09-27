@@ -16,7 +16,11 @@ Service declarations are structural and require a restart after changes.
 | `onTick(ctx)` | Called on matching world ticks. |
 | `onUnload(ctx)` | Called before the runtime releases the world. |
 
-The returned reference has `key`; `betamoon.systems:get(key)` and `getRequired(key)` perform lookup.
+The returned reference exposes `key`, `owner`, `exists`, and `tickInterval`; `betamoon.systems:get(key)` and
+`getRequired(key)` perform lookup. `find/first/one` accept `key` and `owner`.
+
+`service:override(...)` can change `onLoad`, `onTick`, `onUnload`, and `tickInterval`. Callback layers can call
+`ctx:base()` once to invoke the next lower layer. The persistent data schema remains structural.
 
 ```lua
 local clock = betamoon.systems:add {

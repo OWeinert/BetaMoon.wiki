@@ -71,7 +71,8 @@ Tool and armor registries filter searches to their respective categories. Their 
 
 ## Common reference properties
 
-These are values captured when the reference is constructed. Editing a Lua property is not a supported way to edit the underlying content; use [overrides](API-Overrides).
+Inspectable override-capable properties are live reads of the effective value. Editing a Lua table field is not a
+supported way to edit underlying content; use [overrides](API-Overrides).
 
 | Property | Type | Meaning |
 | --- | --- | --- |
