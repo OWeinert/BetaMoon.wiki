@@ -7,7 +7,7 @@ Network declarations are structural and require a restart after changes.
 
 ## betamoon.logicalNetworks:add(definition)
 
-## Definition fields
+## Field definitions
 
 | Field | Meaning |
 | --- | --- |

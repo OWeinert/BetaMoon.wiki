@@ -23,7 +23,7 @@ local tap = betamoon.soundEvents:add {
 }
 ```
 
-### Definition fields
+### Field definitions
 
 | Field | Type | Meaning |
 | --- | --- | --- |

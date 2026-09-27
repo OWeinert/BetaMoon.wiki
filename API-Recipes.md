@@ -7,7 +7,7 @@
 <summary>On this page</summary>
 
 - [betamoon.recipes:add(definition)](#betamoonrecipesadddefinition)
-- [Definition fields](#definition-fields)
+- [Field definitions](#field-definitions)
   - [Shaped declaration](#shaped-declaration)
   - [Shapeless declaration](#shapeless-declaration)
   - [Smelting declaration](#smelting-declaration)
@@ -30,7 +30,7 @@
 
 Registers a native or custom recipe and returns a recipe reference. Required `type` selects a registered recipe type. Native aliases: shaped, shapeless, smelting (also minecraft:shaped, minecraft:shapeless, minecraft:smelting). Custom types accept a [type handle](API-Recipe-Types) or name.
 
-## Definition fields
+## Field definitions
 
 ### Shaped declaration
 

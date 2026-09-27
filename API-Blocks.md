@@ -7,7 +7,7 @@
 <summary>On this page</summary>
 
 - [betamoon.blocks:add(definition)](#betamoonblocksadddefinition)
-- [Definition fields](#definition-fields)
+- [Field definitions](#field-definitions)
   - [Identity and physical properties](#identity-and-physical-properties)
   - [Presentation](#presentation)
   - [drops](#drops)
@@ -31,7 +31,7 @@ local slate = betamoon.blocks:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 ### Identity and physical properties
 

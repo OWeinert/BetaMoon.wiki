@@ -20,7 +20,7 @@ local clock = betamoon.systems:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 | Field | Meaning |
 | --- | --- |

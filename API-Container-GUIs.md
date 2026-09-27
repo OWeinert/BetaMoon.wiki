@@ -7,7 +7,7 @@
 <summary>On this page</summary>
 
 - [betamoon.containerGuis:add(definition)](#betamooncontainerguisadddefinition)
-- [Definition fields](#definition-fields)
+- [Field definitions](#field-definitions)
   - [layout](#layout)
     - [Labels](#labels)
   - [background](#background)
@@ -44,7 +44,7 @@ local gui = betamoon.containerGuis:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 ### layout
 

@@ -7,7 +7,7 @@
 <summary>On this page</summary>
 
 - [betamoon.items:add(definition)](#betamoonitemsadddefinition)
-- [Definition fields](#definition-fields)
+- [Field definitions](#field-definitions)
   - [Identity and basic fields](#identity-and-basic-fields)
   - [Food](#food)
   - [use](#use)
@@ -32,7 +32,7 @@ local token = betamoon.items:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 ### Identity and basic fields
 

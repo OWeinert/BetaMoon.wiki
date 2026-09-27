@@ -23,7 +23,7 @@ local lantern = betamoon.entities:add {
 
 Register referenced assets before the entity. Its model, textures, and animation use the same [texture-pack override paths](Asset-Texture-Packs) as block and item appearances. The appearance accepts clips and `onPose` for visual animation. See [First Entity](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) for a runnable prop.
 
-## Definition fields
+## Field definitions
 
 ### Motion and direct control
 

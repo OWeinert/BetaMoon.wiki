@@ -9,12 +9,12 @@ Generation changes affect newly generated terrain, not existing chunks.
 <summary>On this page</summary>
 
 - [betamoon.worldgen.ores:add(definition)](#betamoonworldgenoresadddefinition)
-  - [Ore definition fields](#ore-definition-fields)
+  - [Ore field definitions](#ore-field-definitions)
 - [Ore lookup](#ore-lookup)
 - [Ore reference](#ore-reference)
   - [rule:override(definition)](#ruleoverridedefinition)
 - [betamoon.worldgen.biomes:add(definition)](#betamoonworldgenbiomesadddefinition)
-  - [Biome definition fields](#biome-definition-fields)
+  - [Biome field definitions](#biome-field-definitions)
   - [Climate ranges](#climate-ranges)
   - [weather.rain and weather.snow](#weatherrain-and-weathersnow)
   - [spawns](#spawns)
@@ -36,7 +36,7 @@ local rule = betamoon.worldgen.ores:add {
 }
 ```
 
-### Ore definition fields
+### Ore field definitions
 
 | Field | Type | Default / requirement |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ local biome = betamoon.worldgen.biomes:add {
 }
 ```
 
-### Biome definition fields
+### Biome field definitions
 
 | Field | Type | Default / requirement |
 | --- | --- | --- |

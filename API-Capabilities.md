@@ -28,7 +28,7 @@ local energy = betamoon.capabilities:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 | Field | Meaning |
 | --- | --- |

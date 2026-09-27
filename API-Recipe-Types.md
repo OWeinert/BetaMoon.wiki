@@ -7,7 +7,7 @@
 <summary>On this page</summary>
 
 - [betamoon.recipeTypes:add(definition)](#betamoonrecipetypesadddefinition)
-- [Definition fields](#definition-fields)
+- [Field definitions](#field-definitions)
   - [Ingredient roles](#ingredient-roles)
   - [Output roles](#output-roles)
   - [Data field schemas](#data-field-schemas)
@@ -41,7 +41,7 @@ local pressing = betamoon.recipeTypes:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 | Field | Type | Requirement / default |
 | --- | --- | --- |

@@ -18,7 +18,7 @@ local container = betamoon.containers:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 | Field | Type | Requirement / default |
 | --- | --- | --- |

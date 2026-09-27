@@ -16,7 +16,7 @@ BetaMoon machines. Durations use game ticks; Minecraft normally runs 20 ticks pe
   - [registration:override(definition)](#registrationoverridedefinition)
   - [registration:remove()](#registrationremove)
 - [betamoon.fuels.sets:add(definition)](#betamoonfuelssetsadddefinition)
-  - [Fuel-set definition fields](#fuel-set-definition-fields)
+  - [Fuel-set field definitions](#fuel-set-field-definitions)
 - [Fuel-set lookup](#fuel-set-lookup)
   - [betamoon.fuels.sets:get(key)](#betamoonfuelssetsgetkey)
   - [betamoon.fuels.sets:getRequired(key)](#betamoonfuelssetsgetrequiredkey)
@@ -120,7 +120,7 @@ betamoon.fuels:add {
 }
 ```
 
-### Fuel-set definition fields
+### Fuel-set field definitions
 
 A set without `include` accepts only its own registrations:
 

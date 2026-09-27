@@ -7,7 +7,7 @@
 <summary>On this page</summary>
 
 - [betamoon.tileEntities:add(definition)](#betamoontileentitiesadddefinition)
-- [Definition fields](#definition-fields)
+- [Field definitions](#field-definitions)
   - [data fields](#data-fields)
   - [onTick](#ontick)
   - [onInventoryChanged](#oninventorychanged)
@@ -47,7 +47,7 @@ local tile = betamoon.tileEntities:add {
 }
 ```
 
-## Definition fields
+## Field definitions
 
 | Field | Type | Requirement / default |
 | --- | --- | --- |
