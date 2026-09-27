@@ -67,7 +67,9 @@ every `.lua` file in a package before loading it, including modules that the ent
 Use [`betamoon.modules`](API-Modules) for deliberate sharing between different mods. Ordinary `require` is for files
 that belong to the same packaged mod and does not establish dependency order.
 
-The distributed [advanced examples](Examples#advanced) include five complete directory packages. Basic Storage keeps
+The distributed examples include a [minimal beginner package](Examples#beginner) and five complete
+[advanced packages](Examples#advanced). The beginner lesson shows only the manifest, entrypoint, and a no-op private
+module. Basic Storage keeps
 plain data and layout declarations in private modules. The recipe-machine packages return registration functions from
 their type and recipe modules, then call those functions from `modInit` so every registration remains inside the normal
 package lifecycle.

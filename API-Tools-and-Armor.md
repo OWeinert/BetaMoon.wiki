@@ -83,4 +83,4 @@ Optional [texture asset reference/key](API-Assets) or PNG path for the worn mode
 
 Optional vanilla worn-texture selector. Accepts integer 0–4 or the native material names/aliases above. Omitted retains the material's initial render index; native numeric/string materials initially use render index 0, so explicitly choose the desired worn texture.
 
-**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_armor.lua).
+**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_15_armor.lua).

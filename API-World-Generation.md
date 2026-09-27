@@ -105,4 +105,4 @@ spawns = {
 }
 ```
 
-**Examples:** [Ores](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_ore_generation.lua), [biomes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua).
+**Examples:** [Ores](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_ore_generation.lua), [biomes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua).

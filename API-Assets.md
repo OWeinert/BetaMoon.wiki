@@ -36,7 +36,7 @@ Every registration needs a usable script default; a pack alone cannot provide it
 
 Declare the texture before using it. Block `texture`/`textures`, item `texture`, armor `modelTexture`, texture overrides, and container GUI image fields accept texture references, registered texture keys, or relative PNG paths. Numeric atlas options keep their documented meanings. See [Textures](API-Textures).
 
-For a block and item sharing one reference, see [Registered Texture](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_09_registered_texture.lua).
+For a block and item sharing one reference, see [Registered Texture](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_10_registered_texture.lua).
 
 PNG files may contain up to 262,144 pixels and occupy up to 8 MiB. Block/item atlas images are scaled to 16×16; model appearance textures, worn armor, and GUI images retain their dimensions.
 

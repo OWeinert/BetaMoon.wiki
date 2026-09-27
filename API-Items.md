@@ -137,4 +137,4 @@ Unlisted metadata uses the default model. For material, animation, and pose call
 
 See [Item callbacks](API-Item-Callbacks) for every callback including inventory ticks. Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved required resources fail initialization.
 
-**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_03_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_20_item_subtypes.lua).
+**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_04_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_21_item_subtypes.lua).
