@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation) / Models and animations
 
-## Register and look up
+## Register models and animations
 
 Export files using the [supported formats](Models-and-Animations#supported-exports). The [Blockbench workflow](Models-and-Animations#create-and-export) covers authoring and export.
 
@@ -10,10 +10,6 @@ Export files using the [supported formats](Models-and-Animations#supported-expor
 | --- | --- |
 | `betamoon.assets.models:add { key, path? }` | Model reference. Optional `path` ends in `.json`; otherwise use `<namespace>/models/<key-path>.json`. |
 | `betamoon.assets.animations:add { key, path? }` | Animation reference. Optional `path` ends in `.animation.json`; otherwise use `<namespace>/animations/<key-path>.animation.json`. |
-| `betamoon.assets.models:get(key)` | Model reference or `nil`. |
-| `betamoon.assets.models:getRequired(key)` | Model reference; error when absent. |
-| `betamoon.assets.animations:get(key)` | Animation reference or `nil`. |
-| `betamoon.assets.animations:getRequired(key)` | Animation reference; error when absent. |
 
 Register in `modInit` or `modReload`, before consumers. Keys are exact lowercase `namespace:path` identifiers. The two registries have separate key spaces. Each registration requires a usable bundled default. Ownership, duplicate handling, and reference inspection follow the [asset API](API-Assets).
 
@@ -32,6 +28,17 @@ For a single-file mod, these defaults belong at `lua_scripts/mymod/models/robot.
 `lua_scripts/mymod/animations/robot.animation.json`. In a packaged mod, put the same relative paths beneath the
 package's `assets/` directory. Supply `path` for another layout; the pack then looks at that same logical path beneath
 `bm_assets/`.
+
+## Model and animation lookup
+
+| Function | Result |
+| --- | --- |
+| `betamoon.assets.models:get(key)` | Model reference or `nil`. |
+| `betamoon.assets.models:getRequired(key)` | Model reference; error when absent. |
+| `betamoon.assets.animations:get(key)` | Animation reference or `nil`. |
+| `betamoon.assets.animations:getRequired(key)` | Animation reference; error when absent. |
+
+## Model and animation references
 
 Both references expose `getKey`, `getKind`, `getPath`, `getOverridePath`, and `getSource`. `getKind()` returns `"models"` or `"animations"` respectively. Use `betamoon.assets:refresh()` after editing files.
 

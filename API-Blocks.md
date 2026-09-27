@@ -7,11 +7,14 @@
 <summary>On this page</summary>
 
 - [betamoon.blocks:add(definition)](#betamoonblocksadddefinition)
-- [Identity and physical properties](#identity-and-physical-properties)
-- [Presentation](#presentation)
-- [drops](#drops)
-- [Structural attachments](#structural-attachments)
-- [Callbacks](#callbacks)
+- [Definition fields](#definition-fields)
+  - [Identity and physical properties](#identity-and-physical-properties)
+  - [Presentation](#presentation)
+  - [drops](#drops)
+  - [Structural attachments](#structural-attachments)
+  - [Callbacks](#callbacks)
+- [Block lookup](#block-lookup)
+- [Block references and overrides](#block-references-and-overrides)
 - [Errors and reload](#errors-and-reload)
 
 </details>
@@ -28,7 +31,9 @@ local slate = betamoon.blocks:add {
 }
 ```
 
-## Identity and physical properties
+## Definition fields
+
+### Identity and physical properties
 
 | Field | Type | Default / behavior |
 | --- | --- | --- |
@@ -56,7 +61,7 @@ local slate = betamoon.blocks:add {
 
 `state` and `placement` are in [State and placement](API-Block-State-and-Placement).
 
-## Presentation
+### Presentation
 
 | Field | Meaning |
 | --- | --- |
@@ -64,7 +69,7 @@ local slate = betamoon.blocks:add {
 | `render` | [Rendering presets, bounds, and variants](API-Block-Shapes-and-Rendering). |
 | `appearance` | Optional [model appearance](API-Model-Appearances) with textures, clips, and pose callbacks. May be replaced by [`render.variants[metadata].appearance`](API-Block-Shapes-and-Rendering#rendervariantsmetadataappearance). |
 
-## drops
+### drops
 
 Optional list replacing normal drops. An empty list means no declared drops. Entries have the following fields:
 
@@ -85,7 +90,7 @@ drops = {
 
 Counts and chance are sampled when drops are requested. See [getDrops](API-Block-Callbacks#getdrops) for dynamic drops.
 
-## Structural attachments
+### Structural attachments
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -96,10 +101,21 @@ Counts and chance are sampled when drops are requested. See [getDrops](API-Block
 
 Structural handles must have compatible relationships and ownership. See [Tile entities](API-Tile-Entities) and [Containers](API-Containers). Structural content requires restart after changes.
 
-## Callbacks
+### Callbacks
 
 The complete callback catalogue is in [Block callbacks](API-Block-Callbacks);\
 `onTick` and `onDisplayTick` have their own [tick reference](API-Block-Ticks-and-Redstone).
+
+## Block lookup
+
+Use `betamoon.blocks:get`, `getRequired`, `find`, `first`, or `one` to retrieve block references. See
+[References and stacks](API-References-and-Stacks#registry-methods) for the method contracts and query fields.
+
+## Block references and overrides
+
+Block references expose the block's live properties and support layered changes through
+`reference:override(definition)`. See [References and stacks](API-References-and-Stacks#resource-references) for the
+reference properties and override behavior.
 
 ## Errors and reload
 

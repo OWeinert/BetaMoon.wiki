@@ -9,16 +9,26 @@ Generation changes affect newly generated terrain, not existing chunks.
 <summary>On this page</summary>
 
 - [betamoon.worldgen.ores:add(definition)](#betamoonworldgenoresadddefinition)
+  - [Ore definition fields](#ore-definition-fields)
+- [Ore lookup](#ore-lookup)
+- [Ore reference](#ore-reference)
+  - [rule:override(definition)](#ruleoverridedefinition)
 - [betamoon.worldgen.biomes:add(definition)](#betamoonworldgenbiomesadddefinition)
-- [Climate ranges](#climate-ranges)
-- [weather.rain and weather.snow](#weatherrain-and-weathersnow)
-- [spawns](#spawns)
+  - [Biome definition fields](#biome-definition-fields)
+  - [Climate ranges](#climate-ranges)
+  - [weather.rain and weather.snow](#weatherrain-and-weathersnow)
+  - [spawns](#spawns)
+- [Biome lookup](#biome-lookup)
+- [Biome reference](#biome-reference)
+  - [biome:override(definition)](#biomeoverridedefinition)
 
 </details>
 
 ## betamoon.worldgen.ores:add(definition)
 
 Adds an ore-generation rule. Required table.
+
+### Ore definition fields
 
 | Field | Type | Default / requirement |
 | --- | --- | --- |
@@ -42,14 +52,46 @@ local rule = betamoon.worldgen.ores:add {
 
 Use valid world heights and positive attempt/size values. Invalid height ordering, unknown replacement blocks and invalid biome lists raise errors. No finish/commit method is needed.
 
-The returned live reference exposes `key`, `owner`, `enabled`, `block`, `veinsPerChunk`, `veinSize`, `height`,
-`dimension`, `replace`, and `biomes`. `get/getRequired` use explicit keys. `find/first/one` accept `key`, `owner`,
-`enabled`, `block`, and `dimension`. `rule:override(...)` can change every exposed generation setting except identity;
-changes affect only chunks generated afterward.
+## Ore lookup
+
+| Method | Result |
+| --- | --- |
+| `betamoon.worldgen.ores:get(key)` | Ore reference, or `nil` when the explicit key is absent. |
+| `betamoon.worldgen.ores:getRequired(key)` | Ore reference; raises an error when absent. |
+| `betamoon.worldgen.ores:find(query)` | Result list filtered by optional `key`, `owner`, `enabled`, `block`, and `dimension`. |
+| `betamoon.worldgen.ores:first(query)` | First match, or `nil`. |
+| `betamoon.worldgen.ores:one(query)` | Sole match, `nil` for none, or an error for multiple matches. |
+
+Direct lookup requires an explicitly declared key.
+
+## Ore reference
+
+A live ore reference exposes:
+
+| Property | Meaning |
+| --- | --- |
+| `id` | Runtime numeric identity for this rule. |
+| `key` | Explicit stable lookup key, or `nil` when none was declared. |
+| `owner` | Declaring script filename. |
+| `exists` | Whether the registration still exists. |
+| `enabled` | Whether the rule currently participates in generation. |
+| `block` | Numeric generated block ID. |
+| `veinsPerChunk`, `veinSize` | Effective attempt count and vein-size setting. |
+| `height` | Detached `{ min, max }` range. |
+| `dimension` | Normalized dimension selector. |
+| `replace` | Numeric replacement block ID, or `nil` when no explicit replacement was supplied. |
+| `biomes` | Detached biome-name list; empty means unrestricted. |
+
+### rule:override(definition)
+
+Changes `enabled`, `block`, `veinsPerChunk`, `veinSize`, `height`, `dimension`, `replace`, or `biomes`. Identity cannot
+change. Changes affect only chunks generated afterward. Removing the returned handle restores the next lower values.
 
 ## betamoon.worldgen.biomes:add(definition)
 
 Registers a custom biome configuration. Required table.
+
+### Biome definition fields
 
 | Field | Type | Default / requirement |
 | --- | --- | --- |
@@ -83,11 +125,6 @@ local biome = betamoon.worldgen.biomes:add {
 }
 ```
 
-The returned reference is a live view. `get/getRequired` accept the biome display name, while `find/first/one` accept
-`name`, `owner`, and `vanilla`. `biome:override(...)` supports name/color/foliage, surface blocks, weather, spawn
-lists, and—where available—BetaMoon climate ranges and tree settings. Generation settings affect future chunks;
-colors and weather behavior can be visible immediately.
-
 ### weather.rain and weather.snow
 
 Boolean flags. Snow wins if both true. A supplied table with neither true creates dry weather. An omitted weather table inherits the initial biome weather.
@@ -104,5 +141,40 @@ spawns = {
     creatures = { { entity = betamoon.mc.entities.sheep, weight = 8 } }
 }
 ```
+
+## Biome lookup
+
+| Method | Result |
+| --- | --- |
+| `betamoon.worldgen.biomes:get(name)` | Biome reference by display name, or `nil`. |
+| `betamoon.worldgen.biomes:getRequired(name)` | Biome reference; raises an error when absent. |
+| `betamoon.worldgen.biomes:find(query)` | Result list filtered by optional `name`, `owner`, and `vanilla`. |
+| `betamoon.worldgen.biomes:first(query)` | First match, or `nil`. |
+| `betamoon.worldgen.biomes:one(query)` | Sole match, `nil` for none, or an error for multiple matches. |
+
+## Biome reference
+
+A live biome reference exposes:
+
+| Property | Meaning |
+| --- | --- |
+| `key` | Biome display name in this compatibility API. |
+| `name`, `displayName` | Current biome display name. |
+| `owner` | Declaring script filename, or `minecraft` for an untracked biome. |
+| `isVanilla` | True for untracked Minecraft-owned biomes. |
+| `isBetaMoon` | True when BetaMoon tracks a declaring script. |
+| `exists` | Whether the reference currently represents a registered biome. |
+| `color`, `foliageColor` | Effective integer RGB colors. |
+| `surface` | Detached `{ top, filler }` numeric block IDs. |
+| `weather` | Detached `{ snow, rain }` booleans. |
+| `range` | Detached temperature/humidity ranges when BetaMoon tracks them; otherwise `nil`. |
+| `trees` | Detached `{ type, bigTreeChance }` settings when available; otherwise `nil`. |
+| `spawns` | Detached map of spawn groups to `{ entity, weight }` lists. |
+
+### biome:override(definition)
+
+Changes name/color/foliage, surface blocks, weather, spawn lists, and—where available—BetaMoon climate ranges and tree
+settings. Generation settings affect future chunks; colors and weather behavior can be visible immediately. Removing
+the returned handle restores the next lower values.
 
 **Examples:** [Ores](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_ore_generation.lua), [biomes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua).

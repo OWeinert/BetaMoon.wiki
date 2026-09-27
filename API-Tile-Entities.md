@@ -7,21 +7,25 @@
 <summary>On this page</summary>
 
 - [betamoon.tileEntities:add(definition)](#betamoontileentitiesadddefinition)
-- [data fields](#data-fields)
-- [onTick](#ontick)
-- [onInventoryChanged](#oninventorychanged)
+- [Definition fields](#definition-fields)
+  - [data fields](#data-fields)
+  - [onTick](#ontick)
+  - [onInventoryChanged](#oninventorychanged)
+- [Tile lookup](#tile-lookup)
+- [Tile handle](#tile-handle)
+  - [tile:override(definition)](#tileoverridedefinition)
 - [Tile context](#tile-context)
 - [Data access](#data-access)
-- [data:get(name)](#datagetname)
-- [data:set(name, value)](#datasetname-value)
-- [data:snapshot()](#datasnapshot)
+  - [data:get(name)](#datagetname)
+  - [data:set(name, value)](#datasetname-value)
+  - [data:snapshot()](#datasnapshot)
 - [Inventory access](#inventory-access)
-- [inventory:get(slot)](#inventorygetslot)
-- [inventory:set(slot, stack)](#inventorysetslot-stack)
-- [inventory:remove(slot, count)](#inventoryremoveslot-count)
-- [inventory:canAdd(slot, stack)](#inventorycanaddslot-stack)
-- [inventory:add(slot, stack)](#inventoryaddslot-stack)
-- [inventory:consumeFuel(slot, set)](#inventoryconsumefuelslot-set)
+  - [inventory:get(slot)](#inventorygetslot)
+  - [inventory:set(slot, stack)](#inventorysetslot-stack)
+  - [inventory:remove(slot, count)](#inventoryremoveslot-count)
+  - [inventory:canAdd(slot, stack)](#inventorycanaddslot-stack)
+  - [inventory:add(slot, stack)](#inventoryaddslot-stack)
+  - [inventory:consumeFuel(slot, set)](#inventoryconsumefuelslot-set)
 - [ctx.entity:markDirty()](#ctxentitymarkdirty)
 - [ctx.world:isPowered(x, y, z)](#ctxworldispoweredx-y-z)
 - [ctx.world:notifyNeighbors(x, y, z)](#ctxworldnotifyneighborsx-y-z)
@@ -34,6 +38,8 @@
 ## betamoon.tileEntities:add(definition)
 
 Registers a persistent tile definition and returns a tile handle with `name`. Attach it through a block's `tileEntity` field. Register from `modInit()`; the owning script is retained on hot reload and changes require restart.
+
+## Definition fields
 
 | Field | Type | Requirement / default |
 | --- | --- | --- |
@@ -49,12 +55,6 @@ Registers a persistent tile definition and returns a tile handle with `name`. At
 
 Explicit slot indices preserve saved inventory layout. Missing indices receive free indices in sorted slot-name order. Re-registering an existing qualified name returns its retained definition.
 
-`get/getRequired(name)` and `find/first/one { name = ..., owner = ... }` return live handles. A handle exposes
-`name`, `owner`, `exists`, `tickMode`, `initialTickDelay`, `repeatTickDelay`, and `randomTickChance`.
-`tile:override(...)` accepts `onInventoryChanged` and `onTick`. An `onTick` table may replace the action, cadence, or
-both using the same `mode`, `schedule`, and `chance` fields as registration. Existing placed tiles restart their
-transient tick schedule when cadence changes. Inventory, data, and capability schemas remain fixed.
-
 ```lua
 local tile = betamoon.tileEntities:add {
     name = "example:block/storage",
@@ -63,7 +63,7 @@ local tile = betamoon.tileEntities:add {
 }
 ```
 
-## data fields
+### data fields
 
 | Field | Meaning |
 | --- | --- |
@@ -73,7 +73,7 @@ local tile = betamoon.tileEntities:add {
 
 Values are saved per placed tile. Lists, records, vectors, block positions, item stacks, and content keys are supported. GUI-bound fields must use sync=true. Schema changes require restart and a saved-world compatibility review.
 
-## onTick
+### onTick
 
 Required `action = function(ctx) ... end` and `mode`.
 
@@ -94,9 +94,31 @@ onTick = {
 }
 ```
 
-## onInventoryChanged
+### onInventoryChanged
 
 Optional `{ action = function(ctx) ... end }`. Notifies inventory changes with a tile context. Avoid recursively modifying inventory from its own notification. Failed tile callbacks are reported and disabled.
+
+## Tile lookup
+
+| Method | Result |
+| --- | --- |
+| `betamoon.tileEntities:get(name)` | Tile handle, or `nil` when absent. |
+| `betamoon.tileEntities:getRequired(name)` | Tile handle; raises an error when absent. |
+| `betamoon.tileEntities:find(query)` | Result list filtered by optional `name` and `owner`. |
+| `betamoon.tileEntities:first(query)` | First match, or `nil`. |
+| `betamoon.tileEntities:one(query)` | Sole match, `nil` for none, or an error for multiple matches. |
+
+## Tile handle
+
+A live handle exposes `name`, `owner`, `exists`, `tickMode`, `initialTickDelay`, `repeatTickDelay`, and
+`randomTickChance`.
+
+### tile:override(definition)
+
+Overrides `onInventoryChanged` and `onTick`. An `onTick` table may replace the action, cadence, or both using the same
+`mode`, `schedule`, and `chance` fields as registration. Existing placed tiles restart their transient tick schedule
+when cadence changes. Inventory, data, and capability schemas remain fixed. Removing the returned handle restores the
+next lower behavior.
 
 ## Tile context
 

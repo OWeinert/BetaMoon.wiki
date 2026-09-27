@@ -11,9 +11,20 @@ BetaMoon machines. Durations use game ticks; Minecraft normally runs 20 ticks pe
 
 - [Built-in furnace set](#built-in-furnace-set)
 - [betamoon.fuels:add(definition)](#betamoonfuelsadddefinition)
+  - [Fuel registration fields](#fuel-registration-fields)
 - [Registration references](#registration-references)
+  - [registration:override(definition)](#registrationoverridedefinition)
+  - [registration:remove()](#registrationremove)
 - [betamoon.fuels.sets:add(definition)](#betamoonfuelssetsadddefinition)
+  - [Fuel-set definition fields](#fuel-set-definition-fields)
+- [Fuel-set lookup](#fuel-set-lookup)
+  - [betamoon.fuels.sets:get(key)](#betamoonfuelssetsgetkey)
+  - [betamoon.fuels.sets:getRequired(key)](#betamoonfuelssetsgetrequiredkey)
+  - [betamoon.fuels.sets:list()](#betamoonfuelssetslist)
 - [Fuel-set references](#fuel-set-references)
+  - [set:getBurnTime(stack)](#setgetburntimestack)
+  - [set:contains(stack)](#setcontainsstack)
+  - [set:remove()](#setremove)
 - [Fuel queries](#fuel-queries)
 - [Matching order](#matching-order)
 - [Using sets in machines](#using-sets-in-machines)
@@ -40,6 +51,8 @@ Native Beta 1.7.3 durations are:
 
 Registers a fixed item/damage rule and returns a registration reference. Omitting `set` targets the built-in furnace
 set, which makes the item usable in vanilla furnaces and BetaMoon machines using that set.
+
+### Fuel registration fields
 
 ```lua
 local peat = betamoon.items:getRequired("mymod:item/peat")
@@ -92,6 +105,8 @@ local removed = registration:remove()
 Creates a named fuel policy. A key must use `namespace:fuel/name`. `include` composes other sets in declaration order;
 it keeps a live relationship rather than copying their current entries.
 
+### Fuel-set definition fields
+
 ```lua
 local boilerFuels = betamoon.fuels.sets:add {
     key = "mymod:fuel/boiler",
@@ -117,6 +132,8 @@ local arcaneFuels = betamoon.fuels.sets:add {
 
 Unknown includes, repeated includes, duplicate keys, self-inclusion and inclusion cycles are
 errors.
+
+## Fuel-set lookup
 
 ### betamoon.fuels.sets:get(key)
 

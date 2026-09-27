@@ -56,7 +56,7 @@ function modInit()
 end
 ```
 
-Choose an unused item ID. The model appears in inventory, held, and dropped contexts. Install the [BetaMoon Java agent](Install-Instructions) before declaring model appearances. Inspect `clips:getClips()` if a clip name is unclear.
+Choose an unused item ID. The model appears in inventory, held, and dropped contexts. Install the [BetaMoon Java agent](Install-Instructions) before declaring model appearances. Inspect `animation:getClips()` if a clip name is unclear.
 
 For a block, put the same `appearance` table on a [block declaration](API-Blocks), with an unused block ID and its gameplay material. Model visuals use 16 model units per block, with the origin centered horizontally at the block's bottom. Use [`render.variants[metadata].appearance`](API-Model-Appearances#metadata-variants) to select models by block state or item subtype. Appearance changes do not change collision or selection shapes; configure those through the [block shape API](API-Block-Shapes-and-Rendering).
 

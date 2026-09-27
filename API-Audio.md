@@ -10,6 +10,8 @@ Use sound assets for clips, sound events for reusable choices/defaults, and `bet
 
 Declare events in `modInit()` or `modReload()` after their sound assets.
 
+### Definition fields
+
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key` | string | Required exact lowercase `namespace:path` key. |
@@ -36,15 +38,17 @@ local tap = betamoon.soundEvents:add {
 
 The first clip above must already be registered as a sound asset. For one clip, use `sound = click` instead of `clips`. Packs replace clip files; event selection and defaults stay in the script.
 
-## Look up an event
+## Sound-event lookup
 
 - `betamoon.soundEvents:get(key)` returns a reference or `nil` when absent.
 - `betamoon.soundEvents:getRequired(key)` returns a reference or raises an error when absent.
-- `event:getKey()` returns its exact namespaced key.
-
-References are live views with `key`, `owner`, `exists`, `enabled`, `clips`, `volume`, `pitch`, and `range`.
 `find(query)`, `first(query)`, and `one(query)` accept `key`, `owner`, and `enabled`; `find` returns the normal result
 list with `overrideAll`.
+
+## Sound-event reference
+
+References are live views with `key`, `owner`, `exists`, `enabled`, `clips`, `volume`, `pitch`, and `range`.
+`event:getKey()` returns the exact namespaced key.
 
 ### event:override(definition)
 

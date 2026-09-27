@@ -23,6 +23,8 @@ local lantern = betamoon.entities:add {
 
 Register referenced assets before the entity. Its model, textures, and animation use the same [texture-pack override paths](Asset-Texture-Packs) as block and item appearances. The appearance accepts clips and `onPose` for visual animation. See [First Entity](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) for a runnable prop.
 
+## Definition fields
+
 ### Motion and direct control
 
 Every kind accepts `physics.mode = "static"` or `"dynamic"`. Props default to static; projectiles, living entities, and pickups default to dynamic. Static mode stops automatic movement while preserving that kind's health, lifetime, pickup, and callback behavior. For example, a stationary living creature can have health and interactions while Lua changes its position and facing. Static pickups remain collectible.
@@ -52,36 +54,6 @@ local turret = betamoon.entities:add {
         end
     end
 }
-```
-
-## Spawn and look up
-
-| Method | Result |
-| --- | --- |
-| `betamoon.entities:get(key)` | Type reference, or `nil` if absent. |
-| `betamoon.entities:getRequired(key)` | Type reference, or an error if absent. |
-| `betamoon.entities:find/first/one(query)` | Query by `key`, `owner`, and/or `kind`. |
-| `type:getKey()` | Exact namespaced key. |
-
-References retain their key across script reloads. A removed type cannot be spawned until it is declared again.
-References also expose live `key`, `owner`, `exists`, `kind`, `displayName`, `width`, `height`, and `tickInterval`.
-
-### type:override(definition)
-
-Overrides non-structural type settings and supported top-level callbacks. Supported definition groups include body,
-render, sounds, physics, behavior, drops, and the applicable projectile/living/spawning/pickup/health group. Scalar
-fields include `displayName`, `width`, `height`, and `tickInterval`. Callback layers use `ctx:base()`.
-
-The entity key/kind, persistent data schemas, inventory/equipment layout, lifecycle ownership, and behavior-state
-schemas remain structural. Existing instances refresh the effective definition without changing their saved identity.
-
-Call `ctx.world:spawnEntity(type, options)` from a mutable callback. `type` is a reference or key. `options.position` is `{ x, y, z }`; optional `rotation` supplies `yaw` and `pitch` in degrees. Projectile types may also receive a live same-world `owner` handle for owner grace and damage attribution. Supplying `owner` for another kind raises an error. On success it returns an entity handle valid for the current callback. On placement failure it returns `nil, reason` (`"blocked"`, `"chunk_unloaded"`, `"outside_world"`, `"client_world"`, or `"removed_on_spawn"` when `onSpawn` removes it). Invalid arguments or an unknown type raise an error. Spawning does not load chunks.
-
-```lua
-local entity, reason = ctx.world:spawnEntity(lantern, {
-    position = { x = 10.5, y = 65, z = 20.5 },
-    rotation = { yaw = 90 }
-})
 ```
 
 ### Natural spawning
@@ -118,7 +90,7 @@ spawning = {
 
 The position also needs solid support, clear body space, and no water or lava in the spawn block. The per-type cap counts loaded parent entities, including instances created explicitly. `onSpawn` receives `reason = "natural"` for a natural spawn and `"script"` for `spawnEntity` or an item-launched custom projectile. Native despawning requires `lifecycle = "native"`.
 
-## Persistent data and general callbacks
+### Persistent data and general callbacks
 
 The optional `data` table declares up to 64 fields by lowercase identifier of at most 64 characters. Primitive types are `boolean`, `integer`, `number`, and `string`; their defaults are `false`, `0`, `0`, and `""`. Strings are limited to 1,024 characters. `vector` stores a finite `{x, y, z}` value and defaults to zero. All fields are saved. `save = true` may be explicit.
 
@@ -155,7 +127,7 @@ Use `ctx.entity.data:get(name)` and `:set(name, value)` within callbacks. The me
 
 `onDeath(ctx)` runs once after fatal damage or `entity:kill()`. It includes `attacker` when known. `onRemove(ctx)` runs once when the entity is marked dead, after `onDeactivate` if active. Its `reason` can be `"explicit"`, `"death"`, `"impact"`, `"expired"`, `"collected"`, `"destroyed"`, `"despawned"`, `"void"`, `"invalid_motion"`, `"unloaded_chunk"`, or `"removed"`. All lifecycle callbacks receive `entity`, `world`, and `age`; activation, deactivation, and removal callbacks also receive `reason`. Full pickup collection calls `onPickup` before removal callbacks. Chunk unload alone does not call `onRemove`.
 
-### Health and damage
+#### Health and damage
 
 Living entities use `living.maxHealth`. Props, projectiles, and pickups can opt into destructible health with `health = { max = 12 }`, where `max` is an integer from 1 to 32767. Their current health is saved and cannot exceed the declared maximum after a reload. Without this field, these kinds retain their normal native hit behavior. They can still call `entity:kill()` from a hit or interaction callback to enter the death lifecycle. `entity:getHealth()`, `:getMaxHealth()`, and `:heal(amount)` work with either kind of health.
 
@@ -178,7 +150,7 @@ end
 
 For fatal hits, `onDeath` runs before `onAfterDamage`; `onDeactivate` and `onRemove` follow when the entity is marked dead. A living entity with native lifecycle can remain briefly as a death corpse before removal. With manual lifecycle, Lua must call `entity:remove()` to finish removal after death; `onTick` continues so it can do so, while AI routines stop. Calling `kill()` inside `onBeforeDamage` completes the death transition and stops the remaining damage pipeline, including `onAfterDamage`. An entity with zero health cannot be healed or revived. Repeated fatal calls do not replay death callbacks or death drops. Damage callbacks cannot start another damage call on the same entity while handling a hit.
 
-### Loot and item drops
+#### Loot and item drops
 
 `drops` is a list of item choices sampled when an entity enters its death lifecycle or Lua calls `entity:dropLoot()`. Each entry requires `item` as an item reference or registered item/block stack ID. `min` and `max` describe the total item count, default to 1, and accept 0–64. BetaMoon splits that total into legal native stacks, so a result of three nonstackable tools creates three dropped stacks of one. `chance` defaults to 1 and accepts 0–1, and `damage` defaults to 0. Explicit `remove()` calls, projectile expiry, pickup collection, and despawning do not produce loot by themselves.
 
@@ -204,7 +176,7 @@ ctx.entity:remove()
 
 Use `entity:dropItem(item)` to emit one specific stack without consulting the declaration. It accepts an item reference, numeric item ID, or `{ id, count, damage }` table. These methods create native dropped-item entities; no separate pickup entity type is required.
 
-## Inventories and logical equipment
+### Inventories and logical equipment
 
 Props and living entities can declare a saved native container. `size` is required and must be 9-54 slots in rows of nine. `title` defaults to `displayName`; `openOnInteract` defaults to true. When interaction returns `"pass"` or `nil`, an enabled container opens for the player. Returning `"handled"` or `"deny"` suppresses that automatic opening.
 
@@ -223,7 +195,7 @@ Inventory slots are one-based. `getInventoryStack(slot)` returns a detached `{ i
 
 Both capabilities accept `dropOnDeath = true`. Configured contents are dropped and cleared before `onDeath` or by an explicit `dropLoot()` call; other content remains saved. Repeated `dropLoot()` calls can drop contents added since the previous call.
 
-## Ownership and teams
+### Ownership and teams
 
 Props and living entities can declare `relations = { ownership = true }`, a default namespaced `team`, or both. Owners and per-instance team overrides are saved.
 
@@ -238,7 +210,7 @@ Props and living entities can declare `relations = { ownership = true }`, a defa
 
 Persistent `relations.ownership` accepts players and BetaMoon entities. Native and modded non-player entities cannot be stored as persistent relationship owners. A BetaMoon entity owner resolves only while that instance is loaded; use `getOwnerIdentity()` when the stable relationship matters across chunks. Projectile launch attribution can separately use any loaded entity for that projectile's lifetime, as described below.
 
-## Mounts and passengers
+### Mounts and passengers
 
 `mount` enables a native single seat on a prop or living entity. `passengerOffset` defaults to 75 percent of entity height and accepts -16-16 blocks. `allowPlayers` defaults to true and `allowEntities` to false; at least one must be enabled.
 
@@ -246,7 +218,7 @@ Persistent `relations.ownership` accepts players and BetaMoon entities. Native a
 
 Riding supports one passenger and is transient across save/load.
 
-## States and simulation-time timers
+### States and simulation-time timers
 
 Any entity kind can declare `behavior` with named states, timer callbacks, or both. States are lowercase identifiers. Up to 64 states may be listed; `initialState` defaults to the first. The current state and as many as 32 active timers are saved.
 
@@ -276,7 +248,7 @@ behavior = {
 
 After a definition reload, a current state that no longer exists resets to the new `initialState` without transition callbacks. Removing `onTimer` clears active timers when the instance next simulates; compatible state and timer values otherwise continue.
 
-## Projectiles
+### Projectiles
 
 Use `kind = "projectile"` with an optional `projectile` table:
 
@@ -319,7 +291,7 @@ local bolt = betamoon.entities:add {
 }
 ```
 
-## Pickups
+### Pickups
 
 Use `kind = "pickup"` and `pickup = { item = itemReferenceOrId }`. Optional `count` defaults to 1 (1–64), `damage` to 0, and `delayTicks` to 0 (0–1200). Pickups move, bob, and enter player inventories like dropped items. Partial inventory acceptance leaves the remainder in the world. `onPickup(ctx)` runs once after the entire remaining stack has been collected; it receives `entity`, `player`, and `world` for a post-collection reaction.
 
@@ -335,7 +307,7 @@ betamoon.entities:add {
 }
 ```
 
-## Presentation, animation, and sounds
+### Presentation, animation, and sounds
 
 The optional `render` table sets presentation defaults without changing collision, targeting, health, or saved entity data.
 
@@ -405,7 +377,7 @@ betamoon.entities:add {
 
 `entity:playSound(event, options?)` emits a registered sound event once at the entity's current position. Its optional `volume`, `pitch`, and `range` fields replace event defaults. It works on any entity handle and returns false if the entity is already dead or detached from its world. A true result means the presentation request was accepted; it does not guarantee audible output. Playback is client-local, so unavailable or muted audio does not prevent gameplay callbacks from running and the sound is not sent to remote players.
 
-## Living entities and AI
+### Living entities and AI
 
 Use `kind = "living"` with optional `living` settings. The living simulation handles health, collision, gravity, water, and ground movement. `maxHealth` defaults to 20 (1–32767), `movementSpeed` to 0.7 (0–4), and `despawn` to `false`. `attackDamage` defaults to 2, `attackCooldownTicks` to 20, and `targetRange` to 16 (greater than zero, at most 32). `aggression` can be `"none"` (default), `"retaliate"`, or `"players"`; the latter two require native `wander` or `directed` AI.
 
@@ -432,7 +404,7 @@ living = {
 }
 ```
 
-### Compose AI decisions
+#### Compose AI decisions
 
 For a creature that needs only some decisions in Lua, use `living.ai.stages` with native AI mode. Its optional `target`, `path`, `attack`, and `movement` entries each default to `{ mode = "native" }`; set one to `{ mode = "manual", routine = function(ctx) ... end }` to replace that decision. Manual stages accept `intervalTicks` from 1 to 1200 (default 1) and require their own routine. `living.ai.routine` runs before these stages, so it can maintain shared state. `living.ai.mode = "manual"` remains the whole-AI option and cannot be combined with `stages`.
 
@@ -468,9 +440,9 @@ Native target acquisition uses `aggression` and retains targets set by Lua. Nati
 
 For full AI decision control, choose `mode = "manual"` and use the routine's entity handle to read position, rotation, health, environment, nearby entities, visibility, and persistent or transient data. Lua can select targets with `setTarget`, request detached native route waypoints with `getPathTo`, or choose its own route; it then uses `setMovement(forward, strafe, jump)`, `facePosition(x, y, z)`, and `attack(target, amount)` to act. Store selected routes in `entity.memory` between ticks. Native collision and living physics remain active unless `lifecycle = "manual"` takes over the entire tick. `ctx.world` exposes time, weather, biome, light, terrain, and nearby-player queries. See [action contexts](API-Action-Contexts#entity-access) for signatures.
 
-## Body, multipart shapes, and sensors
+### Body, multipart shapes, and sensors
 
-### Multipart damage and interaction shapes
+#### Multipart damage and interaction shapes
 
 `parts` names bones in the model. A part with no gameplay shape remains visual only. `hitbox` is its damage shape; `interactionBox` can provide a separate right-click shape. Both use `offset = { x, y, z }` for the center relative to the entity base and positive `size = { x, y, z }`, in blocks. If `interactionBox` is omitted, an existing `hitbox` also handles interaction for compatibility.
 
@@ -501,7 +473,7 @@ parts = {
 
 Gameplay shapes do not automatically follow animated bones. Move them from server-side callbacks when a changing pose affects gameplay; use the appearance's `onPose` or an animation clip for visuals. Shapes remain axis-aligned: entity yaw rotates their center offset, but does not rotate the box itself. Visual model rotation and scale never change gameplay collision.
 
-### Overlap sensors
+#### Overlap sensors
 
 `sensors` defines up to 16 named, non-colliding server-side areas. Each requires a `shape` and at least one of `onEnter`, `onStay`, or `onLeave`. `filter` accepts `"all"` (default), `"players"`, or `"living"`. `intervalTicks` controls scan frequency from 1 to 1200 ticks and defaults to 5. A scan tracks at most 64 occupants per sensor.
 
@@ -525,3 +497,43 @@ sensors = {
 ```
 
 Sensor contexts contain `entity`, `other`, `sensor`, and `world`. `onLeave` also receives `reason`: `"left"`, `"removed"`, or `"unloaded"` for an occupant transition, or the owner's deactivation/removal reason such as `"chunk_unload"`, `"simulation_paused"`, `"definition_missing"`, `"definition_changed"`, `"explicit"`, or `"death"`. `entity:setSensorOffset(name, x, y, z)` moves a sensor center and returns `false` when the sensor does not exist. Sensor offsets are transient and follow the same reload and rotation rules as part offsets.
+
+## Entity-type lookup
+
+| Method | Result |
+| --- | --- |
+| `betamoon.entities:get(key)` | Type reference, or `nil` if absent. |
+| `betamoon.entities:getRequired(key)` | Type reference, or an error if absent. |
+| `betamoon.entities:find/first/one(query)` | Query by `key`, `owner`, and/or `kind`. |
+
+## Entity-type reference
+
+References retain their key across script reloads. A removed type cannot be spawned until it is declared again.
+References also expose live `key`, `owner`, `exists`, `kind`, `displayName`, `width`, `height`, and `tickInterval`.
+`type:getKey()` returns the exact namespaced key.
+
+### type:override(definition)
+
+Overrides non-structural type settings and supported top-level callbacks. Supported definition groups include body,
+render, sounds, physics, behavior, drops, and the applicable projectile/living/spawning/pickup/health group. Scalar
+fields include `displayName`, `width`, `height`, and `tickInterval`. Callback layers use `ctx:base()`.
+
+The entity key/kind, persistent data schemas, inventory/equipment layout, lifecycle ownership, and behavior-state
+schemas remain structural. Existing instances refresh the effective definition without changing their saved identity.
+
+## Explicit spawning
+
+Call `ctx.world:spawnEntity(type, options)` from a mutable callback. `type` is a reference or key.
+`options.position` is `{ x, y, z }`; optional `rotation` supplies `yaw` and `pitch` in degrees. Projectile types may
+also receive a live same-world `owner` handle for owner grace and damage attribution. Supplying `owner` for another
+kind raises an error. On success it returns an entity handle valid for the current callback. On placement failure it
+returns `nil, reason` (`"blocked"`, `"chunk_unloaded"`, `"outside_world"`, `"client_world"`, or
+`"removed_on_spawn"` when `onSpawn` removes it). Invalid arguments or an unknown type raise an error. Spawning does
+not load chunks.
+
+```lua
+local entity, reason = ctx.world:spawnEntity(lantern, {
+    position = { x = 10.5, y = 65, z = 20.5 },
+    rotation = { yaw = 90 }
+})
+```

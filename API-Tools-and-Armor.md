@@ -7,15 +7,17 @@
 <summary>On this page</summary>
 
 - [betamoon.tools:add(definition)](#betamoontoolsadddefinition)
-- [material](#material)
-- [efficiency](#efficiency)
-- [damageVsEntity](#damagevsentity)
-- [Supported declaration properties](#supported-declaration-properties)
+  - [material](#material)
+  - [efficiency](#efficiency)
+  - [damageVsEntity](#damagevsentity)
+  - [Supported declaration properties](#supported-declaration-properties)
 - [betamoon.armor:add(definition)](#betamoonarmoradddefinition)
-- [material](#material-1)
-- [slot](#slot)
-- [modelTexture](#modeltexture)
-- [renderIndex](#renderindex)
+  - [material](#material-1)
+  - [slot](#slot)
+  - [modelTexture](#modeltexture)
+  - [renderIndex](#renderindex)
+- [Tool and armor lookup](#tool-and-armor-lookup)
+- [Tool and armor references and overrides](#tool-and-armor-references-and-overrides)
 
 </details>
 
@@ -82,5 +84,16 @@ Optional [texture asset reference/key](API-Assets) or PNG path for the worn mode
 ### renderIndex
 
 Optional vanilla worn-texture selector. Accepts integer 0–4 or the native material names/aliases above. Omitted retains the material's initial render index; native numeric/string materials initially use render index 0, so explicitly choose the desired worn texture.
+
+## Tool and armor lookup
+
+Tools and armor are also items. Use the corresponding `betamoon.tools` or `betamoon.armor` registry's `get`,
+`getRequired`, `find`, `first`, or `one` method to retrieve an item reference. The shared lookup contracts are
+documented in [References and stacks](API-References-and-Stacks#registry-methods).
+
+## Tool and armor references and overrides
+
+Tool and armor lookups return item references. Their shared properties and `reference:override(definition)` behavior
+are documented in [References and stacks](API-References-and-Stacks#resource-references).
 
 **Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_15_armor.lua).

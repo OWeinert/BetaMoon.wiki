@@ -8,7 +8,7 @@ Add `appearance` to a block, item, or [entity](API-Entities) declaration to conf
 
 | Field | Meaning |
 | --- | --- |
-| `model` | Required [model reference](API-Models-and-Animations#register-and-look-up), registered key, or relative geometry path. |
+| `model` | Required [model reference](API-Models-and-Animations#register-models-and-animations), registered key, or relative geometry path. |
 | `texture` | Texture reference/key/path for the default material slot. |
 | `material` | Settings for the default slot; its texture can come from `appearance.texture`. |
 | `materials` | Table of explicit material settings indexed by exported `material_instance` name. Every used slot must be bound. |

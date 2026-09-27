@@ -12,9 +12,10 @@
 - [find(criteria)](#findcriteria)
 - [first(criteria)](#firstcriteria)
 - [one(criteria)](#onecriteria)
-- [Common reference properties](#common-reference-properties)
-- [Block reference properties](#block-reference-properties)
-- [Item reference properties](#item-reference-properties)
+- [Resource references](#resource-references)
+  - [Common reference properties](#common-reference-properties)
+  - [Block reference properties](#block-reference-properties)
+  - [Item reference properties](#item-reference-properties)
 - [reference:override(definition)](#referenceoverridedefinition)
 - [betamoon.stack(item, count, damage)](#betamoonstackitem-count-damage)
 - [Stack input formats](#stack-input-formats)
@@ -69,7 +70,9 @@ local stone = betamoon.blocks:one { id = 1 }
 
 Tool and armor registries filter searches to their respective categories. Their direct `get` / `getRequired` lookups use the item registry and do not apply the search category filter.
 
-## Common reference properties
+## Resource references
+
+### Common reference properties
 
 Inspectable override-capable properties are live reads of the effective value. Editing a Lua table field is not a
 supported way to edit underlying content; use [overrides](API-Overrides).
@@ -95,6 +98,10 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `lightOpacity` | integer | Registered light opacity. |
 | `hardness` | number or nil | Stored hardness if inspectable. |
 | `resistance` | number or nil | Stored resistance if inspectable; native storage may differ from declaration scaling. |
+| `stepSound` | string | Effective step-sound name. |
+| `slipperiness` | number | Effective movement slipperiness. Vanilla ice, for example, uses a higher value than ordinary blocks. |
+| `unbreakable` | boolean | Whether the effective hardness marks the block as unbreakable. |
+| `fire` | table | Effective `{ spread, burn }` fire values. Both entries are integers. |
 
 ### Item reference properties
 
@@ -106,8 +113,11 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `icon` | integer | Icon index for this damage value. |
 | `type` | string | Item kind, such as `item`, `food`, `pickaxe`, or `armor`. |
 | `category` | string | `item`, `tool`, or `armor`. |
+| `full3D` | boolean | Whether the item uses the full-3D held-item transform. |
+| `efficiency` | number or nil | Effective tool efficiency when the item exposes one. |
+| `damageVsEntity` | integer or nil | Effective entity damage when the item exposes one. |
 
-### reference:override(definition)
+## reference:override(definition)
 
 Applies supported changes to the registered content and returns an override handle. See [Overrides](API-Overrides).
 

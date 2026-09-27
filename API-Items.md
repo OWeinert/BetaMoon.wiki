@@ -7,13 +7,17 @@
 <summary>On this page</summary>
 
 - [betamoon.items:add(definition)](#betamoonitemsadddefinition)
-- [Identity and basic fields](#identity-and-basic-fields)
-- [Food](#food)
-- [use](#use)
-- [tool](#tool)
-- [render.variants](#rendervariants)
-  - [render.variants[metadata].appearance](#rendervariantsmetadataappearance)
-- [Callbacks and errors](#callbacks-and-errors)
+- [Definition fields](#definition-fields)
+  - [Identity and basic fields](#identity-and-basic-fields)
+  - [Food](#food)
+  - [use](#use)
+  - [tool](#tool)
+  - [render.variants](#rendervariants)
+    - [render.variants[metadata].appearance](#rendervariantsmetadataappearance)
+  - [Callbacks](#callbacks)
+- [Item lookup](#item-lookup)
+- [Item references and overrides](#item-references-and-overrides)
+- [Errors and reload](#errors-and-reload)
 
 </details>
 
@@ -28,7 +32,9 @@ local token = betamoon.items:add {
 }
 ```
 
-## Identity and basic fields
+## Definition fields
+
+### Identity and basic fields
 
 | Field | Type | Default / meaning |
 | --- | --- | --- |
@@ -48,7 +54,7 @@ local token = betamoon.items:add {
 
 See [Tools and armor](API-Tools-and-Armor) for `material`, `slot`, `modelTexture`, `renderIndex`, `efficiency` and `damageVsEntity`.
 
-## Food
+### Food
 
 Set `type = "food"`.
 
@@ -65,7 +71,7 @@ food = { healing = 4, wolfFood = true }
 
 Food consumes exactly one item. Explicit `use.consume` must therefore be 1, and food cannot also fire a projectile.
 
-## use
+### use
 
 Optional policy table for item use.
 
@@ -85,7 +91,7 @@ use = { projectile = "snowball", ammunition = 332, cooldown = 20 }
 
 Use callbacks and their outcomes are documented in [Item callbacks](API-Item-Callbacks).
 
-## tool
+### tool
 
 Adds tool classes and durability policy independently of the item's vanilla kind.
 
@@ -100,7 +106,7 @@ Adds tool classes and durability policy independently of the item's vanilla kind
 tool = { classes = { pickaxe = 2, shovel = 2 }, efficiency = 6 }
 ```
 
-## render.variants
+### render.variants
 
 Table keyed by damage/metadata integers 0–32767. Each entry accepts `icon` (atlas index 0–255, omitted uses normal icon), `color` (RGB integer 0–0xFFFFFF, default white), and [`appearance`](#rendervariantsmetadataappearance). Icon and color apply when no model is selected.
 
@@ -109,7 +115,7 @@ hasSubtypes = true,
 render = { variants = { [1] = { icon = 12, color = 0xFFAA00 } } }
 ```
 
-### render.variants[metadata].appearance
+#### render.variants[metadata].appearance
 
 Optional [model appearance](API-Model-Appearances#appearance-fields) for that exact item damage/metadata value. It applies in inventory, held, and dropped contexts.
 
@@ -133,8 +139,24 @@ render = {
 
 Unlisted metadata uses the default model. For material, animation, and pose callback fields, see [model appearances](API-Model-Appearances).
 
-## Callbacks and errors
+### Callbacks
 
-See [Item callbacks](API-Item-Callbacks) for every callback including inventory ticks. Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved required resources fail initialization.
+See [Item callbacks](API-Item-Callbacks) for every callback including inventory ticks.
+
+## Item lookup
+
+Use `betamoon.items:get`, `getRequired`, `find`, `first`, or `one` to retrieve item references. See
+[References and stacks](API-References-and-Stacks#registry-methods) for the method contracts and query fields.
+
+## Item references and overrides
+
+Item references expose the item's live properties and support layered changes through
+`reference:override(definition)`. See [References and stacks](API-References-and-Stacks#resource-references) for the
+reference properties and override behavior.
+
+## Errors and reload
+
+Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved
+required resources fail initialization.
 
 **Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_04_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_21_item_subtypes.lua).

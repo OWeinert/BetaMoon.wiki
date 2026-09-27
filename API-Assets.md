@@ -62,7 +62,7 @@ Clips support mono or stereo, with 8-bit or 16-bit decoded samples. Positional p
 Use `betamoon.assets.models:add { key, path? }` for geometry and `betamoon.assets.animations:add { key, path? }` for
 clips. Without `path`, model defaults use `<namespace>/models/<key-path>.json` and animation defaults use
 `<namespace>/animations/<key-path>.animation.json` beneath the mod's asset root. See
-[model asset registration](API-Models-and-Animations#register-and-look-up) and
+[model asset registration](API-Models-and-Animations#register-models-and-animations) and
 [supported exports](Models-and-Animations#supported-exports).
 
 ## Look up an asset
