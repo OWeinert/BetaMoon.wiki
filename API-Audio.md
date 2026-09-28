@@ -89,7 +89,7 @@ betamoon.audio:play("mymod/sounds/click.ogg", { volume = 0.4 })
 
 Playback respects the player's sound-volume setting. Gain and range are independent: increasing range does not increase volume. Muted or unavailable sound output produces no sound. Clips are one-shot effects; playback is local to this client and does not broadcast to other players.
 
-Inside an entity callback, `ctx.entity:playSound(event, options?)` plays a registered sound event at that entity's current position. It accepts the same `volume`, `pitch`, and `range` overrides. Entity declarations can also bind events to ambient, hurt, death, step, impact, and pickup behavior; see [entity presentation and sounds](API-Entities#presentation-animation-and-sounds).
+Inside an entity callback, `ctx.entity:playSound(event, options?)` plays a registered sound event at that entity's current position. It accepts the same `volume`, `pitch`, and `range` overrides. Entity declarations can also bind events to ambient, hurt, death, step, impact, and pickup behavior; see [entity presentation and sounds](API-Entity-Presentation-and-Sounds).
 
 The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_27_click_sound.lua) registers a WAV and plays it from item use.
 

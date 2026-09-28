@@ -10,6 +10,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Modules](API-Modules) | Publish and import shared script tables. |
 | [References and stacks](API-References-and-Stacks) | Lookups, reference properties and stack creation. |
 | [Queries](API-Queries) | Resource filters and result-list methods. |
+| [Overrides](API-Overrides) | Conditional property and callback layers across supported registries. |
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
 | [Chat and positions](API-Chat-and-Positions) | Message formatting and position values. |
 | [Structured data](API-Structured-Data) | Shared declared types, bounds, persistence and compatibility. |
@@ -21,10 +22,27 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Blocks](API-Blocks) | Registration, properties, harvest rules and drops. |
 | [Block state and placement](API-Block-State-and-Placement) | Saved metadata, orientation and support. |
 | [Block shapes and rendering](API-Block-Shapes-and-Rendering) | Collision, selection, physics and render variants. |
+| [Block callbacks](API-Block-Callbacks) | Interactions, lifecycle and block queries. |
+| [Block ticks and redstone](API-Block-Ticks-and-Redstone) | Gameplay/display ticks and directional power. |
 | [Items](API-Items) | Registration, food, item use and tool policies. |
+| [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
 | [Tools and armor](API-Tools-and-Armor) | Tool types, materials and armor pieces. |
 | [Materials](API-Materials) | Custom tool and armor materials. |
 | [Textures](API-Textures) | Asset paths, atlas indices and face textures. |
+
+## Entities
+
+| Reference | Covers |
+| --- | --- |
+| [Entities](API-Entities) | Type registration, common fields, lookups, references, overrides and spawning. |
+| [Entity access and movement](API-Entity-Access-and-Movement) | Scoped handles, queries, movement, targeting, navigation and actions. |
+| [Entity lifecycle and data](API-Entity-Lifecycle-and-Data) | Lifecycle callbacks, persistent data, memory, states and timers. |
+| [Entity health and loot](API-Entity-Health-and-Loot) | Health, damage callbacks, death behavior and item drops. |
+| [Entity inventories and relationships](API-Entity-Inventories-and-Relationships) | Inventories, equipment, ownership, teams and passengers. |
+| [Projectiles and pickups](API-Entity-Projectiles-and-Pickups) | Specialized projectile and collectible entity kinds. |
+| [Entity presentation and sounds](API-Entity-Presentation-and-Sounds) | Models, animation, render controls and sound bindings. |
+| [Living entities and AI](API-Living-Entities-and-AI) | Natural spawning, living properties, AI modes and navigation. |
+| [Entity parts and sensors](API-Entity-Parts-and-Sensors) | Multipart hit/interaction shapes and overlap sensors. |
 
 ## Assets, models, and audio
 
@@ -37,21 +55,29 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Audio](API-Audio) | Weighted sound events and local one-shot playback. |
 | [Texture-pack overrides](Asset-Texture-Packs) | Registered/direct override paths, fallback and troubleshooting. |
 
-## Runtime behavior
+## Events and world actions
 
 | Reference | Covers |
 | --- | --- |
-| [Block callbacks](API-Block-Callbacks) | Interactions, lifecycle and block queries. |
-| [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
-| [Action contexts](API-Action-Contexts) | World, state, entity, stack and target helpers. |
-| [Entities](API-Entities) | Props, projectiles, pickups, living AI, multipart hitboxes, saved data and spawning. |
-| [Block ticks and redstone](API-Block-Ticks-and-Redstone) | Gameplay/display ticks and directional power. |
-| [Overrides](API-Overrides) | Conditional property and callback layers. |
 | [Events](API-Events) | Subscriptions and global event contexts. |
-| [World generation](API-World-Generation) | Ore and biome declarations. |
+| [Action contexts](API-Action-Contexts) | Scoped world, block, item, stack and target helpers. |
+| [Explosions](API-Explosions) | Explosion creation, options, results and callbacks. |
+
+## World generation
+
+| Reference | Covers |
+| --- | --- |
+| [World generation](API-World-Generation) | Overview of APIs that affect newly generated terrain. |
+| [Ore generation](API-Worldgen-Ores) | Ore rules, placement limits, lookup and overrides. |
+| [Biomes](API-Worldgen-Biomes) | Surfaces, climate, weather, trees, spawn lists and overrides. |
+
+## World systems
+
+| Reference | Covers |
+| --- | --- |
+| [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
 | [Capabilities](API-Capabilities) | Reusable typed behavior contracts on tile entities. |
 | [Logical networks](API-Logical-Networks) | Adjacent, wireless, explicit and hybrid loaded-node topology. |
-| [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
 
 ## Inventories and screens
 
