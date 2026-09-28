@@ -20,6 +20,7 @@
 - [Modules](API-Modules)
 - [References and stacks](API-References-and-Stacks)
 - [Queries](API-Queries)
+- [Overrides](API-Overrides)
 - [Minecraft constants](API-Minecraft-Constants)
 - [Chat and positions](API-Chat-and-Positions)
 - [Structured data](API-Structured-Data)
@@ -29,10 +30,25 @@
 - [Blocks](API-Blocks)
 - [Block state and placement](API-Block-State-and-Placement)
 - [Block shapes and rendering](API-Block-Shapes-and-Rendering)
+- [Block callbacks](API-Block-Callbacks)
+- [Block ticks and redstone](API-Block-Ticks-and-Redstone)
 - [Items](API-Items)
+- [Item callbacks](API-Item-Callbacks)
 - [Tools and armor](API-Tools-and-Armor)
 - [Materials](API-Materials)
 - [Textures](API-Textures)
+
+**Entities**
+
+- [Entities](API-Entities)
+- [Entity access and movement](API-Entity-Access-and-Movement)
+- [Entity lifecycle and data](API-Entity-Lifecycle-and-Data)
+- [Entity health and loot](API-Entity-Health-and-Loot)
+- [Entity inventories and relationships](API-Entity-Inventories-and-Relationships)
+- [Projectiles and pickups](API-Entity-Projectiles-and-Pickups)
+- [Entity presentation and sounds](API-Entity-Presentation-and-Sounds)
+- [Living entities and AI](API-Living-Entities-and-AI)
+- [Entity parts and sensors](API-Entity-Parts-and-Sensors)
 
 **Assets and audio**
 
@@ -44,20 +60,23 @@
 - [Audio](API-Audio)
 - [Texture-pack overrides](Asset-Texture-Packs)
 
-**Runtime behavior**
+**Events and world actions**
 
-- [Entities](API-Entities)
-- [Block callbacks](API-Block-Callbacks)
-- [Item callbacks](API-Item-Callbacks)
-- [Explosions](API-Explosions)
-- [Action contexts](API-Action-Contexts)
-- [Block ticks and redstone](API-Block-Ticks-and-Redstone)
-- [Overrides](API-Overrides)
 - [Events](API-Events)
-- [World generation](API-World-Generation)
+- [Action contexts](API-Action-Contexts)
+- [Explosions](API-Explosions)
+
+**World generation**
+
+- [Overview](API-World-Generation)
+- [Ore generation](API-Worldgen-Ores)
+- [Biomes](API-Worldgen-Biomes)
+
+**World systems**
+
+- [World services and data views](API-World-Services-and-Data)
 - [Capabilities](API-Capabilities)
 - [Logical networks](API-Logical-Networks)
-- [World services and data views](API-World-Services-and-Data)
 
 **Inventories and screens**
 
