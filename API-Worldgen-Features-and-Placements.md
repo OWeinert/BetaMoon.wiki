@@ -58,7 +58,7 @@ betamoon.worldgen.placements:add {
 | --- | --- |
 | `key` | Required stable key. |
 | `feature` | Required feature reference or key. Tree and structure references are also accepted where available. |
-| `stage` | `surface_features`; accepted names: `underground_features`, `surface_features`, `vegetation`, `structures`, `entities`, `post_process`. |
+| `stage` | `surface_features`; accepted names: `underground_features`, `surface_features`, `entities`, `post_process`. |
 | `dimensions` | `{ "minecraft:overworld" }`; Nether and short aliases `overworld`, `nether`, `hell`, `both`, and `all` are accepted. |
 | `attempts` | `1`; integer, range, or `{ perChunk = ..., extraChance = ..., probability = ... }`. `rarity = n` is shorthand for probability `1/n`. |
 | `position.height` | Uniform 0–127. See height providers below. |
@@ -74,8 +74,14 @@ Height providers may be a fixed integer or a table with `type`: `uniform`, `tria
 
 Conditions support `ground`, `requireSky`, `air`, `water`, `lava`, `minLight`, and `maxLight`. Each placement receives an independent deterministic random stream derived from the world seed, dimension, stage, chunk, key, and salt. Adding an unrelated placement does not move existing features.
 
+## feature:preview(world, x, y, z, options)
+
+Inside an authoritative callback, `preview` builds and validates the same deterministic plan as `place` but does not mutate the world. It returns the same result shape, including planned `blocksChanged`, `bounds`, or a stable rejection `reason`. Reuse the same coordinates and `options.seed` for a matching subsequent placement; world changes between the calls can still alter or reject the new plan.
+
 ## feature:place(world, x, y, z, options)
 
 Inside an active authoritative callback, this method plans and validates the complete feature before changing blocks. The world must be the callback's live action-world handle. Coordinates are separate integers; `y` must be 0–127. `options.seed` supplies an extra deterministic salt.
 
 The result contains `placed`, `blocksChanged`, optional `reason`, and optional `bounds = { min, max }`. Stable rejection reasons include `blocked`, `out_of_bounds`, `unloaded_chunk`, `invalid_ground`, `protected`, `budget_exceeded`, and `no_changes`. A failed plan makes no block changes and does not load neighboring chunks.
+
+**Examples:** [simple feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_simple_feature_placement.lua), [direct feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_direct_feature_placement.lua), and [composite and ordered features](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_composite_and_ordered_features.lua).

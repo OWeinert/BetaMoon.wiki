@@ -143,3 +143,5 @@ Coordinate rotation without a safe metadata result never happens silently under 
 Captures a loaded cuboid from an authoritative callback and returns readable `betamoon_structure` JSON. It does not write files. Save the returned text under the package's structure-data path during development.
 
 `options.origin` selects the pivot and must be inside the cuboid; it defaults to the minimum corner. `options.includeAir` is false by default. The exporter deduplicates block, metadata, and tile-data palette entries; includes typed BetaMoon tile snapshots; and emits an empty marker list. The cuboid must satisfy local-template size and block budgets, and every intersecting chunk must already be loaded.
+
+**Examples:** [simple tree placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_simple_tree_placement.lua), [local structure package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_18_local_structure), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack).

@@ -41,6 +41,8 @@ used by later examples.
 | 26 | [01_beg_26_first_item_use.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_26_first_item_use.lua) | Handling a consumable item's right-click action |
 | 27 | [01_beg_27_click_sound.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_27_click_sound.lua) | Registered WAV and local playback from item use |
 | 28 | [01_beg_28_custom_fuel.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_28_custom_fuel.lua) | Registering an item as vanilla furnace fuel |
+| 29 | [01_beg_29_simple_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_simple_feature_placement.lua) | Separating a reusable feature from its scheduled placement |
+| 30 | [01_beg_30_simple_tree_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_simple_tree_placement.lua) | Scheduling a vanilla-adapter tree with surface conditions |
 
 ## Intermediate
 
@@ -75,11 +77,14 @@ state, physical behavior, and event-driven logic.
 | 24 | [02_int_24_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_24_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
 | 25 | [02_int_25_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_25_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
 | 26 | [02_int_26_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_26_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
+| 27 | [02_int_27_direct_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_direct_feature_placement.lua) | Previewing and atomically placing a feature from an item callback |
+| 28 | [02_int_28_composite_and_ordered_features.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_composite_and_ordered_features.lua) | Weighted/sequence features and explicit placement dependencies |
 
 ## Advanced
 
-Advanced lessons build complete systems. Lessons 03 and 08 through 11 are
-[packaged mods](Packaged-Lua-Mods) that organize private files with `require`.
+Advanced lessons build complete systems. Lessons 03, 08 through 11, and 18
+through 20 are [packaged mods](Packaged-Lua-Mods) that preserve private files
+and gameplay assets together.
 
 | Lesson | File | Topic |
 | --- | --- | --- |
@@ -99,4 +104,7 @@ Advanced lessons build complete systems. Lessons 03 and 08 through 11 are
 | 14 | [03_adv_14_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_14_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
 | 15 | [03_adv_15_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) | GUI-guided nearest-first energy flow, bounded rates, endpoint consumers, battery storage, and adjacent cable grids |
 | 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
-| 18 | [03_adv_18_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_world_service_and_data.lua) | Persistent world service and bounded world data views |
+| 17 | [03_adv_17_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_world_service_and_data.lua) | Persistent world service and bounded world data views |
+| 18 | [03_adv_18_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_18_local_structure) | Packaged local JSON structure, palette variants, transforms, processors, and placement |
+| 19 | [03_adv_19_regional_structures](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures) | Connector-pool regional assembly and non-loading structure lookup |
+| 20 | [03_adv_20_complete_worldgen_pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack) | Modular surface, features, structure, biome decorators, and climate source |

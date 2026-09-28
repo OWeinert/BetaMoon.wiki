@@ -80,3 +80,5 @@ The world saves each chosen start, piece layout, transform, seed, and completed 
 Available on an authoritative action-world handle. It returns the nearest candidate within the requested region radius (`32` by default, maximum `128`) as `{ x, y, z, chunkX, chunkZ, generated }`. `y` is `nil` until that start has been planned, and `generated` reports whether the plan is already saved. It does not generate or load terrain.
 
 The World content debug export includes `worldgen_regional_structures.txt` with distribution settings, limits, completed or recovered chunk counts, block totals, rejection reasons, and disabled state.
+
+**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures).
