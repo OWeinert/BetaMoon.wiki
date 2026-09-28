@@ -198,7 +198,7 @@ consume their mouse action before Minecraft slot handling, so a slot underneath 
 - Buttons, icon buttons, checkboxes, and toggle buttons activate after a primary press and release inside the element.
 - Choice selectors move backward or forward through their left and right arrow regions. Keyboard arrows also change the value; secondary click remains a backward shortcut.
 - Sliders clamp and snap while dragging; arrows change one step and Page Up/Down use `pageStep`.
-- Text boxes accept mouse caret placement, horizontally scroll long values, and support keyboard selection, copy/cut/paste, editing, navigation, Enter commit, Escape revert, and commit on focus loss. If tile text changed while focused, the external value wins and `ctx.input.conflicted` is true.
+- Text boxes accept mouse caret placement, horizontally scroll long values, and support keyboard selection, copy/cut/paste, editing, navigation, Enter commit, Escape revert, and commit on focus loss. Holding a character, Backspace, Delete, or navigation key uses the platform's normal delayed key repeat. If tile text changed while focused, the external value wins and `ctx.input.conflicted` is true.
 - Tab and Shift+Tab move focus through visible, enabled, focusable controls.
 - Custom controls receive `press`, `drag`, `release`, `scroll`, `focus`, and `blur` phases through `onInput`. Pointer input provides element-local `x`/`y`; captured drag and release input also provides `deltaX`/`deltaY`. The complete callback input table is documented under [container controls](API-Containers#controls).
 

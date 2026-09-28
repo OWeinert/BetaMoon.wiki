@@ -80,6 +80,23 @@ end
 
 `ctx.nodes:find { config = {...}, endpoint = ... }` returns matching nodes. `ctx.world` provides the normal scoped world API. Component IDs may change after split/merge and must not be saved as identity.
 
+### ctx.network:pathDistance(first, second)
+
+`ctx.network:pathDistance(first, second)` returns the shortest path length between two entries from the current
+`ctx.nodes` list. The result counts the actual edges produced by adjacent, wireless, explicit, or hybrid topology;
+the same node has distance `0`. Calls are read-only, and repeated queries from the same starting node are cached for
+the duration of that callback. Passing a table or node from outside the current `ctx.nodes` list raises an error.
+
+```lua
+local producers = ctx.nodes:find { config = { role = "producer" } }
+local consumers = ctx.nodes:find { config = { role = "consumer" } }
+
+table.sort(consumers, function(first, second)
+    return ctx.network:pathDistance(producers[1], first)
+        < ctx.network:pathDistance(producers[1], second)
+end)
+```
+
 ### Signals
 
 `signal.value` is a [structured field](API-Structured-Data). Mode is `state`, `pulse`, or `both`. State aggregation is
@@ -131,4 +148,4 @@ error, disables that network with an actionable error. Exceeding the pulse count
 Capability operations called by network callbacks also share the per-world [4,096-call tick
 budget](API-Capabilities#external-access).
 
-**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua), [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua), [hybrid gateways](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_hybrid_network.lua).
+**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua).
