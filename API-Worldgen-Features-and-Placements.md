@@ -80,7 +80,7 @@ Inside an authoritative callback, `preview` builds and validates the same determ
 
 ## feature:place(world, x, y, z, options)
 
-Inside an active authoritative callback, this method plans and validates the complete feature before changing blocks. The world must be the callback's live action-world handle. Coordinates are separate integers; `y` must be 0–127. `options.seed` supplies an extra deterministic salt.
+Inside an active authoritative callback, this method plans and validates the complete feature before changing blocks. After the complete plan commits successfully, BetaMoon publishes the render and neighbor updates for its changed blocks; translucent blocks and other update-sensitive content therefore appear and react immediately. The world must be the callback's live action-world handle. Coordinates are separate integers; `y` must be 0–127. `options.seed` supplies an extra deterministic salt.
 
 The result contains `placed`, `blocksChanged`, optional `reason`, and optional `bounds = { min, max }`. Stable rejection reasons include `blocked`, `out_of_bounds`, `unloaded_chunk`, `invalid_ground`, `protected`, `budget_exceeded`, and `no_changes`. A failed plan makes no block changes and does not load neighboring chunks.
 
