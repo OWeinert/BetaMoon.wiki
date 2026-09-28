@@ -74,6 +74,27 @@ Height providers may be a fixed integer or a table with `type`: `uniform`, `tria
 
 Conditions support `ground`, `requireSky`, `air`, `water`, `lava`, `minLight`, and `maxLight`. Each placement receives an independent deterministic random stream derived from the world seed, dimension, stage, chunk, key, and salt. Adding an unrelated placement does not move existing features.
 
+## placement:locateCandidate(world, x, z, maxChunks)
+
+Returns the nearest chunk whose deterministic probability or `rarity` roll permits this placement, or `nil` when no candidate is found within the search radius. It performs a read-only search and does not load or generate chunks.
+
+```lua
+local candidate = shrinePlacement:locateCandidate(ctx.world, ctx.position.x, ctx.position.z, 64)
+if candidate then
+    betamoon.chat:send("Eligible chunk center: %i, %i", candidate.x, candidate.z)
+end
+```
+
+### Result fields
+
+| Field | Meaning |
+| --- | --- |
+| `x`, `z` | Block coordinates at the candidate chunk's center. |
+| `chunkX`, `chunkZ` | Candidate chunk coordinates. |
+| `loaded` | Whether that chunk is currently loaded. This does not indicate whether the feature was placed. |
+
+`maxChunks` defaults to 32 and accepts 0–128. The lookup reproduces only the chunk-level probability decision. Height sampling, biome and block conditions, individual attempts, feature planning, and collisions are evaluated during generation, so a candidate does not guarantee successful placement. Local placements are not saved or indexed like regional structures; use [regional `locate`](API-Worldgen-Regional-Structures#regionallocateworld-x-z-maxregions) when exact saved regional-start state is required. Decorator-template placements and placements disabled after a runtime error do not return candidates.
+
 ## feature:preview(world, x, y, z, options)
 
 Inside an authoritative callback, `preview` builds and validates the same deterministic plan as `place` but does not mutate the world. It returns the same result shape, including planned `blocksChanged`, `bounds`, or a stable rejection `reason`. Reuse the same coordinates and `options.seed` for a matching subsequent placement; world changes between the calls can still alter or reject the new plan.

@@ -105,6 +105,6 @@ and gameplay assets together.
 | 15 | [03_adv_15_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) | GUI-guided nearest-first energy flow, bounded rates, endpoint consumers, battery storage, and adjacent cable grids |
 | 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
 | 17 | [03_adv_17_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_world_service_and_data.lua) | Persistent world service and bounded world data views |
-| 18 | [03_adv_18_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_18_local_structure) | Packaged local JSON structure, palette variants, transforms, processors, and placement |
+| 18 | [03_adv_18_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_18_local_structure) | Packaged local JSON structure, palette variants, transforms, processors, placement, and candidate lookup |
 | 19 | [03_adv_19_regional_structures](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures) | Connector-pool regional assembly and non-loading structure lookup |
 | 20 | [03_adv_20_complete_worldgen_pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack) | Modular surface, features, structure, biome decorators, and climate source |
