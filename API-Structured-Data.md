@@ -40,7 +40,7 @@ data = {
 | `list` | array | empty | Requires `element`; `maxLength` defaults to 64 and may be 1–256. |
 | `record` | table | field defaults | Requires `fields`. |
 
-`entity_reference` remains available to [entity data](API-Entities) because it needs an entity callback context. Other structured-data APIs reject it.
+`entity_reference` remains available to [entity data](API-Entity-Lifecycle-and-Data#persistent-data-and-general-callbacks) because it needs an entity callback context. Other structured-data APIs reject it.
 
 Structured data may nest at most four levels and one value may contain at most 4096 nodes. Record definitions allow at most 64 fields. These bounds keep saves and callbacks predictable.
 

@@ -26,7 +26,7 @@ local appearance = {
 | `rotation` | Degrees `{x,y,z}`, default zero. |
 | `scale` | Nonnegative uniform number (0–1024) or `{x,y,z}` factors; default 1. |
 | `display` | Optional transforms for `gui`, `held`, `ground`, `block`, and `entity`; each accepts position, rotation, and scale. |
-| `animation` | `{asset=animationRefOrKeyOrPath, clip=exactName, speed=1}`; speed is 0–100. Entity instances can [select another clip at runtime](API-Entities#presentation-animation-and-sounds). |
+| `animation` | `{asset=animationRefOrKeyOrPath, clip=exactName, speed=1}`; speed is 0–100. Entity instances can [select another clip at runtime](API-Entity-Presentation-and-Sounds). |
 | `onPose` | Function receiving a pose context; `{action=function(ctx) ... end}` is also accepted. |
 | `mode` | `"auto"` (default) or `"dynamic"`; forces per-instance block presentation when dynamic. |
 | `layers` | Up to seven additional model appearance tables. Layers require their own model/material bindings and can have their own clips/callbacks. They inherit the outer appearance transform. Nested layer lists are unsupported. |

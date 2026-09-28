@@ -87,7 +87,7 @@ use = { projectile = "snowball", ammunition = 332, cooldown = 20 }
 | `projectile` | string or entity type reference | Optional `snowball`, `egg`, `arrow`, or a namespaced registered custom projectile type. |
 | `ammunition` | item ID/reference | Optional registered ammunition; requires projectile. |
 
-A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding. If projectile insertion fails, ammunition is not spent and no cooldown starts. See [custom projectiles](API-Entities#projectiles).
+A cooldown of zero disables the delay. Remainders replace an exhausted held stack, otherwise go into the inventory or drop when it is full. Missing ammunition, insufficient count or an active cooldown prevents the use policy from proceeding. If projectile insertion fails, ammunition is not spent and no cooldown starts. See [custom projectiles](API-Entity-Projectiles-and-Pickups#projectiles).
 
 Use callbacks and their outcomes are documented in [Item callbacks](API-Item-Callbacks).
 
