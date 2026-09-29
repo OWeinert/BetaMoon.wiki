@@ -71,6 +71,7 @@
 - [Overview](API-World-Generation)
 - [Features and placements](API-Worldgen-Features-and-Placements)
 - [Trees and local structures](API-Worldgen-Trees-and-Structures)
+- [Structure terrain placement](API-Worldgen-Structure-Terrain)
 - [Regional structures](API-Worldgen-Regional-Structures)
 - [Ore generation](API-Worldgen-Ores)
 - [Surfaces](API-Worldgen-Surfaces)

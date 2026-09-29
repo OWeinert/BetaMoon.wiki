@@ -21,6 +21,8 @@ local ruins = structures:addRegional {
     spacing = 32,
     separation = 8,
     height = { type = "surface", offset = 0 },
+    site = "land_surface",
+    siteSearch = { attempts = 8, radius = 7 },
     pieces = {
         { pool = "road", structure = road, weight = 4 },
         { pool = "road", structure = house, weight = 2 }
@@ -44,6 +46,9 @@ local ruins = structures:addRegional {
 | `separation` | `8` or `spacing - 1`, whichever is smaller; from 0 through `spacing - 1`. |
 | `salt` | `0`; stable extra seed input. |
 | `height` | `{ type = "surface", offset = 0 }`; also a fixed integer or `{ type = "fixed", value = y }`. |
+| `site` | Optional footprint-aware profile applied to the root and child pieces; see [structure terrain placement](API-Worldgen-Structure-Terrain). |
+| `siteSearch` | Optional bounded same-chunk fallback `{ attempts = 1..32, radius = 0..7 }`. Omitted by default. |
+| `connectorVerticalTolerance` | `0`, from 0 through 16; allowed vertical terrain-fit shift for child pieces. |
 | `pieces` | Weighted `{ pool, structure, weight = 1 }` entries selected for matching open connectors. May be omitted for a root-only structure. |
 | `maxDepth` | `4`, from 0 through 16. |
 | `maxPieces` | `32`, from 1 through 128, including the root. |
@@ -51,7 +56,7 @@ local ruins = structures:addRegional {
 | `terminationChance` | `0.2`; independent chance from 0 through 1 to close each connector. |
 | `markers` | Optional `{ entities = boolean, loot = boolean }` post-placement passes. Both are false by default. |
 
-A `connector` marker names a pool and an outward horizontal direction. A candidate connector must use the same pool and face the opposite direction after rotation. BetaMoon tries weighted candidates and rotations, rejecting pieces whose template bounds overlap an existing piece or exceed the declared distance, depth, or piece limits.
+A `connector` marker names a pool and an outward horizontal direction. A candidate connector must use the same pool and face the opposite direction after rotation. BetaMoon tries weighted candidates and rotations, rejecting pieces whose template bounds overlap an existing piece, fail their terrain/site policy, exceed connector vertical tolerance, or exceed the declared distance, depth, or piece limits.
 
 ```json
 { "pos": [6, 0, 4], "name": "connector", "value": { "pool": "road", "facing": "east" } }
@@ -73,7 +78,7 @@ Optional `entity` markers spawn registered BetaMoon entity types. A string is th
 
 Each intersecting chunk slice validates before its blocks commit. A failed block slice makes no block changes and is eligible for recovery when the chunk loads again. Entity and loot markers run afterward; marker errors appear in diagnostics and are not retried automatically. Generation never loads neighboring chunks.
 
-The world saves each chosen start, piece layout, transform, seed, and completed chunk slice. Existing plans therefore keep their layout across restarts. Their templates and processors are signature-locked: changing a referenced local template pauses unfinished slices with a `definition_changed` rejection instead of mixing two definitions. Restore the matching template to resume the saved plan; new starts use the current definitions.
+The world saves each chosen start, piece layout, resolved terrain origin and mutations, transform, seed, placement-policy signature, and completed chunk slice. Existing plans therefore keep their layout and terrain preparation across restarts. Their templates, processors, terrain policy, and regional placement policy are signature-locked: changing one pauses unfinished slices with a `definition_changed` rejection instead of mixing two definitions. Restore the matching definition to resume the saved plan; new starts use the current definitions.
 
 ## regional:locate(world, x, z, maxRegions)
 

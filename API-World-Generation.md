@@ -24,6 +24,7 @@ Generation changes affect newly generated terrain, not existing chunks. Feature 
 | --- | --- |
 | [Features and placements](API-Worldgen-Features-and-Placements) | Reusable terrain features, scheduled placement rules, and direct placement. |
 | [Trees and local structures](API-Worldgen-Trees-and-Structures) | Reusable trees, structure templates, processors, transforms, and export. |
+| [Structure terrain placement](API-Worldgen-Structure-Terrain) | Surface sampling, footprint fitting, foundations, terraces, site profiles, and terrain markers. |
 | [Regional structures](API-Worldgen-Regional-Structures) | Deterministic multi-chunk structures assembled from local templates. |
 | [Ore generation](API-Worldgen-Ores) | Ore rules, placement limits, lookup, references, and overrides. |
 | [Surfaces](API-Worldgen-Surfaces) | Reusable deterministic top-to-bottom surface layer stacks. |

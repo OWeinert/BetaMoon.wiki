@@ -47,8 +47,11 @@ betamoon.worldgen.placements:add {
     feature = clayPatch,
     stage = "underground_features",
     attempts = { perChunk = 2, extraChance = 0.25 },
-    position = { height = { type = "triangular", min = 20, max = 70 } },
-    conditions = { ground = { 12, 13 } }
+    position = { height = { type = "solid_surface" } },
+    conditions = {
+        ground = { 12, 13 },
+        site = { type = "land_surface", scope = "support_footprint" }
+    }
 }
 ```
 
@@ -63,16 +66,16 @@ betamoon.worldgen.placements:add {
 | `attempts` | `1`; integer, range, or `{ perChunk = ..., extraChance = ..., probability = ... }`. `rarity = n` is shorthand for probability `1/n`. |
 | `position.height` | Uniform 0–127. See height providers below. |
 | `position.horizontal` | `chunk`, or `grid` with `gridSpacing` 1–16. |
-| `conditions` | Optional ground, sky, air/fluid, and light filters. |
+| `conditions` | Optional ground, sky, air/fluid, light, and structure-site filters. |
 | `biomes` | Optional list, or `{ include = {...}, exclude = {...} }`. |
 | `before`, `after` | Placement references or keys in the same stage. Cycles and cross-stage ordering are rejected. |
 | `priority` | `0`; lower values run first after explicit dependencies. |
 | `salt` | `0`; additional deterministic seed input. |
 | `successLimit` | At most 256 successful attempts. |
 
-Height providers may be a fixed integer or a table with `type`: `uniform`, `triangular`/`normal`, `fixed`, `surface`/`ocean_floor`, or `ceiling`. Uniform, triangular, and ceiling providers accept `min` and `max`; fixed accepts `value`; surface accepts `offset`.
+Height providers may be a fixed integer or a table with `type`: `uniform`, `triangular`/`normal`, `fixed`, `surface`/`world_surface`, `solid_surface`, `ocean_floor`, `fluid_surface`, `underground`, `cave_floor`, or `ceiling`. Uniform, triangular, cave-floor, and ceiling providers accept `min` and `max`; fixed accepts `value`; surface samplers accept `offset`. Underground sampling accepts `minDepth` and `maxDepth`; cave-floor sampling accepts `minimumClearance`.
 
-Conditions support `ground`, `requireSky`, `air`, `water`, `lava`, `minLight`, and `maxLight`. Each placement receives an independent deterministic random stream derived from the world seed, dimension, stage, chunk, key, and salt. Adding an unrelated placement does not move existing features.
+Conditions support `ground`, `requireSky`, `air`, `water`, `lava`, `minLight`, `maxLight`, and `site`. The original fields inspect the sampled origin and remain unchanged. `site` adds opt-in footprint-aware land, underwater, underground, cave, or fluid-surface validation for structures; see [structure terrain placement](API-Worldgen-Structure-Terrain). Each placement receives an independent deterministic random stream derived from the world seed, dimension, stage, chunk, key, and salt. Adding an unrelated placement does not move existing features.
 
 ## placement:locateCandidate(world, x, z, maxChunks)
 
@@ -97,12 +100,12 @@ end
 
 ## feature:preview(world, x, y, z, options)
 
-Inside an authoritative callback, `preview` builds and validates the same deterministic plan as `place` but does not mutate the world. It returns the same result shape, including planned `blocksChanged`, `bounds`, or a stable rejection `reason`. Reuse the same coordinates and `options.seed` for a matching subsequent placement; world changes between the calls can still alter or reject the new plan.
+Inside an authoritative callback, `preview` builds and validates the same deterministic plan as `place` but does not mutate the world. It returns the same result shape, including planned `blocksChanged`, `bounds`, or a stable rejection `reason`. Structure terrain results also include `details` such as requested and resolved anchor Y, sampled height range, support and fluid coverage, terrain changes, mode, surface, and site type when those values were reached. Reuse the same coordinates and `options.seed` for a matching subsequent placement; world changes between the calls can still alter or reject the new plan.
 
 ## feature:place(world, x, y, z, options)
 
 Inside an active authoritative callback, this method plans and validates the complete feature before changing blocks. After the complete plan commits successfully, BetaMoon publishes the render and neighbor updates for its changed blocks; translucent blocks and other update-sensitive content therefore appear and react immediately. The world must be the callback's live action-world handle. Coordinates are separate integers; `y` must be 0–127. `options.seed` supplies an extra deterministic salt.
 
-The result contains `placed`, `blocksChanged`, optional `reason`, and optional `bounds = { min, max }`. Stable rejection reasons include `blocked`, `out_of_bounds`, `unloaded_chunk`, `invalid_ground`, `protected`, `budget_exceeded`, and `no_changes`. A failed plan makes no block changes and does not load neighboring chunks.
+The result contains `placed`, `blocksChanged`, optional `reason`, and optional `bounds = { min, max }`. Stable rejection reasons include `blocked`, `out_of_bounds`, `unloaded_chunk`, `invalid_ground`, `protected`, `budget_exceeded`, and `no_changes`; structure terrain and site checks add the focused reasons listed on [structure terrain placement](API-Worldgen-Structure-Terrain). A failed plan makes no block changes and does not load neighboring chunks.
 
 **Examples:** [simple feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_simple_feature_placement.lua), [direct feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_direct_feature_placement.lua), and [composite and ordered features](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_composite_and_ordered_features.lua).

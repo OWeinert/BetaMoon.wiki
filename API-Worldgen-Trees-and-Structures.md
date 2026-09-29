@@ -69,6 +69,12 @@ Loads and validates a local gameplay template, then returns a feature reference.
 local shrine = betamoon.worldgen.structures:add {
     key = "mymod:shrine",
     rotation = "random_horizontal",
+    terrain = {
+        mode = "foundation",
+        surface = "solid_surface",
+        maxSlope = 3,
+        maxFoundationDepth = 6
+    },
     processors = {
         decay = 0.08,
         tileCollision = "preserve",
@@ -86,6 +92,7 @@ local shrine = betamoon.worldgen.structures:add {
 | `rotation` | `none`; also `clockwise_90`, `clockwise_180`, `counterclockwise_90`, `random_horizontal`/`random`. |
 | `mirror` | `none`; also `left_right`, `front_back`, or `random`. |
 | `processors` | Optional fixed-order placement policies described below. |
+| `terrain` | Optional terrain fitting and preparation policy. Omit it for exact placement; see [structure terrain placement](API-Worldgen-Structure-Terrain). |
 
 Structure files are gameplay data inside a directory or ZIP mod. They are separate from visual model assets and are not resolved through texture-pack `bm_assets/` overrides. Input is strict UTF-8 JSON, limited to 4 MiB. Local templates can plan at most 8192 block changes within radius 32 and never load chunks.
 
@@ -113,12 +120,13 @@ The initial format uses readable coordinate records. `size`, `origin`, palette i
     { "pos": [3, 1, 4], "state": 1 }
   ],
   "markers": [
-    { "pos": [3, 1, 4], "name": "tile_data", "value": { "loot": "mymod:ruin" } }
+    { "pos": [3, 1, 4], "name": "tile_data", "value": { "loot": "mymod:ruin" } },
+    { "pos": [1, 0, 1], "name": "terrain_support" }
   ]
 }
 ```
 
-Palette `block` values may be numeric IDs or registered lookup names; `meta` is 0–15. A palette entry may instead contain weighted `variants`, chosen deterministically for each placement. `data` initializes declared fields on a BetaMoon tile after its block exists. The `tile_data` and `data` marker names merge object values into tile data at that block; other semantic markers are validated and retained for future marker handlers but currently perform no action. Duplicate block positions, unknown blocks, invalid palette indexes, or out-of-size coordinates reject the template at publication.
+Palette `block` values may be numeric IDs or registered lookup names; `meta` is 0–15. A palette entry may instead contain weighted `variants`, chosen deterministically for each placement. `data` initializes declared fields on a BetaMoon tile after its block exists. The `tile_data` and `data` marker names merge object values into tile data at that block. Terrain markers define transformed support, clearance, ignored, and conforming cells; see [template terrain markers](API-Worldgen-Structure-Terrain#template-terrain-markers). Duplicate block positions, unknown blocks, invalid palette indexes, or out-of-size coordinates reject the template at publication.
 
 ## Structure processors and transforms
 
