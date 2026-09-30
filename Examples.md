@@ -83,7 +83,7 @@ state, physical behavior, and event-driven logic.
 ## Advanced
 
 Advanced lessons build complete systems. Lessons 03, 08 through 11, and 18
-through 20 are [packaged mods](Packaged-Lua-Mods) that preserve private files
+through 22 are [packaged mods](Packaged-Lua-Mods) that preserve private files
 and gameplay assets together.
 
 | Lesson | File | Topic |
@@ -105,6 +105,8 @@ and gameplay assets together.
 | 15 | [03_adv_15_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) | GUI-guided nearest-first energy flow, bounded rates, endpoint consumers, battery storage, and adjacent cable grids |
 | 16 | [03_adv_16_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
 | 17 | [03_adv_17_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_world_service_and_data.lua) | Persistent world service and bounded world data views |
-| 18 | [03_adv_18_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_18_local_structure) | Packaged local JSON structure, palette variants, transforms, processors, placement, and candidate lookup |
-| 19 | [03_adv_19_regional_structures](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures) | Connector-pool regional assembly and non-loading structure lookup |
-| 20 | [03_adv_20_complete_worldgen_pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack) | Modular surface, features, structure, biome decorators, and climate source |
+| 18 | [03_adv_18_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_18_local_structure) | Packaged local JSON structure with a rounded stepped foundation, deterministic loot, placement, and lookup |
+| 19 | [03_adv_19_regional_structures](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures) | Regional assembly with bounded/authored foundations, selector-conforming roads, and non-loading lookup |
+| 20 | [03_adv_20_complete_worldgen_pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack) | Modular worldgen pack whose fitted stone circle deliberately performs no terrain mutation |
+| 21 | [03_adv_21_sunken_cellar](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_21_sunken_cellar) | Minimal footprint-to-surface excavation for a negatively offset cellar |
+| 22 | [03_adv_22_excavated_foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_22_excavated_foundation) | Exact clearance voxels, a named 3D excavation mask, and an authored foundation footprint |

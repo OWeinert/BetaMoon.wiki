@@ -2,30 +2,43 @@
 
 [Lua API](API-Documentation) / World generation
 
-Generation changes affect newly generated terrain, not existing chunks. Feature and placement declarations currently run after vanilla population. The named stages establish deterministic ordering and are reserved for more precise population hooks in later releases. Compiled surfaces run against the raw overworld chunk buffer immediately after vanilla builds its surface. Regional structures apply only the part of a saved structure plan that intersects the chunk being generated or loaded.
+BetaMoon world generation is declarative: scripts register reusable content while the mod loads, and Minecraft later
+generates chunks from the validated declarations. Lua callbacks do not run once per block or placement. The world seed,
+stable registration keys, chunk position, and local element keys provide deterministic random choices.
 
-## APIs
+Changes affect terrain generated after the declaration changes. They do not rewrite blocks in existing chunks. Regional
+structures are the exception in one useful sense: BetaMoon saves their chosen multi-chunk plan and completes its
+remaining parts as the relevant chunks become available.
 
-<a id="betamoonworldgenoresadddefinition"></a>
-<a id="ore-field-definitions"></a>
-<a id="ore-lookup"></a>
-<a id="ore-reference"></a>
-<a id="ruleoverridedefinition"></a>
-<a id="betamoonworldgenbiomesadddefinition"></a>
-<a id="biome-field-definitions"></a>
-<a id="climate-ranges"></a>
-<a id="weatherrain-and-weathersnow"></a>
-<a id="spawns"></a>
-<a id="biome-lookup"></a>
-<a id="biome-reference"></a>
-<a id="biomeoverridedefinition"></a>
+## How the pieces fit together
+
+1. A **feature** describes what may be placed, such as a tree, ore vein, or local structure.
+2. A **placement** decides where and how often a feature is attempted and which conditions must pass.
+3. A **biome source** decides where keyed biomes occur. Biomes can provide a surface and biome-scoped placements.
+4. A **surface** replaces the top layers of terrain for a biome before ordinary feature placement.
+5. A **regional structure** assembles registered local structures into a persistent multi-chunk layout.
+
+Use stable keys for declarations whose generated results should remain reproducible. Put registrations in mod
+initialization code, not in action callbacks.
+
+## API guides
 
 | Reference | Covers |
 | --- | --- |
-| [Features and placements](API-Worldgen-Features-and-Placements) | Reusable terrain features, scheduled placement rules, and direct placement. |
-| [Trees and local structures](API-Worldgen-Trees-and-Structures) | Reusable trees, structure templates, processors, transforms, and export. |
-| [Structure terrain placement](API-Worldgen-Structure-Terrain) | Surface sampling, footprint fitting, foundations, terraces, site profiles, and terrain markers. |
+| [Features and placements](API-Worldgen-Features-and-Placements) | Reusable features, scheduled placement rules, direct placement, previews, and rejection reasons. |
+| [Trees](API-Worldgen-Trees) | Procedural, vanilla-adapter, and structure-backed tree features. |
+| [Local structures](API-Worldgen-Local-Structures) | Registering, transforming, exporting, and placing a structure. |
+| [Structure documents](API-Worldgen-Structure-Format) | Palettes, blocks, markers, processing order, validation, and links to the detailed format guides. |
+| [Structure geometry](API-Worldgen-Structure-Geometry) | Compact primitives such as fills, shells, lines, cylinders, and voxel maps. |
+| [Structure composition](API-Worldgen-Structure-Composition) | Templates, transforms, repeats, choices, and conflict policies. |
+| [Structure processors](API-Worldgen-Structure-Processors) | Deterministic replacement, decay, erosion, deposit, selectors, and protected cells. |
+| [Lua structures](API-Worldgen-Structure-Lua) | Authoring the same structure model with Lua tables or the builder API. |
+| [Structure inventory loot](API-Worldgen-Structure-Loot) | Fixed and randomized inventory contents in structures. |
+| [Structure terrain placement](API-Worldgen-Structure-Terrain) | Surface sampling, rigid fitting, foundations, terraces, conforming paths, excavation, and site checks. |
 | [Regional structures](API-Worldgen-Regional-Structures) | Deterministic multi-chunk structures assembled from local templates. |
-| [Ore generation](API-Worldgen-Ores) | Ore rules, placement limits, lookup, references, and overrides. |
 | [Surfaces](API-Worldgen-Surfaces) | Reusable deterministic top-to-bottom surface layer stacks. |
-| [Biomes](API-Worldgen-Biomes) | Biome surfaces, climate, weather, trees, spawn lists, lookup, and overrides. |
+| [Biomes and biome sources](API-Worldgen-Biomes) | Biome identity, decorators, weather, spawns, surfaces, and climate selection. |
+| [Ore compatibility API](API-Worldgen-Ores) | A compact facade that creates an ore feature and placement together. |
+
+The World content debug export lists compiled declarations, ordering, selected biome sources, and generation
+diagnostics. It is useful when a declaration loads successfully but does not appear where expected.

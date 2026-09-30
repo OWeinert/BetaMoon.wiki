@@ -29,13 +29,41 @@ For fatal hits, `onDeath` runs before `onAfterDamage`; `onDeactivate` and `onRem
 
 ## Loot and item drops
 
-`drops` is a list of item choices sampled when an entity enters its death lifecycle or Lua calls `entity:dropLoot()`. Each entry requires `item` as an item reference or registered item/block stack ID. `min` and `max` describe the total item count, default to 1, and accept 0–64. BetaMoon splits that total into legal native stacks, so a result of three nonstackable tools creates three dropped stacks of one. `chance` defaults to 1 and accepts 0–1, and `damage` defaults to 0. Explicit `remove()` calls, projectile expiry, pickup collection, and despawning do not produce loot by themselves.
+`drops` accepts legacy shorthand entries, one registered [loot table](API-Loot-Tables), or inline loot pools. It is
+sampled when an entity enters its death lifecycle or Lua calls `entity:dropLoot()`. Every death or explicit call uses
+a fresh sample from the world's runtime RNG. Explicit `remove()` calls, projectile expiry, pickup collection, and
+despawning do not produce loot by themselves.
 
 ```lua
 drops = {
     { item = 5035, min = 1, max = 1 },
     { item = betamoon.items:getRequired(331), min = 0, max = 2, chance = 0.4 }
-},
+}
+
+-- Alternatively:
+drops = { table = "mymod:common_drops" }
+
+-- Or use the loot-table pool syntax directly:
+drops = {
+    pools = {
+        {
+            key = "main",
+            rolls = { min = 1, max = 2 },
+            entries = {
+                { type = "item", weight = 3, stack = { item = 264 } },
+                { type = "empty", weight = 1 }
+            }
+        }
+    }
+}
+```
+
+For the legacy list, each entry requires `item` as an item reference or registered item/block stack ID. `min` and
+`max` describe the total item count, default to 1, and accept 0–64. BetaMoon splits that total into legal native
+stacks, so a result of three nonstackable tools creates three dropped stacks of one. `chance` defaults to 1 and
+accepts 0–1, and `damage` defaults to 0.
+
+```lua
 onBeforeDamage = function(ctx)
     if ctx.attacker and ctx.attacker:isPlayer() then
         ctx.entity:kill(ctx.attacker)

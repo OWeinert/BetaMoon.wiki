@@ -69,11 +69,13 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | --- | --- |
 | [World generation](API-World-Generation) | Overview of APIs that affect newly generated terrain. |
 | [Features and placements](API-Worldgen-Features-and-Placements) | Reusable terrain features, deterministic placement rules and direct placement. |
-| [Trees and local structures](API-Worldgen-Trees-and-Structures) | Tree generators, authored structures, processors, transforms and export. |
+| [Trees](API-Worldgen-Trees) | Procedural, vanilla-adapter, and structure-backed tree features. |
+| [Local structures](API-Worldgen-Local-Structures) | Structure registration, placement behavior, transforms, and export. |
+| [Structure documents](API-Worldgen-Structure-Format) | Structure basics and links to geometry, composition, processors, Lua authoring, loot, and terrain placement. |
 | [Regional structures](API-Worldgen-Regional-Structures) | Deterministic multi-chunk structures assembled from local templates. |
-| [Ore generation](API-Worldgen-Ores) | Ore rules, placement limits, lookup and overrides. |
 | [Surfaces](API-Worldgen-Surfaces) | Reusable deterministic top-to-bottom surface layer stacks. |
 | [Biomes](API-Worldgen-Biomes) | Surfaces, climate, weather, trees, spawn lists and overrides. |
+| [Ore compatibility API](API-Worldgen-Ores) | Compact ore rules, placement limits, lookup, and overrides. |
 
 ## World systems
 
@@ -82,6 +84,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
 | [Capabilities](API-Capabilities) | Reusable typed behavior contracts on tile entities. |
 | [Logical networks](API-Logical-Networks) | Adjacent, wireless, explicit and hybrid loaded-node topology. |
+| [Loot tables](API-Loot-Tables) | Reusable weighted item pools for structures and runtime drops. |
 
 ## Inventories and screens
 

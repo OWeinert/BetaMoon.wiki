@@ -71,12 +71,30 @@ local slate = betamoon.blocks:add {
 
 ### drops
 
-Optional list replacing normal drops. An empty list means no declared drops. Entries have the following fields:
+`drops` replaces normal block drops. It accepts legacy shorthand entries, one registered loot table, or inline loot
+pools. An empty legacy list means no drops.
 
 ```lua
 -- Inside a block declaration:
 drops = {
     { item = 4, min = 1, max = 3, chance = 0.5 }
+}
+
+-- Reuse a loot table registered from Lua or a JSON asset:
+drops = { table = "mymod:common_drops" }
+
+-- Or use the same pool format inline:
+drops = {
+    pools = {
+        {
+            key = "main",
+            rolls = 1,
+            entries = {
+                { type = "item", weight = 3, stack = { item = 4 } },
+                { type = "empty", weight = 1 }
+            }
+        }
+    }
 }
 ```
 
@@ -88,7 +106,10 @@ drops = {
 | `chance` | number | 1; range 0–1, multiplied by engine drop chance. |
 | `damage` | integer | 0; range 0–32767. |
 
-Counts and chance are sampled when drops are requested. See [getDrops](API-Block-Callbacks#getdrops) for dynamic drops.
+Legacy counts and chances are sampled independently when drops are requested. Loot-table and inline-pool forms use
+the complete [loot-table pool syntax](API-Loot-Tables) and take a fresh sample from the world's runtime RNG for every
+request. An explosion's engine drop chance is applied independently to each stack emitted by the table. See
+[getDrops](API-Block-Callbacks#getdrops) for dynamic drops; it accepts the same three forms.
 
 ### Structural attachments
 

@@ -2,7 +2,8 @@
 
 [Lua API](API-Documentation) / [World generation](API-World-Generation) / Surfaces
 
-Surfaces are reusable top-to-bottom layer stacks applied directly to raw overworld chunks.
+Surfaces are reusable top-to-bottom layer stacks applied while new overworld terrain is being formed. Attach a surface
+reference to a keyed biome; each eligible column samples its layer depths deterministically.
 
 ## betamoon.worldgen.surfaces:add(definition)
 
@@ -31,4 +32,26 @@ local moonSoil = betamoon.worldgen.surfaces:add {
 | `underwaterBlock` | Optional replacement for the first layer when its surface is below `seaLevel`. |
 | `seaLevel` | `64`, from 0 through 127. |
 
-Layer depths are sampled deterministically for each column from the world seed, chunk, column, and surface key. The compiled pass writes directly to the current raw overworld chunk; it does not call Lua per block or load neighboring chunks. Surface block metadata is currently zero.
+All blocks written by a surface currently use metadata zero.
+
+The stack begins at the highest replaceable block below air in each terrain section and consumes downward:
+
+```text
+air
+layer 1: sampled depth (uses underwaterBlock when surfaceY < seaLevel)
+layer 2: sampled depth
+...
+unchanged terrain
+```
+
+Every target must belong to `replace`. Encountering a nonreplaceable block stops the remaining layer stack at that
+point; BetaMoon does not tunnel through it. `underwaterBlock` depends only on the detected surface Y being below
+`seaLevel`. It does not test whether water is actually present, so choose the level and biome assignment accordingly.
+
+Layer depths are sampled from the world seed, chunk, column, and surface key. Applying a surface does not invoke Lua
+per block or load neighboring chunks.
+
+## Lookup and references
+
+A returned reference provides `getKey()`. `betamoon.worldgen.surfaces:get(key)` returns a reference or `nil`, while
+`getRequired(key)` raises an error when the key is absent. Surface keys normalize to `namespace:surface/path`.

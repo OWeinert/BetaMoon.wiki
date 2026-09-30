@@ -45,7 +45,10 @@ The chat formatter supports these tokens.
 
 Unsupported tokens, dangling %, wrong argument types, or extra/missing arguments produce a warning and suppress the message. Minecraft color sequences use §0–§9, §a–§f, and §r.
 
-When a current script owner is known, its filename is prefixed to the message.
+When a current script owner is known, its declared mod `name` is prefixed to the message. This is the `name` from
+`betamoon.mod.json` for a packaged mod, or the script's `name` metadata for a loose script. Internal entrypoint
+filenames are never used as sender names. If display metadata is not available, BetaMoon leaves the message
+unprefixed.
 
 ## betamoon.positions:integer(x, y, z)
 

@@ -88,7 +88,14 @@ local moonGrove = betamoon.worldgen.biomes:add {
 }
 ```
 
-Decorator list positions are encoded into their derived keys, so unrelated entries retain list order. As with ordinary placements, explicit `before` and `after` edges take precedence.
+Decorator list positions are encoded into derived keys. Inserting or removing an earlier inline decorator therefore
+changes later identities and their deterministic random streams. Append entries where possible, or register and refer
+to explicitly keyed placements when identity must remain stable. As with ordinary placements, explicit `before` and
+`after` edges take precedence.
+
+> **Important:** when a registered placement is referenced as a biome decorator, its original registration becomes a
+> reusable template and no longer generates globally. Attach it to every intended biome, or create a separate global
+> placement when both behaviors are required.
 
 ## Biome sources
 
@@ -106,6 +113,20 @@ betamoon.worldgen.biomeSources:add {
 ```
 
 A fixed source selects one registered keyed biome for every vanilla climate-table cell.
+
+### Common source field definitions
+
+| Field | Default / behavior |
+| --- | --- |
+| `key` | Required stable biome-source key. |
+| `type` | Required `fixed` or `vanilla_climate`. |
+| `active` | `false`; only active sources participate in selection. |
+| `priority` | `0`; the highest active source priority wins. |
+| `biome` | Required keyed biome reference/key for `fixed`. |
+| `entries` | Required list of 1–256 climate entries for `vanilla_climate`. |
+
+A returned source reference provides `getKey()`. `biomeSources:get(key)` returns a reference or `nil`, and
+`getRequired(key)` raises an error when the source is absent.
 
 ### Vanilla-climate source
 
@@ -125,11 +146,23 @@ betamoon.worldgen.biomeSources:add {
 }
 ```
 
-`entries` accepts 1–256 records. Temperature and humidity ranges are inclusive and constrained to 0–1. Entry priority resolves overlaps; equal entry priorities use canonical biome-key order, so output remains deterministic. Uncovered cells retain vanilla selection. The World content debug export writes `worldgen_biome_sources.txt` with the selected source plus 64×64 overlap and uncovered-cell counts. It also writes `worldgen_surfaces.txt`; `biomes.txt` includes keyed identity, tags, surface, and decorator counts.
+### Climate-entry field definitions
+
+| Field | Default / behavior |
+| --- | --- |
+| `biome` | Required keyed biome reference/key. |
+| `temperature` | Required inclusive `{ min = a, max = b }` or `{ a, b }` range within 0–1. |
+| `humidity` | Required inclusive range within 0–1. |
+| `priority` | `0`; resolves overlapping entries. |
+
+`entries` accepts 1–256 records. Equal entry priorities use canonical biome-key order, so output remains deterministic.
+Uncovered cells retain vanilla selection. The World content debug export writes `worldgen_biome_sources.txt` with the
+selected source plus 64×64 overlap and uncovered-cell counts. It also writes `worldgen_surfaces.txt`; `biomes.txt`
+includes keyed identity, tags, surface, and decorator counts.
 
 Beta 1.7.3 recomputes biomes instead of storing a biome array in each chunk. Changing an active source can therefore change future weather, colors, spawn filtering, and decoration decisions over existing terrain; it does not rewrite already generated blocks. Reopen a world after changing structural source assignments.
 
-## Legacy biome compatibility
+## Compatibility and migration: unkeyed biomes
 
 An unkeyed biome declaration still receives a deterministic private key internally and keeps the existing `range`, `trees`, top/filler, and vanilla spawn-list behavior. Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. A keyed declaration may temporarily include `range` as a migration aid, but new scripts should put climate selection in `biomeSources`.
 

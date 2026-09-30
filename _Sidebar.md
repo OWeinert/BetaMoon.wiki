@@ -70,18 +70,26 @@
 
 - [Overview](API-World-Generation)
 - [Features and placements](API-Worldgen-Features-and-Placements)
-- [Trees and local structures](API-Worldgen-Trees-and-Structures)
-- [Structure terrain placement](API-Worldgen-Structure-Terrain)
+- [Trees](API-Worldgen-Trees)
+- [Local structures](API-Worldgen-Local-Structures)
+  - [Structure documents](API-Worldgen-Structure-Format)
+  - [Geometry elements](API-Worldgen-Structure-Geometry)
+  - [Templates and composition](API-Worldgen-Structure-Composition)
+  - [Processors and selectors](API-Worldgen-Structure-Processors)
+  - [Lua tables and builder](API-Worldgen-Structure-Lua)
+  - [Structure inventory loot](API-Worldgen-Structure-Loot)
+  - [Terrain placement](API-Worldgen-Structure-Terrain)
 - [Regional structures](API-Worldgen-Regional-Structures)
-- [Ore generation](API-Worldgen-Ores)
 - [Surfaces](API-Worldgen-Surfaces)
 - [Biomes](API-Worldgen-Biomes)
+- [Ore compatibility API](API-Worldgen-Ores)
 
 **World systems**
 
 - [World services and data views](API-World-Services-and-Data)
 - [Capabilities](API-Capabilities)
 - [Logical networks](API-Logical-Networks)
+- [Loot tables](API-Loot-Tables)
 
 **Inventories and screens**
 
