@@ -63,6 +63,7 @@
 **Events and world actions**
 
 - [Events](API-Events)
+- [Input and controls](API-Input-and-Controls)
 - [Action contexts](API-Action-Contexts)
 - [Explosions](API-Explosions)
 

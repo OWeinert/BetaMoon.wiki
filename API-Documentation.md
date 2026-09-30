@@ -60,6 +60,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | Reference | Covers |
 | --- | --- |
 | [Events](API-Events) | Subscriptions and global event contexts. |
+| [Input and controls](API-Input-and-Controls) | Controls-screen hotkeys, named actions, transitions, priority, capture and rebinding. |
 | [Action contexts](API-Action-Contexts) | Scoped world, block, item, stack and target helpers. |
 | [Explosions](API-Explosions) | Explosion creation, options, results and callbacks. |
 
