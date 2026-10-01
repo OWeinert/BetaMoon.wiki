@@ -25,6 +25,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Block callbacks](API-Block-Callbacks) | Interactions, lifecycle and block queries. |
 | [Block ticks and redstone](API-Block-Ticks-and-Redstone) | Gameplay/display ticks and directional power. |
 | [Items](API-Items) | Registration, food, item use and tool policies. |
+| [Fluids](API-Fluids) | Paired fluid blocks, flow, rendering, buckets, lookup and interactions. |
 | [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
 | [Tools and armor](API-Tools-and-Armor) | Tool types, materials and armor pieces. |
 | [Materials](API-Materials) | Custom tool and armor materials. |

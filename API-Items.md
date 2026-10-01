@@ -24,6 +24,8 @@
 ## betamoon.items:add(definition)
 
 Registers an item from a required table and returns an [item reference](API-References-and-Stacks).
+Use `type = "fluid_bucket"` only with an unpublished token from the
+[advanced fluid API](API-Fluids#advanced-block-and-bucket-registration); its stack/container behavior is fixed.
 
 ```lua
 local token = betamoon.items:add {

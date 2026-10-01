@@ -28,6 +28,10 @@ Tile entities, containers and container GUIs define saved storage and structure.
 
 Block and item identities can remain registered through compatible reloads. BetaMoon retains structural content for world safety, including registrations whose declarations disappear from a reload. Use the restart indication shown by BetaMoon when a change requires a fresh game process.
 
+[Fluid registrations](API-Fluids#reload-compatibility) retain their paired block and optional bucket identities.
+Fluid key, carrier material, block IDs/roles, and bucket structure require restart; policy, appearance, and interaction
+changes can be republished. An advanced fluid definition must be bound during the same registration pass.
+
 ## Saved-world compatibility
 
 Keep block/item IDs, metadata layouts, tile names, data field types and inventory slot indices stable for existing worlds. Explicit tile slot indices keep inventory mappings predictable. Back up a world before changing persistent schemas or removing content it uses.

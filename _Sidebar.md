@@ -33,6 +33,7 @@
 - [Block callbacks](API-Block-Callbacks)
 - [Block ticks and redstone](API-Block-Ticks-and-Redstone)
 - [Items](API-Items)
+- [Fluids](API-Fluids)
 - [Item callbacks](API-Item-Callbacks)
 - [Tools and armor](API-Tools-and-Armor)
 - [Materials](API-Materials)

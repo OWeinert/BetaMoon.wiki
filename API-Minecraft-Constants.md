@@ -53,6 +53,9 @@ local biome = betamoon.mc.world.biomes.desert
 
 ## betamoon.mc.blockMaterials
 
+Custom fluids currently accept only `water` or `lava` from this table. These are temporary compatibility carriers,
+not unique fluid identities; see [Fluids](API-Fluids#current-compatibility-limits).
+
 | Key | Value |
 | --- | --- |
 | `air` | `"air"` |

@@ -22,6 +22,8 @@
 ## betamoon.blocks:add(definition)
 
 Creates and registers a block from a required declaration table. Returns a [block reference](API-References-and-Stacks).
+Use `type = "fluid"` only with an unpublished token from the [advanced fluid API](API-Fluids#advanced-block-and-bucket-registration);
+fluid-owned fields follow that specialized contract instead of the ordinary fields below.
 
 ```lua
 local slate = betamoon.blocks:add {

@@ -1,0 +1,256 @@
+# Fluids
+
+[Lua API](API-Documentation) / Fluids
+
+Custom fluids use a registered fluid identity backed by separate flowing and still block IDs. The IDs do not need to
+be adjacent. Fluid simulation, rendering, bucket handling, and interactions compare the registered identity rather
+than treating every block with the same material as the same fluid.
+
+<!-- page-contents -->
+<details>
+<summary>On this page</summary>
+
+- [Quick registration](#quick-registration)
+- [Fluid fields](#fluid-fields)
+  - [appearance](#appearance)
+  - [flow](#flow)
+  - [displacement](#displacement)
+  - [blocks and bucket](#blocks-and-bucket)
+- [Advanced block and bucket registration](#advanced-block-and-bucket-registration)
+- [Lookup and references](#lookup-and-references)
+- [Fluid interactions](#fluid-interactions)
+- [Runtime behavior](#runtime-behavior)
+- [Current compatibility limits](#current-compatibility-limits)
+- [Reload compatibility](#reload-compatibility)
+
+</details>
+
+## Quick registration
+
+`betamoon.fluids:add(definition)` validates the complete declaration before allocating either block or the optional
+bucket. It returns a read-only fluid reference.
+
+```lua
+local acid = betamoon.fluids:add {
+    key = "example:fluid/acid",
+    material = betamoon.mc.blockMaterials.water,
+    preset = "water",
+
+    blocks = {
+        flowing = { id = 180, key = "example:block/acid_flowing" },
+        still = { id = 184, key = "example:block/acid_still" }
+    },
+
+    bucket = {
+        id = 5200,
+        key = "example:item/acid_bucket",
+        displayName = "Acid Bucket",
+        texture = "items/acid_bucket.png"
+    },
+
+    appearance = {
+        still = "blocks/acid_still.png",
+        flowing = "blocks/acid_flowing.png",
+        tint = 0x83D936,
+        renderPass = "translucent",
+        light = 0,
+        lightOpacity = 3
+    },
+
+    flow = {
+        tickRate = 8,
+        sourceCreation = "never"
+    },
+
+    displacement = { blocks = "drop" }
+}
+```
+
+The flowing and still blocks do not receive ordinary inventory forms. Use the bucket or another item/block of your
+own design when players need to carry or place the fluid.
+
+## Fluid fields
+
+| Field | Type | Default / behavior |
+| --- | --- | --- |
+| `key` | string | Required canonical `namespace:fluid/name` key; `namespace:name` is accepted here as typed shorthand. |
+| `material` | `water` or `lava` | Required temporary native carrier. See [compatibility limits](#current-compatibility-limits). |
+| `preset` | `neutral`, `water`, or `lava` | `neutral`; copies initial defaults before explicit fields are applied. |
+| `appearance` | table | Required still/flowing textures and optional render properties. |
+| `flow` | table | Optional simulation overrides. |
+| `displacement` | table | Optional ordinary-block displacement policy. |
+| `blocks` | table | Required by `fluids:add`; one flowing and one still declaration. |
+| `bucket` | table or `false` | Optional filled bucket. Omit it or use `false` for no bucket. |
+
+The preset controls BetaMoon behavior; `material` does not select the preset automatically. This separation prevents
+the temporary native material from becoming fluid identity.
+
+### appearance
+
+| Field | Type | Default / behavior |
+| --- | --- | --- |
+| `still` | texture or atlas integer | Required top/bottom texture. |
+| `flowing` | texture or atlas integer | Required side and moving-surface texture. |
+| `tint` | RGB integer | `0xFFFFFF`. |
+| `renderPass` | `solid` or `translucent` | `solid` for the lava preset, otherwise `translucent`. |
+| `light` | integer 0–15 | 15 for the lava preset, otherwise 0. |
+| `lightOpacity` | integer 0–255 | 255 for the lava preset, otherwise 3. |
+
+Texture values accept the same registered texture references, namespaced asset keys, direct PNG paths, and atlas
+indices as the block/item APIs. See [Textures](API-Textures).
+
+### flow
+
+| Field | Range / values | Default |
+| --- | --- | --- |
+| `tickRate` | integer 1–1200 | 5 for neutral/water; 30 for lava. |
+| `levelStep` | integer 1–7 | 1 for neutral/water; 2 for lava. |
+| `slopeSearch` | integer 0–8 | 4. |
+| `sourceCreation` | `never`, `two_adjacent` | `two_adjacent` for water; otherwise `never`. |
+| `retreatDelayChance` | number 0–1 | 0.75 for lava; otherwise 0. |
+| `dimensions` | table | Optional Nether partial override. |
+
+The supported dimension keys are `nether`, `hell`, and `minecraft:dimension/hell`; they name the same override, so
+declare only one. An override accepts `tickRate`, `levelStep`, or both. The lava preset uses level step 1 in the
+Nether.
+
+Metadata is reserved for fluid state: 0 is a source, 1–7 are horizontal levels, and 8–15 are falling states. Custom
+block metadata/state declarations are therefore not compatible with fluid blocks.
+
+### displacement
+
+`displacement.blocks` accepts:
+
+- `drop`: break an eligible replaceable block and emit its normal drops;
+- `destroy`: replace it without drops;
+- `block`: do not replace ordinary blocks.
+
+Another registered fluid and any block with a tile entity always block displacement. Cross-fluid replacement must be
+declared through an [interaction](#fluid-interactions).
+
+### blocks and bucket
+
+Each `blocks.flowing` / `blocks.still` entry requires `id` and canonical block `key`; `displayName` is optional. IDs
+must be distinct unused values in 1–255, but do not need to be consecutive.
+
+The optional bucket requires a shifted item `id` (at least 256), canonical item `key`, and either `texture` or
+`icon = { x, y }`; `displayName` is optional. It stacks to one and returns the vanilla empty bucket. Empty vanilla
+buckets collect only metadata-0 sources. Filled buckets place a flowing metadata-0 source. A water-preset bucket
+evaporates in the Nether with the vanilla fizz/smoke effect.
+
+## Advanced block and bucket registration
+
+Use `betamoon.fluids:define` when block/item declarations need to be explicit. The returned token is unpublished and
+must be bound during the same registration pass.
+
+```lua
+local definition = betamoon.fluids:define {
+    key = "example:fluid/brine",
+    material = betamoon.mc.blockMaterials.water,
+    appearance = { still = 19, flowing = 20 }
+}
+
+local flowing = betamoon.blocks:add {
+    type = "fluid", fluid = definition, fluidRole = "flowing",
+    id = 181, key = "example:block/brine_flowing"
+}
+
+local still = betamoon.blocks:add {
+    type = "fluid", fluid = definition, fluidRole = "still",
+    id = 189, key = "example:block/brine_still"
+}
+
+local brine = definition:bind { flowing = flowing, still = still }
+```
+
+A specialized bucket uses `type = "fluid_bucket"`, the same definition token, `id`, `key`, optional `displayName`,
+and `texture` or `icon`. Pass its returned item reference as `bucket` to `bind`. The specialized declarations reject
+ordinary block/item fields that would conflict with fluid-owned simulation and presentation.
+
+An unbound definition is reported as a registration error and is never visible through fluid lookup.
+
+## Lookup and references
+
+`betamoon.fluids` provides `get`, `getRequired`, `find`, `first`, and `one`.
+
+```lua
+local water = betamoon.fluids:getRequired("minecraft:fluid/water")
+local customWaterCarriers = betamoon.fluids:find {
+    material = "water", isVanilla = false
+}
+```
+
+`get` returns `nil` when missing; `getRequired` raises an error. `find` returns an ordinary array. `first` returns the
+first match or `nil`; `one` returns `nil` for none and errors for multiple matches. Query fields are `key`, `material`,
+`preset`, `bucket`, and `isVanilla`.
+
+Fluid references expose `key`, `owner`, `isVanilla`, `exists`, `material`, `preset`, `flowingBlock`, `stillBlock`, and
+`bucketItem` (possibly `nil`). A fluid block reference also exposes `fluid` and `fluidRole`; a bucket item reference
+exposes `fluid`. The built-in `minecraft:fluid/water` and `minecraft:fluid/lava` references are read-only lookup
+entries.
+
+## Fluid interactions
+
+`betamoon.fluids.interactions:add(definition)` declares deterministic contact results. `fluids` must contain exactly
+two distinct registered fluid references or keys. `replace` selects which one's cell changes.
+
+```lua
+betamoon.fluids.interactions:add {
+    key = "example:fluid_interaction/acid_water",
+    fluids = { acid, "minecraft:fluid/water" },
+    replace = acid,
+    faces = { "north", "south", "east", "west", "up" },
+    outcomes = {
+        { when = { source = true }, replaceWith = "example:block/acid_crystal" },
+        { when = { source = false }, replaceWith = false }
+    },
+    effects = {
+        sound = "random.fizz", volume = 0.5, pitch = 2.6,
+        particle = "largesmoke", particleCount = 8
+    }
+}
+```
+
+`faces` defaults to all six cardinal faces. Outcomes are checked in order; `when` may filter `source`, `falling`,
+`minLevel`, and `maxLevel`. `replaceWith` must resolve to a registered non-fluid block, or be `false` for air. Omitting
+a matching clause leaves the fluid unchanged. Effects support `sound`, `volume`, `pitch`, `particle`, a bounded
+`particleCount` (0–64), and `when = "changed"` (default) or `"contact"`.
+
+Two rules cannot cover the same replacement fluid, counterpart, and face. Register separate non-overlapping face
+sets when multiple rules are required.
+
+## Runtime behavior
+
+- Flow tries downward first, then all equally short horizontal routes to a drop.
+- A stable flowing cell changes to its explicitly paired still block.
+- A neighbor change wakes a still cell without assuming adjacent IDs.
+- Source creation follows the selected policy and requires support below.
+- Rendering uses a dedicated identity-aware fluid mesh and independent still/flowing textures.
+- Fluid cells have no collision box and can be ray-selected only when they are sources and liquid selection is active.
+- Flowing and falling states add a current vector to entities through the native fluid callback.
+
+## Current compatibility limits
+
+Custom materials are not part of this API yet. `material = water` or `material = lava` is a temporary compatibility
+carrier so Minecraft recognizes the block as liquid. BetaMoon's flow, rendering, buckets, and declared interactions
+use the registered fluid identity, not that carrier. The internal carrier boundary is designed so a later material
+registry can supply an extended material without changing fluid keys, paired IDs, or metadata.
+
+Vanilla and third-party code that directly checks `Material.water` or `Material.lava` can still classify a custom
+fluid by its carrier. Entity movement, drowning/air HUD, wetness/fire behavior, camera fog/overlay, boats, farmland,
+reeds, sponges, aquatic spawning, pathfinding, and similar ecology integrations do not yet have custom identity-aware
+policies. Use the carrier with that limitation in mind; those integrations will be added together with their explicit
+fluid fields rather than publishing fields that only partly work.
+
+Static still/flowing textures are supported now. Fluid-specific animated atlas strips and custom empty-container types
+are not yet available.
+
+## Reload compatibility
+
+Flow settings, appearance, displacement, and interaction rules can be republished on reload. Interaction rules which
+are no longer declared are removed at the end of the load pass. The fluid key, owner, carrier material, flowing/still
+block IDs and roles, bucket ID, and presence of a bucket are structural. Changing a structural field fails before
+shorthand allocation and requires restarting Minecraft.
+
+If a declaration disappears, its native blocks/items remain retained until restart to protect loaded worlds and
+inventories. Keep numeric IDs and keys stable, and back up worlds before removing content.

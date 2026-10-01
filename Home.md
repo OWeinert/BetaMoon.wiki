@@ -4,7 +4,8 @@
 
 This is development documentation for the upcoming 0.8.0 world-generation release. Use the published wiki for the current stable release.
 
-BetaMoon adds Lua scripting for custom blocks, items, recipes, world generation and interactive machines. Scripts can also react to events and change registered content through overrides.
+BetaMoon adds Lua scripting for custom blocks, items, fluids, recipes, world generation and interactive machines.
+Scripts can also react to events and change registered content through overrides.
 
 ## Start here
 
