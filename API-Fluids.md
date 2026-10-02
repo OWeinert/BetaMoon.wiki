@@ -219,6 +219,11 @@ a matching clause leaves the fluid unchanged. Effects support `sound`, `volume`,
 Two rules cannot cover the same replacement fluid, counterpart, and face. Register separate non-overlapping face
 sets when multiple rules are required.
 
+Vanilla lava-water hardening is also represented by the shared interaction evaluator. It preserves the Beta behavior:
+a lava source becomes obsidian, non-falling levels 1–4 become cobblestone, water below does not trigger hardening,
+and the fizz/smoke effect still occurs for contact which does not replace deep or falling lava. This built-in rule is
+permanent and cannot be replaced by a script rule.
+
 ## Runtime behavior
 
 - Flow tries downward first, then all equally short horizontal routes to a drop.
@@ -241,6 +246,10 @@ fluid by its carrier. Entity movement, drowning/air HUD, wetness/fire behavior, 
 reeds, sponges, aquatic spawning, pathfinding, and similar ecology integrations do not yet have custom identity-aware
 policies. Use the carrier with that limitation in mind; those integrations will be added together with their explicit
 fluid fields rather than publishing fields that only partly work.
+
+With BetaMoon's native hooks active, vanilla lava-water hardening uses registered vanilla fluid identity and therefore
+does not mistake a water-backed custom fluid for vanilla water. If those hooks are unavailable, Minecraft's original
+material-based hardening remains as a safe fallback and has the carrier limitation described above.
 
 Static still/flowing textures are supported now. Fluid-specific animated atlas strips and custom empty-container types
 are not yet available.
