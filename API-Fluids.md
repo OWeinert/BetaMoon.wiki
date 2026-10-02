@@ -138,6 +138,11 @@ The optional bucket requires a shifted item `id` (at least 256), canonical item 
 buckets collect only metadata-0 sources. Filled buckets place a flowing metadata-0 source. A water-preset bucket
 evaporates in the Nether with the vanilla fizz/smoke effect.
 
+Using an empty vanilla bucket on a custom source which has no valid configured bucket leaves both the source and the
+empty bucket unchanged; it never falls through and converts the source into a vanilla water/lava bucket. Placement
+checks modification permission for both the selected block and the face-offset destination. A filled bucket returns
+the vanilla empty bucket only after placement succeeds or its configured Nether evaporation completes.
+
 ## Advanced block and bucket registration
 
 Use `betamoon.fluids:define` when block/item declarations need to be explicit. The returned token is unpublished and
