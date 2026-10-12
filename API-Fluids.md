@@ -61,7 +61,7 @@ local acid = betamoon.fluids:add {
 
     flow = {
         tickRate = 8,
-        sourceCreation = "never"
+        finite = true
     },
 
     displacement = { blocks = "drop" },
@@ -79,7 +79,8 @@ local acid = betamoon.fluids:add {
 The flowing and still blocks do not receive ordinary inventory forms. Use the bucket or another item/block of your
 own design when players need to carry or place the fluid.
 The [intermediate custom-fluid example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_custom_fluid.lua)
-is a runnable lesson with a bucket, contact damage, and eye-fluid fog. Keep its numbered filename when using its
+is a runnable lesson with an animated fluid, bucket, contact damage, and eye-fluid fog. Copy its `example/` texture
+folder beside the script. Keep its numbered filename when using its
 `example:` keys; use your own namespace when adapting it into another mod.
 
 ## Fluid fields
@@ -121,6 +122,7 @@ indices as the block/item APIs. See [Textures](API-Textures).
 | `tickRate` | integer 1–1200 | 5 for neutral/water; 30 for lava. |
 | `levelStep` | integer 1–7 | 1 for neutral/water; 2 for lava. |
 | `slopeSearch` | integer 0–8 | 4. |
+| `finite` | boolean | `false` for water; `true` for neutral/lava. `true` prevents new sources; `false` uses the two-adjacent-source rule. |
 | `sourceCreation` | `never`, `two_adjacent` | `two_adjacent` for water; otherwise `never`. |
 | `retreatDelayChance` | number 0–1 | 0.75 for lava; otherwise 0. |
 | `dimensions` | table | Optional Nether partial override. |
@@ -128,6 +130,10 @@ indices as the block/item APIs. See [Textures](API-Textures).
 The supported dimension keys are `nether`, `hell`, and `minecraft:dimension/hell`; they name the same override, so
 declare only one. An override accepts `tickRate`, `levelStep`, or both. The lava preset uses level step 1 in the
 Nether.
+
+`finite` controls source renewal: `true` is equivalent to `sourceCreation = "never"`; `false` is equivalent to
+`sourceCreation = "two_adjacent"`. If both fields are supplied, they must agree. Two adjacent sources and support
+below are required to create a new source. This setting does not conserve total fluid volume as fluid spreads.
 
 Metadata is reserved for fluid state: 0 is a source, 1–7 are horizontal levels, and 8–15 are falling states. Custom
 block metadata/state declarations are therefore not compatible with fluid blocks.
@@ -308,8 +314,9 @@ With BetaMoon's native hooks active, vanilla lava-water hardening uses registere
 does not mistake a water-backed custom fluid for vanilla water. If those hooks are unavailable, Minecraft's original
 material-based hardening remains as a safe fallback and has the carrier limitation described above.
 
-Static still/flowing textures are supported now. Fluid-specific animated atlas strips and custom empty-container types
-are not yet available.
+Still and flowing textures may each use the shared [animated texture](API-Textures#animated-textures) input, including
+one registered texture asset reused by both roles. Numeric atlas indices remain available. Custom empty-container
+types are not yet available.
 
 ## Reload compatibility
 
