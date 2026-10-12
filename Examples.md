@@ -70,15 +70,16 @@ state, physical behavior, and event-driven logic.
 | 17 | [02_int_17_facing_model_block.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_17_facing_model_block.lua) | One built-in stair model rotated by placement state |
 | 18 | [02_int_18_launch_pad.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_18_launch_pad.lua) | Player filtering and motion-preserving launch behavior |
 | 19 | [02_int_19_special_blocks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_19_special_blocks.lua) | Replaceable, translucent, luminous, and unbreakable blocks |
-| 20 | [02_int_20_random_and_continuous_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_random_and_continuous_ticks.lua) | Default and vanilla random block ticks |
-| 21 | [02_int_21_scheduled_and_display_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_21_scheduled_and_display_ticks.lua) | Scheduled gameplay ticks and client display ticks |
-| 22 | [02_int_22_redstone_switch.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_22_redstone_switch.lua) | Directional digital redstone output |
-| 23 | [02_int_23_first_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) | Model-backed prop declaration and spawning from an item |
-| 24 | [02_int_24_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_24_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
-| 25 | [02_int_25_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_25_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
-| 26 | [02_int_26_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_26_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
-| 27 | [02_int_27_direct_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_direct_feature_placement.lua) | Previewing and atomically placing a feature from an item callback |
-| 28 | [02_int_28_composite_and_ordered_features.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_composite_and_ordered_features.lua) | Weighted/sequence features and explicit placement dependencies |
+| 20 | [02_int_20_custom_fluid.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_custom_fluid.lua) | Paired fluid blocks, a bucket, and independent entity/camera policies |
+| 21 | [02_int_21_random_and_continuous_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_21_random_and_continuous_ticks.lua) | Default and vanilla random block ticks |
+| 22 | [02_int_22_scheduled_and_display_ticks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_22_scheduled_and_display_ticks.lua) | Scheduled gameplay ticks and client display ticks |
+| 23 | [02_int_23_redstone_switch.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_redstone_switch.lua) | Directional digital redstone output |
+| 24 | [02_int_24_first_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_24_first_entity.lua) | Model-backed prop declaration and spawning from an item |
+| 25 | [02_int_25_custom_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_25_custom_projectile.lua) | Model-backed projectile fired from an item with ammunition and cooldown |
+| 26 | [02_int_26_pickup_entity.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_26_pickup_entity.lua) | Dropped-item pickup with a once-only collection callback |
+| 27 | [02_int_27_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
+| 28 | [02_int_28_direct_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_direct_feature_placement.lua) | Previewing and atomically placing a feature from an item callback |
+| 29 | [02_int_29_composite_and_ordered_features.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua) | Weighted/sequence features and explicit placement dependencies |
 
 ## Advanced
 

@@ -219,4 +219,4 @@ terrain mode/surface, and planned write totals. Structure terrain policies add f
 Loot reasons are explained under [structure inventory loot](API-Worldgen-Structure-Loot#compatibility-failure-and-rollback).
 A rejected local plan makes no block changes and does not load neighboring chunks.
 
-**Examples:** [simple feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_simple_feature_placement.lua), [direct feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_direct_feature_placement.lua), and [composite features](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_composite_and_ordered_features.lua).
+**Examples:** [simple feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_simple_feature_placement.lua), [direct feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_direct_feature_placement.lua), and [composite features](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua).

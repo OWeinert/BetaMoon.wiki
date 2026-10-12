@@ -78,6 +78,8 @@ local acid = betamoon.fluids:add {
 
 The flowing and still blocks do not receive ordinary inventory forms. Use the bucket or another item/block of your
 own design when players need to carry or place the fluid.
+The [intermediate custom-fluid example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_custom_fluid.lua)
+is a runnable lesson with a bucket, contact damage, and eye-fluid fog.
 
 ## Fluid fields
 
