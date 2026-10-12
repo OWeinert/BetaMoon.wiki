@@ -15,6 +15,8 @@ than treating every block with the same material as the same fluid.
   - [appearance](#appearance)
   - [flow](#flow)
   - [displacement](#displacement)
+  - [entity](#entity)
+  - [camera](#camera)
   - [blocks and bucket](#blocks-and-bucket)
 - [Advanced block and bucket registration](#advanced-block-and-bucket-registration)
 - [Lookup and references](#lookup-and-references)
@@ -62,7 +64,15 @@ local acid = betamoon.fluids:add {
         sourceCreation = "never"
     },
 
-    displacement = { blocks = "drop" }
+    displacement = { blocks = "drop" },
+
+    entity = {
+        movement = "water", currentScale = 0.6,
+        drowning = false, countsAsWet = false, extinguishesFire = false,
+        contactDamage = 2, contactIntervalTicks = 10
+    },
+
+    camera = { fogColor = 0x29451B, fogDensity = 0.16, overlay = false }
 }
 ```
 
@@ -79,6 +89,8 @@ own design when players need to carry or place the fluid.
 | `appearance` | table | Required still/flowing textures and optional render properties. |
 | `flow` | table | Optional simulation overrides. |
 | `displacement` | table | Optional ordinary-block displacement policy. |
+| `entity` | table | Optional movement, breathing, wetness, fire, and damage policy. |
+| `camera` | table | Optional eye-fluid fog and overlay policy. |
 | `blocks` | table | Required by `fluids:add`; one flowing and one still declaration. |
 | `bucket` | table or `false` | Optional filled bucket. Omit it or use `false` for no bucket. |
 
@@ -127,6 +139,44 @@ block metadata/state declarations are therefore not compatible with fluid blocks
 
 Another registered fluid and any block with a tile entity always block displacement. Cross-fluid replacement must be
 declared through an [interaction](#fluid-interactions).
+
+### entity
+
+Entity behavior is selected by registered fluid identity, independently of `material`. Omitted fields copy the
+selected preset's defaults.
+
+| Field | Values | Behavior |
+| --- | --- | --- |
+| `movement` | `none`, `water`, `lava` | Native-compatible swimming or lava movement; `none` keeps ordinary movement. |
+| `currentScale` | number 0–8 | Multiplies current acceleration; 0 disables currents. |
+| `drowning` | boolean | Living entities consume air while their eye is immersed; also controls the player's air HUD. |
+| `countsAsWet` | boolean | Body contact satisfies BetaMoon's wetness check. |
+| `extinguishesFire` | boolean | Body contact clears fire. |
+| `ignitesEntities` | boolean | Body contact sets an entity on fire. |
+| `contactDamage` | nonnegative integer | Environmental damage after each contact interval. |
+| `contactIntervalTicks` | integer 5–200 | Interval for damage from this fluid; defaults to 10. |
+
+Body contact selects movement by greatest intersecting volume. Eye contact selects breathing and camera behavior.
+Equal body coverage resolves by block coordinate and fluid key. Wetness applies if any touching fluid declares it;
+extinguishing happens before ignition when both are present. Damage is aggregated per entity and fluid, so several
+blocks of the same fluid do not multiply a hit. Leaving contact resets its damage timer. The engine samples at most
+64 fluid cells per entity snapshot; very large entities use an approximate sample.
+
+The `water` preset supplies swimming, currents, drowning, wetness, and extinguishing. The `lava` preset supplies lava
+movement, ignition, and contact damage. `neutral` supplies none of those behaviors. Explicit fields can combine them
+independently, such as a swim-friendly fluid that does not cause drowning.
+
+### camera
+
+The camera uses the fluid at its eye. `fogColor` is a 24-bit RGB integer; `fogDensity` is an exponential density from
+0 to 1, with 0 disabling fluid fog. `overlay` accepts a registered texture reference, namespaced texture key, or
+relative PNG path using the [asset rules](API-Assets). Set it to `false` to suppress the preset overlay. The water
+preset has water fog and an overlay; the lava preset has dense warm fog and no overlay; neutral has neither. Camera
+rendering reads the compiled policy and never invokes Lua during a frame.
+
+Fluid registration requires BetaMoon's native entity hooks. A requested camera effect also requires the client fog
+and overlay hooks; unavailable hooks raise a registration error. The camera overlay asset must resolve before
+registration.
 
 ### blocks and bucket
 
@@ -237,7 +287,7 @@ permanent and cannot be replaced by a script rule.
 - Source creation follows the selected policy and requires support below.
 - Rendering uses a dedicated identity-aware fluid mesh and independent still/flowing textures.
 - Fluid cells have no collision box and can be ray-selected only when they are sources and liquid selection is active.
-- Flowing and falling states add a current vector to entities through the native fluid callback.
+- Current acceleration follows the selected `entity.movement` and `currentScale` policy.
 
 ## Current compatibility limits
 
@@ -246,11 +296,10 @@ carrier so Minecraft recognizes the block as liquid. BetaMoon's flow, rendering,
 use the registered fluid identity, not that carrier. The internal carrier boundary is designed so a later material
 registry can supply an extended material without changing fluid keys, paired IDs, or metadata.
 
-Vanilla and third-party code that directly checks `Material.water` or `Material.lava` can still classify a custom
-fluid by its carrier. Entity movement, drowning/air HUD, wetness/fire behavior, camera fog/overlay, boats, farmland,
-reeds, sponges, aquatic spawning, pathfinding, and similar ecology integrations do not yet have custom identity-aware
-policies. Use the carrier with that limitation in mind; those integrations will be added together with their explicit
-fluid fields rather than publishing fields that only partly work.
+Vanilla and third-party code outside BetaMoon's audited entity and camera paths can still classify a custom fluid by
+its carrier when it directly checks `Material.water` or `Material.lava`. Boats, farmland, reeds, sponges, aquatic
+spawning, pathfinding, and similar ecology integrations do not yet have custom identity-aware policies. Use the
+carrier with that limitation in mind. Scripted contact callbacks and status effects are also not part of this phase.
 
 With BetaMoon's native hooks active, vanilla lava-water hardening uses registered vanilla fluid identity and therefore
 does not mistake a water-backed custom fluid for vanilla water. If those hooks are unavailable, Minecraft's original
@@ -261,7 +310,8 @@ are not yet available.
 
 ## Reload compatibility
 
-Flow settings, appearance, displacement, and interaction rules can be republished on reload. Interaction rules which
+Flow settings, appearance, displacement, entity and camera policies, and interaction rules can be republished on
+reload. Interaction rules which
 are no longer declared are removed at the end of the load pass. The fluid key, owner, carrier material, flowing/still
 block IDs and roles, bucket ID, and presence of a bucket are structural. Changing a structural field fails before
 shorthand allocation and requires restarting Minecraft.
