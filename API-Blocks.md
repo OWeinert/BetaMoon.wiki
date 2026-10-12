@@ -144,4 +144,4 @@ reference properties and override behavior.
 
 Missing identity/material, unknown material or sound, occupied IDs and invalid nested definitions fail registration. Compatible owned block identities can be retained during reload; changing the material or saved state schema may require restart. Retained identity is not permission to reuse another script's ID.
 
-**Example:** [Simple block](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_03_simple_block.lua).
+**Example:** [Simple block](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_03_simple_block.lua).

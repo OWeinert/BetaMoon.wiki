@@ -196,4 +196,4 @@ spawns = {
 }
 ```
 
-**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_05_biome_from_scratch.lua), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_20_complete_worldgen_pack).
+**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack).

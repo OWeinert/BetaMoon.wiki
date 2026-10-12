@@ -90,4 +90,4 @@ local handles = betamoon.blocks:find { id = 3 }:overrideAll {
 
 See [Overrides](API-Overrides) for conditions and handle removal.
 
-**Examples:** [Block queries](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_06_block_query.lua), [item queries](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_07_item_query.lua).
+**Examples:** [Block queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_06_block_query.lua), [item queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_07_item_query.lua).

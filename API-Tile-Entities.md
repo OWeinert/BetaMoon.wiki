@@ -267,4 +267,4 @@ local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("fuel"), boilerFuel
 
 See [Fuels](API-Fuels).
 
-**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_03_basic_storage/main.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_04_custom_furnace.lua).
+**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03_basic_storage/main.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).

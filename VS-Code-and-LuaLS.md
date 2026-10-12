@@ -8,7 +8,7 @@ You can package the matching editor extension locally as a VSIX.
 
 ## Install and enable
 
-1. Download the [matching addon branch](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/feature/0.8.0) and build its `.vsix` by following the [README instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/blob/feature/0.8.0/README.md#maintain-and-package).
+1. Download the [matching addon source](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/main) and build its `.vsix` by following the [README instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/blob/main/README.md#maintain-and-package).
 2. Run **Extensions: Install from VSIX...** in VS Code and select the downloaded BetaMoon `.vsix` file.
    The extension declares [Lua by LuaLS](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) as a dependency.
    Offline installations need both extensions installed manually.
@@ -35,7 +35,7 @@ Disabling or uninstalling the extension by itself leaves the saved settings in p
 
 ## Other LuaLS editors
 
-The [matching addon branch](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/feature/0.8.0) also works as a regular
+The [matching addon source](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/main) also works as a regular
 [LuaLS addon](https://luals.github.io/wiki/addons/). Add the checkout's `library` directory to your project's
 LuaLS `workspace.library` setting. Use one installation method per project to avoid duplicate definitions.
 

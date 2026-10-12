@@ -66,4 +66,4 @@ local position = betamoon.positions:float(12.5, 64, -4.5)
 
 Read the position through its `x`, `y` and `z` properties.
 
-**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_17_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_18_chat.lua).
+**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_17_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_chat.lua).

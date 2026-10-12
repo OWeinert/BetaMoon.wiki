@@ -148,4 +148,4 @@ been planned. Locating does not generate or load terrain.
 The World content debug export includes `worldgen_regional_structures.txt` with distribution settings, limits,
 completed or recovered chunk counts, block totals, rejection reasons, and disabled state.
 
-**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_19_regional_structures).
+**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures).

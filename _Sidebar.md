@@ -7,7 +7,7 @@
 - [Examples](Examples)
 - [Reload and compatibility](Hot-Reload-and-Compatibility)
 - [Troubleshooting](Troubleshooting)
-- [Changelog](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/CHANGELOG.md)
+- [Changelog](https://github.com/OWeinert/BetaMoon/blob/main/CHANGELOG.md)
 
 **[Lua API](API-Documentation)**
 
