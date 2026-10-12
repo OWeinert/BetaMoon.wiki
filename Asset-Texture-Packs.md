@@ -61,7 +61,7 @@ MyPack.zip
       sounds/machine/click.ogg
 ```
 
-Overrides follow the same supported file types and size limits as [asset registration](API-Assets). Keep texture layout and proportions appropriate for the block, item, armor, or GUI using the image. Block/item textures are scaled to 16×16.
+Overrides follow the same supported file types and size limits as [asset registration](API-Assets). Keep texture layout and proportions appropriate for the block, item, armor, or GUI using the image. For [animated textures](API-Textures#animated-textures), the pack PNG must be a valid vertical frame strip. Playback settings remain in Lua; a malformed strip falls back to the script default. Block/item frames scale to the selected atlas cell size.
 
 ## Refresh and troubleshoot
 

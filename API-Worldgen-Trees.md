@@ -117,4 +117,4 @@ structure template is required. A direct placement's explicit rotation or mirror
 
 References expose `getKey()` and all ordinary feature `preview`/`place` behavior.
 
-**Examples:** [simple tree placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_simple_tree_placement.lua) and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack).
+**Examples:** [simple tree placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_31_simple_tree_placement.lua) and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack).

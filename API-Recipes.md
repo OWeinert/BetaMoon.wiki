@@ -204,4 +204,4 @@ local disabled = recipe:disable()
 
 Direct matching against supplied ingredient snapshots. See [Recipe matching](API-Recipe-Matching). Supports custom types and native smelting.
 
-**Examples:** [Native recipes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_vanilla_recipes.lua), [queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_01_recipe_query.lua).
+**Examples:** [Native recipes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_vanilla_recipes.lua), [queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_01_recipe_query.lua).

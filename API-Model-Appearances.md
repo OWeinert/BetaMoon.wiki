@@ -59,7 +59,7 @@ The [Facing Stair Display](https://github.com/OWeinert/BetaMoon/blob/main/exampl
 
 ## Block rendering
 
-If the default appearance or any variant has an animation, `onPose`, dynamic layer, or `mode="dynamic"`, every state of that block type renders dynamically, including states using ordinary textures. Otherwise, all states use static chunk rendering. Static model materials require opaque/cutout blending and opacity 1; use dynamic mode for transparent models. Dynamic block appearances currently draw within 64 blocks of the camera.
+If the default appearance or any variant has a *model clip* animation, `onPose`, dynamic layer, or `mode="dynamic"`, every state of that block type renders dynamically, including states using ordinary textures. Otherwise, all states use static chunk rendering. [Animated textures](API-Textures#animated-textures) change material pixels without making the geometry dynamic. Static model materials require opaque/cutout blending and opacity 1; use dynamic mode for transparent models. Dynamic block appearances currently draw within 64 blocks of the camera.
 
 `render.preset`, `render.bounds`, and ordinary texture variants remain available for states without a model. Appearance models use their own geometry and transforms. Set collision, selection, `opaque`, `normalCube`, and light blocking through the existing block fields; appearances do not change gameplay properties or add world tile entities.
 

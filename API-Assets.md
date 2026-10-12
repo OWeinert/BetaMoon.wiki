@@ -27,6 +27,7 @@ betamoon.blocks:add {
 | --- | --- | --- |
 | `key` | string | Required lowercase `namespace:path` identifier, such as `example:block/slate`. |
 | `path` | string? | Optional PNG path relative to `lua_scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
+| `animation` | table? | Optional [vertical frame-strip playback](API-Textures#animated-textures), shared by uses of this texture asset. |
 
 For a single-file mod this looks for `lua_scripts/example/textures/block/slate.png`. A directory package looks for
 `<package>/assets/example/textures/block/slate.png`, and a ZIP package looks for the entry
@@ -39,8 +40,12 @@ Every registration needs a usable script default; a pack alone cannot provide it
 Declare the texture before using it. Block `texture`/`textures`, item `texture`, armor `modelTexture`, texture overrides, and container GUI image fields accept texture references, registered texture keys, or relative PNG paths. Numeric atlas options keep their documented meanings. See [Textures](API-Textures).
 
 For a block and item sharing one reference, see [Registered Texture](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_10_registered_texture.lua).
+The [Animated Texture](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_11_animated_texture.lua)
+lesson adds frame playback to the same pattern.
 
-PNG files may contain up to 262,144 pixels and occupy up to 8 MiB. Block/item atlas images are scaled to 16×16; model appearance textures, worn armor, and GUI images retain their dimensions.
+PNG files may contain up to 262,144 pixels and occupy up to 8 MiB. Block/item atlas images use the selected atlas
+cell size; model appearance textures, worn armor, and GUI images retain their dimensions. Animated PNGs use square
+frames stacked vertically; see [Animated textures](API-Textures#animated-textures) for timing and validation.
 
 ## Register a sound clip
 
