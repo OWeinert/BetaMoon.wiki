@@ -12,7 +12,7 @@ description = "A first registered item and crafting recipe."
 function modInit()
     local token = betamoon.items:add {
         id = 6000,
-        key = "example:item/hello_token",
+        key = "mymod:item/hello_token",
         displayName = "Hello Token",
         icon = { x = 10, y = 1 },
         maxStackSize = 16
@@ -26,7 +26,9 @@ function modInit()
 end
 ```
 
-Choose another item ID if 6000 is already occupied. Open BetaMoon's **Scripts** screen to inspect loading status and errors. In a world, craft one stick with one redstone dust to obtain the token.
+Choose another item ID if 6000 is already occupied. Use your own namespace in place of `mymod` for a lasting mod.
+Open BetaMoon's **Scripts** screen to inspect loading status and errors. In a world, craft one stick with one redstone
+dust to obtain the token.
 
 `name` identifies this script for [dependencies](API-Script-Lifecycle#metadata). `modInit()` registers the item and its recipe. `items:add` returns the item reference used by `betamoon.stack` to describe the recipe output.
 

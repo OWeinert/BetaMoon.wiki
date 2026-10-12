@@ -26,7 +26,7 @@ event before Minecraft performs its normal movement, inventory, GUI, or world ac
 
 ### betamoon.input:hotkey(definition)
 
-Registers a keyboard command through ModLoader's native key system and returns a hotkey handle. The command appears
+Registers a keyboard command and returns a hotkey handle. The command appears
 in Minecraft's Controls screen, and a player's saved remap is restored on later launches. Use hotkeys for global mod
 commands that players should configure alongside Minecraft's own keys; use an input map when an action needs context
 priority, held/released state, mouse input, modifiers, or native-input consumption.
@@ -52,14 +52,14 @@ end)
 
 The callback event has `key`, `binding`, and `keyCode`, where `binding` and `keyCode` reflect the player's current
 Controls assignment. `getBinding()` returns the current normalized binding, `isActive()` reports whether the script
-registration is live, `on(nil)` removes the callback, and `close()` detaches the registration. Hotkey callbacks follow
-ModLoader's world-tick polling and do not consume Minecraft input; use a handled input-map action when consumption is
+registration is live, `on(nil)` removes the callback, and `close()` detaches the registration. Hotkey callbacks run on
+gameplay ticks and do not consume Minecraft input; use a handled input-map action when consumption is
 required. A callback error disables that callback and reports the script error without affecting other hotkeys.
 
-ModLoader has no key-unregistration operation. Script unload therefore detaches the callback but retains a dormant
-Controls entry for the rest of the Minecraft session. Redeclaring the same canonical key during hot reload reuses that
-entry and preserves its current remap. Changing `repeatWhileHeld` for a retained key requires a Minecraft restart;
-the label may change immediately. A changed default is used on a fresh process only when no saved assignment exists;
+Script unload detaches the callback, but the Controls entry remains for the rest of the Minecraft session. Redeclaring
+the same key during hot reload reuses that entry and preserves its current remap. Changing `repeatWhileHeld` for a
+retained key requires a Minecraft restart; the label may change immediately. A changed default is used on a fresh
+process only when no saved assignment exists;
 it never overwrites a player's remap.
 
 ## Register an input map
@@ -211,7 +211,7 @@ reset when the owning script unloads or reloads.
 ## Lifecycle and limits
 
 Input maps and contexts are cleaned up automatically on script unload. Hotkey callbacks are detached while their
-native Controls entries remain retained as described above. Focus, screen, world, and player replacement
+Controls entries remain as described above. Focus, screen, world, and player replacement
 synthesize releases before physical state is cleared, preventing stuck held actions. A map supports at most 128
 actions and eight effective bindings per action. The client supports up to 256 retained native hotkeys, 256 maps, 256
 active contexts, and 1024 semantic transitions in one cycle.

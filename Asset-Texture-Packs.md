@@ -16,16 +16,16 @@ Supported categories are `textures`, `sounds`, `models`, and `animations`. For a
 
 | Registered asset | Override entry |
 | --- | --- |
-| Texture `example:block/slate` | `bm_assets/example/textures/block/slate.png` |
-| Sound `example:block/machine/click` with OGG default | `bm_assets/example/sounds/block/machine/click.ogg` |
-| Sound `example:block/machine/alarm` with WAV default | `bm_assets/example/sounds/block/machine/alarm.wav` |
-| Model `example:item/robot` | `bm_assets/example/models/item/robot.json` |
+| Texture `mymod:block/slate` | `bm_assets/mymod/textures/block/slate.png` |
+| Sound `mymod:block/machine/click` with OGG default | `bm_assets/mymod/sounds/block/machine/click.ogg` |
+| Sound `mymod:block/machine/alarm` with WAV default | `bm_assets/mymod/sounds/block/machine/alarm.wav` |
+| Model `mymod:item/robot` | `bm_assets/mymod/models/item/robot.json` |
 | Built-in model `minecraft:block/torch` | `bm_assets/minecraft/models/block/torch.json` |
 | Built-in normal GUI button | `bm_assets/betamoon/textures/gui/controls/button/normal.png` |
-| Animation `example:item/robot` | `bm_assets/example/animations/item/robot.animation.json` |
+| Animation `mymod:item/robot` | `bm_assets/mymod/animations/item/robot.animation.json` |
 
 If a script supplies `path` when registering an asset, that path determines the override instead. For
-`{ key = "example:block/machine", path = "animated_machine/machine.json" }`, a loose script uses
+`{ key = "mymod:block/machine", path = "animated_machine/machine.json" }`, a loose script uses
 `lua_scripts/animated_machine/machine.json`, while a packaged mod uses
 `<package>/assets/animated_machine/machine.json`. Put the pack model at
 `bm_assets/animated_machine/machine.json`. The key still identifies the asset in Lua. This applies to textures,
@@ -57,8 +57,8 @@ MyPack.zip
   bm_assets/
     dummy.png
     mymod/
-      textures/blocks/slate.png
-      sounds/machine/click.ogg
+      textures/block/slate.png
+      sounds/block/machine/click.ogg
 ```
 
 Overrides follow the same supported file types and size limits as [asset registration](API-Assets). Keep texture layout and proportions appropriate for the block, item, armor, or GUI using the image. For [animated textures](API-Textures#animated-textures), the pack PNG must be a valid vertical frame strip. Playback settings remain in Lua; a malformed strip falls back to the script default. Block/item frames scale to the selected atlas cell size.

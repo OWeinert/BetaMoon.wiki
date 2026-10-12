@@ -10,9 +10,9 @@ Use `kind = "projectile"` with an optional `projectile` table:
 
 ```lua
 local bolt = betamoon.entities:add {
-    key = "example:entity/bolt",
+    key = "mymod:entity/bolt",
     kind = "projectile",
-    appearance = { model = "example:entity/bolt", texture = "example:entity/bolt" },
+    appearance = { model = "mymod:entity/bolt", texture = "mymod:entity/bolt" },
     projectile = { speed = 2, gravity = 0.01, damage = 4, lifetimeTicks = 100 },
     onImpact = function(ctx)
         return "default"
@@ -57,7 +57,7 @@ A pickup needs no model appearance: without one, BetaMoon uses the native droppe
 
 ```lua
 betamoon.entities:add {
-    key = "example:entity/coin_drop",
+    key = "mymod:entity/coin_drop",
     kind = "pickup",
     pickup = { item = 264, count = 2, delayTicks = 20 }
 }

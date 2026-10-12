@@ -57,11 +57,11 @@ local layer = moonGrove:override {
 layer:remove()
 ```
 
-`biome:override(definition)` can change the display name, colors, top or filler blocks, weather, spawn lists, and—where available—BetaMoon climate ranges and legacy tree settings. Identity, tags, compiled surface rules, decorators, and biome-source membership remain structural. Generation settings affect future chunks; colors and weather may be visible immediately.
+`biome:override(definition)` can change the display name, colors, top or filler blocks, weather, spawn lists, and—where available—climate ranges and tree settings. Changing identity, tags, surface rules, decorators, or biome-source membership requires a restart. Generation settings affect future chunks; colors and weather may be visible immediately.
 
 ## Biome decorators
 
-A keyed biome uses compiled placement lists for custom tree density. Its native custom-biome tree selector is disabled even when the decorator list is empty; add tree feature references through placements instead.
+For a keyed biome, add tree features through `decorator.placements`. The legacy `trees` selector does not generate trees for a keyed biome, even when its decorator list is empty.
 
 An inline entry has the same fields as `worldgen.placements:add`, except `key` and `stage` may be omitted. BetaMoon derives a stable key from the biome and list position, defaults the stage to `surface_features`, and forces the biome filter to that biome. A referenced placement becomes a decorator template: its feature, sampling, conditions, ordering, and salt are copied into a biome-scoped placement, and the template itself is not generated globally. This lets one authored placement be attached to more than one biome without duplicate global generation.
 
@@ -88,9 +88,8 @@ local moonGrove = betamoon.worldgen.biomes:add {
 }
 ```
 
-Decorator list positions are encoded into derived keys. Inserting or removing an earlier inline decorator therefore
-changes later identities and their deterministic random streams. Append entries where possible, or register and refer
-to explicitly keyed placements when identity must remain stable. As with ordinary placements, explicit `before` and
+Inserting or removing an earlier inline decorator can change the generated positions of later entries. Append entries
+where possible, or use explicitly keyed placements when results must remain stable. As with ordinary placements, explicit `before` and
 `after` edges take precedence.
 
 > **Important:** when a registered placement is referenced as a biome decorator, its original registration becomes a
@@ -160,11 +159,12 @@ Uncovered cells retain vanilla selection. The World content debug export writes 
 selected source plus 64×64 overlap and uncovered-cell counts. It also writes `worldgen_surfaces.txt`; `biomes.txt`
 includes keyed identity, tags, surface, and decorator counts.
 
-Beta 1.7.3 recomputes biomes instead of storing a biome array in each chunk. Changing an active source can therefore change future weather, colors, spawn filtering, and decoration decisions over existing terrain; it does not rewrite already generated blocks. Reopen a world after changing structural source assignments.
+Changing an active biome source can change weather, colors, spawn filtering, and decoration over existing terrain after
+reopening the world. It does not rewrite already generated blocks.
 
 ## Compatibility and migration: unkeyed biomes
 
-An unkeyed biome declaration still receives a deterministic private key internally and keeps the existing `range`, `trees`, top/filler, and vanilla spawn-list behavior. Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. A keyed declaration may temporarily include `range` as a migration aid, but new scripts should put climate selection in `biomeSources`.
+An unkeyed biome declaration supports `range`, `trees`, top/filler blocks, and vanilla spawn lists. Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. A keyed declaration can also include `range`, but use `biomeSources` to control where keyed biomes appear.
 
 ```lua
 betamoon.worldgen.biomes:add {
@@ -196,4 +196,4 @@ spawns = {
 }
 ```
 
-**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_complete_worldgen_pack).
+**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_05_biome_from_scratch.lua), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_20_complete_worldgen_pack).

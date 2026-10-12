@@ -38,7 +38,7 @@ Registers a declarative screen for a container. Returns a handle with qualified 
 
 ```lua
 local gui = betamoon.containerGuis:add {
-    name = "example:block/storage", container = container,
+    name = "mymod:block/storage", container = container,
     layout = { title = "Storage" },
     elements = { { type = "text", text = "Input", x = 40, y = 24 } }
 }
@@ -248,11 +248,11 @@ Accept an integer color or named Minecraft color: black, dark_blue, dark_green, 
 
 ### Synchronized presentation
 
-Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) for presentation combinations.
+Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_06_gui_showcase.lua) for presentation combinations.
 
-**Example assets:** [GUI showcase assets and installation](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/README.md).
+**Example assets:** [GUI showcase assets and installation](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/gui_showcase/README.md).
 
-The showcase PNG assets are available under the [MIT License](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/LICENSE.md).
+The showcase PNG assets are available under the [MIT License](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/gui_showcase/LICENSE.md).
 
 ## GUI lookup
 

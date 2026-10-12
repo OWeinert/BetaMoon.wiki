@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation) / [World generation](API-World-Generation) / Ore generation
 
-The ore compatibility API provides a simple facade over the deterministic feature and placement system. Returned references support lookup, queries, and reversible override layers.
+The ore API registers a generation rule with a placement reference. Returned references support lookup, queries, and reversible override layers.
 
 ## betamoon.worldgen.ores:add(definition)
 
@@ -10,7 +10,7 @@ Adds an ore-generation rule and returns its generated placement reference.
 
 ```lua
 local copper = betamoon.worldgen.ores:add {
-    key = "example:copper_ore",
+    key = "mymod:copper_ore",
     block = ore,
     veinsPerChunk = 8,
     veinSize = 6,
@@ -61,4 +61,4 @@ An ore reference is also a placement reference: `getKey()` returns its placement
 In an override, `replace = false` removes an explicit replacement target and restores the default for the active
 dimension. Likewise, `biomes = false` removes the biome restriction.
 
-**Example:** [Ore generation](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_20_ore_generation.lua)
+**Example:** [Ore generation](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_20_ore_generation.lua)

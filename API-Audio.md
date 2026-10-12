@@ -12,9 +12,9 @@ Declare events in `modInit()` or `modReload()` after their sound assets.
 
 ```lua
 local tap = betamoon.soundEvents:add {
-    key = "example:block/machine/tap",
+    key = "mymod:block/machine/tap",
     clips = {
-        { sound = "example:block/machine/click", weight = 2 },
+        { sound = "mymod:block/machine/click", weight = 2 },
         { sound = "mymod/sounds/alternate.wav", weight = 1 }
     },
     volume = 0.6,
@@ -56,7 +56,7 @@ Overrides `clips` (or `sound`), `volume`, `pitch`, `range`, or `enabled`. The co
 clips are acquired before it becomes visible. Removing the handle restores the next layer.
 
 ```lua
-local muted = betamoon.soundEvents:getRequired("example:block/machine/tap"):override {
+local muted = betamoon.soundEvents:getRequired("mymod:block/machine/tap"):override {
     priority = 20,
     changes = { enabled = false }
 }
@@ -72,7 +72,7 @@ Keys are unique within the event registry and owned by the declaring script. Eve
 
 ```lua
 -- Inside a script callback:
-betamoon.audio:play("example:block/machine/tap", {
+betamoon.audio:play("mymod:block/machine/tap", {
     position = { x = 12.5, y = 65, z = -3.5 }
 })
 
@@ -91,7 +91,7 @@ Playback respects the player's sound-volume setting. Gain and range are independ
 
 Inside an entity callback, `ctx.entity:playSound(event, options?)` plays a registered sound event at that entity's current position. It accepts the same `volume`, `pitch`, and `range` overrides. Entity declarations can also bind events to ambient, hurt, death, step, impact, and pickup behavior; see [entity presentation and sounds](API-Entity-Presentation-and-Sounds).
 
-The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_28_click_sound.lua) registers a WAV and plays it from item use.
+The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_28_click_sound.lua) registers a WAV and plays it from item use.
 
 Already playing sounds finish with their current clip when a pack changes; subsequent plays use the replacement. Script unload and leaving/changing worlds stop that script's active sounds. At most 64 custom voices and 64 MiB of active decoded clip data are retained for playback; older voices are stopped when needed. The number audible at once also depends on the game's audio output.
 

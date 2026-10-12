@@ -27,7 +27,7 @@ Registers a tool and returns an item reference. Requires the common item identit
 
 ```lua
 local pick = betamoon.tools:add {
-    id = 5002, key = "example:item/example_pick", type = "pickaxe",
+    id = 5002, key = "mymod:item/example_pick", type = "pickaxe",
     material = betamoon.mc.toolMaterials.iron,
     icon = { x = 2, y = 6 }
 }
@@ -63,7 +63,7 @@ Registers armor and returns an item reference. Supplies `type = "armor"` when om
 
 ```lua
 local helmet = betamoon.armor:add {
-    id = 5008, key = "example:item/example_helmet",
+    id = 5008, key = "mymod:item/example_helmet",
     material = "iron", slot = "helmet", renderIndex = "iron",
     icon = { x = 2, y = 0 }
 }
@@ -96,4 +96,4 @@ documented in [References and stacks](API-References-and-Stacks#registry-methods
 Tool and armor lookups return item references. Their shared properties and `reference:override(definition)` behavior
 are documented in [References and stacks](API-References-and-Stacks#resource-references).
 
-**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_15_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_16_armor.lua).
+**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_15_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_16_armor.lua).

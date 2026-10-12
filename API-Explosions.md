@@ -112,4 +112,4 @@ The method requires a live mutable callback and an authoritative singleplayer wo
 
 Each explosion is limited to strength 16, 32768 calculated positions, and 1024 entity candidates. An affected-position result contains at most 4096 coordinates and reports truncation. Chained explosions are limited to eight nested calls. Workload and recursion failures stop that explosion; scripts should not use large repeated blasts every tick.
 
-See [Configurable Explosion](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_configurable_explosion.lua) for a non-destructive concussive mode and a destructive mode using the same item callback.
+See [Configurable Explosion](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_27_configurable_explosion.lua) for a non-destructive concussive mode and a destructive mode using the same item callback.

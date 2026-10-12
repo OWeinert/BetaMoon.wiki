@@ -410,8 +410,8 @@ and excavation. The regional start's `site` profile applies to the root and cand
 defaults to 0 so connected floors remain aligned.
 
 `siteSearch = { attempts = 8, radius = 7 }` lets an invalid root try a bounded deterministic set of positions inside
-its selected chunk. It never searches or loads neighboring chunks. The chosen origin and terrain changes are saved with
-the regional plan, so later chunk generation reuses the same result instead of resampling changed terrain. If relevant
+its selected chunk. It never searches or loads neighboring chunks. Later chunks of the same regional structure use the
+same chosen origin and terrain result, even when surrounding terrain has changed. If relevant
 placement definitions change before the plan is complete, BetaMoon pauses the unfinished parts rather than mixing
 incompatible behavior.
 
@@ -448,4 +448,4 @@ terrain/structure writes; and the first representative rejected position. Repeti
 | `site_insufficient_cavity` | The existing-air ratio is too low for the requested cavity. |
 | `site_sky_mismatch` | The cells do not satisfy `requireSky`. |
 
-**Examples:** [rounded stepped foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_18_local_structure), [selector-conforming regional roads](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures), [minimal sunken-cellar excavation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_21_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_22_excavated_foundation).
+**Examples:** [rounded stepped foundation](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_18_local_structure), [selector-conforming regional roads](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_19_regional_structures), [minimal sunken-cellar excavation](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_21_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_22_excavated_foundation).

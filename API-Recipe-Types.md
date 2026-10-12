@@ -34,7 +34,7 @@ Registers a schema for custom recipes and returns a type reference. Requires scr
 
 ```lua
 local pressing = betamoon.recipeTypes:add {
-    name = "example:recipe_type/pressing",
+    name = "mymod:recipe_type/pressing",
     ingredients = { input = {} },
     outputs = { output = {} },
     data = { duration = { type = "integer", min = 1, default = 40 } }
@@ -158,7 +158,7 @@ A nonempty list of output stacks. Application inserts all outputs across the bou
 Returns type reference or nil. Accepts a type handle or name, including shaped/shapeless/smelting native aliases.
 
 ```lua
-local type = betamoon.recipeTypes:get("example:recipe_type/pressing")
+local type = betamoon.recipeTypes:get("mymod:recipe_type/pressing")
 ```
 
 ### betamoon.recipeTypes:getRequired(name)
@@ -174,7 +174,7 @@ local type = betamoon.recipeTypes:getRequired("smelting")
 Returns a result list with `first()`, `last()`, `one()` and `isEmpty()` helpers. Optional criteria: `name` (exact resolved name), `owner` (exact string), `nameContains` (substring), `ignoreCase` (false by default, applies to substring). Unknown fields are errors.
 
 ```lua
-local types = betamoon.recipeTypes:find { nameContains = "example:" }
+local types = betamoon.recipeTypes:find { nameContains = "mymod:" }
 ```
 
 ### betamoon.recipeTypes:first(criteria)
@@ -190,7 +190,7 @@ local type = betamoon.recipeTypes:first { name = "smelting" }
 Returns sole match, nil if none, error if multiple. Same criteria as find.
 
 ```lua
-local type = betamoon.recipeTypes:one { name = "example:recipe_type/pressing" }
+local type = betamoon.recipeTypes:one { name = "mymod:recipe_type/pressing" }
 ```
 
 ## Type reference
@@ -199,4 +199,4 @@ Properties: `name`, `displayName`, `owner`, `exists`, `ingredients`, `outputs`, 
 
 Native schema views additionally describe list<item>, list<string>, and map<char, item> roles for shapeless/shaped adapters. These role kinds cannot be used for custom ingredient declarations.
 
-**Examples:** [Simple type](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08_simple_alloy/recipe_type.lua), [advanced types](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10_advanced_fabrication/recipe_types.lua).
+**Examples:** [Simple type](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_08_simple_alloy/recipe_type.lua), [advanced types](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_10_advanced_fabrication/recipe_types.lua).

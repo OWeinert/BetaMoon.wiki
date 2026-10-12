@@ -179,8 +179,8 @@ stack = {
 
 Count and damage are sampled independently. Only identity, count, and damage are supported; arbitrary item NBT,
 enchantments, custom names, and Lua callbacks are not part of this format. A string currently resolves through
-Minecraft's available item names after optional namespace/type-prefix normalization; its namespace is not an item
-registry identity. Prefer numeric IDs when similarly named content could be ambiguous.
+Minecraft's available item names after optional namespace/type-prefix normalization. The namespace does not
+disambiguate two items with the same name; use numeric IDs when names could collide.
 
 ## Randomness
 

@@ -95,9 +95,8 @@ its own local terrain policy, and must remain within `connectorVerticalTolerance
 important: a site profile decides whether terrain is suitable, while the local structure's terrain mode decides how
 the piece is moved or supported.
 
-That local policy includes selector-based conforming columns and independent excavation. The accepted anchor,
-per-column conform offsets, and final merged excavation/adaptation writes are stored in the regional plan, so later
-chunk slices do not resample terrain or reinterpret overlaps after neighboring pieces have generated.
+That local policy includes selector-based conforming columns and independent excavation. Once a regional structure's
+layout is chosen, later chunk generation uses the same terrain fitting and excavation result for its remaining parts.
 
 `siteSearch` tries a bounded deterministic sequence around an invalid root location within the originally selected
 chunk. It never searches or loads a neighboring chunk. See [structure terrain placement](API-Worldgen-Structure-Terrain)
@@ -149,4 +148,4 @@ been planned. Locating does not generate or load terrain.
 The World content debug export includes `worldgen_regional_structures.txt` with distribution settings, limits,
 completed or recovered chunk counts, block totals, rejection reasons, and disabled state.
 
-**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_19_regional_structures).
+**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_19_regional_structures).

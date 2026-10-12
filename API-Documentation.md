@@ -77,7 +77,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Regional structures](API-Worldgen-Regional-Structures) | Deterministic multi-chunk structures assembled from local templates. |
 | [Surfaces](API-Worldgen-Surfaces) | Reusable deterministic top-to-bottom surface layer stacks. |
 | [Biomes](API-Worldgen-Biomes) | Surfaces, climate, weather, trees, spawn lists and overrides. |
-| [Ore compatibility API](API-Worldgen-Ores) | Compact ore rules, placement limits, lookup, and overrides. |
+| [Ores](API-Worldgen-Ores) | Compact ore rules, placement limits, lookup, and overrides. |
 
 ## World systems
 

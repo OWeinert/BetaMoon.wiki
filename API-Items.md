@@ -29,7 +29,7 @@ Use `type = "fluid_bucket"` only with an unpublished token from the
 
 ```lua
 local token = betamoon.items:add {
-    id = 5024, key = "example:item/token", displayName = "Token",
+    id = 5024, key = "mymod:item/token", displayName = "Token",
     icon = { x = 7, y = 3 }
 }
 ```
@@ -128,11 +128,11 @@ Optional [model appearance](API-Model-Appearances#appearance-fields) for that ex
 ```lua
 -- Fields inside an item declaration; register the named assets first:
 hasSubtypes = true,
-appearance = { model = "example:item/token", texture = "example:item/token" },
+appearance = { model = "mymod:item/token", texture = "mymod:item/token" },
 render = {
     variants = {
         [1] = { appearance = {
-            model = "example:item/charged_token", texture = "example:item/charged_token"
+            model = "mymod:item/charged_token", texture = "mymod:item/charged_token"
         } },
         [2] = { appearance = false, icon = 12 }
     }
@@ -161,4 +161,4 @@ reference properties and override behavior.
 Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved
 required resources fail initialization.
 
-**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_04_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22_item_subtypes.lua).
+**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_04_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_22_item_subtypes.lua).

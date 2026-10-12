@@ -16,7 +16,7 @@
 
 ## betamoon.chat:send(format, ...)
 
-Displays a formatted local chat message. When a player is not yet available, messages are queued (maximum 100, oldest discarded when full) and delivered when a player becomes available. Tracked pending messages are removed on owner cleanup.
+Displays a formatted local chat message. When a player is not yet available, up to 100 messages are queued and delivered when a player becomes available. The oldest message is discarded if the queue fills. Queued messages from an unloaded script are discarded.
 
 ```lua
 betamoon.chat:send("Registered %i blocks", 3)
@@ -45,10 +45,8 @@ The chat formatter supports these tokens.
 
 Unsupported tokens, dangling %, wrong argument types, or extra/missing arguments produce a warning and suppress the message. Minecraft color sequences use §0–§9, §a–§f, and §r.
 
-When a current script owner is known, its declared mod `name` is prefixed to the message. This is the `name` from
-`betamoon.mod.json` for a packaged mod, or the script's `name` metadata for a loose script. Internal entrypoint
-filenames are never used as sender names. If display metadata is not available, BetaMoon leaves the message
-unprefixed.
+When a script name is available, it is prefixed to the message. This is the `name` from `betamoon.mod.json` for a
+packaged mod, or the script's `name` metadata for a loose script. Otherwise, the message is unprefixed.
 
 ## betamoon.positions:integer(x, y, z)
 
@@ -68,4 +66,4 @@ local position = betamoon.positions:float(12.5, 64, -4.5)
 
 Read the position through its `x`, `y` and `z` properties.
 
-**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_17_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_chat.lua).
+**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_17_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_18_chat.lua).

@@ -2,8 +2,8 @@
 
 [Lua API](API-Documentation) / World generation
 
-BetaMoon world generation is declarative: scripts register reusable content while the mod loads, and Minecraft later
-generates chunks from the validated declarations. Lua callbacks do not run once per block or placement. The world seed,
+BetaMoon world generation uses declarations: scripts register reusable content during initialization, and Minecraft
+generates chunks using those declarations. Lua callbacks do not run once per block or placement. The world seed,
 stable registration keys, chunk position, and local element keys provide deterministic random choices.
 
 Changes affect terrain generated after the declaration changes. They do not rewrite blocks in existing chunks. Regional
@@ -38,7 +38,7 @@ initialization code, not in action callbacks.
 | [Regional structures](API-Worldgen-Regional-Structures) | Deterministic multi-chunk structures assembled from local templates. |
 | [Surfaces](API-Worldgen-Surfaces) | Reusable deterministic top-to-bottom surface layer stacks. |
 | [Biomes and biome sources](API-Worldgen-Biomes) | Biome identity, decorators, weather, spawns, surfaces, and climate selection. |
-| [Ore compatibility API](API-Worldgen-Ores) | A compact facade that creates an ore feature and placement together. |
+| [Ores](API-Worldgen-Ores) | Ore generation rules, placement limits, lookup, and overrides. |
 
-The World content debug export lists compiled declarations, ordering, selected biome sources, and generation
+The World content debug export lists declarations, ordering, selected biome sources, and generation
 diagnostics. It is useful when a declaration loads successfully but does not appear where expected.

@@ -2,7 +2,7 @@
 
 **This wiki targets BetaMoon 0.8.0.**
 
-This is development documentation for the upcoming 0.8.0 world-generation release. Use the published wiki for the current stable release.
+This is development documentation for the upcoming 0.8.0 release. Use the published wiki for the current stable release.
 
 BetaMoon adds Lua scripting for custom blocks, items, fluids, recipes, world generation and interactive machines.
 Scripts can also react to events and change registered content through overrides.
@@ -15,7 +15,7 @@ Scripts can also react to events and change registered content through overrides
 - [Set up completion and API documentation in VS Code](VS-Code-and-LuaLS).
 - Browse the [Lua API reference](API-Documentation) for signatures, fields and focused examples.
 - Find working scripts in the [example index](Examples).
-- Read the [changelog](https://github.com/OWeinert/BetaMoon/blob/main/CHANGELOG.md) for release changes and upgrade notes.
+- Read the [changelog](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/CHANGELOG.md) for release changes and upgrade notes.
 
 ## Working with scripts
 

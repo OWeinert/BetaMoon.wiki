@@ -10,17 +10,16 @@ inspect the result.
 
 ## Reload lifecycle
 
-For reloadable scripts, BetaMoon checks source syntax before unloading, calls the old `modUnload()`, cleans up tracked resources, initializes the replacement scripts in dependency order, and calls successful `modReload()` hooks. See the [lifecycle reference](API-Script-Lifecycle).
+For reloadable scripts, BetaMoon checks syntax before unloading, calls the old `modUnload()`, initializes the replacement scripts in dependency order, and calls successful `modReload()` hooks. See the [lifecycle reference](API-Script-Lifecycle).
 
-Tracked resources include event subscriptions, overrides, exported modules, [asset registrations](API-Assets),
-[sound events and active local sounds](API-Audio), [input maps, contexts, and hotkey callbacks](API-Input-and-Controls), and compiled [world-generation declarations](API-World-Generation).
-Re-register them in `modInit()`. World-generation definitions publish as owner-scoped snapshots; a failed replacement
-keeps that owner's previous active snapshot. Changes to a shared script can require its dependent scripts to
-initialize again.
+Reload removes the old script's event subscriptions, overrides, exported modules, [asset registrations](API-Assets),
+[sound events and active local sounds](API-Audio), [input maps, contexts, and hotkey callbacks](API-Input-and-Controls),
+and [world-generation declarations](API-World-Generation). Re-register them in `modInit()`. If a replacement
+world-generation declaration fails, the previous valid declaration remains active. Changes to a shared script can
+require its dependent scripts to initialize again.
 
-ModLoader cannot remove a native Controls entry. Unloading a script therefore detaches its hotkey callback while the
-entry remains dormant until Minecraft restarts. Re-registering the same hotkey key reuses that entry and preserves the
-player's current remap.
+After unloading a script, its hotkey callback stops running, but the Controls entry remains until Minecraft restarts.
+Re-registering the same hotkey key reuses that entry and preserves the player's current remap.
 
 ## Persistent registrations
 
@@ -29,7 +28,7 @@ Tile entities, containers and container GUIs define saved storage and structure.
 Block and item identities can remain registered through compatible reloads. BetaMoon retains structural content for world safety, including registrations whose declarations disappear from a reload. Use the restart indication shown by BetaMoon when a change requires a fresh game process.
 
 [Fluid registrations](API-Fluids#reload-compatibility) retain their paired block and optional bucket identities.
-Fluid key, carrier material, block IDs/roles, and bucket structure require restart; policy, appearance, and interaction
+Fluid key, `material`, block IDs/roles, and bucket structure require restart; flow settings, appearance, and interaction
 changes can be republished. An advanced fluid definition must be bound during the same registration pass.
 
 ## Saved-world compatibility
@@ -46,6 +45,6 @@ filters over existing terrain after reopening the world; it does not rebuild exi
 
 ## Recovering from errors
 
-Correct errors in the Scripts screen or console, then reload again. A syntax preflight protects the current generation before unloading; initialization errors can occur after cleanup, so correct them before continuing to use affected scripts. Restart after changing retained definitions.
+Correct errors in the Scripts screen or console, then reload again. A syntax error leaves the previous scripts loaded. An initialization error may occur after old registrations have been removed, so correct it before continuing to use affected scripts. Restart after changing retained definitions.
 
-**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua).
+**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_04_hot_reload_lifecycle.lua).

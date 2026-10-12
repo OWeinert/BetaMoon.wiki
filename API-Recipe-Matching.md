@@ -151,7 +151,7 @@ Registers a custom allocation strategy for the current script generation. Requir
 
 ```lua
 local matcher = betamoon.recipeMatchers:add {
-    name = "example:recipe_matcher/first_slot",
+    name = "mymod:recipe_matcher/first_slot",
     match = function(recipe, inputs, context, plan)
         if not inputs.input.stack then return false end
         plan:use { role = "input", slot = inputs.input.slot }
@@ -194,11 +194,11 @@ Allocation must reference the role's slots, satisfy item/damage constraints, avo
 Returns the registered matcher handle or nil. Accepts name or matcher handle. Handle properties are documented below.
 
 ```lua
-local matcher = betamoon.recipeMatchers:get("example:recipe_matcher/first_slot")
+local matcher = betamoon.recipeMatchers:get("mymod:recipe_matcher/first_slot")
 ```
 
 ## Matcher handle
 
 Properties: `name` (qualified matcher name), `owner` (script filename), and `exists` (true while this registration is current and enabled). Registration is scoped to its owner generation; reload removes owned matchers and invalidates affected recipe plans.
 
-**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09_contextual_processor/main.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10_advanced_fabrication/main.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11_matcher_cookbook/recipe_type.lua).
+**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_09_contextual_processor/main.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_10_advanced_fabrication/main.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_11_matcher_cookbook/recipe_type.lua).

@@ -64,8 +64,8 @@ the asset's declared playback or remains static. Plain texture strings and refer
 
 The first frame appears immediately; the next appears after `frameTicks` eligible ticks. Every use of the same asset
 and playback settings shows the same frame. Texture animation changes pixels, not block metadata, model pose, or fluid
-flow. Model textures can animate while their block model remains statically rendered. Per-instance playback requires
-a separate presentation feature.
+flow. Model textures can animate while their block model remains statically rendered. Playback phase cannot be set per
+individual block or item instance.
 
 The PNG must have width `W` and height `W × N`, with 1–256 frames. A one-frame strip displays as a static image.
 Files are limited to 8 MiB and 262,144 decoded pixels. Invalid dimensions, sequence indices, or pack overrides
@@ -123,5 +123,5 @@ icon = { x = 7, y = 3 }
 
 Container GUI background and element images accept texture references/keys or PNG paths and use their own pixel dimensions. See [Container GUIs](API-Container-GUIs).
 
-**Examples:** [Custom textures](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_09_textures.lua) and
-[Animated texture](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_11_animated_texture.lua).
+**Examples:** [Custom textures](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_09_textures.lua) and
+[Animated texture](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_11_animated_texture.lua).

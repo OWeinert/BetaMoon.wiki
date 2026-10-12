@@ -140,14 +140,13 @@ Use `overflow = "reject"` while authoring when silent loss could hide an undersi
 | `count` | Exact positive integer or inclusive `{ min, max }`; defaults to 1 and cannot exceed the item's stack limit. |
 | `damage` | Exact nonnegative integer or inclusive `{ min, max }`; defaults to 0. |
 
-Numeric IDs are the exact compatibility form. String lookup currently uses the registered native item name after an
-optional namespace and `item/` or `block/` prefix; the namespace is not yet a separate block/item registry identity.
-Consequently, use numeric IDs when two mods could expose the same native name. Only identity, count, and damage/subtype
-metadata are supported; arbitrary item NBT, enchantments, custom names, and Lua callbacks are not.
+String lookup accepts a registered item name with an optional namespace and `item/` or `block/` prefix. The namespace
+does not disambiguate two items with the same name; use numeric IDs when names could collide. Only identity, count,
+and damage/subtype metadata are supported; arbitrary item NBT, enchantments, custom names, and Lua callbacks are not.
 
 ## Compatibility, failure, and rollback
 
-A compatible target is an `IInventory` tile entity at the transformed coordinate. The inventory block and its loot
+A compatible target is an inventory tile at the transformed coordinate. The inventory block and its loot
 element must resolve together—for conditional chests, keep both elements inside the same `chance` or `choice` branch.
 
 | Reason | Meaning |

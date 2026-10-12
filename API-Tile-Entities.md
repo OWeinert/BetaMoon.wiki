@@ -41,7 +41,7 @@ Registers a persistent tile definition and returns a tile handle with `name`. At
 
 ```lua
 local tile = betamoon.tileEntities:add {
-    name = "example:block/storage",
+    name = "mymod:block/storage",
     inventory = { slots = { input = { index = 0 }, output = { index = 1 } } },
     data = { progress = { type = "integer", default = 0, sync = true } }
 }
@@ -267,4 +267,4 @@ local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("fuel"), boilerFuel
 
 See [Fuels](API-Fuels).
 
-**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03_basic_storage/main.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).
+**Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_03_basic_storage/main.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_04_custom_furnace.lua).
