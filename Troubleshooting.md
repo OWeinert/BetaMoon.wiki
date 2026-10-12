@@ -17,6 +17,12 @@ Place a single `.lua` file directly in the active instance's `lua_scripts` folde
 `name` and a `modInit()` function. The Scripts screen and launcher console report manifest, metadata, syntax, and
 dependency errors.
 
+## Warnings do not appear on startup or reload
+
+Startup and reload notifications show errors by default. Warnings remain available in the Scripts screen and launcher
+log. To include warnings in the notifications, set `showScriptWarningsOnLoad=true` in
+`.minecraft/config/betamoon.config` and restart Minecraft.
+
 ## Registration reports an occupied ID
 
 Choose an available numeric ID and update references to that content. Check other installed mods and examples. Preserve IDs already used by saved worlds; see [compatibility](Hot-Reload-and-Compatibility#saved-world-compatibility).

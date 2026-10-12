@@ -229,7 +229,7 @@ ctx.world:spawnParticle("smoke", { y = ctx.y + 1, velocityY = 0.02 })
 Mutable. Spawns a [registered entity type](API-Entities#entity-type-lookup) in a loaded chunk. `type` is a type reference or namespaced key. `options.position` requires numeric `x`, `y`, `z`; `options.rotation` may provide numeric `yaw` and `pitch`. Projectile types also accept a live same-world entity handle as `options.owner`. Supplying `owner` for another kind raises an error. Returns live entity access on success, or `nil, reason` when placement fails or `onSpawn` removes the entity. Unknown types and invalid arguments raise errors.
 
 ```lua
-local entity, reason = ctx.world:spawnEntity("example:entity/lantern", {
+local entity, reason = ctx.world:spawnEntity("mymod:entity/lantern", {
     position = { x = 10.5, y = 65, z = 20.5 }
 })
 ```
@@ -237,7 +237,7 @@ local entity, reason = ctx.world:spawnEntity("example:entity/lantern", {
 An AI or entity callback can attribute a projectile to its entity:
 
 ```lua
-local projectile, reason = ctx.world:spawnEntity("example:entity/bolt", {
+local projectile, reason = ctx.world:spawnEntity("mymod:entity/bolt", {
     position = ctx.entity:getPosition(),
     rotation = ctx.entity:getRotation(),
     owner = ctx.entity

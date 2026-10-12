@@ -43,19 +43,19 @@ Use `sounds` to bind registered [sound events](API-Audio) to entity behavior. A 
 
 ```lua
 local machineHum = betamoon.soundEvents:add {
-    key = "example:entity/machine/hum",
-    sound = "example:entity/machine/hum",
+    key = "mymod:entity/machine/hum",
+    sound = "mymod:entity/machine/hum",
     volume = 0.35,
     range = 12
 }
 local machineClang = betamoon.soundEvents:add {
-    key = "example:entity/machine/clang",
-    sound = "example:entity/machine/clang"
+    key = "mymod:entity/machine/clang",
+    sound = "mymod:entity/machine/clang"
 }
 
 betamoon.entities:add {
-    key = "example:entity/machine",
-    appearance = { model = "example:entity/machine", texture = "example:entity/machine" },
+    key = "mymod:entity/machine",
+    appearance = { model = "mymod:entity/machine", texture = "mymod:entity/machine" },
     sounds = {
         ambient = { event = machineHum, intervalTicks = { min = 80, max = 140 } },
         hurt = machineClang

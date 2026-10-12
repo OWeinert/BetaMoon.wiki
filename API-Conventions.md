@@ -30,7 +30,15 @@ Texture indices and block/item IDs are different values.
 
 Scripts use their `name` metadata for dependencies. Exported module names and script filenames are separate identifiers.
 
+`mymod` in wiki snippets is a placeholder namespace. Replace it consistently in content keys and default asset paths
+when making your own mod. The `example` namespace is reserved for BetaMoon's bundled numbered lessons.
+
 Blocks and items accept `internalName`, `name`, or `key`, in that precedence order. A namespace prefix before `:` is stripped from the internal name. Current block/item name lookup also accepts the part after `:`; it does not enforce namespace isolation.
+
+Fluid and fluid-interaction registrations use canonical typed keys such as `my_mod:fluid/acid` and
+`my_mod:fluid_interaction/acid_water`. Use your own namespace; `betamoon` and `minecraft` are reserved.
+A shorthand without the type segment, such as `my_mod:acid`, is accepted
+where a declaration explicitly expects that resource type. References and lookup results expose the canonical key.
 
 Do not change saved numeric identities or persistent slot mappings casually. See [reload and compatibility](Hot-Reload-and-Compatibility).
 

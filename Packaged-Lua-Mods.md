@@ -41,6 +41,11 @@ same meaning as [entrypoint metadata](API-Script-Lifecycle#metadata). Metadata m
 entrypoint, or both. When both declare a field, the values must match exactly; a conflict rejects the package instead
 of silently choosing one source.
 
+For packaged mods, prefer keeping all metadata in `betamoon.mod.json` and leave the entrypoint focused on lifecycle
+functions and registration. This gives each field one source of truth and avoids exact-match conflicts during edits.
+The distributed packaged examples follow this convention. Declaring the same field in both locations remains
+supported for compatibility, but provides no advantage for a new package.
+
 Unknown manifest fields, absolute paths, `..`, backslashes, duplicate dependencies, and missing entrypoints are
 rejected.
 
@@ -67,12 +72,13 @@ every `.lua` file in a package before loading it, including modules that the ent
 Use [`betamoon.modules`](API-Modules) for deliberate sharing between different mods. Ordinary `require` is for files
 that belong to the same packaged mod and does not establish dependency order.
 
-The distributed examples include a [minimal beginner package](Examples#beginner) and five complete
+The distributed examples include a [minimal beginner package](Examples#beginner) and eight complete
 [advanced packages](Examples#advanced). The beginner lesson shows only the manifest, entrypoint, and a no-op private
 module. Basic Storage keeps
 plain data and layout declarations in private modules. The recipe-machine packages return registration functions from
 their type and recipe modules, then call those functions from `modInit` so every registration remains inside the normal
-package lifecycle.
+package lifecycle. The world-generation packages keep JSON structure gameplay data beside their entrypoints; the
+capstone also separates features, structures, and biome composition into private modules.
 
 ## ZIP distribution
 

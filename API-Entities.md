@@ -10,10 +10,10 @@ All kinds require a lowercase namespaced `key`. `displayName` is optional. Props
 
 ```lua
 local lantern = betamoon.entities:add {
-    key = "example:entity/lantern",
+    key = "mymod:entity/lantern",
     appearance = {
-        model = "example:entity/lantern",
-        texture = "example:entity/lantern"
+        model = "mymod:entity/lantern",
+        texture = "mymod:entity/lantern"
     },
     onInteract = function(ctx)
         return betamoon.callbackResults.handled
@@ -21,7 +21,7 @@ local lantern = betamoon.entities:add {
 }
 ```
 
-Register referenced assets before the entity. Its model, textures, and animation use the same [texture-pack override paths](Asset-Texture-Packs) as block and item appearances. The appearance accepts clips and `onPose` for visual animation. See [First Entity](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_first_entity.lua) for a runnable prop.
+Register referenced assets before the entity. Its model, textures, and animation use the same [texture-pack override paths](Asset-Texture-Packs) as block and item appearances. The appearance accepts clips and `onPose` for visual animation. See [First Entity](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_24_first_entity.lua) for a runnable prop.
 
 ## Entity systems
 

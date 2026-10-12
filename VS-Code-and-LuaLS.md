@@ -4,11 +4,11 @@
 
 The **BetaMoon Lua API** extension supplies definitions for BetaMoon on Minecraft Beta 1.7.3.
 LuaLS uses them for API completion, hover documentation, signatures and type checking.
-This editor extension can be packaged locally and has not been published to the Marketplace.
+You can package the matching editor extension locally as a VSIX.
 
 ## Install and enable
 
-1. Download the [addon repository](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon) and build its `.vsix` by following the [README instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon#maintain-and-package).
+1. Download the [matching addon branch](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/feature/0.8.0) and build its `.vsix` by following the [README instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/blob/feature/0.8.0/README.md#maintain-and-package).
 2. Run **Extensions: Install from VSIX...** in VS Code and select the downloaded BetaMoon `.vsix` file.
    The extension declares [Lua by LuaLS](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) as a dependency.
    Offline installations need both extensions installed manually.
@@ -35,7 +35,7 @@ Disabling or uninstalling the extension by itself leaves the saved settings in p
 
 ## Other LuaLS editors
 
-The [addon repository](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon) also works as a regular
+The [matching addon branch](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/feature/0.8.0) also works as a regular
 [LuaLS addon](https://luals.github.io/wiki/addons/). Add the checkout's `library` directory to your project's
 LuaLS `workspace.library` setting. Use one installation method per project to avoid duplicate definitions.
 

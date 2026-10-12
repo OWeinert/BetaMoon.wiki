@@ -108,8 +108,8 @@ These methods do not load terrain.
 | Field | Meaning |
 | --- | --- |
 | `position` | Detached integer `{ x, y, z }`. |
-| `className` | Java class name of the tile implementation. Treat it as diagnostic interoperability information. |
-| `valid` | Whether the native tile has not been invalidated. |
+| `className` | Tile class name for diagnostics. |
+| `valid` | Whether the tile is still valid. |
 | `type` | BetaMoon tile type name when this is a BetaMoon tile; otherwise absent. |
 | `data` | Detached declared BetaMoon data when available; otherwise absent. |
 | `inventorySize` | Native inventory size when the tile implements an inventory; otherwise absent. |
@@ -180,4 +180,4 @@ NBT views are read-only and limited to 8 levels, 8,192 captured values, 1,024 en
 string, and 4,096 entries per byte array. Exceeding a bound makes capture fail with an error. NBT is intended for
 inspection and interoperability; a stable mod API should prefer declared data and capability operations.
 
-**Example:** [World service and data views](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_world_service_and_data.lua).
+**Example:** [World service and data views](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_17_world_service_and_data.lua).

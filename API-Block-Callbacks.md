@@ -177,7 +177,9 @@ onEntityCollide = {
 
 ## getDrops
 
-Queries replacement drops. Read-only context. Return a list of [drop entries](API-Blocks#drops), `{}` for no drops, or `nil` for default drops. Do not spawn items from this query.
+Queries replacement drops. Read-only context. Return any [supported block-drop declaration](API-Blocks#drops), `{}`
+for no drops, or `nil` for declared/vanilla drops. This includes legacy entries, `{ table = ... }`, and
+`{ pools = ... }`. Do not spawn items from this query.
 
 ```lua
 getDrops = {
@@ -195,4 +197,4 @@ See [Block ticks](API-Block-Ticks-and-Redstone) for declarations and their disti
 
 See [Input changes](API-Block-Ticks-and-Redstone#redstoneoninputchanged) for per-face input snapshots.
 
-**Examples:** [Lifecycle callbacks](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_10_block_lifecycle.lua), [interactions and queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_08_block_interactions.lua).
+**Examples:** [Lifecycle callbacks](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_10_block_lifecycle.lua), [interactions and queries](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_08_block_interactions.lua).

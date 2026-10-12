@@ -10,9 +10,16 @@ inspect the result.
 
 ## Reload lifecycle
 
-For reloadable scripts, BetaMoon checks source syntax before unloading, calls the old `modUnload()`, cleans up tracked resources, initializes the replacement scripts in dependency order, and calls successful `modReload()` hooks. See the [lifecycle reference](API-Script-Lifecycle).
+For reloadable scripts, BetaMoon checks syntax before unloading, calls the old `modUnload()`, initializes the replacement scripts in dependency order, and calls successful `modReload()` hooks. See the [lifecycle reference](API-Script-Lifecycle).
 
-Tracked resources include event subscriptions, overrides, exported modules, [asset registrations](API-Assets), and [sound events and active local sounds](API-Audio). Re-register them in `modInit()`. Changes to a shared script can require its dependent scripts to initialize again.
+Reload removes the old script's event subscriptions, overrides, exported modules, [asset registrations](API-Assets),
+[sound events and active local sounds](API-Audio), [input maps, contexts, and hotkey callbacks](API-Input-and-Controls),
+and [world-generation declarations](API-World-Generation). Re-register them in `modInit()`. If a replacement
+world-generation declaration fails, the previous valid declaration remains active. Changes to a shared script can
+require its dependent scripts to initialize again.
+
+After unloading a script, its hotkey callback stops running, but the Controls entry remains until Minecraft restarts.
+Re-registering the same hotkey key reuses that entry and preserves the player's current remap.
 
 ## Persistent registrations
 
@@ -20,14 +27,24 @@ Tile entities, containers and container GUIs define saved storage and structure.
 
 Block and item identities can remain registered through compatible reloads. BetaMoon retains structural content for world safety, including registrations whose declarations disappear from a reload. Use the restart indication shown by BetaMoon when a change requires a fresh game process.
 
+[Fluid registrations](API-Fluids#reload-compatibility) retain their paired block and optional bucket identities.
+Fluid key, `material`, block IDs/roles, and bucket structure require restart; flow settings, appearance, and interaction
+changes can be republished. An advanced fluid definition must be bound during the same registration pass.
+
 ## Saved-world compatibility
 
 Keep block/item IDs, metadata layouts, tile names, data field types and inventory slot indices stable for existing worlds. Explicit tile slot indices keep inventory mappings predictable. Back up a world before changing persistent schemas or removing content it uses.
 
-World-generation declarations affect newly generated chunks. Test terrain changes in a fresh area or world.
+Features, decorators and surfaces affect newly generated chunks. Test terrain changes in a fresh area or world.
+Regional structure layouts and completed chunk slices are saved. An unfinished saved structure resumes only while
+its referenced local templates and processors still match; a changed definition pauses remaining slices instead of
+mixing old and new content. Restore the matching definition to resume it. Newly discovered starts use the current
+regional declarations.
+Beta 1.7.3 recomputes biome identity, so changing an active biome source can also change weather, colors and spawn
+filters over existing terrain after reopening the world; it does not rebuild existing blocks.
 
 ## Recovering from errors
 
-Correct errors in the Scripts screen or console, then reload again. A syntax preflight protects the current generation before unloading; initialization errors can occur after cleanup, so correct them before continuing to use affected scripts. Restart after changing retained definitions.
+Correct errors in the Scripts screen or console, then reload again. A syntax error leaves the previous scripts loaded. An initialization error may occur after old registrations have been removed, so correct it before continuing to use affected scripts. Restart after changing retained definitions.
 
-**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua).
+**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_04_hot_reload_lifecycle.lua).

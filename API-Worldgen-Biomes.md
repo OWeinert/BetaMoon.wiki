@@ -1,15 +1,173 @@
-# Biomes
+# Biomes and biome sources
 
-[Lua API](API-Documentation) / [World generation](API-World-Generation) / Biomes
+[Lua API](API-Documentation) / [World generation](API-World-Generation) / Biomes and biome sources
 
-Biome declarations configure surfaces, climate selection, weather, trees, and spawn lists for newly generated terrain.
+Keyed biome declarations define stable biome identity, presentation, surfaces, decorators, weather, and spawn lists. Biome sources decide where keyed biomes appear.
 
 ## betamoon.worldgen.biomes:add(definition)
 
-Registers a custom biome configuration. Required table.
+Returns a stable biome reference. A supplied `key` normalizes to `namespace:biome/path`; `get` and `getRequired` perform keyed lookup. `name` remains the display name and is separate from identity.
 
 ```lua
-local biome = betamoon.worldgen.biomes:add {
+local moonGrove = betamoon.worldgen.biomes:add {
+    key = "mymod:moon_grove",
+    name = "Moon Grove",
+    basedOn = betamoon.mc.world.biomes.forest,
+    tags = { "mymod:forest", "mymod:moon" },
+    surface = moonSoil,
+    weather = { rain = true }
+}
+
+assert(moonGrove:getKey() == "mymod:biome/moon_grove")
+```
+
+### Field definitions
+
+| Field | Default / behavior |
+| --- | --- |
+| `key` | Recommended stable key. Omit only for the legacy climate-range facade below. |
+| `name` | Required display name. |
+| `basedOn` | Optional vanilla biome name to copy before applying overrides. |
+| `color`, `foliageColor` | Optional integer colors. |
+| `tags` | Up to 64 case-insensitive tags. A leading `#` is optional in the declaration. |
+| `surface` | Surface reference/key, or the legacy `{ top, filler, rule }` table. |
+| `surfaceRule` | Surface reference/key alias, useful beside legacy `surface.top` and `surface.filler`. |
+| `decorator.placements` | Placement references/keys and/or inline placement definitions. See below. |
+| `decorators` | Compact alias for `decorator.placements`. |
+| `weather` | Omitted inherits initial weather. |
+| `spawns` | Vanilla spawn-list overrides; BetaMoon entities use their own `spawning` definition. |
+
+Tags are accepted by placements through `biomes.includeTags` and `excludeTags`. String selectors in `include` and `exclude` may use a biome display name, a full keyed ID, or `#tag`. BetaMoon natural entity spawn definitions accept the same three string forms in their `biomes` list.
+
+## Biome lookup
+
+`get` and `getRequired` accept a keyed biome ID. For compatibility, they also accept a biome display name and can return native biome references. `find`, `first`, and `one` filter references by optional `name`, `owner`, and `vanilla` fields. `find` returns a result list, `first` returns the first match or `nil`, and `one` raises an error when more than one biome matches.
+
+## Biome reference and overrides
+
+`getKey()` returns a BetaMoon biome's stable key. A native biome reference returns its display name because native Beta 1.7.3 biomes do not have BetaMoon keys. Live reference fields include `key`, `name`, `displayName`, `owner`, `isVanilla`, `isBetaMoon`, `exists`, `color`, `foliageColor`, `surface`, `weather`, `range`, `trees`, and `spawns`.
+
+```lua
+local layer = moonGrove:override {
+    displayName = "Moonlit Grove",
+    weather = { rain = false, snow = true }
+}
+
+-- Restore the next lower layer or the original declaration.
+layer:remove()
+```
+
+`biome:override(definition)` can change the display name, colors, top or filler blocks, weather, spawn lists, and—where available—climate ranges and tree settings. Changing identity, tags, surface rules, decorators, or biome-source membership requires a restart. Generation settings affect future chunks; colors and weather may be visible immediately.
+
+## Biome decorators
+
+For a keyed biome, add tree features through `decorator.placements`. The legacy `trees` selector does not generate trees for a keyed biome, even when its decorator list is empty.
+
+An inline entry has the same fields as `worldgen.placements:add`, except `key` and `stage` may be omitted. BetaMoon derives a stable key from the biome and list position, defaults the stage to `surface_features`, and forces the biome filter to that biome. A referenced placement becomes a decorator template: its feature, sampling, conditions, ordering, and salt are copied into a biome-scoped placement, and the template itself is not generated globally. This lets one authored placement be attached to more than one biome without duplicate global generation.
+
+```lua
+local groveTrees = betamoon.worldgen.placements:add {
+    key = "mymod:grove_trees",
+    feature = silverwood,
+    attempts = { perChunk = 3, extraChance = 0.25 },
+    position = { height = { type = "surface" } },
+    conditions = { ground = { 2, 3 }, requireSky = true }
+}
+
+local moonGrove = betamoon.worldgen.biomes:add {
+    key = "mymod:moon_grove",
+    name = "Moon Grove",
+    surface = moonSoil,
+    tags = { "mymod:forest" },
+    decorator = {
+        placements = {
+            groveTrees,
+            { feature = blueFlowerPatch, attempts = 2 }
+        }
+    }
+}
+```
+
+Inserting or removing an earlier inline decorator can change the generated positions of later entries. Append entries
+where possible, or use explicitly keyed placements when results must remain stable. As with ordinary placements, explicit `before` and
+`after` edges take precedence.
+
+> **Important:** when a registered placement is referenced as a biome decorator, its original registration becomes a
+> reusable template and no longer generates globally. Attach it to every intended biome, or create a separate global
+> placement when both behaviors are required.
+
+## Biome sources
+
+`betamoon.worldgen.biomeSources:add(definition)` returns a reference; `get` returns `nil` when absent and `getRequired` raises an error. Set `active = true` to select a source. When several active sources exist, the highest source `priority` wins; equal winning priorities are rejected instead of depending on script load order.
+
+### Fixed source
+
+```lua
+betamoon.worldgen.biomeSources:add {
+    key = "mymod:moon_everywhere",
+    type = "fixed",
+    biome = moonGrove,
+    active = true
+}
+```
+
+A fixed source selects one registered keyed biome for every vanilla climate-table cell.
+
+### Common source field definitions
+
+| Field | Default / behavior |
+| --- | --- |
+| `key` | Required stable biome-source key. |
+| `type` | Required `fixed` or `vanilla_climate`. |
+| `active` | `false`; only active sources participate in selection. |
+| `priority` | `0`; the highest active source priority wins. |
+| `biome` | Required keyed biome reference/key for `fixed`. |
+| `entries` | Required list of 1–256 climate entries for `vanilla_climate`. |
+
+A returned source reference provides `getKey()`. `biomeSources:get(key)` returns a reference or `nil`, and
+`getRequired(key)` raises an error when the source is absent.
+
+### Vanilla-climate source
+
+```lua
+betamoon.worldgen.biomeSources:add {
+    key = "mymod:moon_climate",
+    type = "vanilla_climate",
+    active = true,
+    entries = {
+        {
+            biome = moonGrove,
+            temperature = { min = 0.35, max = 0.75 },
+            humidity = { min = 0.55, max = 1 },
+            priority = 10
+        }
+    }
+}
+```
+
+### Climate-entry field definitions
+
+| Field | Default / behavior |
+| --- | --- |
+| `biome` | Required keyed biome reference/key. |
+| `temperature` | Required inclusive `{ min = a, max = b }` or `{ a, b }` range within 0–1. |
+| `humidity` | Required inclusive range within 0–1. |
+| `priority` | `0`; resolves overlapping entries. |
+
+`entries` accepts 1–256 records. Equal entry priorities use canonical biome-key order, so output remains deterministic.
+Uncovered cells retain vanilla selection. The World content debug export writes `worldgen_biome_sources.txt` with the
+selected source plus 64×64 overlap and uncovered-cell counts. It also writes `worldgen_surfaces.txt`; `biomes.txt`
+includes keyed identity, tags, surface, and decorator counts.
+
+Changing an active biome source can change weather, colors, spawn filtering, and decoration over existing terrain after
+reopening the world. It does not rewrite already generated blocks.
+
+## Compatibility and migration: unkeyed biomes
+
+An unkeyed biome declaration supports `range`, `trees`, top/filler blocks, and vanilla spawn lists. Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. A keyed declaration can also include `range`, but use `biomeSources` to control where keyed biomes appear.
+
+```lua
+betamoon.worldgen.biomes:add {
     name = "Gravel Desert",
     basedOn = betamoon.mc.world.biomes.desert,
     surface = { top = 13 },
@@ -21,36 +179,15 @@ local biome = betamoon.worldgen.biomes:add {
 }
 ```
 
-### Biome field definitions
-
-| Field | Type | Default / requirement |
-| --- | --- | --- |
-| `name` | string | Required custom biome name. |
-| `basedOn` | string | Optional known vanilla biome to copy. |
-| `color` | integer RGB | Optional biome tint. |
-| `foliageColor` | integer RGB | Optional foliage tint. |
-| `surface.top` | block ID/reference/table | Optional registered surface block. |
-| `surface.filler` | block ID/reference/table | Optional registered filler block. |
-| `range.temperature` | range table | Defaults 0–1. |
-| `range.humidity` | range table | Defaults 0–1. |
-| `trees.type` | string | Optional default/normal/big/none tree policy. |
-| `trees.bigTreeChance` | integer | Optional value at least 1; lower means more frequent large-tree selection in default policy. |
-| `weather` | table | Omitted inherits initial weather. |
-| `spawns` | map of spawn-group names to lists | Omitted groups retain initial lists; supplied groups replace their lists. |
-
-### Climate ranges
-
-Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. These are selection ranges, not copied vanilla climate-selection boundaries.
-
 ### weather.rain and weather.snow
 
-Boolean flags. Snow wins if both true. A supplied table with neither true creates dry weather. An omitted weather table inherits the initial biome weather.
+Snow wins if both boolean flags are true. A supplied table with neither true creates dry weather. An omitted weather table inherits the initial biome weather.
 
-### spawns
+### Vanilla spawn lists
 
-Each supplied group is a list of `{ entity = ..., weight = ... }`. Empty list clears that group. Entity must resolve to a living entity; prefer a named [entity constant](API-Minecraft-Constants). Weight is a positive integer.
+Each supplied group is a list of `{ entity = ..., weight = ... }`. An empty list clears that group. Entity must resolve to a living entity; prefer a named [entity constant](API-Minecraft-Constants). Weight is a positive integer.
 
-Groups: monsters (monster alias), creatures (creature/animal/animals aliases), water (watercreature/watercreatures aliases).
+Groups are `monsters` (`monster` alias), `creatures` (`creature`, `animal`, or `animals` aliases), and `water` (`watercreature` or `watercreatures` aliases).
 
 ```lua
 spawns = {
@@ -59,39 +196,4 @@ spawns = {
 }
 ```
 
-## Biome lookup
-
-| Method | Result |
-| --- | --- |
-| `betamoon.worldgen.biomes:get(name)` | Biome reference by display name, or `nil`. |
-| `betamoon.worldgen.biomes:getRequired(name)` | Biome reference; raises an error when absent. |
-| `betamoon.worldgen.biomes:find(query)` | Result list filtered by optional `name`, `owner`, and `vanilla`. |
-| `betamoon.worldgen.biomes:first(query)` | First match, or `nil`. |
-| `betamoon.worldgen.biomes:one(query)` | Sole match, `nil` for none, or an error for multiple matches. |
-
-## Biome reference
-
-A live biome reference exposes:
-
-| Property | Meaning |
-| --- | --- |
-| `key` | Biome display name in this compatibility API. |
-| `name`, `displayName` | Current biome display name. |
-| `owner` | Declaring script filename, or `minecraft` for an untracked biome. |
-| `isVanilla` | True for untracked Minecraft-owned biomes. |
-| `isBetaMoon` | True when BetaMoon tracks a declaring script. |
-| `exists` | Whether the reference currently represents a registered biome. |
-| `color`, `foliageColor` | Effective integer RGB colors. |
-| `surface` | Detached `{ top, filler }` numeric block IDs. |
-| `weather` | Detached `{ snow, rain }` booleans. |
-| `range` | Detached temperature/humidity ranges when BetaMoon tracks them; otherwise `nil`. |
-| `trees` | Detached `{ type, bigTreeChance }` settings when available; otherwise `nil`. |
-| `spawns` | Detached map of spawn groups to `{ entity, weight }` lists. |
-
-### biome:override(definition)
-
-Changes name/color/foliage, surface blocks, weather, spawn lists, and—where available—BetaMoon climate ranges and tree
-settings. Generation settings affect future chunks; colors and weather behavior can be visible immediately. Removing
-the returned handle restores the next lower values.
-
-**Example:** [Biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua)
+**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_05_biome_from_scratch.lua), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0/examples/03_adv_20_complete_worldgen_pack).

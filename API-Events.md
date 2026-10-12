@@ -179,4 +179,4 @@ end)
 | `raining`, `thundering` | Weather flags. |
 | `rainTime`, `thunderTime` | Weather timers. |
 
-**Examples:** [All events](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_06_events.lua), [input](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_07_input_shortcuts.lua).
+**Examples:** [All events](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_06_events.lua), [input](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_07_input_shortcuts.lua).
