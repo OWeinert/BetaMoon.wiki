@@ -44,8 +44,7 @@ The topology table accepts:
 | `endpointField` | Capability string/content-key field supplying explicit endpoint identity. |
 | `compatibilityFields` | Up to eight scalar capability fields that must compare equal before two nodes can connect. |
 
-The single-value `directions` and `scope` fields make the current behavior explicit and reserve the declaration shape
-for future alternatives; omitting them selects the same current behavior.
+`directions` and `scope` are optional; omitting them uses their documented defaults.
 
 Wireless/hybrid roles `transmitter`, `receiver`, and `transceiver` participate wirelessly; another string remains local
 to adjacent/explicit edges. Range defaults to unlimited.
@@ -148,4 +147,4 @@ error, disables that network with an actionable error. Exceeding the pulse count
 Capability operations called by network callbacks also share the per-world [4,096-call tick
 budget](API-Capabilities#external-access).
 
-**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua).
+**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_15_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_16_wireless_trigger.lua).

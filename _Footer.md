@@ -1,1 +1,1 @@
-BetaMoon 0.7.4 · [Home](Home) · [Lua API](API-Documentation) · [Examples](Examples) · [Source (`main`)](https://github.com/OWeinert/BetaMoon/tree/main)
+BetaMoon 0.8.0 · [Home](Home) · [Lua API](API-Documentation) · [Examples](Examples) · [Source](https://github.com/OWeinert/BetaMoon/tree/feature/0.8.0)

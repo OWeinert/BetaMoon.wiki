@@ -17,10 +17,10 @@ BetaMoon also supplies [built-in Beta 1.7.3 block models](Built-in-Minecraft-Mod
 
 ```lua
 local model = betamoon.assets.models:add {
-    key = "example:item/robot"
+    key = "mymod:item/robot"
 }
 local animation = betamoon.assets.animations:add {
-    key = "example:item/robot"
+    key = "mymod:item/robot"
 }
 ```
 
@@ -46,7 +46,7 @@ Both references expose `getKey`, `getKind`, `getPath`, `getOverridePath`, and `g
 
 `model:createPose()` returns an independent rest pose. Explicit poses retain their geometry version after asset refresh; create a new pose to use updated geometry. [Block/item appearances](API-Model-Appearances) automatically use updated compatible geometry. Explicit poses are useful for inspecting parts, sampling clips, and reading socket transforms.
 
-The [Desk Lamp model item example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_12_blockbench_model_item.lua) registers a model and inspects one named part.
+The [Desk Lamp model item example](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_12_blockbench_model_item.lua) registers a model and inspects one named part.
 
 ## Pose operations
 

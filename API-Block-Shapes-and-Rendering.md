@@ -84,7 +84,7 @@ render = {
 
 Variant texture values are atlas indices, not PNG paths. Base [texture declarations](API-Textures) accept custom paths. Variant face maps use individual faces, not the broad `all`/ `sides` assignments of the base map.
 
-**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_16_block_shapes.lua).
+**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_16_block_shapes.lua).
 
 ### render.variants[metadata].appearance
 
@@ -96,12 +96,12 @@ Optional [model appearance](API-Model-Appearances#appearance-fields) for that ex
 
 ```lua
 -- Fields inside a block declaration; register the named assets first:
-appearance = { model = "example:block/machine", texture = "example:block/machine_idle" },
+appearance = { model = "mymod:block/machine", texture = "mymod:block/machine_idle" },
 render = {
     variants = {
         [1] = { appearance = {
-            model = "example:block/machine", texture = "example:block/machine_active",
-            animation = { asset = "example:block/machine", clip = "animation.machine.running" }
+            model = "mymod:block/machine", texture = "mymod:block/machine_active",
+            animation = { asset = "mymod:block/machine", clip = "animation.machine.running" }
         } },
         [2] = { appearance = false, texture = 1 }
     }

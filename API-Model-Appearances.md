@@ -8,7 +8,7 @@ Add `appearance` to a block, item, or [entity](API-Entities) declaration to conf
 
 ```lua
 local appearance = {
-    model = "example:item/robot", texture = "example:item/robot",
+    model = "mymod:item/robot", texture = "mymod:item/robot",
     display = {
         gui = { scale = 0.8, rotation = { x = 0, y = 15, z = 0 } },
         held = { position = { x = 0, y = 2, z = 0 } }
@@ -38,10 +38,10 @@ Base transforms apply before the context-specific transform. In block context th
 Set `render.variants[metadata].appearance` to a complete appearance table. Omit it to inherit the top-level appearance, or set it to `false` to use ordinary block textures or an item icon. Without either appearance, ordinary rendering applies. Variant appearances replace the default; nested fields are not merged. Reuse Lua tables for shared definitions.
 
 ```lua
-local idle = { model = "example:block/machine", texture = "example:block/machine_idle" }
+local idle = { model = "mymod:block/machine", texture = "mymod:block/machine_idle" }
 local running = {
-    model = "example:block/machine", texture = "example:block/machine_active",
-    animation = { asset = "example:block/machine", clip = "animation.machine.running" }
+    model = "mymod:block/machine", texture = "mymod:block/machine_active",
+    animation = { asset = "mymod:block/machine", clip = "animation.machine.running" }
 }
 -- Fields inside a block or item declaration:
 local visuals = {
@@ -55,11 +55,11 @@ local visuals = {
 
 Keys are block metadata 0–15 or item damage/metadata 0–32767. The selected model applies in world, inventory, held, and dropped contexts as appropriate. Texture/icon/color fields outside `appearance` apply to ordinary rendering; model materials use their own textures and tint.
 
-The [Facing Stair Display](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_17_facing_model_block.lua) uses four metadata appearances to rotate one model.
+The [Facing Stair Display](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_17_facing_model_block.lua) uses four metadata appearances to rotate one model.
 
 ## Block rendering
 
-If the default appearance or any variant has an animation, `onPose`, dynamic layer, or `mode="dynamic"`, every state of that block type renders dynamically, including states using ordinary textures. Otherwise, all states use static chunk rendering. Static model materials require opaque/cutout blending and opacity 1; use dynamic mode for transparent models. Dynamic block appearances currently draw within 64 blocks of the camera.
+If the default appearance or any variant has a *model clip* animation, `onPose`, dynamic layer, or `mode="dynamic"`, every state of that block type renders dynamically, including states using ordinary textures. Otherwise, all states use static chunk rendering. [Animated textures](API-Textures#animated-textures) change material pixels without making the geometry dynamic. Static model materials require opaque/cutout blending and opacity 1; use dynamic mode for transparent models. Dynamic block appearances currently draw within 64 blocks of the camera.
 
 `render.preset`, `render.bounds`, and ordinary texture variants remain available for states without a model. Appearance models use their own geometry and transforms. Set collision, selection, `opaque`, `normalCube`, and light blocking through the existing block fields; appearances do not change gameplay properties or add world tile entities.
 
@@ -71,10 +71,10 @@ does not automatically change light blocking.
 
 ```lua
 local appearance = {
-    model = "example:item/robot", texture = "example:item/robot",
+    model = "mymod:item/robot", texture = "mymod:item/robot",
     layers = {
         {
-            model = "example:item/robot", texture = "mymod/textures/robot_glow.png",
+            model = "mymod:item/robot", texture = "mymod/textures/robot_glow.png",
             material = { blend = "additive", lighting = "unlit", opacity = 0.6 }
         }
     }
@@ -109,7 +109,7 @@ For a block using this layered appearance, add `mode="dynamic"` to the outer tab
 
 State is copied presentation input. Mutating its table cannot change gameplay. Use the provided time; callback frequency depends on rendering and visibility. Every evaluation starts at rest, then applies the automatic clip, then calls Lua. A callback error disables that callback and reports the owning script. A rendering error suspends that appearance until an asset refresh.
 
-The [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua) combines an exported clip with `onPose`. The [Animated Machine](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_animated_machine.lua) adds state variants, material slots, and a glow layer.
+The [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_01_animated_model_item.lua) combines an exported clip with `onPose`. The [Animated Machine](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_07_animated_machine.lua) adds state variants, material slots, and a glow layer.
 
 ## Refresh and compatibility
 

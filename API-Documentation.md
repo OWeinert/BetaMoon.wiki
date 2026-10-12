@@ -25,6 +25,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Block callbacks](API-Block-Callbacks) | Interactions, lifecycle and block queries. |
 | [Block ticks and redstone](API-Block-Ticks-and-Redstone) | Gameplay/display ticks and directional power. |
 | [Items](API-Items) | Registration, food, item use and tool policies. |
+| [Fluids](API-Fluids) | Paired fluid blocks, flow, buckets, interactions, entity contact, and camera effects. |
 | [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
 | [Tools and armor](API-Tools-and-Armor) | Tool types, materials and armor pieces. |
 | [Materials](API-Materials) | Custom tool and armor materials. |
@@ -60,6 +61,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | Reference | Covers |
 | --- | --- |
 | [Events](API-Events) | Subscriptions and global event contexts. |
+| [Input and controls](API-Input-and-Controls) | Controls-screen hotkeys, named actions, transitions, priority, capture and rebinding. |
 | [Action contexts](API-Action-Contexts) | Scoped world, block, item, stack and target helpers. |
 | [Explosions](API-Explosions) | Explosion creation, options, results and callbacks. |
 
@@ -68,8 +70,14 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | Reference | Covers |
 | --- | --- |
 | [World generation](API-World-Generation) | Overview of APIs that affect newly generated terrain. |
-| [Ore generation](API-Worldgen-Ores) | Ore rules, placement limits, lookup and overrides. |
+| [Features and placements](API-Worldgen-Features-and-Placements) | Reusable terrain features, deterministic placement rules and direct placement. |
+| [Trees](API-Worldgen-Trees) | Procedural, vanilla-adapter, and structure-backed tree features. |
+| [Local structures](API-Worldgen-Local-Structures) | Structure registration, placement behavior, transforms, and export. |
+| [Structure documents](API-Worldgen-Structure-Format) | Structure basics and links to geometry, composition, processors, Lua authoring, loot, and terrain placement. |
+| [Regional structures](API-Worldgen-Regional-Structures) | Deterministic multi-chunk structures assembled from local templates. |
+| [Surfaces](API-Worldgen-Surfaces) | Reusable deterministic top-to-bottom surface layer stacks. |
 | [Biomes](API-Worldgen-Biomes) | Surfaces, climate, weather, trees, spawn lists and overrides. |
+| [Ores](API-Worldgen-Ores) | Compact ore rules, placement limits, lookup, and overrides. |
 
 ## World systems
 
@@ -78,6 +86,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
 | [Capabilities](API-Capabilities) | Reusable typed behavior contracts on tile entities. |
 | [Logical networks](API-Logical-Networks) | Adjacent, wireless, explicit and hybrid loaded-node topology. |
+| [Loot tables](API-Loot-Tables) | Reusable weighted item pools for structures and runtime drops. |
 
 ## Inventories and screens
 

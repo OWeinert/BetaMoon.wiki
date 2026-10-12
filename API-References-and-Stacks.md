@@ -102,6 +102,8 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `slipperiness` | number | Effective movement slipperiness. Vanilla ice, for example, uses a higher value than ordinary blocks. |
 | `unbreakable` | boolean | Whether the effective hardness marks the block as unbreakable. |
 | `fire` | table | Effective `{ spread, burn }` fire values. Both entries are integers. |
+| `fluid` | fluid reference or nil | Present for registered flowing/still fluid blocks. |
+| `fluidRole` | `flowing`, `still`, or nil | Explicit role in the paired fluid registration. |
 
 ### Item reference properties
 
@@ -116,6 +118,7 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `full3D` | boolean | Whether the item uses the full-3D held-item transform. |
 | `efficiency` | number or nil | Effective tool efficiency when the item exposes one. |
 | `damageVsEntity` | integer or nil | Effective entity damage when the item exposes one. |
+| `fluid` | fluid reference or nil | Present for a registered filled fluid bucket. |
 
 ## reference:override(definition)
 
@@ -143,4 +146,4 @@ Native recipes and tile inventory methods accept a numeric ID, a compatible refe
 
 A [live stack access object](API-Action-Contexts#stack-access) is not a detached stack description.
 
-**Example:** [Resource references](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_05_resource_references.lua).
+**Example:** [Resource references](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_05_resource_references.lua).

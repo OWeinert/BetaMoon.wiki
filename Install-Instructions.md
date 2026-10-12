@@ -15,7 +15,7 @@ Replace `<version>` in the example JAR paths with the version you installed.
 
 The packaged BetaMoon JAR includes LuaJ 3.0.1 and the Java agent's runtime dependencies.
 
-Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/main/README.md#requirements). Use the matching Beta 1.7.3 files.
+Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/README.md#requirements). Use the matching Beta 1.7.3 files.
 
 ## Instance setup
 

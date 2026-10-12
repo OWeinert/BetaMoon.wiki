@@ -7,7 +7,7 @@
 - [Examples](Examples)
 - [Reload and compatibility](Hot-Reload-and-Compatibility)
 - [Troubleshooting](Troubleshooting)
-- [Changelog](https://github.com/OWeinert/BetaMoon/blob/main/CHANGELOG.md)
+- [Changelog](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/CHANGELOG.md)
 
 **[Lua API](API-Documentation)**
 
@@ -33,6 +33,7 @@
 - [Block callbacks](API-Block-Callbacks)
 - [Block ticks and redstone](API-Block-Ticks-and-Redstone)
 - [Items](API-Items)
+- [Fluids](API-Fluids)
 - [Item callbacks](API-Item-Callbacks)
 - [Tools and armor](API-Tools-and-Armor)
 - [Materials](API-Materials)
@@ -63,20 +64,34 @@
 **Events and world actions**
 
 - [Events](API-Events)
+- [Input and controls](API-Input-and-Controls)
 - [Action contexts](API-Action-Contexts)
 - [Explosions](API-Explosions)
 
 **World generation**
 
 - [Overview](API-World-Generation)
-- [Ore generation](API-Worldgen-Ores)
+- [Features and placements](API-Worldgen-Features-and-Placements)
+- [Trees](API-Worldgen-Trees)
+- [Local structures](API-Worldgen-Local-Structures)
+  - [Structure documents](API-Worldgen-Structure-Format)
+  - [Geometry elements](API-Worldgen-Structure-Geometry)
+  - [Templates and composition](API-Worldgen-Structure-Composition)
+  - [Processors and selectors](API-Worldgen-Structure-Processors)
+  - [Lua tables and builder](API-Worldgen-Structure-Lua)
+  - [Structure inventory loot](API-Worldgen-Structure-Loot)
+  - [Terrain placement](API-Worldgen-Structure-Terrain)
+- [Regional structures](API-Worldgen-Regional-Structures)
+- [Surfaces](API-Worldgen-Surfaces)
 - [Biomes](API-Worldgen-Biomes)
+- [Ores](API-Worldgen-Ores)
 
 **World systems**
 
 - [World services and data views](API-World-Services-and-Data)
 - [Capabilities](API-Capabilities)
 - [Logical networks](API-Logical-Networks)
+- [Loot tables](API-Loot-Tables)
 
 **Inventories and screens**
 

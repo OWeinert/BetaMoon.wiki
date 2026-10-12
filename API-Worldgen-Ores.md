@@ -2,69 +2,63 @@
 
 [Lua API](API-Documentation) / [World generation](API-World-Generation) / Ore generation
 
-Ore rules add configurable deposits to newly generated chunks.
+The ore API registers a generation rule with a placement reference. Returned references support lookup, queries, and reversible override layers.
 
 ## betamoon.worldgen.ores:add(definition)
 
-Adds an ore-generation rule. Required table.
+Adds an ore-generation rule and returns its generated placement reference.
 
 ```lua
-local rule = betamoon.worldgen.ores:add {
-    key = "example:worldgen/copper_ore",
-    block = ore, veinsPerChunk = 8, veinSize = 6,
+local copper = betamoon.worldgen.ores:add {
+    key = "mymod:copper_ore",
+    block = ore,
+    veinsPerChunk = 8,
+    veinSize = 6,
     height = { min = 0, max = 60 }
+}
+
+local layer = copper:override {
+    veinsPerChunk = 5,
+    height = { min = 8, max = 48 }
 }
 ```
 
-### Ore field definitions
+### Field definitions
 
 | Field | Type | Default / requirement |
 | --- | --- | --- |
-| `key` | namespaced string | Optional stable lookup key. Use one for rules intended to be targeted by other mods. |
 | `block` | block ID or ID-bearing reference/table | Required placed block. |
-| `veinsPerChunk` | integer | Required number of attempts per chunk. |
-| `veinSize` | integer | Required vein-generation size parameter; actual shape/count depends on terrain. |
-| `height.min` | integer | Required nonnegative lower height. |
-| `height.max` | integer | Required upper height, at least min; inclusive. |
+| `key` | string | Optional stable placement key. Omitted keys receive a private deterministic key. |
+| `veinsPerChunk` | integer | Required attempts per chunk, from 0 through 256. Zero keeps the declaration but disables its attempts. |
+| `veinSize` | integer | Required size from 1 through 128; actual shape/count depends on terrain. |
+| `height.min` | integer | Required lower height from 0 through 127. |
+| `height.max` | integer | Required inclusive upper height from `min` through 127. |
 | `dimension` | string | `overworld` default; also nether/hell, both/all. |
 | `replace` | block ID/reference/table | Optional replacement target; defaults to stone in overworld and netherrack in Nether. |
-| `biomes` | list of biome names | Omitted or empty allows all biomes. |
+| `biomes` | list of biome names | Omitted or empty allows all biomes; at most 64 names. |
+| `salt` | integer | Optional deterministic seed salt. |
 
-Use valid world heights and positive attempt/size values. Invalid height ordering, unknown replacement blocks and invalid biome lists raise errors. No finish/commit method is needed.
+The placed ore block currently uses metadata zero. Omitted `replace` means stone in the overworld and netherrack in
+the Nether. Invalid height ordering, unknown replacement blocks, and invalid biome lists raise errors. No finish or
+commit method is needed.
 
 ## Ore lookup
 
 | Method | Result |
 | --- | --- |
-| `betamoon.worldgen.ores:get(key)` | Ore reference, or `nil` when the explicit key is absent. |
+| `betamoon.worldgen.ores:get(key)` | Ore reference, or `nil` when the placement key is absent. |
 | `betamoon.worldgen.ores:getRequired(key)` | Ore reference; raises an error when absent. |
 | `betamoon.worldgen.ores:find(query)` | Result list filtered by optional `key`, `owner`, `enabled`, `block`, and `dimension`. |
 | `betamoon.worldgen.ores:first(query)` | First match, or `nil`. |
 | `betamoon.worldgen.ores:one(query)` | Sole match, `nil` for none, or an error for multiple matches. |
 
-Direct lookup requires an explicitly declared key.
+## Ore reference and overrides
 
-## Ore reference
+An ore reference is also a placement reference: `getKey()` returns its placement key and `getFeature()` returns the generated ore feature. Its live fields are `id`, `key`, `owner`, `exists`, `enabled`, `block`, `veinsPerChunk`, `veinSize`, `height`, `dimension`, `replace`, and `biomes`.
 
-A live ore reference exposes:
+`rule:override(definition)` changes `enabled`, `block`, `veinsPerChunk`, `veinSize`, `height`, `dimension`, `replace`, or `biomes`. The generated feature and placement are rebuilt together, so changes affect chunks generated afterward. Calling `remove()` on the returned handle restores the next lower values.
 
-| Property | Meaning |
-| --- | --- |
-| `id` | Runtime numeric identity for this rule. |
-| `key` | Explicit stable lookup key, or `nil` when none was declared. |
-| `owner` | Declaring script filename. |
-| `exists` | Whether the registration still exists. |
-| `enabled` | Whether the rule currently participates in generation. |
-| `block` | Numeric generated block ID. |
-| `veinsPerChunk`, `veinSize` | Effective attempt count and vein-size setting. |
-| `height` | Detached `{ min, max }` range. |
-| `dimension` | Normalized dimension selector. |
-| `replace` | Numeric replacement block ID, or `nil` when no explicit replacement was supplied. |
-| `biomes` | Detached biome-name list; empty means unrestricted. |
+In an override, `replace = false` removes an explicit replacement target and restores the default for the active
+dimension. Likewise, `biomes = false` removes the biome restriction.
 
-### rule:override(definition)
-
-Changes `enabled`, `block`, `veinsPerChunk`, `veinSize`, `height`, `dimension`, `replace`, or `biomes`. Identity cannot
-change. Changes affect only chunks generated afterward. Removing the returned handle restores the next lower values.
-
-**Example:** [Ore generation](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_ore_generation.lua)
+**Example:** [Ore generation](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/01_beg_20_ore_generation.lua)

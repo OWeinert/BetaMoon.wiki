@@ -8,7 +8,7 @@ Registers the interactive slot layout connecting a tile inventory to a player in
 
 ```lua
 local container = betamoon.containers:add {
-    name = "example:block/storage", tileEntity = tile,
+    name = "mymod:block/storage", tileEntity = tile,
     slots = {
         { slot = "input", x = 44, y = 17 },
         { slot = "fuel", x = 44, y = 53, acceptsFuel = betamoon.mc.fuels.furnace },

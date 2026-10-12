@@ -37,17 +37,17 @@ version = "1.0.0"
 
 function modInit()
     local model = betamoon.assets.models:add {
-        key = "example:item/robot", path = "mymod/models/robot.json"
+        key = "mymod:item/robot", path = "mymod/models/robot.json"
     }
     local clips = betamoon.assets.animations:add {
-        key = "example:item/robot", path = "mymod/animations/robot.animation.json"
+        key = "mymod:item/robot", path = "mymod/animations/robot.animation.json"
     }
     local texture = betamoon.assets.textures:add {
-        key = "example:item/robot", path = "mymod/textures/robot.png"
+        key = "mymod:item/robot", path = "mymod/textures/robot.png"
     }
 
     betamoon.items:add {
-        id = 29002, key = "example:item/robot", displayName = "Robot",
+        id = 29002, key = "mymod:item/robot", displayName = "Robot",
         appearance = {
             model = model, texture = texture,
             animation = { asset = clips, clip = "animation.robot.wave" }
@@ -60,7 +60,7 @@ Choose an unused item ID. The model appears in inventory, held, and dropped cont
 
 For a block, put the same `appearance` table on a [block declaration](API-Blocks), with an unused block ID and its gameplay material. Model visuals use 16 model units per block, with the origin centered horizontally at the block's bottom. Use [`render.variants[metadata].appearance`](API-Model-Appearances#metadata-variants) to select models by block state or item subtype. Appearance changes do not change collision or selection shapes; configure those through the [block shape API](API-Block-Shapes-and-Rendering).
 
-For complete files to inspect, start with the [Desk Lamp model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_12_blockbench_model_item.lua), then the [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua).
+For complete files to inspect, start with the [Desk Lamp model item](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/02_int_12_blockbench_model_item.lua), then the [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/feature/0.8.0/examples/03_adv_01_animated_model_item.lua).
 
 ## Add Lua motion
 
@@ -68,8 +68,8 @@ Use `onPose` to adjust named parts after the exported clip. Every evaluation sta
 
 ```lua
 local appearance = {
-    model = "example:item/robot", texture = "example:item/robot",
-    animation = { asset = "example:item/robot", clip = "animation.robot.wave" },
+    model = "mymod:item/robot", texture = "mymod:item/robot",
+    animation = { asset = "mymod:item/robot", clip = "animation.robot.wave" },
     onPose = function(ctx)
         ctx.pose:rotate("head", { x = 0, y = 15, z = 0 })
         if ctx.pose:hasPart("antenna") then
