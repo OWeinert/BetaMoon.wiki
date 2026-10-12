@@ -34,18 +34,18 @@ bucket. It returns a read-only fluid reference.
 
 ```lua
 local acid = betamoon.fluids:add {
-    key = "example:fluid/acid",
+    key = "my_mod:fluid/acid",
     material = betamoon.mc.blockMaterials.water,
     preset = "water",
 
     blocks = {
-        flowing = { id = 180, key = "example:block/acid_flowing" },
-        still = { id = 184, key = "example:block/acid_still" }
+        flowing = { id = 180, key = "my_mod:block/acid_flowing" },
+        still = { id = 184, key = "my_mod:block/acid_still" }
     },
 
     bucket = {
         id = 5200,
-        key = "example:item/acid_bucket",
+        key = "my_mod:item/acid_bucket",
         displayName = "Acid Bucket",
         texture = "items/acid_bucket.png"
     },
@@ -79,7 +79,8 @@ local acid = betamoon.fluids:add {
 The flowing and still blocks do not receive ordinary inventory forms. Use the bucket or another item/block of your
 own design when players need to carry or place the fluid.
 The [intermediate custom-fluid example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_custom_fluid.lua)
-is a runnable lesson with a bucket, contact damage, and eye-fluid fog.
+is a runnable lesson with a bucket, contact damage, and eye-fluid fog. Keep its numbered filename when using its
+`example:` keys; use your own namespace when adapting it into another mod.
 
 ## Fluid fields
 
@@ -202,19 +203,19 @@ must be bound during the same registration pass.
 
 ```lua
 local definition = betamoon.fluids:define {
-    key = "example:fluid/brine",
+    key = "my_mod:fluid/brine",
     material = betamoon.mc.blockMaterials.water,
     appearance = { still = 19, flowing = 20 }
 }
 
 local flowing = betamoon.blocks:add {
     type = "fluid", fluid = definition, fluidRole = "flowing",
-    id = 181, key = "example:block/brine_flowing"
+    id = 181, key = "my_mod:block/brine_flowing"
 }
 
 local still = betamoon.blocks:add {
     type = "fluid", fluid = definition, fluidRole = "still",
-    id = 189, key = "example:block/brine_still"
+    id = 189, key = "my_mod:block/brine_still"
 }
 
 local brine = definition:bind { flowing = flowing, still = still }
@@ -253,12 +254,12 @@ two distinct registered fluid references or keys. `replace` selects which one's 
 
 ```lua
 betamoon.fluids.interactions:add {
-    key = "example:fluid_interaction/acid_water",
+    key = "my_mod:fluid_interaction/acid_water",
     fluids = { acid, "minecraft:fluid/water" },
     replace = acid,
     faces = { "north", "south", "east", "west", "up" },
     outcomes = {
-        { when = { source = true }, replaceWith = "example:block/acid_crystal" },
+        { when = { source = true }, replaceWith = "my_mod:block/acid_crystal" },
         { when = { source = false }, replaceWith = false }
     },
     effects = {
