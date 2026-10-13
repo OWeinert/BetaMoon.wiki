@@ -3,8 +3,8 @@
 [Lua API](API-Documentation) / Input and controls
 
 Native hotkeys create user-configurable commands in Minecraft's Controls screen. Named input maps separate
-game actions from physical keys and mouse buttons. Open **Options → Controls** to choose either Minecraft and mod
-hotkeys or BetaMoon Actions. Input maps observe press/release transitions and can consume an
+game actions from physical keys and mouse buttons. **Options → Controls** opens Minecraft's key bindings by
+default; the **BetaMoon** tab shows named actions. Input maps observe press/release transitions and can consume an
 event before Minecraft performs its normal movement, inventory, GUI, or world action. Legacy
 [`key_input` and `mouse_input` events](API-Events) remain observational and cannot consume native behavior.
 
@@ -19,7 +19,7 @@ event before Minecraft performs its normal movement, inventory, GUI, or world ac
 - [Action state](#action-state)
 - [Context layers and capture](#context-layers-and-capture)
 - [Rebinding](#rebinding)
-- [BetaMoon Actions screen](#betamoon-actions-screen)
+- [BetaMoon Controls tab](#betamoon-controls-tab)
 - [Player controllers](#player-controllers)
 - [Lifecycle and limits](#lifecycle-and-limits)
 
@@ -78,12 +78,12 @@ stored canonically as `namespace:input_map/name`. Action names use lowercase let
 | `actions` | yes | Table from local action name to a binding string or action definition. A binding may be a string or array. |
 | `priority` | no | Default context priority, -10000 through 10000; default 0. |
 | `captures` | no | Native families captured by the default context. |
-| `label`, `description` | no | Bounded display text in BetaMoon Actions. |
-| `configurable` | no | Show the map in BetaMoon Actions; default true. |
+| `label`, `description` | no | Bounded display text in the BetaMoon Controls tab. |
+| `configurable` | no | Show the map in the BetaMoon Controls tab; default true. |
 
 An action definition accepts `default` or `bindings`, plus optional `label`, `description`, and
 `configurable` (default true). `modes` may contain `hold` and `toggle`; `defaultMode` must be one of the
-allowed modes. Actions default to hold only. Wheel bindings cannot be toggles.
+allowed modes. Actions default to hold only. In toggle mode, each matching wheel event switches the action on or off.
 
 ```lua
 local controls = betamoon.input:map {
@@ -155,9 +155,9 @@ action intentionally refused. An error disables only that context and falls back
 ### controls:getState(action)
 
 Returns a detached `{ cycle, pressed, held, released, amount, mode, active, activated, deactivated }` snapshot.
-`pressed` and `released` last for one input cycle. `held` tracks physical input even in toggle mode; `active`
-flips on each new physical press when toggle is selected. A screen, focus, world, or player change clears active
-state. Holding an action does not call Lua repeatedly.
+`pressed` and `released` last for one input cycle. `held` tracks physical input even in toggle mode. In toggle mode,
+`active` flips on each new physical press or matching wheel event. A screen, focus, world, or player change clears
+active state. Holding an action does not call Lua repeatedly.
 
 ```lua
 local movement = controls:getState("place")
@@ -236,15 +236,24 @@ overrides for the entire map. These methods update live action state; a mode cha
 Preferences are client-wide and survive script reload. A later script `rebind` can temporarily supersede a saved
 binding; a new player edit supersedes that session override.
 
-## BetaMoon Actions screen
+## BetaMoon Controls tab
 
-From **Options → Controls → BetaMoon actions**, search active maps and actions, scroll the list, and edit a binding
-slot. The binding button captures a key, mouse button, or wheel direction with held modifiers. `>` selects the
-next slot, `+` adds a slot, `-` clears one, and **Reset** restores that action's binding and mode defaults.
-Escape cancels capture, Delete/Backspace clears a captured slot, and **Bind Escape** binds Escape explicitly.
-Conflicting bindings name the affected action and require an explicit **Keep both** choice. The Hold/Toggle button
-appears only when the action declares both modes. **Reset all** requires a second click. The Minecraft and mod
-hotkeys page remains Minecraft's own Controls screen.
+Open **Options → Controls** for Minecraft and mod hotkeys, then select the **BetaMoon** tab for named actions.
+Search or use the mouse wheel to find an action. A focused search box shows `_` after the entered text. Hold
+Backspace to erase search text.
+Each binding has one row: click its displayed input to change it, `+` to add another, `-` to remove it, or
+`R` to restore that action's default bindings and mode. Actions with several bindings show their row number.
+After choosing a binding or `+`, press a key, mouse button, or scroll the wheel;
+held Ctrl, Shift, and Alt become part of the binding.
+
+Escape or **Cancel binding** cancels capture, Delete/Backspace removes the selected binding during capture, and
+**Bind Escape** binds Escape explicitly. A conflict names the other action and asks you to choose **Use anyway** or
+**Cancel**.
+**Hold** or **Toggle** appears on a binding row only when both modes are allowed: Hold stays active while pressed,
+while a wheel binding acts as a short pulse. Toggle switches on or off with each press or matching wheel event.
+Click the button to switch modes. **Reset all** requires a second click.
+An action that allows only one mode has no mode button.
+Select the **Minecraft** tab to return to the standard key bindings.
 
 ## Player controllers
 
@@ -291,7 +300,7 @@ facing toward a point and returns false for a point at the
 player's eye. Camera rigs and route following are separate later capabilities.
 
 See the [named actions and controller example](https://github.com/OWeinert/BetaMoon/blob/feature/player-input-controls/examples/02_int_30_named_actions_controller.lua)
-for a mode-aware action that submits movement each game tick.
+for a mode-aware walk action and a fixed Hold action shown together in Controls.
 
 ## Lifecycle and limits
 
