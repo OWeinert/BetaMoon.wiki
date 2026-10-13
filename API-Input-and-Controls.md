@@ -235,6 +235,7 @@ saved override and applies the declaration default.
 overrides for the entire map. These methods update live action state; a mode change clears active toggle state.
 Preferences are client-wide and survive script reload. A later script `rebind` can temporarily supersede a saved
 binding; a new player edit supersedes that session override.
+Saved controls live in the instance's `betamoon/controls.json`.
 
 ## BetaMoon Controls tab
 

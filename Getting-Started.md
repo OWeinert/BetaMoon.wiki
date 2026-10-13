@@ -2,7 +2,7 @@
 
 [Home](Home) / Getting started
 
-Install [BetaMoon](Install-Instructions), then save the following as `hello.lua` directly inside the instance's `.minecraft/lua_scripts` folder.
+Install [BetaMoon](Install-Instructions), then save the following as `hello.lua` directly inside the instance's `.minecraft/betamoon/scripts` folder.
 
 ```lua
 name = "Hello BetaMoon"

@@ -4,7 +4,7 @@
 
 Register reusable textures, sound clips, models, and animations in `modInit()` or `modReload()`. Use their references
 or exact namespaced keys in supported texture and sound fields. A single-file mod resolves defaults beneath
-`lua_scripts`; a [packaged mod](Packaged-Lua-Mods) resolves them from the `assets/` directory at its package root.
+`betamoon/scripts`; a [packaged mod](Packaged-Lua-Mods) resolves them from the `assets/` directory at its package root.
 
 ## Register a texture
 
@@ -26,10 +26,10 @@ betamoon.blocks:add {
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `key` | string | Required lowercase `namespace:path` identifier, such as `mymod:block/slate`. |
-| `path` | string? | Optional PNG path relative to `lua_scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
+| `path` | string? | Optional PNG path relative to `betamoon/scripts` for a single-file mod or the package's `assets/` directory. Omit it to use `<namespace>/textures/<key-path>.png`. |
 | `animation` | table? | Optional [vertical frame-strip playback](API-Textures#animated-textures), shared by uses of this texture asset. |
 
-For a single-file mod this looks for `lua_scripts/mymod/textures/block/slate.png`. A directory package looks for
+For a single-file mod this looks for `betamoon/scripts/mymod/textures/block/slate.png`. A directory package looks for
 `<package>/assets/mymod/textures/block/slate.png`, and a ZIP package looks for the entry
 `assets/mymod/textures/block/slate.png`. To keep a different layout, supply `path = "art/slate.png"`; a packaged
 default then lives at `assets/art/slate.png`. The pack override is `bm_assets/art/slate.png`. Do not include `assets/`

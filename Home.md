@@ -1,8 +1,10 @@
 # BetaMoon wiki
 
-**This wiki targets BetaMoon 0.8.0.**
+**This wiki targets BetaMoon 0.9.0.**
 
-This wiki follows the main branch. Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
+These pages describe a development branch. Refer to the default wiki branch for released documentation.
+
+The default wiki branch follows BetaMoon's main branch. Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
 
 BetaMoon adds Lua scripting for custom blocks, items, fluids, recipes, world generation and interactive machines.
 Scripts can also react to events and change registered content through overrides.
