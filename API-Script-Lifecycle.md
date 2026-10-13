@@ -88,6 +88,6 @@ end
 
 For reloadable scripts, BetaMoon calls the old `modUnload()`, removes that script's registrations, runs new `modInit()` calls in dependency order, then calls successful reload hooks. Syntax errors leave the previous scripts loaded. Initialization errors can occur after old registrations have been removed.
 
-Reload on save is optional and disabled by default. Enable it with `hotReloadOnFileChange=true` in `.minecraft/config/betamoon.cfg`; the setting is read at startup. Saving a top-level Lua file then triggers reload after changes settle. Manual Reload remains available on the Scripts screen; the default gameplay shortcut is Ctrl+Shift+R. See [Hot reload and compatibility](Hot-Reload-and-Compatibility).
+Reload on save is optional and disabled by default. Enable it with `scripts.hotReloadOnFileChange=true` in `.minecraft/config/betamoon.cfg`; the setting is read at startup. Saving a top-level Lua file then triggers reload after changes settle. Manual Reload remains available on the Scripts screen; the default gameplay shortcut is Ctrl+Shift+R. See [Hot reload and compatibility](Hot-Reload-and-Compatibility).
 
 **Examples:** [Lifecycle signatures](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_01_base.lua), [reload lifecycle](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua).

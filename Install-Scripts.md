@@ -36,7 +36,7 @@ For example:
 For a packaged mod, copy its complete directory or ZIP into `betamoon/scripts` without extracting or rearranging its
 internal paths. A ZIP must have `betamoon.mod.json` at its archive root. See [Packaged Lua mods](Packaged-Lua-Mods).
 
-Use **Reload** on the Scripts screen or Ctrl+Shift+R after editing. Reload on save is optional; enable it with `hotReloadOnFileChange=true` in `.minecraft/config/betamoon.cfg`. The setting defaults to disabled and is read at startup. Persistent structural content requires a restart after changes; see [Hot reload and compatibility](Hot-Reload-and-Compatibility).
+Use **Reload** on the Scripts screen or Ctrl+Shift+R after editing. Reload on save is optional; enable it with `scripts.hotReloadOnFileChange=true` in `.minecraft/config/betamoon.cfg`. The setting defaults to disabled and is read at startup. Persistent structural content requires a restart after changes; see [Hot reload and compatibility](Hot-Reload-and-Compatibility).
 
 ## Choosing scripts
 

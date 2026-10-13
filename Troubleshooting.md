@@ -20,7 +20,7 @@ dependency errors.
 ## Warnings do not appear on startup or reload
 
 Startup and reload notifications show errors by default. Warnings remain available in the Scripts screen and launcher
-log. To include warnings in the notifications, set `showScriptWarningsOnLoad=true` in
+log. To include warnings in the notifications, set `notifications.showScriptWarningsOnLoad=true` in
 `.minecraft/config/betamoon.cfg` and restart Minecraft.
 
 ## Registration reports an occupied ID

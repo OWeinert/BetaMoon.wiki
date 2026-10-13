@@ -2,7 +2,7 @@
 
 [Home](Home) / Hot reload and compatibility
 
-Reload on save is an optional feature that is disabled by default. Enable it by setting `hotReloadOnFileChange=true`
+Reload on save is an optional feature that is disabled by default. Enable it by setting `scripts.hotReloadOnFileChange=true`
 in `.minecraft/config/betamoon.cfg` and restarting Minecraft. BetaMoon then watches loose scripts, packaged-mod
 files, and packaged ZIPs beneath `.minecraft/betamoon/scripts` and reloads after changes settle. You can always reload
 manually through the **Reload** control on the Scripts screen or Ctrl+Shift+R. Use the screen and launcher console to
