@@ -12,7 +12,7 @@ BetaMoon's warning provides the Java-agent argument for the installed JAR. Add i
 
 ## A script is missing from the list
 
-Place a single `.lua` file directly in the active instance's `lua_scripts` folder, or install a
+Place a single `.lua` file directly in the active instance's `betamoon/scripts` folder, or install a
 [packaged mod](Packaged-Lua-Mods) with `betamoon.mod.json` at its directory or ZIP root. Verify that it has a unique
 `name` and a `modInit()` function. The Scripts screen and launcher console report manifest, metadata, syntax, and
 dependency errors.
@@ -21,7 +21,7 @@ dependency errors.
 
 Startup and reload notifications show errors by default. Warnings remain available in the Scripts screen and launcher
 log. To include warnings in the notifications, set `showScriptWarningsOnLoad=true` in
-`.minecraft/config/betamoon.config` and restart Minecraft.
+`.minecraft/config/betamoon.cfg` and restart Minecraft.
 
 ## Registration reports an occupied ID
 
@@ -33,7 +33,7 @@ Export the table during the provider's initialization, import it in the consumer
 
 ## A texture fails to load
 
-Resolve the PNG path from the instance's `lua_scripts` folder. For a registered texture without `path`, use `<namespace>/textures/<key-path>.png`; otherwise use the supplied path. Copy required asset directories with the script and check spelling and capitalization. See [Assets](API-Assets) and [Textures](API-Textures).
+Resolve the PNG path from the instance's `betamoon/scripts` folder. For a registered texture without `path`, use `<namespace>/textures/<key-path>.png`; otherwise use the supplied path. Copy required asset directories with the script and check spelling and capitalization. See [Assets](API-Assets) and [Textures](API-Textures).
 
 ## Changes require a restart
 

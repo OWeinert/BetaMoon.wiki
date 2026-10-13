@@ -19,12 +19,12 @@ config.save()
 
 ## Files and keys
 
-Files live in the instance's `config/betamoon` folder, alongside other mods' files in the shared `config` folder. Keys use lowercase names and cannot contain path traversal.
+Files live in the instance's `betamoon/config` folder. BetaMoon's own Minecraft mod settings remain in the shared `config` folder. Keys use lowercase names and cannot contain path traversal.
 
 | Key | File under the instance folder |
 | --- | --- |
-| `"mymod"` | `config/betamoon/mymod.json` |
-| `"mymod:gameplay"` | `config/betamoon/mymod/gameplay.json` |
+| `"mymod"` | `betamoon/config/mymod.json` |
+| `"mymod:gameplay"` | `betamoon/config/mymod/gameplay.json` |
 
 Use the short key for a single config file. A named key lets one script package split settings into several files. Each client or server reads its own local file; changing one machine's file does not synchronize it to other machines.
 

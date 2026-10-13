@@ -2,7 +2,7 @@
 
 [Home](Home) / Examples
 
-The linked examples correspond to the API documented by this wiki. Copy selected loose scripts or complete manifested example folders into `.minecraft/lua_scripts`, and preserve required asset folders. Select free content IDs when examples overlap other mods.
+The linked examples correspond to the API documented by this wiki. Copy selected loose scripts or complete manifested example folders into `.minecraft/betamoon/scripts`, and preserve required asset folders. Select free content IDs when examples overlap other mods.
 
 The [example README](https://github.com/OWeinert/BetaMoon/blob/main/examples/README.md) includes crafting recipes, interactive instructions and dependency details. Individual API pages link directly to relevant lessons.
 
