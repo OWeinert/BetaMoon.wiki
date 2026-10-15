@@ -34,6 +34,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 
 ## Entities
 
+
 | Reference | Covers |
 | --- | --- |
 | [Entities](API-Entities) | Type registration, common fields, lookups, references, overrides and spawning. |
@@ -51,6 +52,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | Reference | Covers |
 | --- | --- |
 | [Assets](API-Assets) | Texture/sound registration, references, lookup, source inspection and refresh. |
+| [Particles](API-Particles) | Custom sprite types, independent animation, Lua tick updates, bursts and emitters. |
 | [Models and animations](API-Models-and-Animations) | Geometry/clip registration, pose operations, and blending. |
 | [Model appearances](API-Model-Appearances) | Block/item models, materials, layers, display transforms, and procedural poses. |
 | [Model workflow](Models-and-Animations) | Supported exports and Blockbench-to-BetaMoon setup. |

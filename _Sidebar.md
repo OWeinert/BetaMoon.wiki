@@ -25,6 +25,7 @@
 - [Chat and positions](API-Chat-and-Positions)
 - [Structured data](API-Structured-Data)
 - [Script configuration](API-Configuration)
+- [Particles](API-Particles)
 
 **Blocks and items**
 

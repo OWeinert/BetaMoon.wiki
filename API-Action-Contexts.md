@@ -219,10 +219,20 @@ ctx.world:playSound("random.pop", { x = 12.5, y = 65, z = -3.5 })
 
 Mutable. Spawns a particle at the context origin's block center with zero velocity. An optional table accepts `x`, `y`, `z`, `velocityX`, `velocityY`, and `velocityZ`; every field has the origin/zero default.
 
+`name` also accepts a [custom particle type reference or key](API-Particles#spawning-and-playing-effects), with
+custom-only `scale`, `color`, and `seed` options. Bare vanilla names retain their native behavior.
+
 ```lua
 ctx.world:spawnParticle(betamoon.mc.particles.smoke)
 ctx.world:spawnParticle("smoke", { y = ctx.y + 1, velocityY = 0.02 })
 ```
+
+### ctx.world:playParticleEffect(effect, options)
+
+Mutable. Play a [registered particle effect](API-Particles#spawning-and-playing-effects). Options accept
+`x/y/z`, `seed`, a loaded `attachTo` actor handle, and attachment `offset`. Returns a handle, or `nil, reason`
+when the local client/world/attachment is unavailable or the handle budget is exhausted. Unknown effects and
+invalid options raise errors. The handle exposes `isActive()`, `stop()`, and unattached `setPosition(x,y,z)`.
 
 ### ctx.world:spawnEntity(type, options)
 
