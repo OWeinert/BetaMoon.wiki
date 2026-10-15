@@ -57,7 +57,7 @@ state, physical behavior, and event-driven logic.
 | 03 | [02_int_03_display_overrides.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_03_display_overrides.lua) | Extending a vanilla display tick with `ctx:base()` |
 | 04 | [02_int_04_hot_reload_lifecycle.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua) | Script generations and explicit cleanup |
 | 05 | [02_int_05_biome_from_scratch.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua) | Declaring a biome from scratch |
-| 06 | [02_int_06_events.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_06_events.lua) | Global events and typed event contexts |
+| 06 | [02_int_06_events.lua](https://github.com/OWeinert/BetaMoon/blob/feature/tick-events/examples/02_int_06_events.lua) | Global events and typed event contexts |
 | 07 | [02_int_07_input_shortcuts.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_07_input_shortcuts.lua) | Practical keyboard, mouse, and screen events |
 | 08 | [02_int_08_block_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_08_block_interactions.lua) | Activation, saved state, mining permission, and queried drops |
 | 09 | [02_int_09_attached_blocks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_09_attached_blocks.lua) | Floor, wall, and ceiling support |
