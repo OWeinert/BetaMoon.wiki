@@ -6,7 +6,7 @@ BetaMoon world generation uses declarations: scripts register reusable content d
 generates chunks using those declarations. Lua callbacks do not run once per block or placement. The world seed,
 stable registration keys, chunk position, and local element keys provide deterministic random choices.
 
-Changes affect terrain generated after the declaration changes. They do not rewrite blocks in existing chunks. Regional
+For a world with a saved generator profile, incompatible terrain edits are rejected on reopening. Other placement declaration changes affect future generation. They do not rewrite blocks in existing chunks. Regional
 structures are the exception in one useful sense: BetaMoon saves their chosen multi-chunk plan and completes its
 remaining parts as the relevant chunks become available.
 
@@ -25,6 +25,9 @@ initialization code, not in action callbacks.
 
 | Reference | Covers |
 | --- | --- |
+| [Terrain and generator profiles](API-Worldgen-Terrain) | Saved profiles, raw sources, height envelopes, population and previews. |
+| [Spatial fields and anchors](API-Worldgen-Spatial-Fields) | Shared deterministic geographic values and content selectors. |
+| [Materials and carvers](API-Worldgen-Materials-and-Carvers) | Block-state rules, cave shapes and composition. |
 | [Features and placements](API-Worldgen-Features-and-Placements) | Reusable features, scheduled placement rules, direct placement, previews, and rejection reasons. |
 | [Trees](API-Worldgen-Trees) | Procedural, vanilla-adapter, and structure-backed tree features. |
 | [Local structures](API-Worldgen-Local-Structures) | Registering, transforming, exporting, and placing a structure. |

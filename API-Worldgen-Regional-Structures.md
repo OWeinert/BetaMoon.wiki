@@ -149,3 +149,12 @@ The World content debug export includes `worldgen_regional_structures.txt` with 
 completed or recovered chunk counts, block totals, rejection reasons, and disabled state.
 
 **Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_21_regional_structures).
+
+## Generation stage, tags and geographic selection
+
+`stage` defaults to `surface_structures`; `underground_structures` is also supported. A
+[generator profile](API-Worldgen-Terrain) independently enables these stages and filters structure keys/tags.
+`tags={"myworld:region"}` adds namespaced tags, also usable by [atmosphere region scopes](API-Atmospheres).
+`spatial={field,min?,max?,weight?}` uses a [shared selector](API-Worldgen-Spatial-Fields#shared-spatial-selectors)
+at the root before site planning. The selected value/signature stays with the saved start, preventing an
+incompatible edit from silently finishing it with a different selector.

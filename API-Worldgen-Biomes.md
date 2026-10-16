@@ -94,7 +94,7 @@ where possible, or use explicitly keyed placements when results must remain stab
 
 ## Biome sources
 
-`betamoon.worldgen.biomeSources:add(definition)` returns a reference; `get` returns `nil` when absent and `getRequired` raises an error. Set `active = true` to select a source. When several active sources exist, the highest source `priority` wins; equal winning priorities are rejected instead of depending on script load order.
+`betamoon.worldgen.biomeSources:add(definition)` returns a reference; `get` returns `nil` when absent and `getRequired` raises an error. Fixed and vanilla-climate sources can use `active = true` for global selection. A saved generator profile selects its own source; `spatial_climate` sources use this profile selection. When several active sources exist, the highest source `priority` wins; equal winning priorities are rejected instead of depending on script load order.
 
 ### Fixed source
 
@@ -114,7 +114,7 @@ A fixed source selects one registered keyed biome for all climate values.
 | Field | Default / behavior |
 | --- | --- |
 | `key` | Required stable biome-source key. |
-| `type` | Required `fixed` or `vanilla_climate`. |
+| `type` | Required `fixed`, `vanilla_climate` or `spatial_climate`. |
 | `active` | `false`; only active sources participate in selection. |
 | `priority` | `0`; the highest active source priority wins. |
 | `biome` | Required keyed biome reference/key for `fixed`. |
@@ -193,3 +193,15 @@ spawns = {
 ```
 
 **Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_22_complete_worldgen_pack).
+
+## Positional spatial-climate sources
+
+`biomeSources:add {key,type="spatial_climate",entries,fallback?}` selects biome variants at world X/Z positions.
+Entries have `biome`, `temperature`, `humidity`, optional `priority`, `spatial` and positive `weight` (at most 1024).
+Climate ranges remain in 0..1. The [spatial selector](API-Worldgen-Spatial-Fields#shared-spatial-selectors) filters
+and weights each candidate. Highest-priority eligible entries compete by deterministic weighted selection.
+Fallback is a registered biome or `vanilla` (default).
+
+Select this source through a saved [generator profile](API-Worldgen-Terrain), with `active=false`.
+Original-spawn-dependent selection requires an owned terrain source. Biome queries and generation use the same
+positional selection, including rectangular sample areas.

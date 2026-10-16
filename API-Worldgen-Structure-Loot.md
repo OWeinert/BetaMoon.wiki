@@ -162,3 +162,10 @@ local placement is one transaction. A regional structure is transactional per in
 all chunks in the complete regional layout.
 
 Next: [loot tables](API-Loot-Tables).
+
+## Geographic pool conditions
+
+A pool can set `when={spatial={field,min?,max?,weight?}}` with a
+[shared spatial selector](API-Worldgen-Spatial-Fields#shared-spatial-selectors). Failed eligibility or missing
+location emits nothing from that pool. Block/entity drops and structure inventories supply their world location;
+nested tables receive the same context. Unconditional tables retain their seeded selections.
