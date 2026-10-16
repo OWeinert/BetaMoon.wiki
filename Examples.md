@@ -81,8 +81,8 @@ state, physical behavior, and event-driven logic.
 | 27 | [02_int_27_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
 | 28 | [02_int_28_direct_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_direct_feature_placement.lua) | Previewing and atomically placing a feature from an item callback |
 | 29 | [02_int_29_composite_and_ordered_features.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua) | Weighted/sequence features and explicit placement dependencies |
-| 30 | [02_int_30_named_actions_controller.lua](https://github.com/OWeinert/BetaMoon/blob/feature/particle-api/examples/02_int_30_named_actions_controller.lua) | Named actions, configurable controls, and staged player movement |
-| 31 | [02_int_31_custom_particles.lua](https://github.com/OWeinert/BetaMoon/blob/feature/particle-api/examples/02_int_31_custom_particles.lua) | PNG particles in a ring around a custom block; copy its custom_particles asset folder |
+| 30 | [02_int_30_named_actions_controller.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_30_named_actions_controller.lua) | Named actions, configurable controls, and staged player movement |
+| 31 | [02_int_31_custom_particles.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_31_custom_particles.lua) | PNG particles in a ring around a custom block; copy its custom_particles asset folder |
 
 ## Advanced
 
