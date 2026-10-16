@@ -77,6 +77,7 @@
 - [Terrain and generator profiles](API-Worldgen-Terrain)
 - [Spatial fields](API-Worldgen-Spatial-Fields)
 - [Materials and carvers](API-Worldgen-Materials-and-Carvers)
+- [Scoped atmospheres](API-Atmospheres)
 - [Features and placements](API-Worldgen-Features-and-Placements)
 - [Trees](API-Worldgen-Trees)
 - [Local structures](API-Worldgen-Local-Structures)
