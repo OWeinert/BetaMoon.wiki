@@ -5,6 +5,11 @@
 Logical networks group loaded tile capabilities and schedule one callback per connected component. BetaMoon handles membership and topology; Lua defines transfer, signal, priority, loss, security, or other game rules.
 Network declarations are structural and require a restart after changes.
 
+Ticks follow actual local-world simulation updates and stop during pausing screens. Non-pausing screens
+continue them. Remote client worlds do not run authoritative services/networks. The Java agent is required
+for the simulation driver. Intervals count actual updates from runtime initialization, independently of
+world-time changes; counters reset when that runtime is recreated. See [tick timing](API-Events#tick-timing-and-compatibility).
+
 ## betamoon.logicalNetworks:add(definition)
 
 ## Field definitions
@@ -147,4 +152,4 @@ error, disables that network with an actionable error. Exceeding the pulse count
 Capability operations called by network callbacks also share the per-world [4,096-call tick
 budget](API-Capabilities#external-access).
 
-**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_wireless_trigger.lua).
+**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_wireless_trigger.lua).

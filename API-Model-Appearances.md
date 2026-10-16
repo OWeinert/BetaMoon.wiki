@@ -109,7 +109,7 @@ For a block using this layered appearance, add `mode="dynamic"` to the outer tab
 
 State is copied presentation input. Mutating its table cannot change gameplay. Use the provided time; callback frequency depends on rendering and visibility. Every evaluation starts at rest, then applies the automatic clip, then calls Lua. A callback error disables that callback and reports the owning script. A rendering error suspends that appearance until an asset refresh.
 
-The [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua) combines an exported clip with `onPose`. The [Animated Machine](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_animated_machine.lua) adds state variants, material slots, and a glow layer.
+The [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua) combines an exported clip with `onPose`. The [Animated Machine](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08_animated_machine.lua) adds state variants, material slots, and a glow layer.
 
 ## Refresh and compatibility
 

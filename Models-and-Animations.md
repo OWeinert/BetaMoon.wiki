@@ -7,7 +7,7 @@ Create the model and clips in Blockbench, export their files, and connect them t
 1. Create a Bedrock model, or use the GeckoLib Blockbench plugin. Give animated groups distinct, stable names such as `root`, `head`, and `antenna`.
 2. Create the texture and numeric animation keyframes. For a repeating idle motion, enable looping. Keep track of the exact exported clip name.
 3. Export geometry as `robot.json`, clips as `robot.animation.json`, and the texture as `robot.png`. Check the supported export versions below.
-4. Put the files beneath the instance's `lua_scripts` folder, for example in `mymod/models`, `mymod/animations`, and `mymod/textures`.
+4. Put the files beneath the instance's `betamoon/scripts` folder, for example in `mymod/models`, `mymod/animations`, and `mymod/textures`.
 
 For modeling, UV editing, and animation authoring, see the [Blockbench modeling and animation guide](https://blockbench.net/wiki/guides/bedrock-modeling/). For the plugin and export commands, see [GeckoLib's Blockbench guide](https://wiki.geckolib.com/docs/geckolib5/making-models/blockbench-plugin-usage/) and [export instructions](https://wiki.geckolib.com/docs/geckolib5/making-models/exporting-the-files/). Those guides also describe features outside BetaMoon's current import subset; the table below defines what works here.
 

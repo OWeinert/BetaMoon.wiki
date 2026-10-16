@@ -52,7 +52,7 @@ String, default `"cube"`. Accepted values: `cube`, `cuboid` (cube renderer with 
 
 ## render.bounds
 
-Optional box for drawing bounds. Rendering bounds do not automatically define collision or selection; configure each purpose separately.
+Optional box for drawing bounds. With horizontal placement facing, author this box for the `state.facing` default; it rotates with the placed block. Rendering bounds do not automatically define collision or selection; configure each purpose separately.
 
 ```lua
 render = { preset = "cuboid", bounds = post }

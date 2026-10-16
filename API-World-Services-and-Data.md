@@ -5,6 +5,11 @@
 World services hold declared data once per saved world and run scheduled coordination outside individual blocks. World data views expose bounded, detached information through callback `ctx.world`.
 Service declarations are structural and require a restart after changes.
 
+Ticks follow actual local-world simulation updates and stop during pausing screens. Non-pausing screens
+continue them. Remote client worlds do not run authoritative services/networks. The Java agent is required
+for the simulation driver. Intervals count actual updates from runtime initialization, independently of
+world-time changes; counters reset when that runtime is recreated. See [tick timing](API-Events#tick-timing-and-compatibility).
+
 ## betamoon.systems:add(definition)
 
 Registers a structural world service with persistent data and optional lifecycle callbacks.
@@ -180,4 +185,4 @@ NBT views are read-only and limited to 8 levels, 8,192 captured values, 1,024 en
 string, and 4,096 entries per byte array. Exceeding a bound makes capture fail with an error. NBT is intended for
 inspection and interoperability; a stable mod API should prefer declared data and capability operations.
 
-**Example:** [World service and data views](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_world_service_and_data.lua).
+**Example:** [World service and data views](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_world_service_and_data.lua).

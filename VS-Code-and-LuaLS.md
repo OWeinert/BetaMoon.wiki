@@ -16,7 +16,7 @@ You can package the matching editor extension locally as a VSIX.
    Select the scripts folder if the workspace contains multiple folders.
 
 Use the global `betamoon` directly, as shown in [Getting started](Getting-Started).
-Do not copy the editor definitions into `.minecraft/lua_scripts` or load them from a script.
+Do not copy the editor definitions into `.minecraft/betamoon/scripts` or load them from a script.
 Minecraft supplies the API at runtime; the extension only describes it to the editor.
 
 ## Project settings

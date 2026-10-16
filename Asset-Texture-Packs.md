@@ -26,7 +26,7 @@ Supported categories are `textures`, `sounds`, `models`, and `animations`. For a
 
 If a script supplies `path` when registering an asset, that path determines the override instead. For
 `{ key = "mymod:block/machine", path = "animated_machine/machine.json" }`, a loose script uses
-`lua_scripts/animated_machine/machine.json`, while a packaged mod uses
+`betamoon/scripts/animated_machine/machine.json`, while a packaged mod uses
 `<package>/assets/animated_machine/machine.json`. Put the pack model at
 `bm_assets/animated_machine/machine.json`. The key still identifies the asset in Lua. This applies to textures,
 sounds, models, and animations; the path's case and directories are preserved. Several keys using the same path share
@@ -36,7 +36,7 @@ one pack entry.
 
 ## Direct file paths
 
-For an unregistered texture, sound, model, or animation path, BetaMoon reads the default relative to `lua_scripts` or
+For an unregistered texture, sound, model, or animation path, BetaMoon reads the default relative to `betamoon/scripts` or
 the owning package's `assets/` directory. Prefix that exact logical path with `bm_assets/` for its override:
 
 | Script path | Override entry |

@@ -24,9 +24,12 @@
 - [Minecraft constants](API-Minecraft-Constants)
 - [Chat and positions](API-Chat-and-Positions)
 - [Structured data](API-Structured-Data)
+- [Script configuration](API-Configuration)
+- [Particles](API-Particles)
 
 **Blocks and items**
 
+- [Multiblocks](API-Multiblocks)
 - [Blocks](API-Blocks)
 - [Block state and placement](API-Block-State-and-Placement)
 - [Block shapes and rendering](API-Block-Shapes-and-Rendering)

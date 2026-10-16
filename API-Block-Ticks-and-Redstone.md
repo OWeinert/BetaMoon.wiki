@@ -38,6 +38,11 @@ Optional block declaration. Required fields: `mode` and `action = function(ctx) 
 
 Only accepted for scheduled block ticks. `delay` is an optional positive initial delay; if omitted, there is no automatic initial schedule. `repeatEvery` is an optional positive repeat interval; if omitted, no automatic repeat.
 
+Default ticks and scheduled ticks with both `delay` and `repeatEvery` resume automatically when an existing
+block's chunk loads, including after rejoining a world. Restarted schedules use the initial delay; their
+remaining delay is not saved. Updates wait for Minecraft's surrounding chunks to be available. One-time
+and manually started schedules are transient and do not restart automatically after rejoining.
+
 ```lua
 onTick = {
     mode = "scheduled",
@@ -118,9 +123,19 @@ ctx.world:setBlock(ctx.x, ctx.y + 1, ctx.z, 0)
 
 Spawns a visual particle. The optional table accepts numeric `x`, `y`, `z`, `velocityX`, `velocityY`, and `velocityZ`. Coordinates default to the callback block center and velocities default to 0. Available in both tick kinds.
 
+Accepts [custom particle types and keys](API-Particles#spawning-and-playing-effects) as well as vanilla names.
+Custom sprites additionally accept `scale`, `color`, and `seed`.
+
 ```lua
 ctx.world:spawnParticle("smoke", { x = ctx.x, y = ctx.y + 1, z = ctx.z })
 ```
+
+### ctx.world:playParticleEffect(effect, options)
+
+Available in both tick kinds. Play a [registered burst or emitter effect](API-Particles#spawning-and-playing-effects)
+at `x/y/z`, optionally with `seed` or a loaded `attachTo` actor and local `offset`. Returns a handle, or
+`nil, reason` for unavailable presentation or an exhausted handle budget. Handles expose `isActive()`, `stop()`,
+and unattached `setPosition(x,y,z)`.
 
 ### ctx.world:playSound(name, options)
 

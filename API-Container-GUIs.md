@@ -97,7 +97,9 @@ Image/progress elements choose `image` (texture reference/key or relative PNG pa
 | Built-in sprite | Dimensions |
 | --- | --- |
 | minecraft:furnace_flame | 14×14 |
+| minecraft:furnace_flame_background | 14×14; unlit flame, placed behind flame progress |
 | minecraft:furnace_arrow | 24×16 |
+| minecraft:furnace_arrow_background | 24×16; empty arrow, placed behind arrow progress |
 | minecraft:crafting_arrow | 24×17 |
 | minecraft:slot | 18×18 |
 | minecraft:output_slot | 26×26 |
@@ -248,7 +250,7 @@ Accept an integer color or named Minecraft color: black, dark_blue, dark_green, 
 
 ### Synchronized presentation
 
-Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_gui_showcase.lua) for presentation combinations.
+Field-based elements and conditions require declared data with `sync = true`; only integer/boolean tile data can synchronize. Tooltip text substitutes `{fieldName}` with the synchronized value, for example `"Heat: {heat}"`; see the [showcase](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_gui_showcase.lua) for presentation combinations.
 
 **Example assets:** [GUI showcase assets and installation](https://github.com/OWeinert/BetaMoon/blob/main/examples/gui_showcase/README.md).
 

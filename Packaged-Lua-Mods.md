@@ -7,20 +7,21 @@ remain supported for small additions.
 
 ## Directory layout
 
-A packaged mod is a directory directly inside `.minecraft/lua_scripts` with `betamoon.mod.json` at its root:
+A packaged mod is a directory directly inside `.minecraft/betamoon/scripts` with `betamoon.mod.json` at its root:
 
 ```text
-lua_scripts/
-  clockwork/
-    betamoon.mod.json
-    clockwork.lua
-    content/
-      items.lua
-      machines.lua
-    assets/
-      clockwork/
-        textures/
-        models/
+betamoon/
+  scripts/
+    clockwork/
+      betamoon.mod.json
+      clockwork.lua
+      content/
+        items.lua
+        machines.lua
+      assets/
+        clockwork/
+          textures/
+          models/
 ```
 
 The entrypoint may have any filename or nested path. It does not need to be `main.lua`.
@@ -82,11 +83,12 @@ capstone also separates features, structures, and biome composition into private
 
 ## ZIP distribution
 
-A packaged mod may be distributed as one ZIP directly inside `lua_scripts`:
+A packaged mod may be distributed as one ZIP directly inside `betamoon/scripts`:
 
 ```text
-lua_scripts/
-  clockwork.zip
+betamoon/
+  scripts/
+    clockwork.zip
 
 clockwork.zip contents:
   betamoon.mod.json

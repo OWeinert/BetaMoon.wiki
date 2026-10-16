@@ -14,11 +14,13 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
 | [Chat and positions](API-Chat-and-Positions) | Message formatting and position values. |
 | [Structured data](API-Structured-Data) | Shared declared types, bounds, persistence and compatibility. |
+| [Script configuration](API-Configuration) | Local JSON settings with defaults and explicit save/reload methods. |
 
 ## Blocks and items
 
 | Reference | Covers |
 | --- | --- |
+| [Multiblocks](API-Multiblocks) | Pattern declarations, controller completion, lifecycle, reports and persistent data. |
 | [Blocks](API-Blocks) | Registration, properties, harvest rules and drops. |
 | [Block state and placement](API-Block-State-and-Placement) | Saved metadata, orientation and support. |
 | [Block shapes and rendering](API-Block-Shapes-and-Rendering) | Collision, selection, physics and render variants. |
@@ -32,6 +34,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Textures](API-Textures) | Asset paths, atlas indices and face textures. |
 
 ## Entities
+
 
 | Reference | Covers |
 | --- | --- |
@@ -50,6 +53,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | Reference | Covers |
 | --- | --- |
 | [Assets](API-Assets) | Texture/sound registration, references, lookup, source inspection and refresh. |
+| [Particles](API-Particles) | Custom sprite types, independent animation, Lua tick updates, bursts and emitters. |
 | [Models and animations](API-Models-and-Animations) | Geometry/clip registration, pose operations, and blending. |
 | [Model appearances](API-Model-Appearances) | Block/item models, materials, layers, display transforms, and procedural poses. |
 | [Model workflow](Models-and-Animations) | Supported exports and Blockbench-to-BetaMoon setup. |

@@ -18,6 +18,8 @@
 - [gui_closed](#gui_closed)
 - [gui_tick](#gui_tick)
 - [game_tick](#game_tick)
+- [world_tick](#world_tick)
+- [Tick timing and compatibility](#tick-timing-and-compatibility)
 - [screen_changed](#screen_changed)
 - [key_input](#key_input)
 - [mouse_input](#mouse_input)
@@ -85,11 +87,59 @@ A screen closes. Context uses the current/previous screen names; do not assume `
 
 ### gui_tick
 
-A GUI tick occurs. Context exposes current `name` and `previousName` where supplied.
+Runs once after a logical client tick when a GUI/menu/screen is open, including paused singleplayer
+screens. Fires after `game_tick`. Context exposes `name` (the screen at tick completion) and
+`previousName` where supplied. Requires the BetaMoon Java agent.
 
 ### game_tick
 
-A game tick occurs. Context: `worldName` and `worldInfo` when world information exists; these may be absent at menus.
+Runs once after every logical client tick, including menus, gameplay, and paused or non-pausing screens.
+Context: optional `worldName` and `worldInfo`; these are absent without an active world. Requires the
+BetaMoon Java agent.
+
+### world_tick
+
+Runs after an actual update of the current client world. It stops when singleplayer simulation pauses and
+continues while a non-pausing screen is open. Remote worlds continue to receive client-world updates;
+this event does not represent a server tick or grant server-side authority.
+
+Context: `name` and `info` ([world information](#world-information)), as with `world_join`. The information
+is a detached read-only snapshot. Requires the BetaMoon Java agent.
+
+```lua
+local clientTicks, worldTicks = 0, 0
+betamoon.events:on("game_tick", function(event)
+    clientTicks = clientTicks + 1
+end)
+betamoon.events:on("world_tick", function(event)
+    worldTicks = worldTicks + 1
+end)
+```
+
+### Tick timing and compatibility
+
+| Client state | `game_tick` | `gui_tick` | `world_tick` |
+| --- | --- | --- | --- |
+| Main menu or another screen without a world | Yes | Yes | No |
+| World gameplay without a screen | Yes | No | Yes |
+| World with a non-pausing screen | Yes | Yes | Yes |
+| Paused singleplayer screen | Yes | Yes | No |
+| Remote world with a screen | Yes | Yes | When the client world updates |
+
+Logical ticks normally target 20 per second; stalled clients and native catch-up limits affect delivery.
+Several ticks can run between rendered frames, and a rendered frame can contain no logical tick.
+These events do not run during blocking loading work when the client tick loop is not advancing.
+
+World services and logical networks update after the native world update, followed by `world_tick`.
+`game_tick` fires at client-tick completion, followed by `gui_tick` if a screen was present at that boundary.
+The game/GUI contexts use the world/screen captured before publishing the two events; a listener changing
+the screen does not add or remove that tick's already-selected GUI notification.
+
+Compatibility: `game_tick` and `gui_tick` previously followed rendered frames; both now follow logical client
+ticks. `game_tick` also runs without a world. Adjust callbacks that assumed frame cadence or always-present
+world fields. Do not subscribe the same work to both events unless two calls while a screen is open are intended.
+Subscriptions retain explicit unsubscribe and script-cleanup behavior; callback errors are reported and
+listeners remain subscribed.
 
 ### screen_changed
 
