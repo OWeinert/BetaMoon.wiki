@@ -5,8 +5,8 @@
 Register reusable particle types and effects during `modInit` or `modReload`. Custom particles display on the
 local client. They use the shared [texture assets](API-Assets) and `bm_assets/` texture-pack overrides.
 
-Try the [custom particle ring example](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_31_custom_particles.lua)
-with its [spark texture folder](https://github.com/OWeinert/BetaMoon/tree/dev/examples/custom_particles).
+Try the [custom particle ring example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_31_custom_particles.lua)
+with its [spark texture folder](https://github.com/OWeinert/BetaMoon/tree/main/examples/custom_particles).
 Craft stone + redstone dust and place Particle Ring Block to see rotating, pulsing sprites around its top.
 The block emits through `onDisplayTick`, using Minecraft's sampled nearby-block presentation updates.
 Emission has no fixed interval and resumes for existing blocks after world or chunk reload.

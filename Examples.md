@@ -57,7 +57,7 @@ state, physical behavior, and event-driven logic.
 | 03 | [02_int_03_display_overrides.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_03_display_overrides.lua) | Extending a vanilla display tick with `ctx:base()` |
 | 04 | [02_int_04_hot_reload_lifecycle.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua) | Script generations and explicit cleanup |
 | 05 | [02_int_05_biome_from_scratch.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua) | Declaring a biome from scratch |
-| 06 | [02_int_06_events.lua](https://github.com/OWeinert/BetaMoon/blob/feature/tick-events/examples/02_int_06_events.lua) | Global events and typed event contexts |
+| 06 | [02_int_06_events.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_06_events.lua) | Global events and typed event contexts |
 | 07 | [02_int_07_input_shortcuts.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_07_input_shortcuts.lua) | Practical keyboard, mouse, and screen events |
 | 08 | [02_int_08_block_interactions.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_08_block_interactions.lua) | Activation, saved state, mining permission, and queried drops |
 | 09 | [02_int_09_attached_blocks.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_09_attached_blocks.lua) | Floor, wall, and ceiling support |
@@ -81,8 +81,8 @@ state, physical behavior, and event-driven logic.
 | 27 | [02_int_27_configurable_explosion.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_27_configurable_explosion.lua) | Selective explosion effects, attribution, and result snapshots |
 | 28 | [02_int_28_direct_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_direct_feature_placement.lua) | Previewing and atomically placing a feature from an item callback |
 | 29 | [02_int_29_composite_and_ordered_features.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua) | Weighted/sequence features and explicit placement dependencies |
-| 30 | [02_int_30_named_actions_controller.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_30_named_actions_controller.lua) | Named actions, configurable controls, and staged player movement |
-| 31 | [02_int_31_custom_particles.lua](https://github.com/OWeinert/BetaMoon/blob/dev/examples/02_int_31_custom_particles.lua) | PNG particles in a ring around a custom block; copy its custom_particles asset folder |
+| 30 | [02_int_30_named_actions_controller.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_30_named_actions_controller.lua) | Named actions, configurable controls, and staged player movement |
+| 31 | [02_int_31_custom_particles.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_31_custom_particles.lua) | PNG particles in a ring around a custom block; copy its custom_particles asset folder |
 
 ## Advanced
 
