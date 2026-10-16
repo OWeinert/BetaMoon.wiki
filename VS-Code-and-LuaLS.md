@@ -2,18 +2,23 @@
 
 [Home](Home) / [Getting started](Getting-Started) / VS Code and LuaLS
 
-The **BetaMoon Lua API** extension supplies definitions for BetaMoon on Minecraft Beta 1.7.3.
+The [**BetaMoon API** extension](https://marketplace.visualstudio.com/items?itemName=OWeinert.betamoon-api) supplies definitions for BetaMoon on Minecraft Beta 1.7.3.
 LuaLS uses them for API completion, hover documentation, signatures and type checking.
-You can package the matching editor extension locally as a VSIX.
 
 ## Install and enable
 
-1. Download the [matching addon source](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/main) and build its `.vsix` by following the [README instructions](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/blob/main/README.md#maintain-and-package).
-2. Run **Extensions: Install from VSIX...** in VS Code and select the downloaded BetaMoon `.vsix` file.
-   The extension declares [Lua by LuaLS](https://marketplace.visualstudio.com/items?itemName=sumneko.lua) as a dependency.
-   Offline installations need both extensions installed manually.
+1. Open [BetaMoon API on the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=OWeinert.betamoon-api) and select **Install** to open VS Code.
+   Alternatively, open VS Code's Extensions view and search for `@id:OWeinert.betamoon-api`.
+2. Confirm installation in VS Code. [Lua by LuaLS](https://marketplace.visualstudio.com/items?itemName=sumneko.lua)
+   is installed as a dependency.
 3. Open the folder containing your scripts and run **BetaMoon: Enable API for Workspace Folder**.
    Select the scripts folder if the workspace contains multiple folders.
+
+With the VS Code command-line tool installed, you can also run:
+
+```sh
+code --install-extension OWeinert.betamoon-api
+```
 
 Use the global `betamoon` directly, as shown in [Getting started](Getting-Started).
 Do not copy the editor definitions into `.minecraft/betamoon/scripts` or load them from a script.
