@@ -203,8 +203,10 @@ Custom fluid declarations accept `water` or `lava` as their material. This affec
 
 | Key | Value |
 | --- | --- |
+| `furnace_flame_background` | `"minecraft:furnace_flame_background"` |
 | `furnace_flame` | `"minecraft:furnace_flame"` |
 | `furnace_arrow` | `"minecraft:furnace_arrow"` |
+| `furnace_arrow_background` | `"minecraft:furnace_arrow_background"` |
 | `crafting_arrow` | `"minecraft:crafting_arrow"` |
 | `slot` | `"minecraft:slot"` |
 | `output_slot` | `"minecraft:output_slot"` |

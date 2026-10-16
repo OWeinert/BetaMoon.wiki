@@ -26,7 +26,7 @@ For example:
 .minecraft/
   betamoon/
     scripts/
-      03_adv_06_gui_showcase.lua
+      03_adv_07_gui_showcase.lua
       gui_showcase/
         panel.png
         state_on.png
