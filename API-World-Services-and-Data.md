@@ -185,4 +185,4 @@ NBT views are read-only and limited to 8 levels, 8,192 captured values, 1,024 en
 string, and 4,096 entries per byte array. Exceeding a bound makes capture fail with an error. NBT is intended for
 inspection and interoperability; a stable mod API should prefer declared data and capability operations.
 
-**Example:** [World service and data views](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_world_service_and_data.lua).
+**Example:** [World service and data views](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_world_service_and_data.lua).

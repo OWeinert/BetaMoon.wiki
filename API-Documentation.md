@@ -20,6 +20,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 
 | Reference | Covers |
 | --- | --- |
+| [Multiblocks](API-Multiblocks) | Pattern declarations, controller completion, lifecycle, reports and persistent data. |
 | [Blocks](API-Blocks) | Registration, properties, harvest rules and drops. |
 | [Block state and placement](API-Block-State-and-Placement) | Saved metadata, orientation and support. |
 | [Block shapes and rendering](API-Block-Shapes-and-Rendering) | Collision, selection, physics and render variants. |

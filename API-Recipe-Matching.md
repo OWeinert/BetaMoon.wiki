@@ -201,4 +201,4 @@ local matcher = betamoon.recipeMatchers:get("mymod:recipe_matcher/first_slot")
 
 Properties: `name` (qualified matcher name), `owner` (script filename), and `exists` (true while this registration is current and enabled). Registration is scoped to its owner generation; reload removes owned matchers and invalidates affected recipe plans.
 
-**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_09_contextual_processor/main.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10_advanced_fabrication/main.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11_matcher_cookbook/recipe_type.lua).
+**Examples:** [Context revalidation](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_10_contextual_processor/main.lua), [advanced matching](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_11_advanced_fabrication/main.lua), [custom matcher](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_13_matcher_cookbook/recipe_type.lua).

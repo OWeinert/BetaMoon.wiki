@@ -268,3 +268,10 @@ local ticks = ctx.fuels:getBurnTime(ctx.entity.inventory:get("fuel"), boilerFuel
 See [Fuels](API-Fuels).
 
 **Examples:** [Storage declarations](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_03_basic_storage/main.lua), [custom furnace](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).
+
+## Multiblock controller gate
+
+A live tile context exposes optional `ctx.multiblock` when its block is a managed controller. Check
+`ctx.multiblock:isFormed()` before continuing machine processing. Recognition does not change this tile's
+inventory, data, metadata or appearance. The handle expires when the callback returns; reacquire it in
+later callbacks. See [multiblocks](API-Multiblocks#controller-access).

@@ -1,6 +1,6 @@
 # BetaMoon wiki
 
-**This wiki targets BetaMoon 0.10.0-wip.**
+**This wiki targets BetaMoon 0.10.0.**
 
 These pages describe a development branch. Refer to the default wiki branch for released documentation.
 

@@ -312,3 +312,23 @@ Mutable; requires a player. Amount is integer 0–32767. Applies normal durabili
 ```lua
 ctx.stack:damage(1)
 ```
+
+## Multiblock controllers
+
+Block contexts expose `ctx.multiblock` when the current block is a registered automatic controller.
+Use `ctx.multiblock:isFormed()` as a cached processing gate; it becomes false as soon as relevant geometry
+changes and while verification is pending. It is absent for other blocks. Removed-block callbacks do not
+receive a replacement controller as the old one. See [multiblock access and lifecycle](API-Multiblocks#controller-access).
+
+Scoped world access also provides `checkMultiblock(definition, x, y, z, options?)` for pure detached reports
+and `getMultiblock(x, y, z)` for a controller instance, or nil. See [world checks](API-Multiblocks#world-checks).
+
+## Controllerless multiblock actions
+
+Scoped world access supports `findMultiblocks(definition, options)` for bounded pure discovery and
+`getMultiblocksAt(x, y, z, options?)` for known memberships. Item callbacks additionally expose
+`ctx:activateMultiblock(definition, x, y, z, options?)` to activate a chosen placement using the current player
+and held item. For ray-traced `onUse`, supply `options.clicked` and `options.face` from the hit.
+See [manual discovery and activation](API-Multiblocks#manual-finding-and-membership) for options, partial results,
+validation, and interaction handling. Instance handles provide `isActive()`, `activate()` and `deactivate()`;
+see [manual activation and deactivation](API-Multiblocks#manual-activation-and-deactivation).
