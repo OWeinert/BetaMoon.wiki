@@ -2,7 +2,7 @@
 
 [Lua API](API-Documentation) / [World generation](API-World-Generation) / Trees and local structures
 
-This former combined reference is now split into focused pages:
+Choose a reference for the feature you want to create:
 
 - [Trees](API-Worldgen-Trees) covers vanilla-style, procedural, and structure-backed trees.
 - [Local structures](API-Worldgen-Local-Structures) covers registration, placement processors, metadata transforms,

@@ -8,7 +8,7 @@ Service declarations are structural and require a restart after changes.
 Ticks follow actual local-world simulation updates and stop during pausing screens. Non-pausing screens
 continue them. Remote client worlds do not run authoritative services/networks. The Java agent is required
 for the simulation driver. Intervals count actual updates from runtime initialization, independently of
-world-time changes; counters reset when that runtime is recreated. See [tick timing](API-Events#tick-timing-and-compatibility).
+world-time changes; counters reset when that runtime is recreated. See [tick timing](API-Events#tick-timing).
 
 ## betamoon.systems:add(definition)
 

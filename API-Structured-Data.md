@@ -46,7 +46,7 @@ Structured data may nest at most four levels and one value may contain at most 4
 
 ## Persistence and compatibility
 
-Unknown saved fields remain in NBT, allowing an older script version to load and save data added by a newer version without erasing it. Missing declared fields receive their defaults. An incompatible saved type makes that data store unavailable and reports an error instead of silently converting the value.
+Unknown saved fields are preserved when loading and saving data. Missing declared fields receive their defaults. An incompatible saved type makes that data store unavailable and reports an error instead of silently converting the value.
 
 Adding a field with a compatible default is safe. Changing a field's type, narrowing a list limit, or changing nested structure requires a saved-world compatibility plan. Structural registrations still require a restart.
 

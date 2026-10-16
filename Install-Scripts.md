@@ -8,11 +8,6 @@ BetaMoon creates `.minecraft/betamoon/scripts` when it starts. It accepts:
 - a [packaged Lua mod](Packaged-Lua-Mods) directory containing `betamoon.mod.json`;
 - a packaged mod ZIP containing `betamoon.mod.json` at the ZIP root.
 
-On startup, BetaMoon moves an existing `.minecraft/lua_scripts` folder into
-`.minecraft/betamoon/scripts` when the new scripts folder is absent. If both exist,
-BetaMoon uses the new folder and leaves the old one untouched. If the move fails,
-BetaMoon loads the old folder for that session and logs a warning.
-
 ## Install a single-file mod
 
 1. Copy the package's Lua files into `betamoon/scripts`.

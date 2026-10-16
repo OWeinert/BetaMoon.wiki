@@ -19,7 +19,7 @@
 - [gui_tick](#gui_tick)
 - [game_tick](#game_tick)
 - [world_tick](#world_tick)
-- [Tick timing and compatibility](#tick-timing-and-compatibility)
+- [Tick timing](#tick-timing)
 - [screen_changed](#screen_changed)
 - [key_input](#key_input)
 - [mouse_input](#mouse_input)
@@ -116,7 +116,7 @@ betamoon.events:on("world_tick", function(event)
 end)
 ```
 
-### Tick timing and compatibility
+### Tick timing
 
 | Client state | `game_tick` | `gui_tick` | `world_tick` |
 | --- | --- | --- | --- |
@@ -135,9 +135,8 @@ World services and logical networks update after the native world update, follow
 The game/GUI contexts use the world/screen captured before publishing the two events; a listener changing
 the screen does not add or remove that tick's already-selected GUI notification.
 
-Compatibility: `game_tick` and `gui_tick` previously followed rendered frames; both now follow logical client
-ticks. `game_tick` also runs without a world. Adjust callbacks that assumed frame cadence or always-present
-world fields. Do not subscribe the same work to both events unless two calls while a screen is open are intended.
+Do not subscribe the same work to both `game_tick` and `gui_tick` unless two calls while a screen is open
+are intended.
 Subscriptions retain explicit unsubscribe and script-cleanup behavior; callback errors are reported and
 listeners remain subscribed.
 

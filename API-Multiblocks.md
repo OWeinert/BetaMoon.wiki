@@ -318,7 +318,7 @@ activation = { mode = "automatic" }
 
 Formation and activation are separate. A complete item-activated structure is formed while waiting for its item.
 `instance:isActive()` also requires verified formation; it is false immediately after a relevant edit or unload.
-Controller-based instances follow their existing formation gate and do not use these activation policies.
+Controller-based instances use formation as their processing gate and do not use these activation policies.
 
 | Field | Meaning |
 | --- | --- |
@@ -392,7 +392,7 @@ The target must still belong to the declaration's activation capture. Additional
 structural validation, claims or limits. A handled manual activation suppresses ordinary native fallback for that item use.
 
 Status adds `isActive`, `activationSaved` (including suspended intent), and `manuallyInhibited`.
-Calls on controller-based instances return `controller_managed`; their existing formation behavior is unchanged.
+Calls on controller-based instances return `controller_managed`.
 
 ## Manual finding and membership
 
@@ -464,9 +464,9 @@ uses 24 brick blocks and an outward-facing controller. Layers run bottom to top;
 
 | Layer | Front | Middle | Back |
 | --- | --- | --- | --- |
-| Bottom | `BBB` | `B.B` | `BBB` |
+| Bottom | `BBB` | `BBB` | `BBB` |
 | Middle | `B@B` | `B.B` | `BBB` |
-| Top | `BBB` | `BBB` | `BBB` |
+| Top | `BBB` | `B.B` | `BBB` |
 
 `B` is brick, `.` is air, and `@` is the controller. The machine gates existing recipe processing with
 `ctx.multiblock:isFormed()`. Every vanilla log variant yields charcoal without fuel. Its two-slot GUI

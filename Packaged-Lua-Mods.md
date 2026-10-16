@@ -44,8 +44,6 @@ of silently choosing one source.
 
 For packaged mods, prefer keeping all metadata in `betamoon.mod.json` and leave the entrypoint focused on lifecycle
 functions and registration. This gives each field one source of truth and avoids exact-match conflicts during edits.
-The distributed packaged examples follow this convention. Declaring the same field in both locations remains
-supported for compatibility, but provides no advantage for a new package.
 
 Unknown manifest fields, absolute paths, `..`, backslashes, duplicate dependencies, and missing entrypoints are
 rejected.

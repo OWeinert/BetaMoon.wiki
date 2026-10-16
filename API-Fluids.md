@@ -280,8 +280,8 @@ a matching clause leaves the fluid unchanged. Effects support `sound`, `volume`,
 Two rules cannot cover the same replacement fluid, counterpart, and face. Register separate non-overlapping face
 sets when multiple rules are required.
 
-Vanilla lava-water hardening is also represented by the shared interaction evaluator. It preserves the Beta behavior:
-a lava source becomes obsidian, non-falling levels 1–4 become cobblestone, water below does not trigger hardening,
+Vanilla lava-water contact follows Minecraft Beta behavior: a lava source becomes obsidian, non-falling levels 1–4
+become cobblestone, water below does not trigger hardening,
 and the fizz/smoke effect still occurs for contact which does not replace deep or falling lava. This built-in rule is
 permanent and cannot be replaced by a script rule.
 

@@ -41,7 +41,7 @@ Tags are accepted by placements through `biomes.includeTags` and `excludeTags`. 
 
 ## Biome lookup
 
-`get` and `getRequired` accept a keyed biome ID. For compatibility, they also accept a biome display name and can return native biome references. `find`, `first`, and `one` filter references by optional `name`, `owner`, and `vanilla` fields. `find` returns a result list, `first` returns the first match or `nil`, and `one` raises an error when more than one biome matches.
+`get` and `getRequired` accept a keyed biome ID. They also accept a biome display name and can return native biome references. `find`, `first`, and `one` filter references by optional `name`, `owner`, and `vanilla` fields. `find` returns a result list, `first` returns the first match or `nil`, and `one` raises an error when more than one biome matches.
 
 ## Biome reference and overrides
 
@@ -92,10 +92,6 @@ Inserting or removing an earlier inline decorator can change the generated posit
 where possible, or use explicitly keyed placements when results must remain stable. As with ordinary placements, explicit `before` and
 `after` edges take precedence.
 
-> **Important:** when a registered placement is referenced as a biome decorator, its original registration becomes a
-> reusable template and no longer generates globally. Attach it to every intended biome, or create a separate global
-> placement when both behaviors are required.
-
 ## Biome sources
 
 `betamoon.worldgen.biomeSources:add(definition)` returns a reference; `get` returns `nil` when absent and `getRequired` raises an error. Set `active = true` to select a source. When several active sources exist, the highest source `priority` wins; equal winning priorities are rejected instead of depending on script load order.
@@ -111,7 +107,7 @@ betamoon.worldgen.biomeSources:add {
 }
 ```
 
-A fixed source selects one registered keyed biome for every vanilla climate-table cell.
+A fixed source selects one registered keyed biome for all climate values.
 
 ### Common source field definitions
 
@@ -155,14 +151,14 @@ betamoon.worldgen.biomeSources:add {
 | `priority` | `0`; resolves overlapping entries. |
 
 `entries` accepts 1–256 records. Equal entry priorities use canonical biome-key order, so output remains deterministic.
-Uncovered cells retain vanilla selection. The World content debug export writes `worldgen_biome_sources.txt` with the
-selected source plus 64×64 overlap and uncovered-cell counts. It also writes `worldgen_surfaces.txt`; `biomes.txt`
+Unmatched climate ranges retain vanilla selection. The World content debug export writes
+`worldgen_biome_sources.txt` with the selected source and climate-range coverage. It also writes `worldgen_surfaces.txt`; `biomes.txt`
 includes keyed identity, tags, surface, and decorator counts.
 
 Changing an active biome source can change weather, colors, spawn filtering, and decoration over existing terrain after
 reopening the world. It does not rewrite already generated blocks.
 
-## Compatibility and migration: unkeyed biomes
+## Unkeyed biome declarations
 
 An unkeyed biome declaration supports `range`, `trees`, top/filler blocks, and vanilla spawn lists. Each range accepts `{ min = a, max = b }` or `{ a, b }`, with 0 ≤ min ≤ max ≤ 1. A keyed declaration can also include `range`, but use `biomeSources` to control where keyed biomes appear.
 
