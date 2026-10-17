@@ -5,6 +5,10 @@
 Features describe reusable bounded terrain changes. Placements decide when, where, and in what order a feature is
 attempted in newly populated chunks.
 
+Declarations accept optional `displayName`; references expose the resolved `displayName`, falling back to the
+canonical key. Labels do not change generation identity. Individual placements are listed in
+[Generation Settings](API-Worldgen-Terrain#choosing-generation-for-a-world); reusable templates are not separate switches.
+
 ## betamoon.worldgen.features:add(definition)
 
 Compiles a feature and returns a reference. Keys normalize to `namespace:feature/path`; `get` returns a reference or

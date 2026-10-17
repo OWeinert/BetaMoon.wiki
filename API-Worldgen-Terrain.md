@@ -3,7 +3,7 @@
 [World generation](API-World-Generation) / Terrain
 
 A generator profile selects terrain, biomes, surfaces, carvers and population for an Overworld. Register it during
-initialization. New worlds can select a default; an existing world retains its saved profile and generation signature.
+initialization. Players choose a profile in Create World; an existing world retains its saved selection.
 Worlds without a saved profile continue using their existing generator.
 
 ## Registration and lookup
@@ -31,7 +31,7 @@ local flat = betamoon.worldgen.terrain.sources:add {
     }
 }
 betamoon.worldgen.generatorProfiles:add {
-    key = "myworld:generator/flat", defaultForNewWorlds = true,
+    key = "myworld:generator/flat", displayName = "Flat grassland",
     dimensions = {overworld = {
         terrain = flat, surfaces = "none",
         population = {native="none", betamoon={undergroundFeatures=false}}
@@ -42,8 +42,7 @@ betamoon.worldgen.generatorProfiles:add {
 | Profile field | Behavior |
 | --- | --- |
 | `key` | Required stable generator key. |
-| `defaultForNewWorlds` | New-world default candidate; false by default. |
-| `priority` | Highest candidate wins; a tie at the highest default priority is an error. |
+| `displayName` | Optional name shown in Create World; defaults to the canonical key. |
 | `dimensions.overworld` | Required generation settings; this terrain API supports the Overworld. |
 
 | Overworld setting | Behavior |
@@ -59,12 +58,49 @@ betamoon.worldgen.generatorProfiles:add {
 | `features`, `structures` | Optional `{include,exclude,includeTags,excludeTags}` string arrays. Exclusions win; keys are canonical feature/placement/structure keys. |
 
 An open world retains its generation definition. An incompatible edit is rejected when reopening its save;
-restore matching definitions or a consistent world backup. Changing a default candidate's priority does not
-change its terrain definition. Script refreshes do not rewrite existing chunks.
+restore matching definitions or a consistent world backup. Script refreshes do not rewrite existing chunks.
 
 Safe spawn selection has a fixed search bound. A void world needs an explicit platform, suitable terrain, or a
 deliberate `spawn.requireSafeGround=false`. The [original-spawn anchor](API-Worldgen-Spatial-Fields#anchors) remains
 fixed when the current spawn changes. Original-spawn-dependent biome selection requires an owned source.
+
+## Choosing generation for a world
+
+Create World starts with **World Generation: Minecraft**. Left-click the button to cycle forward through registered profiles;
+right-click to cycle backward. Both directions wrap around the list.
+Minecraft uses the native base generator with the ordinary defaults of installed generation content.
+
+**Generation Settings...** opens a searchable list of native categories, generation stages, registered ore/feature
+placements, regional structures and eligible biomes for the Overworld. Click category or parent names to
+expand or collapse their children; the right-hand chevron points down when open and up when closed. Click
+the separate checkbox on the left to toggle an entry. Search reveals matching entries inside closed sections.
+Use Up/Down to navigate, Space to toggle, Enter to expand or collapse, and Left/Right to close or open. Native ores are one aggregate choice; registered ore placements have individual choices.
+Reusable feature templates and structure pieces are not separate generation switches.
+
+- **Done** retains this visit's edits. **Cancel** or Escape discards them.
+- **Reset to Preset** restores the selected preset's baseline; choose Done to retain the reset.
+- A yellow `*` marks a preset whose choices differ from its baseline. Cycling away and back preserves each draft.
+- Disabling a parent greys out its children and preserves their checkmarks. A disabled parent always disables
+  generation of its children, including checked ones.
+- Fixed biomes and explicit fallback biomes are locked when required by the profile. Keep at least one eligible
+  biome enabled. Disabled climate biomes are replaced deterministically by the nearest enabled climate choice;
+  the same selection is used for terrain generation and later biome queries.
+
+Tab/Shift+Tab moves between controls. In the settings list, Up/Down, Page Up/Page Down and Home/End navigate;
+Space toggles available checkboxes; Enter expands or collapses parent rows. The mouse wheel scrolls the list.
+
+Returning to world selection discards all drafts. Creating the world saves only its selected preset and resolved
+choices. Later loads restore these choices before generation; newly registered placements do not automatically
+join that save. Changes affect generation in new worlds, not existing chunks. Existing saves retain their saved
+profile or native generator. A missing generator opens a warning listing missing content. Cancel returns to
+world selection. **Load Anyway** opens a confirmation: Cancel closes it; Yes loads with Minecraft generation
+for that session. The saved profile and settings remain unchanged. Restore the missing definitions and reopen
+the world to resume the selected generator. Newly generated Minecraft chunks remain saved and may meet the
+original terrain at visible boundaries. Consider backing up the world first. Corrupt records and incompatible
+content still require matching definitions or a consistent backup.
+
+Custom generator profiles and eligible declarations accept optional `displayName`. If omitted, the UI uses their
+canonical key; native entries use Minecraft's names. Changing a display label does not change generation identity.
 
 ## Raw block states
 
@@ -146,7 +182,7 @@ Other installed mods retain their population callbacks.
 | --- | --- |
 | `source:sample(world,x,z)` | `{height,sourceKey,signature}`; profile maps add `profiles={{key,weight},...}`. |
 | `heightProfile:sample(world,x,z)` | `{height,profileKey,signature}`. |
-| `generatorProfiles:getSelected(world)` | Saved generator reference, or nil for a world without one. |
+| `generatorProfiles:getSelected(world)` | Active generator reference, or nil without one or during confirmed Minecraft fallback. |
 | `generator:describe()` | `{key,owner,signature,nativeTerrain,surfaces,carvers,stages,stagePolicy,nativeCategories,contentFilters,dependencies}`. |
 | `generator:sampleHeightOutput(world,name,x,z)` | Authored value; `nil,"unknown_output"` when absent. |
 | `generator:previewChunk(world,chunkX,chunkZ)` | Raw chunk report without loading or publishing a chunk. |
@@ -169,7 +205,7 @@ A `beta_compatible` source may provide `noise = {continental = field, erosion = 
 
 `profile:exportChunk(world, chunkX, chunkZ)` exports the raw preview's heightmaps, hash and signature to BetaMoon's debug directory and returns its file path. It has the same preview limitations as `previewChunk`.
 
-Generator profiles currently apply to the Overworld in local gameplay. Existing worlds without a saved generator choice retain native generation. A saved profile with missing or changed dependencies prevents opening the world; restore matching definitions or a consistent backup. Reloaded generation declarations apply to subsequently opened worlds; an open world retains its selected terrain and population catalogs.
+Generator profiles currently apply to the Overworld in local gameplay. Existing worlds without a saved generator choice retain native generation. A missing saved generator offers the confirmed, temporary Minecraft fallback described above. Other missing or changed dependencies require matching definitions or a consistent backup. Reloaded generation declarations apply to subsequently opened worlds; an open world retains its selected terrain and population catalogs.
 
 Height-profile `sample` results include `slope` and `slopeLimitExceeded`. The optional `surfaceSlopeLimit` is a diagnostic threshold; it does not reshape terrain.
 
@@ -178,3 +214,5 @@ Nested source layers, profile-map profiles/fallbacks, carvers and generator biom
 Generation compatibility includes the population catalog (feature/placement/structure declarations, structure contents, legacy ore settings, and referenced structure-loot definitions). Changes to these definitions require matching saved-world generation settings before reopening the world. Atmosphere profiles remain independent of this compatibility check.
 
 Procedural Lua features should use their provided seeded random source and avoid mutable external state. Their callback-owning package code participates in generation compatibility, so edits to that package may require restoring matching code before reopening a generated world.
+
+**Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) introduces an owned JSON terrain preset; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) combines blended height profiles, material strata, spatial biomes, cave sheets, authored heights and raw preview exports.

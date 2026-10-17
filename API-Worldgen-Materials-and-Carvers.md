@@ -79,3 +79,5 @@ entities. Native delegated terrain retains native caves; choose an owned source 
 Carver declarations are checked against a conservative mask-work estimate: at most 32 million operations per carver or composition, and 64 million across a generator profile's carvers. Reduce radii, length, count or composed children if validation reports a budget error. These checks happen when definitions load.
 
 Carvers may restrict columns with `biomes = {include, exclude, includeTags, excludeTags}` and `profiles = {heightProfileReference, ...}`. Exclusions win. A profile filter matches a positive blend contribution from a profile-map source (including one inside a composed source). Sources without height profiles do not match this filter. Child biome/profile filters also apply inside composed masks.
+
+**Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) uses a tunnel carver; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) demonstrates stratified material rules and a field carver filtered by height-profile contributions.

@@ -6,6 +6,9 @@ Trees are reusable atomic features. They can use a vanilla-style adapter, bounde
 several authored local structures. Schedule the returned reference through an ordinary placement or place it directly
 from an authoritative callback.
 
+Declarations accept optional `displayName` for generation menus; the canonical key is used when omitted.
+Names are presentation labels and do not change generation identity.
+
 ## betamoon.worldgen.trees:add(definition)
 
 Compiles a tree and returns a feature reference. Keys normalize to `namespace:tree/path`; `get` returns a reference or
@@ -117,4 +120,4 @@ structure template is required. A direct placement's explicit rotation or mirror
 
 References expose `getKey()` and all ordinary feature `preview`/`place` behavior.
 
-**Examples:** [simple tree placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_31_simple_tree_placement.lua) and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_22_complete_worldgen_pack).
+**Examples:** [simple tree placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_31_simple_tree_placement.lua) and [Rolling Meadows preset](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows).

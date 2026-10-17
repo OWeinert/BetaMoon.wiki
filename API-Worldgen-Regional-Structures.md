@@ -6,6 +6,9 @@ Regional structures assemble registered [local structures](API-Worldgen-Local-St
 that can cross chunk boundaries. BetaMoon saves the chosen start, pieces, transforms, terrain adjustments, and completed
 chunk parts with the world so generation order and restarts do not change the layout.
 
+Declarations accept optional `displayName` for generation menus; the canonical key is used when omitted.
+Names are presentation labels and do not change generation identity.
+
 ## betamoon.worldgen.structures:addRegional(definition)
 
 Registers a regional structure and returns a reference. Keys normalize to `namespace:structure/path`.
@@ -148,7 +151,7 @@ been planned. Locating does not generate or load terrain.
 The World content debug export includes `worldgen_regional_structures.txt` with distribution settings, limits,
 completed or recovered chunk counts, block totals, rejection reasons, and disabled state.
 
-**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_21_regional_structures).
+**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_13_regional_structures).
 
 ## Generation stage, tags and geographic selection
 
