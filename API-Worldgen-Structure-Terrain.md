@@ -105,7 +105,7 @@ Foundation cores, terrace cores, conform selections, and footprint excavation sh
 | `padding` / `inset` | Bounded dilation or erosion from 0 through 8. An inset may not remove required support. |
 | `cornerRadius` | Radius from 0 through 16 for `rounded_bounds`. |
 | `preserveHoles` | Retains courtyards and other holes while applying a filled shape. |
-| `select` | Filters support cells by `states`, `tags`, `match = "any"|"all"`, authored `bounds`, local `height`, or `nearMarker`. |
+| `select` | Filters support cells by `states`, `tags`, `match = "any"\|"all"`, authored `bounds`, local `height`, or `nearMarker`. |
 | `exclude` | Removes matching `states` or `tags`. |
 
 `select.states` requires one of the listed symbolic palette-state names. `select.tags` checks the combined palette and
