@@ -14,6 +14,9 @@
   - [Common element fields](#common-element-fields)
   - [Image sources](#image-sources)
   - [type = "image"](#type--image)
+  - [type = "slot"](#type--slot)
+  - [type = "panel"](#type--panel)
+    - [Composing side tabs](#composing-side-tabs)
   - [type = "text"](#type--text)
   - [type = "progress"](#type--progress)
   - [type = "state_image"](#type--state_image)
@@ -84,11 +87,11 @@ Without an explicit image/builtin/style, layout preset selects the background. B
 | `type` | Required element type below. |
 | `x`, `y` | 0; local pixel offsets, including parent group offsets. |
 | `anchor` | top_left; other values listed below. |
-| `layer` | content; background/content/foreground drawing order. |
+| `layer` | content, except panel defaults to background; background/content/foreground drawing order. |
 | `visibleWhen` | Optional condition. |
 | `tooltip` | Optional text or list of lines. |
 
-Fixed-size elements must fit the canvas. Item previews occupy 16×16 pixels. Anchors: top_left, top_center, top_right, center, bottom_left, bottom_center, bottom_right.
+Fixed-size elements must fit the main canvas or the area covered by declared panels. Panels may extend beyond the main canvas. Item previews occupy 16×16 pixels. Anchors: top_left, top_center, top_right, center, bottom_left, bottom_center, bottom_right.
 
 ### Image sources
 
@@ -111,6 +114,79 @@ Draws an image. Required image/builtin source. Optional positive `width`, `heigh
 ```lua
 { type = "image", builtin = "minecraft:slot", x = 20, y = 20 }
 ```
+
+### type = "slot"
+
+Draws a purely visual Minecraft slot frame at any position. Optional integer `width` and `height` describe
+the **inner area**, each defaulting to 16. The frame adds a fixed one-pixel border on every side, so the default
+outer size is 18×18. `x` and `y` locate the outer upper-left corner; anchors and layout bounds use the outer size.
+
+```lua
+elements = {
+    { type = "slot", x = 20, y = 20 },
+    { type = "slot", x = 60, y = 20, width = 32, height = 24 }
+}
+```
+
+Dimensions must be 1–254, and the complete frame must fit inside the GUI layout. The corners and border retain
+their size when the inner area changes. The frame follows the active Minecraft container texture and accepts
+the common group, anchor, layer, visibility and tooltip fields.
+
+Interactive inventory slots are configured separately in the [container definition](API-Containers).
+The `image` form with `builtin = "minecraft:slot"` remains supported; its dimensions describe the complete image
+and resizing stretches the sprite.
+
+### type = "panel"
+
+Draws a resizable Minecraft-style visual panel, using the furnace GUI frame with an empty center.
+Corners and the four-pixel border keep their size. The active Minecraft texture pack supplies the frame's appearance.
+
+| Field | Meaning |
+| --- | --- |
+| `width`, `height` | Required integers 9–256. Full outer size, including the border. |
+| `color` | Optional RGB tint or named GUI color. Default white preserves the original frame colors. |
+| `layer` | Defaults to `background`, behind ordinary content and controls. |
+
+```lua
+{ type = "panel", x = 176, y = 12, width = 64, height = 100, color = "dark_green" }
+```
+
+Panels can extend to the sides, above or below the main layout. Other elements can occupy that additional area,
+including across the join between the main layout and a panel. Main layout coordinates, background size and
+centering stay based on `layout.width` and `layout.height`; leave enough screen space for the chosen panel size.
+
+Use a group to share positioning and visibility between a panel and its contents. An empty visible side-panel
+surface behaves as GUI background when clicked. Controls placed on it retain their declared behavior.
+
+#### Composing side tabs
+
+Combine panels with [container controls and session fields](API-Containers#controls). For a toggleable tab,
+include these fields in the container declaration:
+
+```lua
+session = { tabOpen = { type = "boolean", default = false } },
+controls = { tab = { type = "toggle", bind = { session = "tabOpen" } } }
+```
+
+For a main layout width of 176, the GUI can place its tab and expanded content to the right:
+
+```lua
+elements = {
+    { type = "panel", x = 176, y = 12, width = 24, height = 24, color = "dark_green" },
+    { type = "toggle_button", control = "tab", x = 178, y = 14, width = 20, height = 20, text = "+" },
+    { type = "group", x = 176, y = 40,
+      visibleWhen = { session = "tabOpen", equals = true },
+      elements = {
+          { type = "panel", width = 64, height = 100, color = "dark_green" },
+          { type = "text", text = "Settings", x = 8, y = 8 },
+          { type = "slot", x = 12, y = 30 }
+      }
+    }
+}
+```
+
+Use an integer session field and equality conditions for several selectable tabs. The panel supplies the visual
+surface; the container's controls define the actions and values.
 
 ### type = "text"
 
@@ -246,7 +322,7 @@ visibleWhen = { field = "progress", greaterThan = 0 }
 
 ### Colors
 
-Accept an integer color or named Minecraft color: black, dark_blue, dark_green, dark_aqua, dark_red, dark_purple, gold, gray, dark_gray, blue, green, aqua, red, light_purple, yellow, white.
+Accept an integer color or one of these named colors: black, dark_gray, gray, white, red, dark_red, green, dark_green, yellow, gold, blue, aqua.
 
 ### Synchronized presentation
 
