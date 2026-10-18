@@ -14,6 +14,7 @@
 - [render.bounds](#renderbounds)
 - [render.pass](#renderpass)
 - [render.variants](#rendervariants)
+  - [render.variantBy](#rendervariantby)
   - [render.variants[metadata].appearance](#rendervariantsmetadataappearance)
 
 </details>
@@ -68,8 +69,8 @@ Table keyed by metadata integers 0–15. Each entry supplies texture, tint, or a
 
 | Variant field | Type | Default / meaning |
 | --- | --- | --- |
-| `texture` | integer 0–255 | All-face atlas index; omitted uses base textures. |
-| `textures` | map of face names to integers 0–255 | Overrides individual physical faces. |
+| `texture` | texture input or integer 0–255 | All-face texture asset, script-relative path or atlas index; omitted uses base textures. |
+| `textures` | map of face names to texture inputs or integers 0–255 | Overrides individual physical faces. |
 | `color` | integer 0–0xFFFFFF | RGB tint; default 0xFFFFFF. |
 | `appearance` | appearance table or false | [Variant model appearance](#rendervariantsmetadataappearance); omitted inherits the default. |
 
@@ -82,7 +83,15 @@ render = {
 }
 ```
 
-Variant texture values are atlas indices, not PNG paths. Base [texture declarations](API-Textures) accept custom paths. Variant face maps use individual faces, not the broad `all`/ `sides` assignments of the base map.
+Variant textures accept [texture assets and paths](API-Textures) as well as atlas indices. Variant face maps use
+`down`, `up`, `north`, `south`, `west`, `east`; each face overrides the uniform `texture` when both are supplied.
+
+### render.variantBy
+
+Optional `"metadata"` (default) or `"subtype"`. Metadata mode uses the complete saved value. Subtype mode requires
+[declared block subtypes](API-Blocks#subtypes-and-preservedropmetadata) and selects textures, tint and model appearance
+using only those bits. A colored directional block can therefore share one visual definition per color across
+all facings. Variant keys must be valid subtype metadata; animation callbacks still receive the full saved metadata.
 
 **Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_16_block_shapes.lua).
 
