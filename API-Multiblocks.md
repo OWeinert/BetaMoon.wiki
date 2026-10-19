@@ -11,15 +11,10 @@ Formation preserves member blocks, metadata, tile data, inventories and appearan
 ## Registry
 
 | Function | Behavior |
-
 | --- | --- |
-
 | `betamoon.multiblocks:add(definition)` | Declare during initialization/reload; returns a definition reference. |
-
 | `betamoon.multiblocks:get(key)` | Reference, or nil if absent. |
-
 | `betamoon.multiblocks:getRequired(key)` | Reference; raises an error if absent. |
-
 | `definition:getKey()` | Canonical namespaced key, with content type `multiblock`. |
 
 References expire when their definition is replaced or its script disappears. A failed declaration publication
@@ -29,36 +24,22 @@ retains the previous working definition. Reacquire references after a successful
 ## Declaration
 
 | Field | Meaning |
-
 | --- | --- |
-
 | `key` | Required namespaced content key. |
-
 | `discovery` | Optional [controllerless discovery](#controllerless-discovery); excludes `controller`. |
 | `activation` | Optional [activation policy](#activation); requires `discovery`, defaults to automatic. |
 | `canActivate`, `onActivated`, `onDeactivated` | Optional [activation callbacks](#activation-callbacks). |
 | `controller` | Optional resolved block reference. Each block can bind one automatic definition. |
-
 | `facing` | Fixed `north`, `east`, `south` or `west`. Required for controllers without declared horizontal `facing` state. |
-
 | `layers` | Dense list of layers, each a dense list of equal-width row strings. |
-
 | `cells` | Alternative sparse list of `{x, y, z, symbol}` offsets. Excludes `layers` and `repeatLayers`. |
-
 | `palette` | Symbol-to-rule table. Ordinary rules use resolved block references. |
-
 | `mirror` | Default false. Allow mirrored checks; automatic matching tries unmirrored first at each repeat size. |
-
 | `exclusive` | Default false. Reject sharing required non-air cells with another formed structure. |
-
 | `constraints` | Optional count or `allSame` constraints, at most 64. |
-
 | `captures` | Named selections of symbols for `getMatches(name)`. Names cannot shadow symbols. |
-
 | `repeatLayers` | Optional bounded repeated layer section; see below. |
-
 | `data` | Optional [structured data](API-Structured-Data) schema, without entity references. |
-
 | `onFormed`, `onInvalidated`, `onSuspended`, `onResumed` | Optional functions taking a multiblock context. |
 
 Layers run bottom to top. Rows run front to back; characters run left to right. Authored front is north,
@@ -90,23 +71,14 @@ authored Y/Z/X offsets rather than string indices.
 ## Palette rules
 
 | Rule | Matches |
-
 | --- | --- |
-
 | Resolved block reference | That block identity, any metadata. |
-
 | `{block = reference}` | Same identity rule. |
-
 | `{block = reference, damage = integer}` | Literal metadata 0–15. |
-
 | `{block = reference, state = fields}` | Declared semantic states; horizontal `facing` values rotate/mirror with the pattern. |
-
 | `{air = true}` | Actual air. |
-
 | `{anyOf = rules}` | Boolean OR of 1–32 rules. |
-
 | `{allOf = rules}` | Boolean AND of 1–32 rules. |
-
 | `{notRule = rule}` | Negation at a loaded, readable position. |
 
 Use exactly one main rule form. `damage` and `state` require `block`; together they both must match.
@@ -194,17 +166,11 @@ at managed controllers also expose optional `ctx.multiblock`. These handles expi
 world, controller replacement or definition reload.
 
 | Instance method/field | Behavior |
-
 | --- | --- |
-
 | `isFormed()` | Cached verified usability; immediately false after a relevant change or chunk unload. |
-
 | `getStatus()` | Detached lifecycle/report snapshot. |
-
 | `getMatches(symbolOrCapture)` | Detached coordinate list when formed; otherwise `nil, reason`. Unknown names raise an error. |
-
 | `requestCheck()` | Mutable callbacks only; queue a coalesced check. |
-
 | `data:get(name)` / `data:set(name, value)` / `data:snapshot()` | Persistent declared values, using structured-data validation. |
 
 Lifecycle status is `checking`, `formed`, `unformed`, `suspended` or `removed`. `getStatus()` additionally
@@ -218,15 +184,10 @@ while checking; use `isFormed()` to gate machine work. Reading status does not p
 ## Lifecycle callbacks and persistence
 
 | Callback | Trigger |
-
 | --- | --- |
-
 | `onFormed(ctx)` | New or confirmed-unformed controller verifies complete. |
-
 | `onInvalidated(ctx)` | Previously usable geometry fails, or its controller is removed. |
-
 | `onSuspended(ctx)` | Previously usable geometry cannot be verified because required chunks are unavailable. |
-
 | `onResumed(ctx)` | Suspended/saved previously usable geometry verifies complete again. |
 
 Contexts contain `x`, `y`, `z`, `key`, declaring-script `owner`, `reason`, detached `report`, scoped `world`, `multiblock`, and
@@ -264,15 +225,10 @@ Patterns are at most 32 per axis and required world Y is 0–127. Script limits 
 owner, 4096 globally; at most one repeat section is supported.
 
 | Setting in `config/betamoon.cfg` | Default | Range |
-
 | --- | --- | --- |
-
 | `multiblocks.maxRequiredCells` | 4096 | 1–32768 per expanded candidate |
-
 | `multiblocks.visitsPerTick` | 65536 | 256–1048576 shared discovery/matching work |
-
 | `multiblocks.maxInstances` | 4096 | 1–65535 per active world |
-
 | `multiblocks.maxInstancesPerOwner` | 1024 | 1–65535 per script/world |
 
 Checks may span ticks under load; pending geometry stays unusable. Explicit diagnostics have a separate
