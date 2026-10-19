@@ -47,7 +47,7 @@ Numeric IDs are save-local: use keys for persistent identity and selectors.
 | Field | Values / default |
 | --- | --- |
 | `key` | Required custom key. |
-| `displayName` | Optional plain-text label, 1–128 characters; defaults to key. `name` is a legacy alias; `displayName` wins. |
+| `displayName` | Optional plain-text label, 1–128 characters; defaults to key. `name` is an alias; `displayName` wins. |
 | `generator` | Required generator selection below. |
 | `seed` | `{type="derived",salt=""}` by default; independent deterministic seed from root seed and key. |
 | `coordinateScale` | `1/1024`–`1024`, default `1`. Used by explicit scaled teleportation only. |
@@ -142,8 +142,8 @@ An uninitialized original-spawn-dependent query returns `anchor_unavailable`; fi
 anchor before initialization. Unknown output names return `unknown_output`.
 
 Placements, ores, regional structures and natural spawns accept canonical dimension key/reference selections.
-Use `{type="any_dimension"}` to opt into all dimensions. Existing omitted defaults remain native-only, and the
-legacy `both`/`all` aliases mean the two native dimensions. Fixed [anchors](API-Worldgen-Spatial-Fields) accept a
+Use `{type="any_dimension"}` to opt into all dimensions. Omitted selections use each API's native-world default;
+`both`/`all` mean Overworld and Nether. Fixed [anchors](API-Worldgen-Spatial-Fields) accept a
 dimension key/reference. Atmosphere scopes use `{type="dimension",key=moon}`.
 
 ## Reloading and missing scripts
@@ -160,5 +160,5 @@ loading a valid current world. Dimension data is retained when scripts are remov
 with Minecraft terrain.
 
 Native Nether portals keep their normal Overworld/Nether behavior. In custom dimensions they do not choose a destination;
-scripts should call the separate [teleport API](API-Teleportation). Maps distinguish canonical dimensions, including
-custom dimensions beyond native byte IDs. Other mods that inspect only native map bytes may not recognize these maps.
+scripts should call the separate [teleport API](API-Teleportation). Maps distinguish custom dimensions; compatibility
+with other mods depends on their custom-dimension support.

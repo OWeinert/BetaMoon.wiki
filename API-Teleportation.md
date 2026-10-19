@@ -23,7 +23,7 @@ local ticket, reason = betamoon.teleport:request(ctx.player, moon, {
 
 `betamoon.teleport:request(player,dimension,options?)` returns a retainable ticket, or `nil,reason` for an immediate
 refusal. Dimension is a canonical key/reference or native alias. Options are copied at acceptance; execution starts
-after the callback unwinds. Only one request can prepare at a time. No terminal event/callback is emitted for an
+after the requesting callback returns. Only one request can prepare at a time. No terminal event/callback is emitted for an
 immediate refusal. Structural mistakes, unknown option fields and expired access raise Lua errors.
 
 ### Arrival
@@ -96,13 +96,13 @@ Progress contains `id,state,stage,elapsedTicks,preparedChunks,candidateChecks`. 
 `id,success,state,reason?,source?,destination?,usedFallback,returnRemembered,operation,fallbackReason?`.
 Locations contain `dimensionKey,x,y,z,yaw,pitch`. `operation` is `teleport` or `respawn`.
 
-The result passed to `onComplete` additionally contains fresh `world`/`player` access when the current session is coherent.
+The result passed to `onComplete` additionally contains fresh `world`/`player` access when the current world and player are available.
 These handles expire on callback return. They can be absent after recovery or session replacement. Ticket results retain
 only detached values and remain readable later. If the script unloads, pending work cancels and its callback is not called.
 
 Successful cross-world notification order is `world_leave`, `world_join`, `dimension_changed`, `teleport_completed`, then
-the requester callback. Same-world movement emits no dimension/world transition. Living teleportation retains inventory,
-health and the player object. At commit, open containers close normally: any cursor stack is dropped in the source
+the requester callback. Same-world movement emits no dimension/world transition. Living teleportation retains inventory
+and health. At commit, open containers close normally: any cursor stack is dropped in the source
 world before transfer. Cancelled preparation restores the open screen and cursor. Respawn follows native death drops
 and creates a replacement player.
 

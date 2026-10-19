@@ -2,8 +2,9 @@
 
 [World generation](API-World-Generation) / Terrain
 
-A generator profile selects terrain, biomes, surfaces, carvers and population for an Overworld. Register it during
-initialization. Players choose a profile in Create World; an existing world retains its saved selection.
+A generator profile selects terrain, biomes, surfaces, carvers and population for an Overworld or custom
+[dimension](API-Dimensions). Register it during initialization. Players choose an Overworld profile in Create World;
+an existing world retains its saved selection.
 Worlds without a saved profile continue using their existing generator.
 
 ## Registration and lookup
@@ -74,7 +75,7 @@ Minecraft uses the native base generator with the ordinary defaults of installed
 placements, regional structures and eligible biomes for the Overworld. Click category or parent names to
 expand or collapse their children; the right-hand chevron points down when open and up when closed. Click
 the separate checkbox on the left to toggle an entry. Search reveals matching entries inside closed sections.
-Use Up/Down to navigate, Space to toggle, Enter to expand or collapse, and Left/Right to close or open. Native ores are one aggregate choice; registered ore placements have individual choices.
+Native ores are one aggregate choice; registered ore placements have individual choices.
 Reusable feature templates and structure pieces are not separate generation switches.
 
 Nether- and Sky-based presets offer a single **Minecraft population** switch because their native generation
@@ -91,7 +92,8 @@ Without an explicit biome source, these presets retain their native Hell/Sky bio
   the same selection is used for terrain generation and later biome queries.
 
 Tab/Shift+Tab moves between controls. In the settings list, Up/Down, Page Up/Page Down and Home/End navigate;
-Space toggles available checkboxes; Enter expands or collapses parent rows. The mouse wheel scrolls the list.
+Space toggles available checkboxes; Enter expands or collapses parent rows; Left/Right closes or opens them.
+The mouse wheel scrolls the list.
 
 Returning to world selection discards all drafts. Creating the world saves only its selected preset and resolved
 choices. Later loads restore these choices before generation; newly registered placements do not automatically
@@ -172,7 +174,8 @@ positive widths smoothly blend envelopes on a stable grid independent of chunk b
 `populationPolicies:add {key,native?,betamoon?}`
 
 Native population is `all` (default), `none`, or boolean flags: `lakes`, `dungeons`, `clay`, `ores`, `trees`,
-`vegetation`, `springs`, `snow`, `animals`. Unspecified flags are enabled. Granular flags require the native Beta chunk provider; replacement providers can use `all` or `none`. Animals controls native natural spawning;
+`vegetation`, `springs`, `snow`, `animals`. Unspecified flags are enabled. Per-feature native flags require Minecraft's
+Overworld generator; other native families and replacement generators accept `all` or `none`. Animals controls native natural spawning;
 none skips native population and native natural spawning.
 
 The betamoon table independently enables `undergroundStructures`, `undergroundFeatures`, `surfaceStructures`,
@@ -196,7 +199,7 @@ Source previews expose an authored envelope where available. Density without a p
 world_surface, ocean_floor, fluid_surface and motion_blocking; empty height is -1. Reports are before population.
 
 Native delegation returns `nil,"native_preview_unavailable"` for a raw preview. Queries require a scoped world
-from an action/event callback, integer world/chunk coordinates, and the Overworld. Placements select an authored
+from an action/event callback and integer world/chunk coordinates. Placements select an authored
 height output with `{type="authored",output="name",offset=0}`.
 
 ### Bounded bands and Beta overrides
@@ -209,15 +212,16 @@ A `beta_compatible` source may provide `noise = {continental = field, erosion = 
 
 `profile:exportChunk(world, chunkX, chunkZ)` exports the raw preview's heightmaps, hash and signature to BetaMoon's debug directory and returns its file path. It has the same preview limitations as `previewChunk`.
 
-Generator profiles currently apply to the Overworld in local gameplay. Existing worlds without a saved generator choice retain native generation. A missing saved generator offers the confirmed, temporary Minecraft fallback described above. Other missing or changed dependencies require matching definitions or a consistent backup. Reloaded generation declarations apply to subsequently opened worlds; an open world retains its selected terrain and population catalogs.
+Reloaded generation declarations apply when a world is next opened. An open world retains its selected terrain,
+biomes and population settings.
 
 Height-profile `sample` results include `slope` and `slopeLimitExceeded`. The optional `surfaceSlopeLimit` is a diagnostic threshold; it does not reshape terrain.
 
 Nested source layers, profile-map profiles/fallbacks, carvers and generator biome sources may be inline declaration tables or registered references. Inline declarations do not need a key. Material rules allow up to 256 expanded nodes and 2,048 estimated operations per occupied cell.
 
-Generation compatibility includes the population catalog (feature/placement/structure declarations, structure contents, legacy ore settings, and referenced structure-loot definitions). Changes to these definitions require matching saved-world generation settings before reopening the world. Atmosphere profiles remain independent of this compatibility check.
-
-Procedural Lua features should use their provided seeded random source and avoid mutable external state. Their callback-owning package code participates in generation compatibility, so edits to that package may require restoring matching code before reopening a generated world.
+Generation compatibility includes feature, placement and structure declarations, structure contents, ore settings
+and referenced structure-loot definitions. Changes to these definitions require matching saved-world generation
+settings before reopening the world. Atmosphere profiles remain independent of this compatibility check.
 
 **Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) introduces an owned JSON terrain preset; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) combines blended height profiles, material strata, spatial biomes, cave sheets, authored heights and raw preview exports.
 

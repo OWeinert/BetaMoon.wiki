@@ -11,7 +11,7 @@ canonical key. Labels do not change generation identity. Individual placements a
 
 ## betamoon.worldgen.features:add(definition)
 
-Compiles a feature and returns a reference. Keys normalize to `namespace:feature/path`; `get` returns a reference or
+Registers a reusable feature and returns a reference. Keys normalize to `namespace:feature/path`; `get` returns a reference or
 `nil`, and `getRequired` raises an error.
 
 ```lua

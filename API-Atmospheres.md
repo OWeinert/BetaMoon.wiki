@@ -34,7 +34,7 @@ to zero within ±1000000; blend distance is 0..256 blocks.
 
 | Scope | Fields |
 | --- | --- |
-| `dimension` | `{type="dimension",key="example:moon"}` or a dimension reference. Legacy `id=0`/`-1` supports native worlds; do not combine `key` and `id`. |
+| `dimension` | `{type="dimension",key="example:moon"}` or a dimension reference. `id=0`/`-1` selects Overworld/Nether; do not combine `key` and `id`. |
 | `biome` | `{type="biome",keys={...},tags={...}}`; at least one namespaced biome key/tag. |
 | `region_tag` | `{type="region_tag",tag="myworld:region"}`; registered regional-structure tag. |
 
