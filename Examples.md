@@ -101,7 +101,7 @@ and gameplay assets together.
 | 04 | [03_adv_04_custom_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua) | A complete smelting machine with a composed private fuel set |
 | 05 | [03_adv_05_tile_redstone_controller.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_05_tile_redstone_controller.lua) | Persistent tile data controlling redstone output |
 | 06 | [03_adv_06_visual_portal.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_visual_portal.lua) | Controllerless frame with item activation and pass-through animated panels |
-| 07 | [03_adv_07_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_gui_showcase.lua) | Container GUI elements, interactive controls, session state, and synchronized presentation |
+| 07 | [03_adv_07_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_gui_showcase.lua) | Container GUI elements, interactive controls, temporary state, and synchronized presentation |
 | 08 | [03_adv_08_animated_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08_animated_machine.lua) | Animated block variants, material slots, glow, and sound |
 | 09 | [03_adv_09_simple_alloy](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_09_simple_alloy) | Simple named-slot recipe types, recipes, and a processing machine |
 | 10 | [03_adv_10_contextual_processor](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_10_contextual_processor) | Heat/power conditions and commit-time context revalidation |

@@ -107,6 +107,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Tile entities](API-Tile-Entities) | Persistent data, slots, callbacks and inventory helpers. |
 | [Containers](API-Containers) | Interactive slot layouts. |
 | [Container GUIs](API-Container-GUIs) | Screen layout, elements and synced presentation. |
+| [GUI presentation](API-GUI-Presentation) | State bindings, transitions, element handles and events. |
 
 ## Recipes
 

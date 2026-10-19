@@ -106,6 +106,7 @@
 - [Tile entities](API-Tile-Entities)
 - [Containers](API-Containers)
 - [Container GUIs](API-Container-GUIs)
+- [GUI presentation](API-GUI-Presentation)
 
 **Recipes**
 
