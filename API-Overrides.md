@@ -106,7 +106,7 @@ The same handle, priority, ownership, removal, and `ctx:base()` rules apply to t
 | Fuel registrations/sets | Burn time/enabled state; a set's complete include list. |
 | Container GUIs | Complete validated presentation replacement; container schemas and controls are unchanged. |
 | Tile entities | `onTick`, tick mode/cadence, and `onInventoryChanged`; inventory/data/capability schemas remain fixed. |
-| Containers | `onClose` and callbacks of already declared controls; slot/session/control schemas remain fixed. |
+| Containers | `onClose` and callbacks of already declared controls; slot/state/control schemas remain fixed. |
 | Capabilities | Implementations of already declared operations; operation/state/request/response schemas remain fixed. |
 | World services | `onLoad`, `onTick`, `onUnload`, and `tickInterval`; persistent data schema remains fixed. |
 | Logical networks | `canConnect`, `onTick`, `onPulse`, and `tickInterval`; topology/capability/signal schemas remain fixed. |
