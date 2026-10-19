@@ -1,6 +1,6 @@
 # Container GUIs
 
-[Lua API](API-Documentation) / Container GUIs
+[Lua API](API-Documentation) / [User interfaces](API-Documentation#user-interfaces) / Container GUIs
 
 <!-- page-contents -->
 <details>
@@ -114,6 +114,9 @@ Image/progress elements choose `image` (texture reference/key or relative PNG pa
 | minecraft:crafting_arrow | 24×17 |
 | minecraft:slot | 18×18 |
 | minecraft:output_slot | 26×26 |
+
+Flame and arrow sprites have transparent padding, including their background-shadow variants.
+Tinting colors their artwork without painting a rectangle over the panel beneath it.
 
 ### type = "image"
 

@@ -21,4 +21,6 @@ Scripts can also react to events and change registered content through overrides
 
 [Reload and compatibility](Hot-Reload-and-Compatibility) explains how script changes are applied and how persistent content is retained. [Troubleshooting](Troubleshooting) covers installation, script errors and common registration problems.
 
+[Debug tools and reports](Debugging-and-Reports) explains issue copying, diagnostic reports, runtime logs, and content exports.
+
 The sidebar groups the API by topic. Each reference page links to related types and relevant example scripts.

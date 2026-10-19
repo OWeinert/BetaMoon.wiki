@@ -2,12 +2,15 @@
 
 Technical reference for the BetaMoon Lua API. Each page covers a related API area, with function signatures, declaration fields, defaults and short examples. Start with [API conventions](API-Conventions) or [your first script](Getting-Started).
 
+For issue reports, runtime logs, and registered-content exports, see [Debug tools and reports](Debugging-and-Reports).
+
 ## Scripts and shared values
 
 | Reference | Covers |
 | --- | --- |
 | [Script lifecycle](API-Script-Lifecycle) | Metadata, initialization and reload hooks. |
 | [Modules](API-Modules) | Publish and import shared script tables. |
+| [Logging](API-Logging) | Runtime messages, severity thresholds, log files, and diagnostic reports. |
 | [References and stacks](API-References-and-Stacks) | Lookups, reference properties and stack creation. |
 | [Queries](API-Queries) | Resource filters and result-list methods. |
 | [Overrides](API-Overrides) | Conditional property and callback layers across supported registries. |
@@ -61,22 +64,32 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Audio](API-Audio) | Weighted sound events and local one-shot playback. |
 | [Texture-pack overrides](Asset-Texture-Packs) | Registered/direct override paths, fallback and troubleshooting. |
 
-## Events and world actions
+## Events and actions
 
 | Reference | Covers |
 | --- | --- |
 | [Events](API-Events) | Subscriptions and global event contexts. |
 | [Input and controls](API-Input-and-Controls) | Controls-screen hotkeys, named actions, transitions, priority, capture and rebinding. |
 | [Action contexts](API-Action-Contexts) | Scoped world, block, item, stack and target helpers. |
+| [Explosions](API-Explosions) | Explosion creation, options, results and callbacks. |
+
+## Worlds and dimensions
+
+| Reference | Covers |
+| --- | --- |
 | [Dimensions](API-Dimensions) | Persistent keyed worlds, generators, environment, spawn and respawn. |
 | [Teleportation](API-Teleportation) | Queued movement, safe arrival, tickets and persistent return history. |
-| [Explosions](API-Explosions) | Explosion creation, options, results and callbacks. |
+| [Scoped atmospheres](API-Atmospheres) | Scoped profiles, fog, sky tint, color tone, ambient audio, and blending. |
+| [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
 
 ## World generation
 
 | Reference | Covers |
 | --- | --- |
 | [World generation](API-World-Generation) | Overview of APIs that affect newly generated terrain. |
+| [Terrain and generator profiles](API-Worldgen-Terrain) | Terrain sources, generator profiles, and generation settings. |
+| [Spatial fields](API-Worldgen-Spatial-Fields) | Reusable noise and spatial field definitions, sampling, and inspection. |
+| [Materials and carvers](API-Worldgen-Materials-and-Carvers) | Material rules, caves, and terrain carving. |
 | [Features and placements](API-Worldgen-Features-and-Placements) | Reusable terrain features, deterministic placement rules and direct placement. |
 | [Trees](API-Worldgen-Trees) | Procedural, vanilla-adapter, and structure-backed tree features. |
 | [Local structures](API-Worldgen-Local-Structures) | Structure registration, placement behavior, transforms, and export. |
@@ -86,36 +99,28 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Biomes](API-Worldgen-Biomes) | Surfaces, climate, weather, trees, spawn lists and overrides. |
 | [Ores](API-Worldgen-Ores) | Compact ore rules, placement limits, lookup, and overrides. |
 
-## Terrain and atmosphere
-
-- [Scoped atmospheres](API-Atmospheres)
-- [Terrain and generator profiles](API-Worldgen-Terrain)
-- [Spatial fields](API-Worldgen-Spatial-Fields)
-- [Materials and carvers](API-Worldgen-Materials-and-Carvers)
-
-## World systems
+## Tile entities, containers and networks
 
 | Reference | Covers |
 | --- | --- |
-| [World services and data views](API-World-Services-and-Data) | Persistent world coordination and bounded read-only views. |
-| [Capabilities](API-Capabilities) | Reusable typed behavior contracts on tile entities. |
-| [Logical networks](API-Logical-Networks) | Adjacent, wireless, explicit and hybrid loaded-node topology. |
-| [Loot tables](API-Loot-Tables) | Reusable weighted item pools for structures and runtime drops. |
-
-## Inventories and screens
-
-| Reference | Covers |
-| --- | --- |
-| [Fuels](API-Fuels) | Furnace fuels, named sets, composition, queries and machine consumption. |
 | [Tile entities](API-Tile-Entities) | Persistent data, slots, callbacks and inventory helpers. |
 | [Containers](API-Containers) | Interactive slot layouts. |
+| [Capabilities](API-Capabilities) | Reusable typed behavior contracts on tile entities. |
+| [Logical networks](API-Logical-Networks) | Adjacent, wireless, explicit and hybrid loaded-node topology. |
+
+## User interfaces
+
+| Reference | Covers |
+| --- | --- |
 | [Container GUIs](API-Container-GUIs) | Screen layout, elements and synced presentation. |
 | [GUI presentation](API-GUI-Presentation) | State bindings, transitions, element handles and events. |
 
-## Recipes
+## Recipes, fuels and loot
 
 | Reference | Covers |
 | --- | --- |
 | [Recipes](API-Recipes) | Native/custom registration, queries and overrides. |
 | [Recipe types](API-Recipe-Types) | Roles, data, conditions and ingredient descriptors. |
 | [Recipe matching](API-Recipe-Matching) | Matching, atomic application, bindings and custom matchers. |
+| [Fuels](API-Fuels) | Furnace fuels, named sets, composition, queries and machine consumption. |
+| [Loot tables](API-Loot-Tables) | Reusable weighted item pools for structures and runtime drops. |

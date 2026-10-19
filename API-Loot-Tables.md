@@ -1,6 +1,6 @@
 # Loot tables
 
-[Lua API](API-Documentation) / World systems / Loot tables
+[Lua API](API-Documentation) / [Recipes, fuels and loot](API-Documentation#recipes-fuels-and-loot) / Loot tables
 
 Loot tables are reusable weighted item distributions. A single table can be used by [block drops](API-Blocks#drops),
 [entity drops](API-Entity-Health-and-Loot#loot-and-item-drops), and structure

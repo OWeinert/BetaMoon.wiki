@@ -1,6 +1,6 @@
 # Fuels
 
-[Lua API](API-Documentation) / Fuels
+[Lua API](API-Documentation) / [Recipes, fuels and loot](API-Documentation#recipes-fuels-and-loot) / Fuels
 
 Fuel declarations assign fixed burn durations to items. They can extend vanilla furnaces or form named policies for
 BetaMoon machines. Durations use game ticks; Minecraft normally runs 20 ticks per second.
