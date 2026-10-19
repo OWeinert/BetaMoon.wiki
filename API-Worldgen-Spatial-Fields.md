@@ -39,9 +39,9 @@ Y frequency defaults to zero. Simplex is 2D. Keep keys, salts and algorithm revi
 ## Anchors
 
 `anchors:add {key, type="fixed", dimension="overworld", x, z}` defines a fixed integer X/Z point.
-Coordinates are within ±30000000; type and dimension can be omitted.
+Coordinates are within ±30000000; type and dimension can be omitted. Dimension also accepts a canonical [dimension](API-Dimensions) key/reference; the default remains native Overworld.
 
-`anchors:getOriginalSpawn(world)` returns `{x,y,z,dimension,source="original_spawn"}`, or
+`anchors:getOriginalSpawn(world)` returns `{x,y,z,dimension,dimensionKey,source="original_spawn"}`, or
 `nil,"anchor_unavailable"`. A [generator profile](API-Worldgen-Terrain) establishes this saved anchor when creating
 a world. Moving the current spawn does not move it. Distance nodes use `"minecraft:anchor/original_spawn"`.
 
@@ -128,3 +128,11 @@ Original-spawn anchors are recorded for newly created local Overworlds, includin
 `inspect` includes `sampleWork`, a conservative estimate for one graph evaluation. Graphs allow at most 256 expanded nodes, depth 32, and 32,768 estimated operations per sample. Noise octaves and surface scans count toward work estimates. Density sampling, carver masks and exports impose their own combined work limits. Dynamic `shift` offsets can be fields, allowing domain warping through the same graph system.
 
 **Example:** [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) shares a domain-warped, original-spawn-relative field across terrain, biomes and placements, and samples it from an item callback.
+
+## Dimension-aware sampling
+
+Fields sample the queried world's seed, canonical dimension and saved original spawn anchor. The
+optional `dimension` field on a field declaration accepts a canonical key/reference (or native alias) and restricts
+sampling to that world; querying it directly elsewhere fails. Spatial selectors using the field instead have zero
+weight outside its dimension, including references through composed expressions. Use `world:getDimensionKey()` for persistent identity.
+Dimension-bound [preview queries](API-Dimensions#queries-and-generation-selectors) never initialize another world.

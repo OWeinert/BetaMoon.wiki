@@ -46,7 +46,7 @@ local ruins = structures:addRegional {
 | --- | --- |
 | `key` | Required stable key. |
 | `start` | Required local structure reference/key used as the root piece. |
-| `dimensions` | `overworld`; one value or a list containing `overworld`/`minecraft:overworld` and `nether`/`minecraft:nether`. |
+| `dimensions` | Native Overworld by default. Canonical [dimension](API-Dimensions) keys/references or arrays; `{type="any_dimension"}` opts into all dimensions. `both`/`all` select only native Overworld and Nether. |
 | `spacing` | `32`; random-spread region size in chunks, from 2 through 512. |
 | `separation` | `min(8, spacing - 1)`; from 0 through `spacing - 1`. |
 | `salt` | `0`; stable extra seed input for this distribution. |

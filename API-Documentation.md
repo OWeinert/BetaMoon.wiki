@@ -67,6 +67,8 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Events](API-Events) | Subscriptions and global event contexts. |
 | [Input and controls](API-Input-and-Controls) | Controls-screen hotkeys, named actions, transitions, priority, capture and rebinding. |
 | [Action contexts](API-Action-Contexts) | Scoped world, block, item, stack and target helpers. |
+| [Dimensions](API-Dimensions) | Persistent keyed worlds, generators, environment, spawn and respawn. |
+| [Teleportation](API-Teleportation) | Queued movement, safe arrival, tickets and persistent return history. |
 | [Explosions](API-Explosions) | Explosion creation, options, results and callbacks. |
 
 ## World generation

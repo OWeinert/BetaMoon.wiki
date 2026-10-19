@@ -48,3 +48,13 @@ filters over existing terrain after reopening the world; it does not rebuild exi
 Correct errors in the Scripts screen or console, then reload again. A syntax error leaves the previous scripts loaded. An initialization error may occur after old registrations have been removed, so correct it before continuing to use affected scripts. Restart after changing retained definitions.
 
 **Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_04_hot_reload_lifecycle.lua).
+
+## Dimension compatibility
+
+Keep [dimension keys](API-Dimensions) stable. Initialized dimensions retain compatible generation inputs; changing a
+required generator, biome, population input, seed or environment can make that dimension unavailable after leaving it.
+The active world keeps its effective settings through reload. Cosmetic names may change without changing terrain identity.
+Pending [teleport requests](API-Teleportation) cancel when their owning script unloads; saved return history is retained.
+
+If the current saved dimension is missing or incompatible, reopening offers retry/back and explicit backup-and-rescue
+to Overworld. Its terrain and player data are retained. An unavailable unused dimension does not block unrelated worlds.

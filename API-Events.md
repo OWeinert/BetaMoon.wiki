@@ -27,6 +27,8 @@
 - [block_placed](#block_placed)
 - [item_used](#item_used)
 - [dimension_changed](#dimension_changed)
+- [teleport_completed and teleport_failed](#teleport_completed-and-teleport_failed)
+- [Scoped world and player access](#scoped-world-and-player-access)
 - [Input context](#input-context)
 - [Block event context](#block-event-context)
 - [Event item reference](#event-item-reference)
@@ -166,7 +168,25 @@ Item-use notification. Context: `itemId`, `damage`, `count` snapshots and `item`
 
 ### dimension_changed
 
-A player dimension transition. Context: integers `oldId`, `newId`.
+A committed player dimension transition. Context: save-local integers `oldId,newId`, canonical `oldKey,newKey`,
+`reason` (`script`, `native_portal`, `respawn`, `rescue`) and optional `transferId`. Same-world teleportation does not
+emit this event. Living cross-world teleportation emits world leave/join but retains the player object; respawn
+creates a replacement player and retains the corresponding player lifecycle notifications.
+
+### teleport_completed and teleport_failed
+
+Terminal [teleportation](API-Teleportation) results for accepted queued operations. Fields are
+`id,success,state,reason?,source?,destination?,usedFallback,returnRemembered,operation,fallbackReason?`.
+Locations contain `dimensionKey,x,y,z,yaw,pitch`. Immediate refusal emits no terminal event. Fresh scoped `world` and
+`player` access may be present when the session is coherent; neither is usable to mutate gameplay during recovery.
+
+## Scoped world and player access
+
+Gameplay, world, GUI and input event contexts additionally expose `world` and the local `player` when available.
+Both are absent in the main menu and expire when the callback returns. Use these handles to queue teleportation;
+detached names and `info` snapshots cannot substitute for a player. A departing world's access is read-only.
+Preparation worlds do not receive gameplay join/tick events. During transfer preparation ordinary world simulation
+is frozen; logical game/GUI ticks still drive preparation and progress UI.
 
 ## Input context
 

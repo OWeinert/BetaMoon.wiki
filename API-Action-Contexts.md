@@ -155,7 +155,9 @@ The world handle is scoped to the current callback's world. These read methods a
 | `isDaytime()` | Current sky daylight state. |
 | `getDifficulty()` | Native difficulty setting, 0–3. |
 | `getSpawnPoint()` | Detached `{ x, y, z }` world spawn coordinates. |
-| `getDimension()` | Native dimension ID. |
+| `getDimension()` | Save-local provider ID; use a key for persistent identity. |
+| `getDimensionKey()` | Canonical dimension key. |
+| `getDimensionReference()` | Retainable [dimension reference](API-Dimensions) describing the active world's effective settings. |
 | `getWeather()` | `{ raining, thundering, rainStrength, thunderStrength }`. |
 | `isLoaded(x, z)` | Whether the chunk containing the integer coordinates is loaded; does not load it. |
 | `getBiome(x, z)` | Biome display name at integer coordinates. |

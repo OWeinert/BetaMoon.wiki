@@ -69,6 +69,8 @@
 - [Events](API-Events)
 - [Input and controls](API-Input-and-Controls)
 - [Action contexts](API-Action-Contexts)
+- [Dimensions](API-Dimensions)
+- [Teleportation](API-Teleportation)
 - [Explosions](API-Explosions)
 
 **World generation**
