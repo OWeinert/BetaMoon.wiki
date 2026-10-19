@@ -4,6 +4,9 @@
 
 The ore API registers a generation rule with a placement reference. Returned references support lookup, queries, and reversible override layers.
 
+Declarations accept optional `displayName` for generation menus; the canonical key is used when omitted.
+Names are presentation labels and do not change generation identity.
+
 ## betamoon.worldgen.ores:add(definition)
 
 Adds an ore-generation rule and returns its generated placement reference.

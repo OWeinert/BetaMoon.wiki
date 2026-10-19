@@ -83,6 +83,13 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | [Biomes](API-Worldgen-Biomes) | Surfaces, climate, weather, trees, spawn lists and overrides. |
 | [Ores](API-Worldgen-Ores) | Compact ore rules, placement limits, lookup, and overrides. |
 
+## Terrain and atmosphere
+
+- [Scoped atmospheres](API-Atmospheres)
+- [Terrain and generator profiles](API-Worldgen-Terrain)
+- [Spatial fields](API-Worldgen-Spatial-Fields)
+- [Materials and carvers](API-Worldgen-Materials-and-Carvers)
+
 ## World systems
 
 | Reference | Covers |

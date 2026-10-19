@@ -5,6 +5,10 @@
 Features describe reusable bounded terrain changes. Placements decide when, where, and in what order a feature is
 attempted in newly populated chunks.
 
+Declarations accept optional `displayName`; references expose the resolved `displayName`, falling back to the
+canonical key. Labels do not change generation identity. Individual placements are listed in
+[Generation Settings](API-Worldgen-Terrain#choosing-generation-for-a-world); reusable templates are not separate switches.
+
 ## betamoon.worldgen.features:add(definition)
 
 Compiles a feature and returns a reference. Keys normalize to `namespace:feature/path`; `get` returns a reference or
@@ -75,7 +79,7 @@ betamoon.worldgen.placements:add {
 | --- | --- |
 | `key` | Required stable key, normalized to `namespace:placement/path`. |
 | `feature` | Required feature, tree, or local-structure reference/key. |
-| `stage` | `surface_features`; also `underground_features`, `entities`, and `post_process`. |
+| `stage` | `surface_features`; also `underground_structures`, `underground_features`, `surface_structures`, `vegetation`, `entities`, and `post_process`. [Generator profiles](API-Worldgen-Terrain) control stage execution. |
 | `dimensions` | Overworld; accepts canonical names and `overworld`, `nether`/`hell`, `both`, or `all`. |
 | `attempts` | 1; integer/range 0–256 or the extended table below. |
 | `successLimit` | 256; accepts 1–256 and stops further attempts after that many successful placements. |
@@ -220,3 +224,14 @@ Loot reasons are explained under [structure inventory loot](API-Worldgen-Structu
 A rejected local plan makes no block changes and does not load neighboring chunks.
 
 **Examples:** [simple feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_simple_feature_placement.lua), [direct feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_direct_feature_placement.lua), and [composite features](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua).
+
+## Geographic selection and profile filters
+
+A placement can set `spatial={field,min?,max?,weight?}` using a shared
+[spatial selector](API-Worldgen-Spatial-Fields#shared-spatial-selectors). Eligibility is checked at each candidate.
+The weight multiplies candidate probability, capped at 1, while authored attempts remain unchanged. Features
+registered with `worldgen.features:add` can set `tags={"myworld:category"}`. Generator profiles can include/exclude
+canonical feature or placement keys and feature tags. A placement height can select an authored output with
+`{type="authored",output="name",offset=0}`; an unavailable output rejects that candidate.
+
+Placement conditions `water` and `lava` test native water/lava identities. To select a custom fluid, use `conditions = {fluid = fluidReference}` (or its canonical fluid key). This matches either its flowing or still block without treating other fluids sharing its material as equivalent.

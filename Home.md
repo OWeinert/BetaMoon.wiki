@@ -1,6 +1,8 @@
 # BetaMoon wiki
 
-**This wiki targets BetaMoon 0.9.0.**
+**This wiki targets BetaMoon 0.10.0.**
+
+
 
 Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
 

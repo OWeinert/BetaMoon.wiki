@@ -105,7 +105,7 @@ Foundation cores, terrace cores, conform selections, and footprint excavation sh
 | `padding` / `inset` | Bounded dilation or erosion from 0 through 8. An inset may not remove required support. |
 | `cornerRadius` | Radius from 0 through 16 for `rounded_bounds`. |
 | `preserveHoles` | Retains courtyards and other holes while applying a filled shape. |
-| `select` | Filters support cells by `states`, `tags`, `match = "any"|"all"`, authored `bounds`, local `height`, or `nearMarker`. |
+| `select` | Filters support cells by `states`, `tags`, `match = "any"\|"all"`, authored `bounds`, local `height`, or `nearMarker`. |
 | `exclude` | Removes matching `states` or `tags`. |
 
 `select.states` requires one of the listed symbolic palette-state names. `select.tags` checks the combined palette and
@@ -448,4 +448,4 @@ terrain/structure writes; and the first representative rejected position. Repeti
 | `site_insufficient_cavity` | The existing-air ratio is too low for the requested cavity. |
 | `site_sky_mismatch` | The cells do not satisfy `requireSky`. |
 
-**Examples:** [rounded stepped foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_local_structure), [selector-conforming regional roads](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_21_regional_structures), [minimal sunken-cellar excavation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_23_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_24_excavated_foundation).
+**Examples:** [rounded stepped foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_32_local_structure), [selector-conforming regional roads](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_13_regional_structures), [minimal sunken-cellar excavation](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_33_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_34_excavated_foundation).

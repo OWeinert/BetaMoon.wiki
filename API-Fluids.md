@@ -315,3 +315,21 @@ bucket ID, or whether a bucket exists requires restarting Minecraft.
 
 If a declaration disappears, its blocks and items remain registered until restart to protect loaded worlds and
 inventories. Keep numeric IDs and keys stable, and back up worlds before removing content.
+
+## Environment traits
+
+Fluid declarations accept an optional `ecology` table. Custom fluids default to false for all boolean traits
+and `pathfinding="blocked"`; carriers and presets do not enable these independent behaviors.
+
+| Trait | Effect |
+| --- | --- |
+| `fallingBlocksPassThrough` | Sand and gravel may fall through. |
+| `hydratesFarmland` | Nearby fluid hydrates farmland. |
+| `supportsReeds` | Satisfies the nearby-fluid requirement for reeds. |
+| `absorbedBySponge` | Placing a sponge removes this custom fluid within two blocks. |
+| `boatsFloat` | Boats receive buoyancy from occupied fluid height. |
+| `aquaticHabitat` | Native aquatic spawn checks accept this fluid. |
+| `pathfinding` | `blocked`, `passable`, `water` or `lava` treatment. |
+
+Traits follow fluid identity. Native fluids retain their environment behavior; Beta's native sponge does not
+absorb native water.
