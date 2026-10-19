@@ -40,6 +40,7 @@ Technical reference for the BetaMoon Lua API. Each page covers a related API are
 | --- | --- |
 | [Entities](API-Entities) | Type registration, common fields, lookups, references, overrides and spawning. |
 | [Entity access and movement](API-Entity-Access-and-Movement) | Scoped handles, queries, movement, targeting, navigation and actions. |
+| [Player and entity transforms](API-Player-and-Entity-Transforms) | Scoped local-player access, atomic transforms, impulses, collision movement and support probes. |
 | [Entity lifecycle and data](API-Entity-Lifecycle-and-Data) | Lifecycle callbacks, persistent data, memory, states and timers. |
 | [Entity health and loot](API-Entity-Health-and-Loot) | Health, damage callbacks, death behavior and item drops. |
 | [Entity inventories and relationships](API-Entity-Inventories-and-Relationships) | Inventories, equipment, ownership, teams and passengers. |

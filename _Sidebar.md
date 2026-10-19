@@ -46,6 +46,7 @@
 
 - [Entities](API-Entities)
 - [Entity access and movement](API-Entity-Access-and-Movement)
+- [Player and entity transforms](API-Player-and-Entity-Transforms)
 - [Entity lifecycle and data](API-Entity-Lifecycle-and-Data)
 - [Entity health and loot](API-Entity-Health-and-Loot)
 - [Entity inventories and relationships](API-Entity-Inventories-and-Relationships)
