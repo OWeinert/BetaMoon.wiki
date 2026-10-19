@@ -22,6 +22,11 @@ Resource registry search methods are documented in [References](API-References-a
 
 All specified filters must match. Missing criteria mean no filter.
 
+Custom block subtypes are separate results even when their labels match. For ordinary custom items and food with
+`hasSubtypes = true`, results include metadata zero plus the keys declared in `displayNames` and `render.variants`,
+including keys above 15. Use [direct lookup with metadata](API-References-and-Stacks#getidentifier-metadata) for
+other damage values.
+
 ```lua
 local matches = betamoon.items:find {
     nameContains = "pickaxe",

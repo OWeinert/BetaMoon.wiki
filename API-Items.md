@@ -45,6 +45,7 @@ local token = betamoon.items:add {
 | `internalName` | string | Identity alias taking precedence over `name` and `key`. |
 | `name` | string | Identity alias, preferred over `key`. One identity field is required. |
 | `displayName` | string | Resolved internal name when omitted. |
+| `displayNames` | map of metadata to strings | Non-empty labels for exact damage/metadata values 0–32767. Unlisted values use `displayName`. |
 | `type` | string | Default `item`; also `food`, `sword`, `pickaxe`, `axe`, `shovel`, `hoe`, `armor`. |
 | `maxStackSize` | integer | Ordinary item/food stack limit; omitted keeps the native default. |
 | `maxDamage` | integer | Optional durability override for ordinary items, food and tools. |
@@ -110,11 +111,19 @@ tool = { classes = { pickaxe = 2, shovel = 2 }, efficiency = 6 }
 
 ### render.variants
 
-Table keyed by damage/metadata integers 0–32767. Each entry accepts `icon` (atlas index 0–255, omitted uses normal icon), `color` (RGB integer 0–0xFFFFFF, default white), and [`appearance`](#rendervariantsmetadataappearance). Icon and color apply when no model is selected.
+Table keyed by damage/metadata integers 0–32767. Each entry accepts `icon` (atlas index 0–255, omitted uses normal icon), `texture` ([texture input](API-Textures), taking precedence over `icon`), `color` (RGB integer 0–0xFFFFFF, default white), and [`appearance`](#rendervariantsmetadataappearance). Icon, texture and color apply when no model is selected.
+
+Names are configured separately with `displayNames`, including ordinary items, food, tools and armor. On tools
+and armor, the keys refer to actual durability damage; adding labels or visuals does not change wear behavior.
+For ordinary subtype items, set `hasSubtypes = true` and leave `maxDamage` at zero so variants stack separately
+without a durability bar.
 
 ```lua
 hasSubtypes = true,
-render = { variants = { [1] = { icon = 12, color = 0xFFAA00 } } }
+maxDamage = 0,
+displayName = "Carbon",
+displayNames = { [0] = "Coal", [1] = "Charcoal" },
+render = { variants = { [1] = { texture = "textures/charcoal.png", color = 0xFFAA00 } } }
 ```
 
 #### render.variants[metadata].appearance
@@ -123,7 +132,7 @@ Optional [model appearance](API-Model-Appearances#appearance-fields) for that ex
 
 - A table completely replaces the top-level `appearance`; nested fields are not merged.
 - Omit it to inherit the top-level appearance.
-- Set it to `false` to use the ordinary item icon, including the variant's `icon` and `color`.
+- Set it to `false` to use the ordinary item icon, including the variant's `icon`/`texture` and `color`.
 
 ```lua
 -- Fields inside an item declaration; register the named assets first:

@@ -36,6 +36,9 @@ Use `ctx.state:get(name)` and `ctx.state:set(name, value)` from an eligible [act
 
 Changing field names or enum order can change saved metadata interpretation. Keep the schema stable for existing worlds.
 
+Use [block subtypes](API-Blocks#subtypes-and-preservedropmetadata) to retain selected state fields when a block is
+placed from an inventory variant. Other fields use their declared defaults and normal placement behavior.
+
 ## placement.facing
 
 Optional string `"horizontal"`. Requires a `state.facing` enum containing exactly north, east, south and west. Sets orientation when a living entity places the block. Declared collision and selection boxes use the enum's default facing and rotate with the saved facing.

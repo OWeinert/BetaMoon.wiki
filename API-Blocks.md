@@ -10,6 +10,8 @@
 - [Field definitions](#field-definitions)
   - [Identity and physical properties](#identity-and-physical-properties)
   - [Presentation](#presentation)
+  - [displayNames](#displaynames)
+  - [subtypes and preserveDropMetadata](#subtypes-and-preservedropmetadata)
   - [drops](#drops)
   - [Structural attachments](#structural-attachments)
   - [Callbacks](#callbacks)
@@ -44,6 +46,9 @@ local slate = betamoon.blocks:add {
 | `internalName` | string | Takes precedence over `name` and `key`. |
 | `name` | string | Identity alias, preferred over `key` when both are supplied. |
 | `displayName` | string | Defaults to resolved internal name. |
+| `displayNames` | map of metadata to strings | [Variant labels](#displaynames), falling back to `displayName`. |
+| `subtypes` | boolean or table | [Inventory subtype identity](#subtypes-and-preservedropmetadata); omitted/false disables it. |
+| `preserveDropMetadata` | boolean | Default false, including blocks with subtypes. Opt in to preserve subtype bits in ordinary self-drops. |
 | `material` | string | Required [block material](API-Minecraft-Constants). |
 | `hardness` | number | Mining resistance; omitted leaves the block default. |
 | `resistance` | number | Explosion resistance passed to the block setter; omitted leaves default. |
@@ -70,6 +75,61 @@ local slate = betamoon.blocks:add {
 | `texture`, `textures` | Base and per-face [textures](API-Textures). |
 | `render` | [Rendering presets, bounds, and variants](API-Block-Shapes-and-Rendering). |
 | `appearance` | Optional [model appearance](API-Model-Appearances) with textures, clips, and pose callbacks. May be replaced by [`render.variants[metadata].appearance`](API-Block-Shapes-and-Rendering#rendervariantsmetadataappearance). |
+
+### displayNames
+
+Optional table of non-empty labels keyed by integer metadata 0–15. Unlisted values use `displayName`.
+Names apply to inventory tooltips and the `displayName` of [block references](API-References-and-Stacks).
+They are independent of textures and models. With `subtypes`, keys contain only the selected subtype bits.
+
+```lua
+displayName = "Fabric",
+displayNames = { [0] = "White Fabric", [1] = "Red Fabric" },
+subtypes = true
+```
+
+### subtypes and preserveDropMetadata
+
+Inventory subtypes let one block ID represent several variants. Different subtype metadata stack separately,
+and placement retains the selected variant. Enable them with one of:
+
+| Declaration | Meaning |
+| --- | --- |
+| `subtypes = true` | Use all metadata bits not occupied by named `state` fields; all four bits when no state is declared. |
+| `subtypes = { fields = { "color" } }` | Use the complete named state fields listed. |
+| `subtypes = { mask = 3 }` | Use this raw metadata bit mask (1–15). |
+
+Use exactly one of `fields` or `mask`. Masks cannot split a state field or include placement-managed facing
+or attachment bits. Placement initializes the remaining state fields from their declared defaults, then applies
+normal facing/attachment behavior. Invalid subtype stack metadata refuses placement without consuming the item.
+
+Metadata values keep their original bit positions; they are not repacked. Named fields use
+[sorted allocation](API-Block-State-and-Placement#state). For example, a two-bit `color` field allocated first
+uses item metadata 0, 1, 2 and 3. A later field may require values 0, 4, 8 and 12 instead.
+
+Every block's ordinary self-drop uses metadata **0** by default. Set `preserveDropMetadata = true` together with
+`subtypes` to preserve only the subtype bits. Facing and other unselected gameplay state are discarded.
+Explicit `drops` and non-nil `getDrops` results retain their own metadata and take precedence.
+If saved metadata contains an unused enum encoding, preserved drops use that field's declared default.
+
+```lua
+-- Fields inside a block declaration:
+state = {
+    color = { type = "enum", values = { "red", "green", "blue" } },
+    facing = { type = "enum", values = { "north", "east", "south", "west" } }
+},
+placement = { facing = "horizontal", facingFrom = "player" },
+subtypes = { fields = { "color" } },
+preserveDropMetadata = true,
+displayNames = { [0] = "Red Panel", [1] = "Green Panel", [2] = "Blue Panel" },
+render = { variantBy = "subtype", variants = {
+    [0] = { texture = 1 }, [1] = { texture = 4 }, [2] = { texture = 5 }
+} }
+```
+
+Changing the subtype layout requires restarting Minecraft and keeping existing saves compatible.
+Changing labels, appearances or the drop-preservation option during reload keeps the block/item identity,
+placed metadata and tile data.
 
 ### drops
 
