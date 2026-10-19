@@ -80,7 +80,7 @@ betamoon.worldgen.placements:add {
 | `key` | Required stable key, normalized to `namespace:placement/path`. |
 | `feature` | Required feature, tree, or local-structure reference/key. |
 | `stage` | `surface_features`; also `underground_structures`, `underground_features`, `surface_structures`, `vegetation`, `entities`, and `post_process`. [Generator profiles](API-Worldgen-Terrain) control stage execution. |
-| `dimensions` | Overworld; accepts canonical names and `overworld`, `nether`/`hell`, `both`, or `all`. |
+| `dimensions` | Native Overworld by default. Canonical [dimension](API-Dimensions) keys/references or arrays; `{type="any_dimension"}` opts into all dimensions. `both`/`all` mean native Overworld and Nether only. |
 | `attempts` | 1; integer/range 0–256 or the extended table below. |
 | `successLimit` | 256; accepts 1–256 and stops further attempts after that many successful placements. |
 | `position` | Horizontal and height sampling. |

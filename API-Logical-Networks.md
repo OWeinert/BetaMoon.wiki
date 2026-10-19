@@ -152,4 +152,4 @@ error, disables that network with an actionable error. Exceeding the pulse count
 Capability operations called by network callbacks also share the per-world [4,096-call tick
 budget](API-Capabilities#external-access).
 
-**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_21_wireless_trigger.lua).
+**Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_22_wireless_trigger.lua).

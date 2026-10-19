@@ -43,7 +43,7 @@ betamoon.worldgen.generatorProfiles:add {
 | --- | --- |
 | `key` | Required stable generator key. |
 | `displayName` | Optional name shown in Create World; defaults to the canonical key. |
-| `dimensions.overworld` | Required generation settings; this terrain API supports the Overworld. |
+| `dimensions.overworld` | Required reusable generation recipe; selects Overworld generation or a custom [dimension](API-Dimensions) recipe. |
 
 | Overworld setting | Behavior |
 | --- | --- |
@@ -76,6 +76,10 @@ expand or collapse their children; the right-hand chevron points down when open 
 the separate checkbox on the left to toggle an entry. Search reveals matching entries inside closed sections.
 Use Up/Down to navigate, Space to toggle, Enter to expand or collapse, and Left/Right to close or open. Native ores are one aggregate choice; registered ore placements have individual choices.
 Reusable feature templates and structure pieces are not separate generation switches.
+
+Nether- and Sky-based presets offer a single **Minecraft population** switch because their native generation
+supports all or none of its decoration. Their custom ore/structure switches affect registered BetaMoon content.
+Without an explicit biome source, these presets retain their native Hell/Sky biome.
 
 - **Done** retains this visit's edits. **Cancel** or Escape discards them.
 - **Reset to Preset** restores the selected preset's baseline; choose Done to retain the reset.
@@ -216,3 +220,13 @@ Generation compatibility includes the population catalog (feature/placement/stru
 Procedural Lua features should use their provided seeded random source and avoid mutable external state. Their callback-owning package code participates in generation compatibility, so edits to that package may require restoring matching code before reopening a generated world.
 
 **Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) introduces an owned JSON terrain preset; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) combines blended height profiles, material strata, spatial biomes, cave sheets, authored heights and raw preview exports.
+
+## Generator families for dimensions
+
+`dimensions.overworld.nativeBase` accepts `overworld` (default), `nether` or `sky`. It selects the native terrain/
+population family used by native-backed sources in that recipe. Hell/Sky native population supports all or none,
+and its climate remains the corresponding native family climate. Other custom terrain stages remain available.
+Environment rules are chosen separately in the [dimension declaration](API-Dimensions#environment).
+
+Use `{type="profile",profile=referenceOrKey}` in a dimension's `generator` field to reuse a registered profile.
+`generatorProfiles:getSelected(world)` reports that world's authored profile, or nil for builtins/temporary Minecraft fallback.

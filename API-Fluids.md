@@ -333,3 +333,9 @@ and `pathfinding="blocked"`; carriers and presets do not enable these independen
 
 Traits follow fluid identity. Native fluids retain their environment behavior; Beta's native sponge does not
 absorb native water.
+
+## Teleport arrival safety
+
+Fluid declarations accept `safeTeleportArrival` (boolean, default false); fluid references expose its effective value.
+Safe [teleportation](API-Teleportation) refuses fluid arrival unless it explicitly opts in. This does not override
+collision, supporting-ground or other hazard checks.

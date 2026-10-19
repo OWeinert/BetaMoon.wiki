@@ -80,4 +80,8 @@ Carver declarations are checked against a conservative mask-work estimate: at mo
 
 Carvers may restrict columns with `biomes = {include, exclude, includeTags, excludeTags}` and `profiles = {heightProfileReference, ...}`. Exclusions win. A profile filter matches a positive blend contribution from a profile-map source (including one inside a composed source). Sources without height profiles do not match this filter. Child biome/profile filters also apply inside composed masks.
 
+Inside composed terrain, the profile must contribute blocks that survive the layers at that column. A fully
+masked-out, replaced or removed child does not match. Intersection and subtraction only filter earlier
+contributions; they do not add their own height-profile membership.
+
 **Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) uses a tunnel carver; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) demonstrates stratified material rules and a field carver filtered by height-profile contributions.

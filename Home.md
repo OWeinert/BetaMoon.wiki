@@ -2,8 +2,6 @@
 
 **This wiki targets BetaMoon 0.10.0.**
 
-These pages document the worldgen feature branch. The default wiki branch documents the released API.
-
 Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
 
 BetaMoon adds Lua scripting for custom blocks, items, fluids, recipes, world generation and interactive machines.

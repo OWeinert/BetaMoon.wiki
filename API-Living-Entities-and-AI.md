@@ -31,7 +31,7 @@ spawning = {
 | `cap` | 32 | Maximum loaded instances of this type in the world, 1-1024. |
 | `light` | 0-15 | Accepted combined light range. |
 | `height` | 1-126 | Accepted block Y range. |
-| `dimensions` | Any | Up to 64 dimension IDs in -128-127. |
+| `dimensions` | Native Overworld and Nether | Up to 64 canonical dimension keys/references; native `0`/`-1` aliases accepted. `{type="any_dimension"}` opts into all dimensions. |
 | `biomes` | Any | Up to 64 biome display names; matching is case-insensitive. |
 | `substrates` | Any solid block | Up to 64 registered block references or IDs directly beneath the entity. |
 | `despawn` | `living.despawn` | `"native"` uses vanilla distance despawning; `"persistent"` prevents it. |

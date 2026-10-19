@@ -115,8 +115,28 @@ and gameplay assets together.
 | 18 | [03_adv_18_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
 | 19 | [03_adv_19_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_energy_network.lua) | GUI-guided nearest-first energy flow, bounded rates, endpoint consumers, battery storage, and adjacent cable grids |
 | 20 | [03_adv_20_hollow_marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) | Spawn-relative region fields, blended terraced mesas, stratified materials, cave sheets, authored heights and diagnostics |
-| 21 | [03_adv_21_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_21_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
-| 22 | [03_adv_22_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_22_world_service_and_data.lua) | Persistent world service and bounded world data views |
+| 21 | [03_adv_21_flat_dimension.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_21_flat_dimension.lua) | Superflat custom dimension, reusable item/block activation and persistent return travel |
+| 22 | [03_adv_22_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_22_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
+| 23 | [03_adv_23_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_23_world_service_and_data.lua) | Persistent world service and bounded world data views |
+
+## Trying Flat Dimension
+
+Copy [Advanced 21](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_21_flat_dimension.lua)
+into your scripts directory. It requires singleplayer and the Java agent; no extra assets are needed.
+
+1. Craft **obsidian + a lapis block** into a **Flat Dimension Anchor** (247).
+2. Craft **a gold ingot + a diamond** into a **Flat Dimension Key** (5051). Both recipes are shapeless.
+3. Place the anchor and right-click it with the key to enter **Flat Dimension**.
+4. Look down and use the same key on the generated spawn anchor to return to your departure point.
+
+The key is never consumed and has no durability or damage variants. Its use cooldown is one second.
+The return anchor is at `(0, 3, 0)`, with your feet at Y=4. It cannot be mined in survival and resists
+explosions; keep the two blocks above it clear. Return history survives saving and reopening the world.
+Without a remembered departure, the key returns you to a safe Overworld spawn. Death also returns you to Overworld.
+
+Flat Dimension has one bedrock layer, two dirt layers and a grass layer, with caves and population disabled.
+For the item-activation demonstration, keep **World Generation: Minecraft** when creating the Overworld.
+The **Flat Dimension** generator is also available as a world-creation preset.
 
 ## Trying the multiblocks
 

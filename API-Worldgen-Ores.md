@@ -36,7 +36,7 @@ local layer = copper:override {
 | `veinSize` | integer | Required size from 1 through 128; actual shape/count depends on terrain. |
 | `height.min` | integer | Required lower height from 0 through 127. |
 | `height.max` | integer | Required inclusive upper height from `min` through 127. |
-| `dimension` | string | `overworld` default; also nether/hell, both/all. |
+| `dimension` | key/reference, array or selector | Native `overworld` default; custom [dimension](API-Dimensions) keys/references supported. `both`/`all` mean native worlds only; `{type="any_dimension"}` opts into all. |
 | `replace` | block ID/reference/table | Optional replacement target; defaults to stone in overworld and netherrack in Nether. |
 | `biomes` | list of biome names | Omitted or empty allows all biomes; at most 64 names. |
 | `salt` | integer | Optional deterministic seed salt. |
