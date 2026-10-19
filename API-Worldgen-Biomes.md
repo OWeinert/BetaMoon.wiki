@@ -4,14 +4,22 @@
 
 Keyed biome declarations define stable biome identity, presentation, surfaces, decorators, weather, and spawn lists. Biome sources decide where keyed biomes appear.
 
+Use `displayName` for the biome label shown in menus, references and name-based lookups. It defaults to
+the canonical key when omitted from a keyed declaration. Labels do not change keyed generation identity.
+
+> **Compatibility:** `name` is a deprecated alias kept for backwards compatibility in declarations, query
+> filters, reference fields and overrides. Use `displayName` in new scripts. If both are supplied,
+> `displayName` takes precedence; both reference fields return the same label.
+
 ## betamoon.worldgen.biomes:add(definition)
 
-Returns a stable biome reference. A supplied `key` normalizes to `namespace:biome/path`; `get` and `getRequired` perform keyed lookup. `name` remains the display name and is separate from identity.
+Returns a stable biome reference. A supplied `key` normalizes to `namespace:biome/path`; `get` and
+`getRequired` perform keyed lookup. Native references use the Minecraft biome name as their `displayName`.
 
 ```lua
 local moonGrove = betamoon.worldgen.biomes:add {
     key = "mymod:moon_grove",
-    name = "Moon Grove",
+    displayName = "Moon Grove",
     basedOn = betamoon.mc.world.biomes.forest,
     tags = { "mymod:forest", "mymod:moon" },
     surface = moonSoil,
@@ -26,7 +34,7 @@ assert(moonGrove:getKey() == "mymod:biome/moon_grove")
 | Field | Default / behavior |
 | --- | --- |
 | `key` | Recommended stable key. Omit only for the legacy climate-range facade below. |
-| `name` | Required display name. |
+| `displayName` | Biome label; defaults to the canonical key for keyed declarations. Required for unkeyed declarations. |
 | `basedOn` | Optional vanilla biome name to copy before applying overrides. |
 | `color`, `foliageColor` | Optional integer colors. |
 | `tags` | Up to 64 case-insensitive tags. A leading `#` is optional in the declaration. |
@@ -41,11 +49,11 @@ Tags are accepted by placements through `biomes.includeTags` and `excludeTags`. 
 
 ## Biome lookup
 
-`get` and `getRequired` accept a keyed biome ID. They also accept a biome display name and can return native biome references. `find`, `first`, and `one` filter references by optional `name`, `owner`, and `vanilla` fields. `find` returns a result list, `first` returns the first match or `nil`, and `one` raises an error when more than one biome matches.
+`get` and `getRequired` accept a keyed biome ID. They also accept a biome display name and can return native biome references. `find`, `first`, and `one` filter references by optional `displayName`, `owner`, and `vanilla` fields. `find` returns a result list, `first` returns the first match or `nil`, and `one` raises an error when more than one biome matches.
 
 ## Biome reference and overrides
 
-`getKey()` returns a BetaMoon biome's stable key. A native biome reference returns its display name because native Beta 1.7.3 biomes do not have BetaMoon keys. Live reference fields include `key`, `name`, `displayName`, `owner`, `isVanilla`, `isBetaMoon`, `exists`, `color`, `foliageColor`, `surface`, `weather`, `range`, `trees`, and `spawns`.
+`getKey()` returns a BetaMoon biome's stable key. A native biome reference returns its display name because native Beta 1.7.3 biomes do not have BetaMoon keys. Live reference fields include `key`, `displayName`, `owner`, `isVanilla`, `isBetaMoon`, `exists`, `color`, `foliageColor`, `surface`, `weather`, `range`, `trees`, and `spawns`.
 
 ```lua
 local layer = moonGrove:override {
@@ -56,6 +64,8 @@ local layer = moonGrove:override {
 -- Restore the next lower layer or the original declaration.
 layer:remove()
 ```
+
+Removing a display-name override restores the next applicable layer or the original label.
 
 `biome:override(definition)` can change the display name, colors, top or filler blocks, weather, spawn lists, and—where available—climate ranges and tree settings. Changing identity, tags, surface rules, decorators, or biome-source membership requires a restart. Generation settings affect future chunks; colors and weather may be visible immediately.
 
@@ -76,7 +86,7 @@ local groveTrees = betamoon.worldgen.placements:add {
 
 local moonGrove = betamoon.worldgen.biomes:add {
     key = "mymod:moon_grove",
-    name = "Moon Grove",
+    displayName = "Moon Grove",
     surface = moonSoil,
     tags = { "mymod:forest" },
     decorator = {
@@ -94,7 +104,7 @@ where possible, or use explicitly keyed placements when results must remain stab
 
 ## Biome sources
 
-`betamoon.worldgen.biomeSources:add(definition)` returns a reference; `get` returns `nil` when absent and `getRequired` raises an error. Set `active = true` to select a source. When several active sources exist, the highest source `priority` wins; equal winning priorities are rejected instead of depending on script load order.
+`betamoon.worldgen.biomeSources:add(definition)` returns a reference; `get` returns `nil` when absent and `getRequired` raises an error. Fixed and vanilla-climate sources can use `active = true` for global selection. A saved generator profile selects its own source; `spatial_climate` sources use this profile selection. When several active sources exist, the highest source `priority` wins; equal winning priorities are rejected instead of depending on script load order.
 
 ### Fixed source
 
@@ -114,7 +124,7 @@ A fixed source selects one registered keyed biome for all climate values.
 | Field | Default / behavior |
 | --- | --- |
 | `key` | Required stable biome-source key. |
-| `type` | Required `fixed` or `vanilla_climate`. |
+| `type` | Required `fixed`, `vanilla_climate` or `spatial_climate`. |
 | `active` | `false`; only active sources participate in selection. |
 | `priority` | `0`; the highest active source priority wins. |
 | `biome` | Required keyed biome reference/key for `fixed`. |
@@ -164,7 +174,7 @@ An unkeyed biome declaration supports `range`, `trees`, top/filler blocks, and v
 
 ```lua
 betamoon.worldgen.biomes:add {
-    name = "Gravel Desert",
+    displayName = "Gravel Desert",
     basedOn = betamoon.mc.world.biomes.desert,
     surface = { top = 13 },
     range = {
@@ -192,4 +202,16 @@ spawns = {
 }
 ```
 
-**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua), and [complete modular worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_22_complete_worldgen_pack).
+**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua), and [Hollow Marches terrain preset](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches).
+
+## Positional spatial-climate sources
+
+`biomeSources:add {key,type="spatial_climate",entries,fallback?}` selects biome variants at world X/Z positions.
+Entries have `biome`, `temperature`, `humidity`, optional `priority`, `spatial` and positive `weight` (at most 1024).
+Climate ranges remain in 0..1. The [spatial selector](API-Worldgen-Spatial-Fields#shared-spatial-selectors) filters
+and weights each candidate. Highest-priority eligible entries compete by deterministic weighted selection.
+Fallback is a registered biome or `vanilla` (default).
+
+Select this source through a saved [generator profile](API-Worldgen-Terrain), with `active=false`.
+Original-spawn-dependent selection requires an owned terrain source. Biome queries and generation use the same
+positional selection, including rectangular sample areas.

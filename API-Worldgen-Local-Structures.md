@@ -5,6 +5,10 @@
 A local structure registers one bounded structure document as a reusable feature. It can be scheduled by a placement,
 used as a regional piece, selected by a structure-backed tree, or placed directly from an authoritative callback.
 
+Declarations accept optional `displayName`; references expose the resolved `displayName`, falling back to the
+canonical key. Labels do not change generation identity. Individual placements are listed in
+[Generation Settings](API-Worldgen-Terrain#choosing-generation-for-a-world); reusable templates are not separate switches.
+
 ## betamoon.worldgen.structures:add(definition)
 
 Loads and validates the document and returns a feature reference. Keys normalize to `namespace:structure/path`;
@@ -158,4 +162,4 @@ NBT. It emits simple block elements as an editable starting point.
 - [Structure inventory loot](API-Worldgen-Structure-Loot)
 - [Terrain placement](API-Worldgen-Structure-Terrain)
 
-**Examples:** [local structure package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_local_structure), [fit-only complete worldgen pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_22_complete_worldgen_pack), [sunken cellar excavation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_23_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_24_excavated_foundation).
+**Examples:** [local structure package](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_32_local_structure), [sunken cellar excavation](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_33_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_34_excavated_foundation).

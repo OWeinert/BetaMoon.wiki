@@ -6,6 +6,9 @@ Regional structures assemble registered [local structures](API-Worldgen-Local-St
 that can cross chunk boundaries. BetaMoon saves the chosen start, pieces, transforms, terrain adjustments, and completed
 chunk parts with the world so generation order and restarts do not change the layout.
 
+Declarations accept optional `displayName` for generation menus; the canonical key is used when omitted.
+Names are presentation labels and do not change generation identity.
+
 ## betamoon.worldgen.structures:addRegional(definition)
 
 Registers a regional structure and returns a reference. Keys normalize to `namespace:structure/path`.
@@ -43,7 +46,7 @@ local ruins = structures:addRegional {
 | --- | --- |
 | `key` | Required stable key. |
 | `start` | Required local structure reference/key used as the root piece. |
-| `dimensions` | `overworld`; one value or a list containing `overworld`/`minecraft:overworld` and `nether`/`minecraft:nether`. |
+| `dimensions` | Native Overworld by default. Canonical [dimension](API-Dimensions) keys/references or arrays; `{type="any_dimension"}` opts into all dimensions. `both`/`all` select only native Overworld and Nether. |
 | `spacing` | `32`; random-spread region size in chunks, from 2 through 512. |
 | `separation` | `min(8, spacing - 1)`; from 0 through `spacing - 1`. |
 | `salt` | `0`; stable extra seed input for this distribution. |
@@ -148,4 +151,13 @@ been planned. Locating does not generate or load terrain.
 The World content debug export includes `worldgen_regional_structures.txt` with distribution settings, limits,
 completed or recovered chunk counts, block totals, rejection reasons, and disabled state.
 
-**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_21_regional_structures).
+**Example:** [regional structures package](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_13_regional_structures).
+
+## Generation stage, tags and geographic selection
+
+`stage` defaults to `surface_structures`; `underground_structures` is also supported. A
+[generator profile](API-Worldgen-Terrain) independently enables these stages and filters structure keys/tags.
+`tags={"myworld:region"}` adds namespaced tags, also usable by [atmosphere region scopes](API-Atmospheres).
+`spatial={field,min?,max?,weight?}` uses a [shared selector](API-Worldgen-Spatial-Fields#shared-spatial-selectors)
+at the root before site planning. The selected value/signature stays with the saved start, preventing an
+incompatible edit from silently finishing it with a different selector.

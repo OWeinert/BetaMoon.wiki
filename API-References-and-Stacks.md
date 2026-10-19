@@ -7,8 +7,8 @@
 <summary>On this page</summary>
 
 - [Registry methods](#registry-methods)
-- [get(identifier)](#getidentifier)
-- [getRequired(identifier)](#getrequiredidentifier)
+- [get(identifier, metadata)](#getidentifier-metadata)
+- [getRequired(identifier, metadata)](#getrequiredidentifier-metadata)
 - [find(criteria)](#findcriteria)
 - [first(criteria)](#firstcriteria)
 - [one(criteria)](#onecriteria)
@@ -26,17 +26,19 @@
 
 The following lookup methods are available on `betamoon.blocks`, `betamoon.items`, `betamoon.tools` and `betamoon.armor`. Registration is documented in [Blocks](API-Blocks) and [Items](API-Items).
 
-### get(identifier)
+### get(identifier, metadata)
 
-Returns a reference to existing content, or `nil` if missing. The required identifier is a numeric ID, registered-name string, or compatible block/item reference. Lookup by reference uses its ID and returns damage zero.
+Returns a reference to existing content, or `nil` if missing. The required identifier is a numeric ID, registered-name string, or compatible block/item reference. Optional integer `metadata` selects block metadata 0–15 or item damage/metadata 0–32767. When omitted, a supplied reference retains its damage; numeric/string lookups use zero.
 
 ```lua
 local optional = betamoon.items:get("optional_item")
+local charcoal = betamoon.items:get(263, 1)
+local redWool = betamoon.blocks:get(35, 14)
 ```
 
 Name lookup accepts internal names with or without the `tile.` / `item.` prefix and also accepts a namespace prefix before `:`. That prefix does not constrain ownership.
 
-### getRequired(identifier)
+### getRequired(identifier, metadata)
 
 Same lookup as `get`, but raises a Lua error if content is missing. Returns a reference.
 
@@ -80,10 +82,10 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | Property | Type | Meaning |
 | --- | --- | --- |
 | `id` | integer | Numeric content ID. |
-| `damage` | integer | Metadata/damage variant represented by a search result; zero on direct lookup. |
+| `damage` | integer | Metadata/damage variant selected by lookup or search. |
 | `name` | string or nil | Internal Minecraft name. |
 | `key` | string or nil | Same internal name exposed as a key. |
-| `displayName` | string or nil | Translated display name. |
+| `displayName` | string or nil | Translated display name for this reference's metadata/damage. |
 | `owner` | string | Owning BetaMoon script filename, or `"minecraft"` for untracked content. |
 | `isVanilla` | boolean | True for untracked content; not proof that another Java mod did not register it. |
 | `isBetaMoon` | boolean | True when BetaMoon tracks an owner. |

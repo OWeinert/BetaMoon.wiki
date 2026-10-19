@@ -7,6 +7,7 @@
 - [Examples](Examples)
 - [Reload and compatibility](Hot-Reload-and-Compatibility)
 - [Troubleshooting](Troubleshooting)
+- [Debug tools and reports](Debugging-and-Reports)
 - [Changelog](https://github.com/OWeinert/BetaMoon/blob/main/CHANGELOG.md)
 
 **[Lua API](API-Documentation)**
@@ -18,6 +19,7 @@
 - [Script lifecycle](API-Script-Lifecycle)
 - [Packaged Lua mods](Packaged-Lua-Mods)
 - [Modules](API-Modules)
+- [Logging](API-Logging)
 - [References and stacks](API-References-and-Stacks)
 - [Queries](API-Queries)
 - [Overrides](API-Overrides)
@@ -46,6 +48,7 @@
 
 - [Entities](API-Entities)
 - [Entity access and movement](API-Entity-Access-and-Movement)
+- [Player and entity transforms](API-Player-and-Entity-Transforms)
 - [Entity lifecycle and data](API-Entity-Lifecycle-and-Data)
 - [Entity health and loot](API-Entity-Health-and-Loot)
 - [Entity inventories and relationships](API-Entity-Inventories-and-Relationships)
@@ -64,16 +67,26 @@
 - [Audio](API-Audio)
 - [Texture-pack overrides](Asset-Texture-Packs)
 
-**Events and world actions**
+**Events and actions**
 
 - [Events](API-Events)
 - [Input and controls](API-Input-and-Controls)
 - [Action contexts](API-Action-Contexts)
 - [Explosions](API-Explosions)
 
+**Worlds and dimensions**
+
+- [Dimensions](API-Dimensions)
+- [Teleportation](API-Teleportation)
+- [Scoped atmospheres](API-Atmospheres)
+- [World services and data views](API-World-Services-and-Data)
+
 **World generation**
 
 - [Overview](API-World-Generation)
+- [Terrain and generator profiles](API-Worldgen-Terrain)
+- [Spatial fields](API-Worldgen-Spatial-Fields)
+- [Materials and carvers](API-Worldgen-Materials-and-Carvers)
 - [Features and placements](API-Worldgen-Features-and-Placements)
 - [Trees](API-Worldgen-Trees)
 - [Local structures](API-Worldgen-Local-Structures)
@@ -89,22 +102,22 @@
 - [Biomes](API-Worldgen-Biomes)
 - [Ores](API-Worldgen-Ores)
 
-**World systems**
+**Tile entities, containers and networks**
 
-- [World services and data views](API-World-Services-and-Data)
-- [Capabilities](API-Capabilities)
-- [Logical networks](API-Logical-Networks)
-- [Loot tables](API-Loot-Tables)
-
-**Inventories and screens**
-
-- [Fuels](API-Fuels)
 - [Tile entities](API-Tile-Entities)
 - [Containers](API-Containers)
-- [Container GUIs](API-Container-GUIs)
+- [Capabilities](API-Capabilities)
+- [Logical networks](API-Logical-Networks)
 
-**Recipes**
+**User interfaces**
+
+- [Container GUIs](API-Container-GUIs)
+- [GUI presentation](API-GUI-Presentation)
+
+**Recipes, fuels and loot**
 
 - [Recipes](API-Recipes)
 - [Recipe types](API-Recipe-Types)
 - [Recipe matching](API-Recipe-Matching)
+- [Fuels](API-Fuels)
+- [Loot tables](API-Loot-Tables)

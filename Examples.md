@@ -83,6 +83,9 @@ state, physical behavior, and event-driven logic.
 | 29 | [02_int_29_composite_and_ordered_features.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua) | Weighted/sequence features and explicit placement dependencies |
 | 30 | [02_int_30_named_actions_controller.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_30_named_actions_controller.lua) | Named actions, configurable controls, and staged player movement |
 | 31 | [02_int_31_custom_particles.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_31_custom_particles.lua) | PNG particles in a ring around a custom block; copy its custom_particles asset folder |
+| 32 | [02_int_32_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_32_local_structure) | Packaged local JSON structure with a rounded stepped foundation, deterministic loot, placement, and lookup |
+| 33 | [02_int_33_sunken_cellar](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_33_sunken_cellar) | Minimal footprint-to-surface excavation for a negatively offset cellar |
+| 34 | [02_int_34_excavated_foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_34_excavated_foundation) | Exact clearance voxels, a named 3D excavation mask, and an authored foundation footprint |
 
 ## Advanced
 
@@ -98,24 +101,42 @@ and gameplay assets together.
 | 04 | [03_adv_04_custom_furnace.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua) | A complete smelting machine with a composed private fuel set |
 | 05 | [03_adv_05_tile_redstone_controller.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_05_tile_redstone_controller.lua) | Persistent tile data controlling redstone output |
 | 06 | [03_adv_06_visual_portal.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_visual_portal.lua) | Controllerless frame with item activation and pass-through animated panels |
-| 07 | [03_adv_07_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_gui_showcase.lua) | Container GUI elements, interactive controls, session state, and synchronized presentation |
+| 07 | [03_adv_07_gui_showcase.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_07_gui_showcase.lua) | Container GUI elements, interactive controls, temporary state, and synchronized presentation |
 | 08 | [03_adv_08_animated_machine.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_08_animated_machine.lua) | Animated block variants, material slots, glow, and sound |
 | 09 | [03_adv_09_simple_alloy](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_09_simple_alloy) | Simple named-slot recipe types, recipes, and a processing machine |
 | 10 | [03_adv_10_contextual_processor](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_10_contextual_processor) | Heat/power conditions and commit-time context revalidation |
 | 11 | [03_adv_11_advanced_fabrication](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_11_advanced_fabrication) | Pools, grids, custom matching, bindings, and atomic processing |
 | 12 | [03_adv_12_charcoal_kiln.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_12_charcoal_kiln.lua) | Brick multiblock, fuel-free charcoal, flame progress and invalid-structure warning |
-| 13 | [03_adv_13_matcher_cookbook](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_13_matcher_cookbook) | A context-driven custom allocation policy in a working machine |
-| 14 | [03_adv_14_entity_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_14_entity_data.lua) | Model-backed entity with persistent interaction data |
-| 15 | [03_adv_15_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
-| 16 | [03_adv_16_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
-| 17 | [03_adv_17_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_17_energy_network.lua) | GUI-guided nearest-first energy flow, bounded rates, endpoint consumers, battery storage, and adjacent cable grids |
-| 18 | [03_adv_18_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
-| 19 | [03_adv_19_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_world_service_and_data.lua) | Persistent world service and bounded world data views |
-| 20 | [03_adv_20_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_local_structure) | Packaged local JSON structure with a rounded stepped foundation, deterministic loot, placement, and lookup |
-| 21 | [03_adv_21_regional_structures](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_21_regional_structures) | Regional assembly with bounded/authored foundations, selector-conforming roads, and non-loading lookup |
-| 22 | [03_adv_22_complete_worldgen_pack](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_22_complete_worldgen_pack) | Modular worldgen pack whose fitted stone circle deliberately performs no terrain mutation |
-| 23 | [03_adv_23_sunken_cellar](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_23_sunken_cellar) | Minimal footprint-to-surface excavation for a negatively offset cellar |
-| 24 | [03_adv_24_excavated_foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_24_excavated_foundation) | Exact clearance voxels, a named 3D excavation mask, and an authored foundation footprint |
+| 13 | [03_adv_13_regional_structures](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_13_regional_structures) | Regional assembly with bounded/authored foundations, selector-conforming roads, and non-loading lookup |
+| 14 | [03_adv_14_matcher_cookbook](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_14_matcher_cookbook) | A context-driven custom allocation policy in a working machine |
+| 15 | [03_adv_15_entity_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_15_entity_data.lua) | Model-backed entity with persistent interaction data |
+| 16 | [03_adv_16_native_living_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_16_native_living_ai.lua) | Living health, predefined wandering, targeting, and retaliation |
+| 17 | [03_adv_17_rolling_meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) | JSON terrain preset with bounded hill noise, a meadow biome, caves, coal and oaks |
+| 18 | [03_adv_18_manual_multipart_ai.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_18_manual_multipart_ai.lua) | Manual Lua AI and optional named part hitboxes |
+| 19 | [03_adv_19_energy_network.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_energy_network.lua) | GUI-guided nearest-first energy flow, bounded rates, endpoint consumers, battery storage, and adjacent cable grids |
+| 20 | [03_adv_20_hollow_marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) | Spawn-relative region fields, blended terraced mesas, stratified materials, cave sheets, authored heights and diagnostics |
+| 21 | [03_adv_21_flat_dimension.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_21_flat_dimension.lua) | Superflat custom dimension, reusable item/block activation and persistent return travel |
+| 22 | [03_adv_22_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_22_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
+| 23 | [03_adv_23_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_23_world_service_and_data.lua) | Persistent world service and bounded world data views |
+
+## Trying Flat Dimension
+
+Copy [Advanced 21](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_21_flat_dimension.lua)
+into your scripts directory. It requires singleplayer and the Java agent; no extra assets are needed.
+
+1. Craft **obsidian + a lapis block** into a **Flat Dimension Anchor** (247).
+2. Craft **a gold ingot + a diamond** into a **Flat Dimension Key** (5051). Both recipes are shapeless.
+3. Place the anchor and right-click it with the key to enter **Flat Dimension**.
+4. Look down and use the same key on the generated spawn anchor to return to your departure point.
+
+The key is never consumed and has no durability or damage variants. Its use cooldown is one second.
+The return anchor is at `(0, 3, 0)`, with your feet at Y=4. It cannot be mined in survival and resists
+explosions; keep the two blocks above it clear. Return history survives saving and reopening the world.
+Without a remembered departure, the key returns you to a safe Overworld spawn. Death also returns you to Overworld.
+
+Flat Dimension has one bedrock layer, two dirt layers and a grass layer, with caves and population disabled.
+For the item-activation demonstration, keep **World Generation: Minecraft** when creating the Overworld.
+The **Flat Dimension** generator is also available as a world-creation preset.
 
 ## Trying the multiblocks
 

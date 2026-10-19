@@ -26,9 +26,9 @@ local container = betamoon.containers:add {
 | `tileEntity` | tile handle | Required tile definition. |
 | `slots` | list of slot tables | Required visible tile slots. |
 | `playerInventory` | table | Required player inventory placement. |
-| `session` | named field table | Optional typed values that last until this container closes. |
+| `state` | named field table | Optional typed values that last until this container closes. |
 | `controls` | named control table | Optional gameplay behavior for interactive GUI elements. |
-| `onClose` | function | Optional callback before the session expires. |
+| `onClose` | function | Optional callback before the state expires. |
 | `playerInventory.x`, `playerInventory.y` | integers | Required GUI coordinates. |
 | `playerInventory.includeHotbar` | boolean | Default true. |
 
@@ -46,12 +46,12 @@ A physical tile slot cannot appear twice. Unknown slot names are errors. `accept
 machine logic must still validate through `consumeFuel` because scripts, saved inventories and other mods can bypass a
 GUI slot. The container establishes interaction; a GUI definition establishes presentation. See [Fuels](API-Fuels).
 
-### Session state
+### Temporary state
 
-Use tile data for saved machine state and `session` for temporary screen state such as tabs, searches, and drafts. Session fields support `integer`, `number`, `boolean`, and `string`, with `default`; strings also accept `maxLength` from 1 to 1024. Callbacks use `ctx.session:get(name)` and `ctx.session:set(name, value)`. Stored session handles expire when the screen closes.
+Use tile data for saved machine values and `state` for temporary choices such as tabs, searches and drafts. State belongs to one open container and is discarded on close. State fields support `integer`, `number`, `boolean`, and `string`, with `default`; strings also accept `maxLength` from 1 to 1024. Callbacks use `ctx.state:get(name)` and `ctx.state:set(name, value)`. Callback accessors expire when their callback returns; state itself lasts until the container closes.
 
 ```lua
-session = {
+state = {
     selectedTab = { type = "integer", default = 1 },
     search = { type = "string", default = "", maxLength = 40 }
 }
@@ -59,7 +59,7 @@ session = {
 
 ### Controls
 
-A control owns behavior while its matching [GUI element](API-Container-GUIs#interactive-controls) owns position and visuals. A value control binds to exactly one tile or session field with `bind = { data = "name" }` or `bind = { session = "name" }`.
+A control owns behavior while its matching [GUI element](API-Container-GUIs#interactive-controls) owns position and visuals. A value control binds to exactly one tile or state field with `bind = { data = "name" }` or `bind = { state = "name" }`.
 
 ```lua
 controls = {
@@ -69,7 +69,7 @@ controls = {
         minimum = 0, maximum = 100, step = 5
     },
     tab = {
-        type = "choice", bind = { session = "selectedTab" },
+        type = "choice", bind = { state = "selectedTab" },
         values = { 1, 2, 3 }
     }
 }
@@ -94,7 +94,7 @@ Callbacks receive the following scoped context. The context and its access objec
 | `tile` | `{ x, y, z, data }` for the open tile. |
 | `data` | Direct alias for the tile's declared data access. |
 | `inventory` | Named tile inventory access. |
-| `session` | Temporary container-session access. |
+| `state` | Temporary temporary container state access. |
 | `control` | `{ key, type, enabled }` for the invoked control. |
 | `input` | Input description below. |
 
@@ -140,5 +140,19 @@ A live handle exposes `name`, `owner`, `exists`, and `tileEntity` (the qualified
 ### container:override(definition)
 
 Overrides `onClose` and callbacks of already declared controls through `changes.controls.<controlName>`. Callback
-layers can call `ctx:base()` once. Slots, session fields, bindings, and control types remain structural. Removing the
+layers can call `ctx:base()` once. Slots, state fields, bindings, and control types remain structural. Removing the
 returned override handle restores the next lower behavior.
+
+### Presentation events and temporary state
+
+Container callbacks and [GUI event callbacks](API-GUI-Presentation#events) use the same typed
+`ctx.state:get(key)` / `ctx.state:set(key, value)` store. A direct state write does not activate
+a control or invoke its validation/action callbacks. Machine actions must validate temporary
+choices when using them to affect inventory or the world. GUI events can write temporary state
+and presentation; their tile data and inventory access is read-only. Bindings and final close
+events cannot write state.
+
+Pointer `x`/`y` use the control's current transformed local coordinates. Captured `deltaX` and
+`deltaY` describe actual pointer movement in current local units; moving/scaling the control
+does not create pointer movement. Sliders update values on input rather than as a consequence
+of animation. If capture becomes unavailable, its remaining release is consumed.

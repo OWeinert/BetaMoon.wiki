@@ -5,8 +5,8 @@
 Native hotkeys create user-configurable commands in Minecraft's Controls screen. Named input maps separate
 game actions from physical keys and mouse buttons. **Options → Controls** opens Minecraft's key bindings by
 default; the **BetaMoon** tab shows named actions. Input maps observe press/release transitions and can consume an
-event before Minecraft performs its normal movement, inventory, GUI, or world action. Legacy
-[`key_input` and `mouse_input` events](API-Events) remain observational and cannot consume native behavior.
+event before Minecraft performs its normal movement, inventory, GUI, or world action.
+[`key_input` and `mouse_input` events](API-Events) are observational and cannot consume native behavior.
 
 <!-- page-contents -->
 <details>
@@ -200,7 +200,7 @@ Capture names are:
 | `look` | Mouse-derived player rotation. |
 | `world_actions` | Attack, use, place, and held block breaking. |
 | `inventory` | Inventory/drop keys, hotbar number keys, and wheel slot selection. |
-| `gui` | Keyboard and mouse events while a GUI screen is open, except the engine-owned Controls screens. |
+| `gui` | Keyboard and mouse events while a GUI screen is open, except the Options and Controls screens. |
 
 Captures are independent: a spell wheel can suppress movement and look without blocking the inventory or every
 named action. Closing a context immediately reveals the next context.

@@ -1,6 +1,6 @@
 # BetaMoon wiki
 
-**This wiki targets BetaMoon 0.9.0.**
+Documentation for **BetaMoon 0.10.0**.
 
 Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
 
@@ -20,5 +20,7 @@ Scripts can also react to events and change registered content through overrides
 ## Working with scripts
 
 [Reload and compatibility](Hot-Reload-and-Compatibility) explains how script changes are applied and how persistent content is retained. [Troubleshooting](Troubleshooting) covers installation, script errors and common registration problems.
+
+[Debug tools and reports](Debugging-and-Reports) explains issue copying, diagnostic reports, runtime logs, and content exports.
 
 The sidebar groups the API by topic. Each reference page links to related types and relevant example scripts.

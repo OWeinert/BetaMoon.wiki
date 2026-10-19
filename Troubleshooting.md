@@ -43,6 +43,17 @@ Check the restart indicator. Tile structures and other retained definitions requ
 
 Inspect the first callback error. BetaMoon disables failed callback registrations. Fix the arguments, field values or return outcome, then reload the owning script, or restart for retained structural scripts. The [block](API-Block-Callbacks), [item](API-Item-Callbacks) and [tick](API-Block-Ticks-and-Redstone) references describe their respective contexts.
 
+## Collect runtime diagnostics
+
+Inspect `betamoon/logs/latest.log` inside the Minecraft instance for script output and recorded issues.
+Both file and console logging default to `info`; set `logging.fileMinLevel=debug` in `config/betamoon.cfg` and restart
+to capture messages written with `betamoon.log:debug(...)`. See [Logging](API-Logging) for levels and file retention.
+
+Use **Save report** in Script Issues or **Scripts → Debug** for a full report with issues, environment details,
+script information, and recent log entries. The result shows a clickable file path.
+
+See [Debug tools and reports](Debugging-and-Reports) for copying issues, saving reports, and exporting registered content.
+
 ## A recipe match cannot apply
 
 Read the second result from `match:canApply()` or `match:apply()`. Check input changes, output capacity, remainder capacity and fresh context for conditioned recipes. See [failure reasons](API-Recipe-Matching#failure-reasons).
