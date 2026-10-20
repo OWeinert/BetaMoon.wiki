@@ -42,7 +42,7 @@ Config values are ordinary table entries. `pairs(config)` visits the data fields
 
 Select a loaded script on the **Scripts** screen and click the gear (**Configure**) beside the bottom of its icon. The button appears when that script opened at least one config. If it opened several, the top button cycles through their sections. Each section is one JSON file and has its own Save action.
 
-The editor infers toggles, number and text fields, nested sections and array entries from the defaults. Labels appear beside their controls; hover over an entry to see its default, optional description and lock reason. An asterisk at a control's top-right corner marks an unsaved value. **Save** checks the full draft, writes that section's file and updates the running Lua table. **Reset to Defaults** changes only the draft, including nested declared fields; extra JSON fields remain untouched. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed in order; adding to an empty array needs `element.default` metadata. The editor limits arrays to 64 entries by default, or a smaller declared `maxItems`.
+The editor infers text fields for strings and numbers, True/False buttons for booleans, nested sections and array entries from the defaults. Labels appear beside their controls; hover over an entry to see its default, optional description and lock reason. An asterisk at a control's top-right corner marks an unsaved value. **Save** checks the full draft, writes that section's file and updates the running Lua table. **Reset to Defaults** changes only the draft, including nested declared fields; extra JSON fields remain untouched. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed in order; adding to an empty array needs `element.default` metadata. The editor limits arrays to 64 entries by default, or a smaller declared `maxItems`.
 
 If another program changes the file while the editor is open, Save refuses to overwrite it. **Reload Draft** reads the current file into the editor; Save is still required to apply those values. Cancel leaves the running table and its original disk revision unchanged. An unreadable file is left untouched until **Replace Invalid File** is chosen and Save succeeds. Extra JSON fields remain available to Lua but have no generated controls.
 
@@ -56,7 +56,7 @@ local config = betamoon.config("mymod:gameplay", {
 }, {
     label = "Gameplay",
     fields = {
-        enemyHealth = { label = "Enemy health", min = 0.5, max = 5, step = 0.5 },
+        enemyHealth = { label = "Enemy health", input = "slider", min = 0.5, max = 5, step = 0.5 },
         tags = { element = { default = "new tag" }, maxItems = 8 },
     },
     onChange = function(values, previous, changedPaths)
@@ -65,7 +65,39 @@ local config = betamoon.config("mymod:gameplay", {
 })
 ```
 
-At the top level, `options` accepts `label`, `description`, `fields` and `onChange`. Each declared field may have `label`, `description` and, when applicable, numeric `min`, `max`, `step`, string `choices`, nested object `fields`, array `element` and `maxItems`. `choices` must include the default. `readOnly = true` keeps a field visible but locked in the editor; add `readOnlyReason` to explain why. These options are separate from saved values and do not appear in the JSON file.
+At the top level, `options` accepts `label`, `description`, `fields` and `onChange`. Each declared field may have `label`, `description` and, when applicable, `input`, numeric `min`, `max`, `step`, `choices`, nested object `fields`, array `element` and `maxItems`. `readOnly = true` keeps a field visible but locked in the editor; add `readOnlyReason` to explain why. These options are separate from saved values and do not appear in the JSON file.
+
+### Input methods
+
+| `input` | Value type | Control |
+| --- | --- | --- |
+| `"text"` | String or number | Text field. Default for both types. |
+| `"slider"` | Number | Drag or use arrow keys to select a stepped value. Requires `min`, `max` and `step`, with `min < max`. |
+| `"choice"` | String or number | Dropdown menu. Requires `choices`. |
+| `"cycle"` | String, number or boolean | Button that advances one value per click. Strings and numbers require `choices`; booleans cycle True and False by default. |
+
+The slider's range and default must align with its positive step; a slider supports at most one million steps. `choices` is a dense list of unique values of the same type as the default and must include that default. Each value can be written directly or given a display label:
+
+```lua
+local config = betamoon.config("mymod:display", {
+    quality = "normal",
+    retryCount = 2,
+}, {
+    fields = {
+        quality = {
+            input = "choice",
+            choices = {
+                { value = "low", label = "Fast" },
+                { value = "normal", label = "Balanced" },
+                { value = "high", label = "Detailed" },
+            },
+        },
+        retryCount = { input = "cycle", choices = { 1, 2, 3 } },
+    },
+})
+```
+
+Selecting **Balanced** saves `"normal"`, not the caption. Bounds, steps and choices also validate typed GUI edits. Set `input` once in an array's `element` metadata to use that control for every element. Boolean fields use the True/False cycle button; other input methods are unsupported for them. These rules govern edits in the GUI; Lua code can still set valid config values directly and call `config.save()`.
 
 `onChange(values, previous, changedPaths)` runs at the next safe client or server update after a changed GUI Save, `config.save()` or `config.reload()`. The values and previous values are detached snapshots. Paths identify changed nested fields, for example `loot.dropRate` or `tags[2]`. Unchanged saves do not call the handler. A callback failure is reported as a script issue; the settings screen offers **Retry Apply** for transient failures. Files cannot undo arbitrary effects already performed by a callback, so make handlers repeatable.
 
