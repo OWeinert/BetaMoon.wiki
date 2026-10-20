@@ -24,26 +24,27 @@ used by later examples.
 | 09 | [01_beg_09_textures.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_09_textures.lua) | Custom block and item textures |
 | 10 | [01_beg_10_registered_texture.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_10_registered_texture.lua) | Reusable registered PNG for a block and item |
 | 11 | [01_beg_11_animated_texture.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_11_animated_texture.lua) | Animated version of a shared block and item texture |
-| 12 | [01_beg_12_food.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_12_food.lua) | Food properties |
-| 13 | [01_beg_13_drops.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_drops.lua) | Custom block drops |
-| 14 | [01_beg_14_vanilla_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_vanilla_recipes.lua) | Shaped, shapeless, and smelting recipes |
-| 15 | [01_beg_15_tool.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_15_tool.lua) | Tool materials and tool types |
-| 16 | [01_beg_16_armor.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_16_armor.lua) | Armor materials, pieces, and textures |
-| 17 | [01_beg_17_utilities.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_17_utilities.lua) | Stack and position utilities |
-| 18 | [01_beg_18_chat.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_chat.lua) | Chat output and formatting |
-| 19 | [01_beg_19_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_projectile.lua) | Projectile ammunition and cooldowns |
-| 20 | [01_beg_20_ore_generation.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_20_ore_generation.lua) | Ore generation in new chunks |
-| 21a–21b | [01_beg_21a_module_export.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_21a_module_export.lua), [01_beg_21b_module_import.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_21b_module_import.lua) | Sharing an exported table between scripts |
-| 22 | [01_beg_22_item_subtypes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22_item_subtypes.lua) | Metadata subtypes and render variants |
-| 23 | [01_beg_23_builtin_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_23_builtin_model_item.lua) | Built-in slab model on an item |
-| 24 | [01_beg_24_biome_from_default.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_biome_from_default.lua) | Adapting a vanilla biome |
-| 25 | [01_beg_25_first_event.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_25_first_event.lua) | Responding to one global game event |
-| 26 | [01_beg_26_first_block_interaction.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_26_first_block_interaction.lua) | Handling a block activation |
-| 27 | [01_beg_27_first_item_use.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_27_first_item_use.lua) | Handling a consumable item's right-click action |
-| 28 | [01_beg_28_click_sound.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_28_click_sound.lua) | Registered WAV and local playback from item use |
-| 29 | [01_beg_29_custom_fuel.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_custom_fuel.lua) | Registering an item as vanilla furnace fuel |
-| 30 | [01_beg_30_simple_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_simple_feature_placement.lua) | Separating a reusable feature from its scheduled placement |
-| 31 | [01_beg_31_simple_tree_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_31_simple_tree_placement.lua) | Scheduling a vanilla-adapter tree with surface conditions |
+| 12 | [01_beg_12_script_config.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_12_script_config.lua) | Persistent settings, in-game editing, and live changes |
+| 13 | [01_beg_13_food.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_13_food.lua) | Food properties |
+| 14 | [01_beg_14_drops.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_14_drops.lua) | Custom block drops |
+| 15 | [01_beg_15_vanilla_recipes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_15_vanilla_recipes.lua) | Shaped, shapeless, and smelting recipes |
+| 16 | [01_beg_16_tool.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_16_tool.lua) | Tool materials and tool types |
+| 17 | [01_beg_17_armor.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_17_armor.lua) | Armor materials, pieces, and textures |
+| 18 | [01_beg_18_utilities.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_utilities.lua) | Stack and position utilities |
+| 19 | [01_beg_19_chat.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_chat.lua) | Chat output and formatting |
+| 20 | [01_beg_20_projectile.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_20_projectile.lua) | Projectile ammunition and cooldowns |
+| 21 | [01_beg_21_ore_generation.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_21_ore_generation.lua) | Ore generation in new chunks |
+| 22a–22b | [01_beg_22a_module_export.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22a_module_export.lua), [01_beg_22b_module_import.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22b_module_import.lua) | Sharing an exported table between scripts |
+| 23 | [01_beg_23_item_subtypes.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_23_item_subtypes.lua) | Metadata subtypes and render variants |
+| 24 | [01_beg_24_builtin_model_item.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_builtin_model_item.lua) | Built-in slab model on an item |
+| 25 | [01_beg_25_biome_from_default.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_25_biome_from_default.lua) | Adapting a vanilla biome |
+| 26 | [01_beg_26_first_event.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_26_first_event.lua) | Responding to one global game event |
+| 27 | [01_beg_27_first_block_interaction.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_27_first_block_interaction.lua) | Handling a block activation |
+| 28 | [01_beg_28_first_item_use.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_28_first_item_use.lua) | Handling a consumable item's right-click action |
+| 29 | [01_beg_29_click_sound.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_click_sound.lua) | Registered WAV and local playback from item use |
+| 30 | [01_beg_30_custom_fuel.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_custom_fuel.lua) | Registering an item as vanilla furnace fuel |
+| 31 | [01_beg_31_simple_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_31_simple_feature_placement.lua) | Separating a reusable feature from its scheduled placement |
+| 32 | [01_beg_32_simple_tree_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_32_simple_tree_placement.lua) | Scheduling a vanilla-adapter tree with surface conditions |
 
 ## Intermediate
 
