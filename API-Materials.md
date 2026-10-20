@@ -69,11 +69,16 @@ changed. This protects block IDs and metadata; it does not remap them.
 [vanilla material name](API-Minecraft-Constants#betamoonmcblockmaterials), or `nil` when neither exists.
 `getRequired(key)` accepts the same names and raises an error when missing. References expose read-only `key`,
 `owner` (custom only), `isVanilla`, `liquid`, and `solid` fields. Blocks and fluids also accept the key string.
+Repeated lookups of the same native material return the same reference, including after a compatible script reload,
+so references to that material compare equal with `==`.
 
 ```lua
 local rock = betamoon.materials.blocks:getRequired("rock")
 local acid = betamoon.materials.blocks:get("mymod:material/acid")
 ```
+
+The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/custom-materials/examples/02_int_35_material_and_step_sound)
+uses custom and vanilla material references in two blocks.
 
 ## betamoon.materials.tools:add(definition)
 

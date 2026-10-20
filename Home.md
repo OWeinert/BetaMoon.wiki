@@ -1,6 +1,6 @@
 # BetaMoon wiki
 
-Documentation for **BetaMoon 0.10.0**.
+Development documentation for **BetaMoon 0.11.0**.
 
 Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
 

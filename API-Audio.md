@@ -40,9 +40,13 @@ betamoon.blocks:add {
 
 `betamoon.stepSounds:get(key)` returns a custom reference or a vanilla name, or `nil` when missing.
 `getRequired(key)` raises an error when missing. Custom references expose read-only `key` and `owner` fields.
+Repeated lookups of one custom step sound return the same reference, including after a compatible script reload,
+so those references compare equal with `==`. Vanilla lookups return their native name string.
 The native step-sound identity and its volume/pitch stay fixed during reload; the bound sound event may change.
 The event's clips and playback settings can be refreshed through the existing sound asset and event APIs.
 Registration raises an error if native step-sound playback support is unavailable.
+The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/custom-materials/examples/02_int_35_material_and_step_sound)
+packages a sound clip and compares a custom step sound with a vanilla one.
 
 ## Register a sound event
 
