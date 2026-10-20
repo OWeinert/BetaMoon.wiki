@@ -4,6 +4,46 @@
 
 Use sound assets for clips, sound events for reusable choices/defaults, and `betamoon.audio:play` for local one-shot effects.
 
+## betamoon.stepSounds:add(definition)
+
+Register a sound-event-backed step sound during script initialization, after its sound event. Pass the returned
+reference, its key, or a [vanilla step-sound name](API-Minecraft-Constants#betamoonmcstepsounds) to a block's
+`stepSound` field. The registered event is used for native walking, placement, hit, and break sound calls; this
+API uses one event for all four calls. Positional playback requires mono OGG or WAV clips.
+
+```lua
+local crunchClip = betamoon.assets.sounds:add {
+    key = "mymod:block/crystal/crunch",
+    path = "sounds/crystal_crunch.wav"
+}
+local crunchEvent = betamoon.soundEvents:add {
+    key = "mymod:block/crystal/crunch",
+    sound = crunchClip
+}
+local crunch = betamoon.stepSounds:add {
+    key = "mymod:step_sound/crystal",
+    event = crunchEvent,
+    volume = 1,
+    pitch = 1
+}
+betamoon.blocks:add {
+    id = 200, key = "mymod:block/crystal", material = "glass", stepSound = crunch
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Required namespaced step-sound key; the declaring script owns it. |
+| `event` | Required registered sound-event reference or key. |
+| `volume` | Optional native volume above 0 and at most 4, default 1. Native actions apply their own scaling; event gain also applies. |
+| `pitch` | Optional native pitch above 0.01 and at most 4, default 1; event pitch also applies. |
+
+`betamoon.stepSounds:get(key)` returns a custom reference or a vanilla name, or `nil` when missing.
+`getRequired(key)` raises an error when missing. Custom references expose read-only `key` and `owner` fields.
+The native step-sound identity and its volume/pitch stay fixed during reload; the bound sound event may change.
+The event's clips and playback settings can be refreshed through the existing sound asset and event APIs.
+Registration raises an error if native step-sound playback support is unavailable.
+
 ## Register a sound event
 
 `betamoon.soundEvents:add(definition)` → sound event reference

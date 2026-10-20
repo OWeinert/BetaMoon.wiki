@@ -87,7 +87,7 @@ folder beside the script. Keep its numbered filename when using its
 | Field | Type | Default / behavior |
 | --- | --- | --- |
 | `key` | string | Required canonical `namespace:fluid/name` key; `namespace:name` is accepted here as typed shorthand. |
-| `material` | `water` or `lava` | Required block material. See [compatibility limits](#current-compatibility-limits). |
+| `material` | `water`, `lava`, or registered liquid material | Required native carrier; accepts a [custom material](API-Materials#betamoonmaterialsblocksadddefinition) reference or key. |
 | `preset` | `neutral`, `water`, or `lava` | `neutral`; copies initial defaults before explicit fields are applied. |
 | `appearance` | table | Required still/flowing textures and optional render properties. |
 | `flow` | table | Optional simulation overrides. |
@@ -97,7 +97,8 @@ folder beside the script. Keep its numbered filename when using its
 | `blocks` | table | Required by `fluids:add`; one flowing and one still declaration. |
 | `bucket` | table or `false` | Optional filled bucket. Omit it or use `false` for no bucket. |
 
-The preset selects fluid defaults; `material` does not select the preset automatically.
+The preset selects fluid defaults; `material` does not select the preset automatically. A custom material must have
+`kind = "liquid"`. Both flowing and still blocks share it; their direct role declarations cannot replace it.
 
 ### appearance
 
@@ -297,9 +298,10 @@ permanent and cannot be replaced by a script rule.
 
 ## Current compatibility limits
 
-The `material` field accepts only `water` or `lava`. Some Minecraft and third-party behavior checks block material,
-so it may treat a custom fluid like the selected vanilla material. For example, a water-material fluid may affect
-boats, farmland, reeds, or sponges like water. Choose the material with those interactions in mind.
+Native general liquid checks recognize a registered liquid material. Minecraft and third-party code that compares
+exactly with vanilla `water` or `lava` may still distinguish it. Vanilla carrier fluids can still inherit some native
+water/lava interactions; custom material fluids use their declared movement, contact, camera, ecology, and interaction
+policies for BetaMoon-supported behavior. Choose a vanilla carrier only when its exact native identity is intended.
 
 With the [Java agent](Install-Instructions#java-agent) installed, vanilla lava-water hardening distinguishes registered
 vanilla water and lava from custom fluids. Define [fluid interactions](#fluid-interactions) for custom combinations.

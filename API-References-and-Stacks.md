@@ -100,7 +100,8 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `lightOpacity` | integer | Registered light opacity. |
 | `hardness` | number or nil | Stored hardness if inspectable. |
 | `resistance` | number or nil | Stored resistance if inspectable; native storage may differ from declaration scaling. |
-| `stepSound` | string | Effective step-sound name. |
+| `material` | string or nil | Known vanilla material name or registered custom material key. |
+| `stepSound` | string | Effective vanilla name or registered step-sound key. |
 | `slipperiness` | number | Effective movement slipperiness. Vanilla ice, for example, uses a higher value than ordinary blocks. |
 | `unbreakable` | boolean | Whether the effective hardness marks the block as unbreakable. |
 | `fire` | table | Effective `{ spread, burn }` fire values. Both entries are integers. |

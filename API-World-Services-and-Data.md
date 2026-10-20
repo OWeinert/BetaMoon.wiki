@@ -104,7 +104,7 @@ These methods do not load terrain.
 | `powered` | Whether the position receives indirect redstone power. |
 | `light` | Combined block-light value. |
 | `hasTile` | Whether a tile entity is present. |
-| `material` | Detached `{ liquid, solid, burning, translucent, mobility }` material properties. |
+| `material` | Detached `{ key?, liquid, solid, burning, translucent, harvestable, groundCover, blocksGrass, mobility, mapColor }` native material properties. `key` is present for known vanilla and registered materials; `mapColor` is the native palette index. |
 
 ### Tile view
 

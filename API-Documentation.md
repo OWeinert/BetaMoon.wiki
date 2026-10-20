@@ -33,7 +33,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Fluids](API-Fluids) | Paired fluid blocks, flow, buckets, interactions, entity contact, and camera effects. |
 | [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
 | [Tools and armor](API-Tools-and-Armor) | Tool types, materials and armor pieces. |
-| [Materials](API-Materials) | Custom tool and armor materials. |
+| [Materials](API-Materials) | Native block and fluid materials, plus tool and armor materials. |
 | [Textures](API-Textures) | Asset paths, atlas indices and face textures. |
 
 ## Entities
@@ -61,7 +61,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Models and animations](API-Models-and-Animations) | Geometry/clip registration, pose operations, and blending. |
 | [Model appearances](API-Model-Appearances) | Block/item models, materials, layers, display transforms, and procedural poses. |
 | [Model workflow](Models-and-Animations) | Supported exports and Blockbench-to-BetaMoon setup. |
-| [Audio](API-Audio) | Weighted sound events and local one-shot playback. |
+| [Audio](API-Audio) | Weighted sound events, custom block step sounds, and local one-shot playback. |
 | [Texture-pack overrides](Asset-Texture-Packs) | Registered/direct override paths, fallback and troubleshooting. |
 
 ## Events and actions
