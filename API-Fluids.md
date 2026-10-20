@@ -295,6 +295,8 @@ permanent and cannot be replaced by a script rule.
 - Rendering supports independent still and flowing textures.
 - Fluid cells have no collision box and can be ray-selected only when they are sources and liquid selection is active.
 - Current acceleration follows the selected `entity.movement` and `currentScale` policy.
+- Dropped items bob and make the native fizz sound in custom fluids with `entity.movement = "lava"`;
+  other custom fluids do not inherit that behavior from a vanilla carrier material.
 
 ## Current compatibility limits
 
