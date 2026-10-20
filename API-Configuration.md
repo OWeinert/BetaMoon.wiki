@@ -40,7 +40,7 @@ Config values are ordinary table entries. `pairs(config)` visits the data fields
 
 ## Configure in game
 
-Select a loaded script on the **Scripts** screen and click **Configure** in its detail panel. The button appears when that script opened at least one config. If it opened several, the top button cycles through their sections. Each section is one JSON file and has its own Save action.
+Select a loaded script on the **Scripts** screen and click the gear (**Configure**) beside the bottom of its icon. The button appears when that script opened at least one config. If it opened several, the top button cycles through their sections. Each section is one JSON file and has its own Save action.
 
 The editor infers toggles, number and text fields, nested sections and array entries from the defaults. It shows each default and the optional label and description. **Save** checks the full draft, writes that section's file and updates the running Lua table. **Reset to Defaults** changes only the draft, including nested declared fields; extra JSON fields remain untouched. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed in order; adding to an empty array needs `element.default` metadata. The editor limits arrays to 64 entries by default, or a smaller declared `maxItems`.
 
