@@ -123,7 +123,7 @@ have failed so a smaller structure can form. Explicit checks can select a single
 
 ## World checks
 
-`ctx.world:checkMultiblock(definition, x, y, z, options?)` returns a detached report without forming a
+`ctx.world:checkMultiblock(definition, x, y, z, options?)` or `checkMultiblock(definition, position, options?)` returns a detached report without forming a
 
 structure, creating an instance, changing blocks, or loading chunks. Coordinates are separate integers.
 
@@ -159,7 +159,7 @@ singleplayer worlds. Remote diagnostics inspect available chunks; absent terrain
 
 ## Controller access
 
-`ctx.world:getMultiblock(x, y, z)` returns a scoped controller instance or nil. Block and tile contexts
+`ctx.world:getMultiblock(x, y, z)` or `getMultiblock(position)` returns a scoped controller instance or nil. Block and tile contexts
 
 at managed controllers also expose optional `ctx.multiblock`. These handles expire with the callback,
 
@@ -334,7 +334,7 @@ Incompatible definition replacement or removal cleans owned output without invok
 | --- | --- |
 | `instance:deactivate()` | Controllerless only. Preserve valid geometry, clean owned output and inhibit automatic reactivation. |
 | `instance:activate()` | Explicitly reactivate automatic controllerless instances after validation; item mode returns `item_required`. |
-| `ctx:activateMultiblock(definition, x, y, z, options?)` | Item context only. Validate an exact placement and the current actor/item before activating. |
+| `ctx:activateMultiblock(definition, x, y, z, options?)` / `(definition, position, options?)` | Item context only. Validate an exact placement and the current actor/item before activating. |
 
 These return `{activated, handled, reason, instance?}`; the optional instance handle is scoped to the callback.
 `activated` is true only for a newly committed activation. Deactivation returns `deactivated` or `already_inactive`,
@@ -390,6 +390,7 @@ its position and face as activation options. Pure reports can be retained, but a
 ### ctx.world:getMultiblocksAt(x, y, z, options?)
 
 Returns known callback-scoped memberships in stable identity order, including required air and owned output cells.
+`getMultiblocksAt(position, options?)` accepts one named `{x,y,z}` table or either position object. All block coordinates must be exact integers.
 `options.definition` optionally filters by a definition reference. Returns an empty list when none are known;
 it does not trigger discovery or assume a single owner. Existing `getMultiblock(x,y,z)` remains controller lookup.
 

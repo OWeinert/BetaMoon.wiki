@@ -143,6 +143,8 @@ that plan; new starts use the current declarations. Completed parts are not rewr
 
 ## regional:locate(world, x, z, maxRegions)
 
+`locate(world, position, maxRegions?)` accepts `{x,z}` or a full named position table in block coordinates; Y is ignored.
+
 Available on an authoritative action-world handle. It returns the nearest candidate within the requested region radius
 (`32` by default, maximum `128`) as `{ x, y, z, chunkX, chunkZ, generated }`. `generated` means a saved start plan
 exists; it does not mean that every intersecting chunk or entity marker has finished. `y` is `nil` until the start has

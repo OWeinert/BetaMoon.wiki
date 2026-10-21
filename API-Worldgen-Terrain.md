@@ -194,6 +194,8 @@ Other installed mods retain their population callbacks.
 | `generator:sampleHeightOutput(world,name,x,z)` | Authored value; `nil,"unknown_output"` when absent. |
 | `generator:previewChunk(world,chunkX,chunkZ)` | Raw chunk report without loading or publishing a chunk. |
 
+Each X/Z query also accepts one named `{x,z}` or full `{x,y,z}` position table in place of the separate coordinates; Y is ignored. For `previewChunk` and `exportChunk`, X/Z are chunk indices. For `sample` and `sampleHeightOutput`, they are block coordinates. All remain exact integers.
+
 Source previews expose an authored envelope where available. Density without a preliminary surface and the Beta basis derive a solid height; composition derives its highest non-air height. Generator previews include carvers/surfaces, material counts by
 `ID:metadata`, timings and a raw block/metadata hash. Heightmaps are Z-major arrays of 256 entries named
 world_surface, ocean_floor, fluid_surface and motion_blocking; empty height is -1. Reports are before population.

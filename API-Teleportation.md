@@ -133,11 +133,11 @@ local ticket, reason = betamoon.teleport:returnToPrevious(ctx.player, {
 
 ## Pure mapping and loaded inspection
 
-`betamoon.teleport:mapCoordinates(source,target,x,y,z)` returns a detached location or `nil,reason`. It applies only the
+`betamoon.teleport:mapCoordinates(source,target,x,y,z)` or `mapCoordinates(source,target,position)` returns a detached location or `nil,reason`. It applies only the
 scale ratio to X/Z, preserves Y and uses zero yaw/pitch. It does not load worlds or check safety. A reference obtained
 from `world:getDimensionReference()` retains that world's effective scale across reloads.
 
-`betamoon.teleport:inspectArrival(world,x,y,z,options?)` returns a candidate location or `nil,reason`. It is read-only and
+`betamoon.teleport:inspectArrival(world,x,y,z,options?)` or `inspectArrival(world,position,options?)` returns a candidate location or `nil,reason`. The position may be a named `{x,y,z}` table or either position object. It is read-only and
 never loads/populates chunks or creates a platform. Options are only `type` (`exact` default or `near`), `safety`,
 `searchRadius` and `verticalRange`, with the same bounds as requests. A complete nearby search may exhaust its query
 budget; a failed inspection never moves the player.

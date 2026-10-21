@@ -136,6 +136,8 @@ and creates a fresh player; it does not restore the dead player's inventory. Liv
 | `dimension:previewChunk(world,chunkX,chunkZ)` | Detached [chunk preview](API-Worldgen-Terrain), or nil and a reason. |
 | `dimension:sampleHeightOutput(world,name,x,z)` | Named height-output number, or nil and a reason. |
 
+Both queries accept one `{x,z}` or `{x,y,z}` position table in place of X/Z; Y is ignored. `previewChunk` uses chunk indices, while `sampleHeightOutput` uses block coordinates. Exact integers are required.
+
 The scoped `world` identifies the save; the dimension reference selects the queried target. Queries do not activate
 worlds, allocate dimension IDs or generate population. Builtin raw previews return `native_preview_unavailable`.
 An uninitialized original-spawn-dependent query returns `anchor_unavailable`; fixed declared spawns can supply their

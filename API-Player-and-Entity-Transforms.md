@@ -63,19 +63,20 @@ local ok, reason = ctx.entity:setTransform({
 
 Positional relocation requires a loaded, unoccupied complete destination body. Rotation alone does not require
 destination checks. X/Z are within ±30,000,000 and Y within -64..4096, subject to the body/query envelope.
-This is a checked relocation within the same world. Existing `setPosition(x,y,z)` retains its direct behavior.
+This is a checked relocation within the same world. `setPosition(x,y,z)` and `setPosition(position)` retain direct movement behavior.
 
 ## entity:addVelocity(dx, dy, dz)
 
 Adds to current motion. Every delta and resulting component must be finite and within -16..16. Returns
 `true`, or `false, reason` when the target/environment does not permit mutation. Invalid vectors raise an
-error without applying any component. Native movement can change velocity on subsequent ticks.
+error without applying any component. Pass `addVelocity({x=dx,y=dy,z=dz})` or a float position object as one vector. Native movement can change velocity on subsequent ticks.
 
 ## entity:moveBy(dx, dy, dz)
 
 Moves through the native collision solver; components are finite and within -16..16. Returns `true, result`
 on an accepted request, including when a wall permits zero displacement. Result fields are `requestedDelta`,
 `appliedDelta`, `onGround`, `collidedHorizontally`, and `collidedVertically`.
+`moveBy(position)` accepts a named table or position object containing the requested delta.
 
 An unavailable request returns `false, reason`. No additional simulation tick runs. The swept area must be
 loaded and within bounded collision work; chunks are not generated. Native no-clip bodies, mounted bodies,

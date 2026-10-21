@@ -92,6 +92,7 @@ local distance = betamoon.worldgen.spatial.fields:add {
 ## Sampling
 
 - `field:sample(world,x,z)` or `field:sample(world,x,y,z)` returns `{value,signature}`.
+- `field:sample(world,position)` and `field:inspect(world,position)` accept `{x,z}` or `{x,y,z}` tables and position objects. A Y-dependent field still requires Y.
 - `field:inspect(...)` adds `min`, `max`, `nodes`, `sampleWork`, `dependencies`, `trace` and `traceTruncated`.
   Trace entries contain `{node,x,y,z,value}` for evaluated graph nodes in completion order, including transformed coordinates.
   The trace contains at most 512 entries.
