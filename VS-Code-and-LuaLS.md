@@ -40,7 +40,7 @@ Disabling or uninstalling the extension by itself leaves the saved settings in p
 
 ## Other LuaLS editors
 
-The [matching development addon source](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/feature/0.11-pre-1.0) also works as a regular
+The [matching development addon source](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/feature/0.11) also works as a regular
 [LuaLS addon](https://luals.github.io/wiki/addons/). Add the checkout's `library` directory to your project's
 LuaLS `workspace.library` setting. Use one installation method per project to avoid duplicate definitions.
 

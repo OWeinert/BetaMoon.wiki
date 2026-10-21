@@ -76,4 +76,4 @@ When either support option is enabled for anything beyond floor-only attachment,
 
 Physical faces are `down`, `up`, `north`, `south`, `west`, `east`, corresponding to native sides 0–5. Directional redstone can additionally use relative faces when horizontal facing is configured; see [Redstone](API-Block-Ticks-and-Redstone).
 
-**Example:** [Attached blocks](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_09_attached_blocks.lua).
+**Example:** [Attached blocks](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/02_int_09_attached_blocks.lua).

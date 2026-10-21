@@ -162,4 +162,4 @@ NBT. It emits simple block elements as an editable starting point.
 - [Structure inventory loot](API-Worldgen-Structure-Loot)
 - [Terrain placement](API-Worldgen-Structure-Terrain)
 
-**Examples:** [local structure package](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/02_int_32_local_structure), [sunken cellar excavation](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/02_int_33_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/02_int_34_excavated_foundation).
+**Examples:** [local structure package](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/02_int_32_local_structure), [sunken cellar excavation](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/02_int_33_sunken_cellar), and [authored excavation plus foundation](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/02_int_34_excavated_foundation).

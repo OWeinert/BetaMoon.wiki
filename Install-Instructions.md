@@ -15,7 +15,7 @@ Replace `<version>` in the example JAR paths with the version you installed.
 
 The BetaMoon JAR includes its scripting and Java-agent dependencies; no separate Lua runtime is needed.
 
-Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/README.md#requirements). Use the matching Beta 1.7.3 files.
+Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/README.md#requirements). Use the matching Beta 1.7.3 files.
 
 ## Instance setup
 

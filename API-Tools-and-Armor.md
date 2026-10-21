@@ -96,4 +96,4 @@ documented in [References and stacks](API-References-and-Stacks#registry-methods
 Tool and armor lookups return item references. Their shared properties and `reference:override(definition)` behavior
 are documented in [References and stacks](API-References-and-Stacks#resource-references).
 
-**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_16_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_17_armor.lua).
+**Examples:** [Tools](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_16_tool.lua), [armor](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_17_armor.lua).

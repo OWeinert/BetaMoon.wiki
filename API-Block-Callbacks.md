@@ -197,4 +197,4 @@ See [Block ticks](API-Block-Ticks-and-Redstone) for declarations and their disti
 
 See [Input changes](API-Block-Ticks-and-Redstone#redstoneoninputchanged) for per-face input snapshots.
 
-**Examples:** [Lifecycle callbacks](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_10_block_lifecycle.lua), [interactions and queries](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_08_block_interactions.lua).
+**Examples:** [Lifecycle callbacks](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/02_int_10_block_lifecycle.lua), [interactions and queries](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/02_int_08_block_interactions.lua).

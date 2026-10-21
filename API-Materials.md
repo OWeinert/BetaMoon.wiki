@@ -76,7 +76,7 @@ local rock = betamoon.materials.blocks:getRequired("rock")
 local acid = betamoon.materials.blocks:get("mymod:material/acid")
 ```
 
-The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/02_int_35_material_and_step_sound)
+The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/02_int_35_material_and_step_sound)
 uses custom and vanilla material references in two blocks.
 
 ## betamoon.materials.tools:add(definition)

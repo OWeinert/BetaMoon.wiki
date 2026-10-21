@@ -45,7 +45,7 @@ so those references compare equal with `==`. Vanilla lookups return their native
 Changing a step sound's `volume` or `pitch` requires a restart. Its sound event, clips and playback settings can
 change through the sound asset and event APIs during reload. Step-sound registration requires the
 [BetaMoon Java agent](Install-Instructions#java-agent).
-The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/02_int_35_material_and_step_sound)
+The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/02_int_35_material_and_step_sound)
 packages a sound clip and compares a custom step sound with a vanilla one.
 
 ## Register a sound event
@@ -137,7 +137,7 @@ Playback respects the player's sound-volume setting. Gain and range are independ
 
 Inside an entity callback, `ctx.entity:playSound(event, options?)` plays a registered sound event at that entity's current position. It accepts the same `volume`, `pitch`, and `range` overrides. Entity declarations can also bind events to ambient, hurt, death, step, impact, and pickup behavior; see [entity presentation and sounds](API-Entity-Presentation-and-Sounds).
 
-The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_29_click_sound.lua) registers a WAV and plays it from item use.
+The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_29_click_sound.lua) registers a WAV and plays it from item use.
 
 Already playing sounds finish with their current clip when a pack changes; subsequent plays use the replacement. Script unload and leaving/changing worlds stop that script's active sounds. At most 64 custom voices and 64 MiB of active decoded clip data are retained for playback; older voices are stopped when needed. The number audible at once also depends on the game's audio output.
 

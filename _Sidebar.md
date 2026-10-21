@@ -8,7 +8,7 @@
 - [Reload and compatibility](Hot-Reload-and-Compatibility)
 - [Troubleshooting](Troubleshooting)
 - [Debug tools and reports](Debugging-and-Reports)
-- [Changelog](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/CHANGELOG.md)
+- [Changelog](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/CHANGELOG.md)
 
 **[Lua API](API-Documentation)**
 

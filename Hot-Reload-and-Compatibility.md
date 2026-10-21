@@ -47,7 +47,7 @@ filters over existing terrain after reopening the world; it does not rebuild exi
 
 Correct errors in the Scripts screen or console, then reload again. A syntax error leaves the previous scripts loaded. An initialization error may occur after old registrations have been removed, so correct it before continuing to use affected scripts. Restart after changing retained definitions.
 
-**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_04_hot_reload_lifecycle.lua).
+**Example:** [Reload lifecycle and cleanup](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/02_int_04_hot_reload_lifecycle.lua).
 
 ## Dimension compatibility
 

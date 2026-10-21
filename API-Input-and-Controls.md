@@ -300,7 +300,7 @@ input cycle. Passing an attack never permits held breaking. `face { x = ..., y =
 facing toward a point and returns false for a point at the
 player's eye. Camera rigs and route following are separate later capabilities.
 
-See the [named actions and controller example](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_30_named_actions_controller.lua)
+See the [named actions and controller example](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/02_int_30_named_actions_controller.lua)
 for a mode-aware walk action and a fixed Hold action shown together in Controls.
 
 ## Lifecycle and limits

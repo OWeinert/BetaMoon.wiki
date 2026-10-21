@@ -4,7 +4,7 @@
 
 `betamoon.config(key, defaults[, options])` opens a JSON config file for a script. If the file does not exist, BetaMoon creates it from the default values. The returned value is a Lua table: read and change its fields directly, including nested fields. The file belongs to the active Minecraft instance. Optional `options` add labels, editor rules and a change callback.
 
-For a first working script, see [Beginner 12: Script Configuration](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_12_script_config.lua). It shows saved defaults, editor labels and a greeting that updates after Save.
+For a first working script, see [Beginner 12: Script Configuration](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_12_script_config.lua). It shows saved defaults, editor labels and a greeting that updates after Save.
 
 ```lua
 local config = betamoon.config("mymod", {

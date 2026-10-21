@@ -202,7 +202,7 @@ spawns = {
 }
 ```
 
-**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_25_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_05_biome_from_scratch.lua), and [Hollow Marches terrain preset](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/03_adv_20_hollow_marches).
+**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_25_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/02_int_05_biome_from_scratch.lua), and [Hollow Marches terrain preset](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/03_adv_20_hollow_marches).
 
 ## Positional spatial-climate sources
 

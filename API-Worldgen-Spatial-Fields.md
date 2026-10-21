@@ -128,7 +128,7 @@ Original-spawn anchors are recorded for newly created local Overworlds, includin
 
 `inspect` includes `sampleWork`, a conservative estimate for one graph evaluation. Graphs allow at most 256 expanded nodes, depth 32, and 32,768 estimated operations per sample. Noise octaves and surface scans count toward work estimates. Density sampling, carver masks and exports impose their own combined work limits. Dynamic `shift` offsets can be fields, allowing domain warping through the same graph system.
 
-**Example:** [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/03_adv_20_hollow_marches) shares a domain-warped, original-spawn-relative field across terrain, biomes and placements, and samples it from an item callback.
+**Example:** [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/03_adv_20_hollow_marches) shares a domain-warped, original-spawn-relative field across terrain, biomes and placements, and samples it from an item callback.
 
 ## Dimension-aware sampling
 
