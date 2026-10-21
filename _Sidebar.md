@@ -85,6 +85,7 @@
 
 - [Overview](API-World-Generation)
 - [Terrain and generator profiles](API-Worldgen-Terrain)
+- [Biome and region overrides](API-Worldgen-Biome-Region-Overrides)
 - [Spatial fields](API-Worldgen-Spatial-Fields)
 - [Materials and carvers](API-Worldgen-Materials-and-Carvers)
 - [Features and placements](API-Worldgen-Features-and-Placements)
