@@ -42,7 +42,7 @@ Config values are ordinary table entries. `pairs(config)` visits the data fields
 
 Select a loaded script on the **Scripts** screen and click the gear (**Configure**) beside the bottom of its icon. The button appears when that script opened at least one config. If it opened several, the top button cycles through their sections. Each section is one JSON file and has its own Save action.
 
-The editor infers text fields for strings and numbers, True/False buttons for booleans, nested sections and array entries from the defaults. Nested sections, lists and dictionaries start closed; click their heading or chevron to show their entries and add controls. Labels appear beside their controls; hover over an entry to see its default, optional description and lock reason. Read-only entries and their controls are gray. An asterisk at a control's top-right corner marks an unsaved value. **Save** checks the full draft, writes that section's file and updates the running Lua table. **Reset to Defaults** changes only the draft, including nested declared fields and collection entries; extra JSON fields outside declared collections remain untouched. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed in order; adding to an empty array needs `element.default` metadata. The editor limits arrays to 64 entries by default, or a smaller declared `maxItems`.
+The editor infers text fields for strings and numbers, True/False buttons for booleans, nested sections and array entries from the defaults. Nested sections, lists and dictionaries start closed; click their heading or chevron to show their entries and add controls. Labels appear beside their controls; hover over an entry to see its default, optional description and lock reason. Read-only entries and their controls are gray. An asterisk at a control's top-right corner marks a value different from the editor's baseline. **Save** checks the full draft, writes that section's file and updates the running Lua table. **Reset to Defaults** changes only the draft, including nested declared fields and collection entries; extra JSON fields outside declared collections remain untouched. Each declared field also has a **Reset** button, enabled when that field differs from its declared default. A field reset changes the draft only; Save applies it. Fixed-object resets retain extra saved fields. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed in order; adding to an empty array needs `element.default` metadata. The editor limits arrays to 64 entries by default, or a smaller declared `maxItems`.
 
 Invalid edits identify the affected field and focus its control, opening a closed section when needed. If another program changes the file while the editor is open, Save refuses to overwrite it. **Reload Draft** reads the current file into the editor; Save is still required to apply those values. Cancel leaves the running table and its original disk revision unchanged. An unreadable file is left untouched until **Replace Invalid File** is chosen and Save succeeds. A failed migration or newer schema cannot be replaced through the editor; repair the file or script and use **Reload Draft**. Extra JSON fields remain available to Lua but have no generated controls.
 
@@ -65,7 +65,7 @@ local config = betamoon.config("mymod:gameplay", {
 })
 ```
 
-At the top level, `options` accepts `label`, `description`, `fields` and `onChange`. Each declared field may have `label`, `description` and, when applicable, `input`, numeric `min`, `max`, `step`, `choices`, nested object `fields`, array `element`, collection `kind`, `key`, `value` and `maxItems`. Set `expanded = true` on a nested object, list or dictionary to show its entries when Configure first opens; otherwise it starts closed. `expanded` does not apply to scalar fields or collections edited in one text field. Players can toggle headings while the screen is open. `readOnly = true` keeps a field visible but locked in the editor; add `readOnlyReason` to explain why. These options are separate from saved values and do not appear in the JSON file.
+At the top level, `options` accepts `label`, `description`, `fields`, optional `layout` and `onChange`. Each declared field may have `label`, `description` and, when applicable, `input`, numeric `min`, `max`, `step`, `choices`, nested object `fields` and `layout`, array `element`, collection `kind`, `key`, `value` and `maxItems`. Set `expanded = true` on a nested object, list, dictionary or multi-select field to show its entries when Configure first opens; otherwise it starts closed. `expanded` does not apply to scalar fields or collections edited in one text field. Players can toggle collapsible fields while the screen is open. `readOnly = true` keeps a field visible but locked in the editor; add `readOnlyReason` to explain why. These options are separate from saved values and do not appear in the JSON file.
 
 For saved schema changes, `options` also accepts `schemaVersion` and `migrate`, described below.
 
@@ -78,6 +78,7 @@ For saved schema changes, `options` also accepts `schemaVersion` and `migrate`, 
 | `"choice"` | String or number | Dropdown menu. Requires `choices`. |
 | `"cycle"` | String, number or boolean | Button that advances one value per click. Strings and numbers require `choices`; booleans cycle True and False by default. |
 | `"collection"` | List or dictionary table | Add entries with `+` and remove them with `x`. Requires `kind = "list"` or `kind = "dictionary"`. |
+| `"multiSelect"` | List of strings or numbers | Expand a summary and toggle values from a fixed `choices` list. An empty default `{}` is allowed. |
 
 The slider's range and default must align with its positive step; a slider supports at most one million steps. `choices` is a dense list of unique values of the same type as the default and must include that default. Each value can be written directly or given a display label:
 
@@ -101,6 +102,37 @@ local config = betamoon.config("mymod:display", {
 ```
 
 Selecting **Balanced** saves `"normal"`, not the caption. Bounds, steps and choices also validate typed GUI edits. Set `input` once in an array's `element` metadata to use that control for every element. Boolean fields use the True/False cycle button; other input methods are unsupported for them. These rules govern edits in the GUI; Lua code can still set valid config values directly and call `config.save()`.
+
+### Multi-select and layout
+
+Use `input = "multiSelect"` when players may enable several entries from a fixed set. The default is a list of unique choice values; `{}` means none selected. `choices` must be a nonempty dense list of up to 64 unique strings or up to 64 unique finite numbers, all of one type. Every default entry must be in `choices`. A multi-select does not use `kind`, `element`, `key`, `value`, `maxItems` or numeric bounds. The editor shows selected values with `[x]` and lets players toggle them with mouse, Enter or Space. Toggling writes the draft list in choice declaration order. An untouched list keeps its saved order, including when another field is saved. Invalid or removed saved choices cause a field-path error on load; migrate old values with `schemaVersion` and `migrate` rather than dropping them implicitly.
+
+Optional `layout` arranges declared fields and inserts `{ heading = "Text" }` or `{ divider = true }`. A string entry names a field in the same object. Put `layout` on `options` for top-level fields, or on a fixed object's field metadata for its children. Fields not listed appear afterward in their usual order. Unknown or repeated field names and dangling headings or dividers are errors. Headings and dividers do not create config values; omit `layout` entirely when the default order is sufficient.
+
+```lua
+local config = betamoon.config("mymod:display", {
+    effects = { "fog" },
+    hints = true,
+    music = 0.5,
+}, {
+    layout = {
+        { heading = "Visual" }, "effects", "hints",
+        { divider = true }, { heading = "Audio" }, "music",
+    },
+    fields = {
+        effects = {
+            input = "multiSelect",
+            choices = {
+                { value = "fog", label = "Fog" },
+                { value = "particles", label = "Particles" },
+            },
+        },
+        music = { input = "slider", min = 0, max = 1, step = 0.25 },
+    },
+})
+```
+
+`config.effects` remains an ordinary Lua array and is saved as a JSON array. A changed multi-select reports the existing indexed `onChange` paths, such as `effects[1]`.
 
 ### Collection controls
 
