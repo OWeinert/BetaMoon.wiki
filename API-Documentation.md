@@ -17,7 +17,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
 | [Chat and positions](API-Chat-and-Positions) | Message formatting and position values. |
 | [Structured data](API-Structured-Data) | Shared declared types, bounds, persistence and compatibility. |
-| [Script configuration](API-Configuration) | Local JSON settings with defaults and explicit save/reload methods. |
+| [Script configuration](API-Configuration) | Local JSON settings, in-game editing and live change callbacks. |
 
 ## Blocks and items
 

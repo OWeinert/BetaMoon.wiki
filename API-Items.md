@@ -170,4 +170,4 @@ reference properties and override behavior.
 Invalid IDs, missing fields, unsupported properties for an item kind, invalid use combinations and unresolved
 required resources fail initialization.
 
-**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_04_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22_item_subtypes.lua).
+**Examples:** [Simple item](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_04_simple_item.lua), [subtypes](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_23_item_subtypes.lua).
