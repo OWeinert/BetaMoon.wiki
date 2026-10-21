@@ -13,9 +13,9 @@ Replace `<version>` in the example JAR paths with the version you installed.
 - MinecraftForge 1.0.6 for Beta 1.7.3.
 - The BetaMoon JAR for the version shown on [Home](Home).
 
-The packaged BetaMoon JAR includes LuaJ 3.0.1 and the Java agent's runtime dependencies.
+The BetaMoon JAR includes its scripting and Java-agent dependencies; no separate Lua runtime is needed.
 
-Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/main/README.md#requirements). Use the matching Beta 1.7.3 files.
+Download links are maintained in the code repository's [requirements](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/README.md#requirements). Use the matching Beta 1.7.3 files.
 
 ## Instance setup
 

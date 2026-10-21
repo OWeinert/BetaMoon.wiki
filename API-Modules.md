@@ -44,4 +44,4 @@ Packaged mods may use ordinary `require("path.to.module")` for private files ins
 isolated and cached per mod generation. They are not published to other mods. Use `betamoon.modules:export` and
 `betamoon.modules:import` for cross-mod sharing. See [Packaged Lua mods](Packaged-Lua-Mods#private-modules).
 
-**Examples:** [Export](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22a_module_export.lua), [import](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_22b_module_import.lua).
+**Examples:** [Export](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_22a_module_export.lua), [import](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_22b_module_import.lua).

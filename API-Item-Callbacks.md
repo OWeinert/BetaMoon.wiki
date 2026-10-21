@@ -149,4 +149,4 @@ onInventoryTick = {
 
 Adds `slot` (native inventory slot index), `selected` (boolean), and `entity` (inventory holder). Player access exists only for a player holder.
 
-**Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_13_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_dynamic_tool_callbacks.lua).
+**Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_13_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_15_dynamic_tool_callbacks.lua).

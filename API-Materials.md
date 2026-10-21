@@ -24,7 +24,7 @@ mobility. Tool and armor materials use separate registries.
 
 ## betamoon.materials.blocks:add(definition)
 
-Registers a script-owned native block material and returns a reference accepted by ordinary block declarations and
+Registers a custom block material and returns a reference accepted by ordinary block declarations and
 custom fluid declarations. Declare it before the blocks or fluids that use it.
 
 ```lua
@@ -59,9 +59,8 @@ betamoon.fluids:add {
 | `mobility` | `normal`, `noPush`, or `immovable`; defaults to `noPush` for `logic`/`liquid`, `normal` otherwise. Liquids cannot use `normal`. |
 
 Material properties are fixed while Minecraft is running. Changing them requires a restart with worlds closed.
-Visual textures, models, tint, and animation remain properties of the block or fluid appearance. The world save
-records material and fluid carrier signatures and refuses a later load when a recorded definition is missing or
-changed. This protects block IDs and metadata; it does not remap them.
+Visual textures, models, tint, and animation belong to the block or fluid appearance. A saved world requires the
+same material and fluid carrier definitions when reopened; restore a missing or changed definition before loading it.
 
 ## Block material lookup
 
@@ -77,7 +76,7 @@ local rock = betamoon.materials.blocks:getRequired("rock")
 local acid = betamoon.materials.blocks:get("mymod:material/acid")
 ```
 
-The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/custom-materials/examples/02_int_35_material_and_step_sound)
+The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/02_int_35_material_and_step_sound)
 uses custom and vanilla material references in two blocks.
 
 ## betamoon.materials.tools:add(definition)

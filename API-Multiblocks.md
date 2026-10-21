@@ -123,9 +123,9 @@ have failed so a smaller structure can form. Explicit checks can select a single
 
 ## World checks
 
-`ctx.world:checkMultiblock(definition, x, y, z, options?)` or `checkMultiblock(definition, position, options?)` returns a detached report without forming a
-
-structure, creating an instance, changing blocks, or loading chunks. Coordinates are separate integers.
+`ctx.world:checkMultiblock(definition, x, y, z, options?)` or
+`checkMultiblock(definition, position, options?)` returns a detached report without forming a structure, creating
+an instance, changing blocks, or loading chunks. Coordinates must be exact integers in either form.
 
 Options are `facing`, `mirror` (default false), `detailed` (default true), and `repeats`. A standalone check
 
@@ -159,9 +159,8 @@ singleplayer worlds. Remote diagnostics inspect available chunks; absent terrain
 
 ## Controller access
 
-`ctx.world:getMultiblock(x, y, z)` or `getMultiblock(position)` returns a scoped controller instance or nil. Block and tile contexts
-
-at managed controllers also expose optional `ctx.multiblock`. These handles expire with the callback,
+`ctx.world:getMultiblock(x, y, z)` or `getMultiblock(position)` returns a scoped controller instance or nil. Block
+and tile contexts at managed controllers also expose optional `ctx.multiblock`. These handles expire with the callback,
 
 world, controller replacement or definition reload.
 
@@ -390,9 +389,10 @@ its position and face as activation options. Pure reports can be retained, but a
 ### ctx.world:getMultiblocksAt(x, y, z, options?)
 
 Returns known callback-scoped memberships in stable identity order, including required air and owned output cells.
-`getMultiblocksAt(position, options?)` accepts one named `{x,y,z}` table or either position object. All block coordinates must be exact integers.
+`getMultiblocksAt(position, options?)` accepts one named `{x,y,z}` table or either position object. All block
+coordinates must be exact integers.
 `options.definition` optionally filters by a definition reference. Returns an empty list when none are known;
-it does not trigger discovery or assume a single owner. Existing `getMultiblock(x,y,z)` remains controller lookup.
+it does not trigger discovery or assume a single owner. `getMultiblock(x,y,z)` looks up a controller.
 
 ### Work limits
 
@@ -408,7 +408,7 @@ incremental. Structures remain unusable until a complete current verification su
 
 ### Visual portal
 
-[Advanced 06: Visual Portal](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_visual_portal.lua)
+[Advanced 06: Visual Portal](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/03_adv_06_visual_portal.lua)
 uses a 4x5 frame made entirely from Visual Portal Frame blocks (243), with optional corners and a 2x3 opening.
 No special controller position or placement direction is needed. Use flint and steel against an inner frame face
 to activate its owned, animated surface (244). Breaking a frame block or panel extinguishes it; repair and
@@ -416,7 +416,7 @@ activate again. Cleanup preserves player replacements. Passing through never tel
 
 ### Charcoal kiln
 
-[Advanced 12: Charcoal Kiln](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_12_charcoal_kiln.lua)
+[Advanced 12: Charcoal Kiln](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/03_adv_12_charcoal_kiln.lua)
 uses 24 brick blocks and an outward-facing controller. Layers run bottom to top; rows run front to back:
 
 | Layer | Front | Middle | Back |

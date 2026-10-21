@@ -93,7 +93,7 @@ Optional `"metadata"` (default) or `"subtype"`. Metadata mode uses the complete 
 using only those bits. A colored directional block can therefore share one visual definition per color across
 all facings. Variant keys must be valid subtype metadata; animation callbacks still receive the full saved metadata.
 
-**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_16_block_shapes.lua).
+**Example:** [Block shapes](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_16_block_shapes.lua).
 
 ### render.variants[metadata].appearance
 

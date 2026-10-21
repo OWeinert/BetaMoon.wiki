@@ -120,4 +120,4 @@ structure template is required. A direct placement's explicit rotation or mirror
 
 References expose `getKey()` and all ordinary feature `preview`/`place` behavior.
 
-**Examples:** [simple tree placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_32_simple_tree_placement.lua) and [Rolling Meadows preset](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows).
+**Examples:** [simple tree placement](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_32_simple_tree_placement.lua) and [Rolling Meadows preset](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/03_adv_17_rolling_meadows).

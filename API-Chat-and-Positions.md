@@ -66,7 +66,7 @@ local position = betamoon.positions:float(12.5, 64, -4.5)
 
 Read the position through its `x`, `y` and `z` properties.
 
-World, entity, particle, teleport, and worldgen operations that take separate coordinates also accept a single `position` argument. Pass either position object or an ordinary named `{ x = ..., y = ..., z = ... }` table. Block coordinates must be exact integers, even when supplied through a float position. X/Z-only methods also accept `{ x = ..., z = ... }` and ignore `y` when present. Keep chunk coordinates in chunk units for chunk previews. New position-table forms reject unknown fields; existing table-taking methods retain their documented behavior. `:` and `.` calls both work with their usual receiver arguments.
+Methods documented with a `(position)` form accept a position object or an ordinary named `{ x = ..., y = ..., z = ... }` table in place of separate coordinates. Block coordinates must be exact integers, even when supplied through a float position. X/Z-only methods also accept `{ x = ..., z = ... }` and ignore `y` when present. Chunk previews use chunk coordinates. Position tables for these methods reject unknown fields.
 
 ```lua
 local blockPos = betamoon.positions:integer(12, 64, -4)
@@ -75,4 +75,4 @@ local height = ctx.world:getHeight(blockPos) -- Y is ignored here
 ctx.entity:addVelocity({ x = 0, y = 0.2, z = 0 })
 ```
 
-**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_chat.lua).
+**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_18_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_19_chat.lua).

@@ -4,7 +4,7 @@
 
 ## BetaMoon fails during startup
 
-Check the launcher console for the first error. Confirm Minecraft Beta 1.7.3, Java 8, ModLoader, Forge and the packaged BetaMoon JAR are installed as described in [Installation](Install-Instructions). Apply ModLoader before Forge, and enable BetaMoon. The packaged BetaMoon JAR includes LuaJ 3.0.1.
+Check the launcher console for the first error. Confirm Minecraft Beta 1.7.3, Java 8, ModLoader, Forge and the packaged BetaMoon JAR are installed as described in [Installation](Install-Instructions). Apply ModLoader before Forge, and enable BetaMoon.
 
 ## An agent warning appears
 

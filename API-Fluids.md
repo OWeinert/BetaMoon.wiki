@@ -21,7 +21,7 @@ the same `material` still have separate flow settings, textures, bucket behavior
 - [Lookup and references](#lookup-and-references)
 - [Fluid interactions](#fluid-interactions)
 - [Runtime behavior](#runtime-behavior)
-- [Current compatibility limits](#current-compatibility-limits)
+- [Compatibility limits](#compatibility-limits)
 - [Reload compatibility](#reload-compatibility)
 
 </details>
@@ -77,7 +77,7 @@ local acid = betamoon.fluids:add {
 
 The flowing and still blocks do not receive ordinary inventory forms. Use the bucket or another item/block of your
 own design when players need to carry or place the fluid.
-The [intermediate custom-fluid example](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_20_custom_fluid.lua)
+The [intermediate custom-fluid example](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/02_int_20_custom_fluid.lua)
 is a runnable lesson with an animated fluid, bucket, contact damage, and eye-fluid fog. Copy its `example/` texture
 folder beside the script. Keep its numbered filename when using its
 `example:` keys; use your own namespace when adapting it into another mod.
@@ -300,15 +300,15 @@ permanent and cannot be replaced by a script rule.
 - Dropped items bob and make the native fizz sound in custom fluids with `entity.movement = "lava"`;
   other custom fluids do not inherit that behavior from a vanilla carrier material.
 
-## Current compatibility limits
+## Compatibility limits
 
-Native general liquid checks recognize a registered liquid material. Minecraft and third-party code that compares
-exactly with vanilla `water` or `lava` may still distinguish it. Vanilla carrier fluids can still inherit some native
-water/lava interactions; custom material fluids use their declared movement, contact, camera, ecology, and interaction
-policies for BetaMoon-supported behavior. Choose a vanilla carrier only when its exact native identity is intended.
+Custom liquid materials are recognized as liquids, but Minecraft and other mods may treat them differently from
+vanilla water or lava. Fluids using a vanilla material can inherit some water/lava interactions. Choose `water` or
+`lava` as a carrier only when those interactions are intended; custom material fluids use their declared movement,
+contact, camera, ecology and interaction policies for BetaMoon-supported behavior.
 
-With the [Java agent](Install-Instructions#java-agent) installed, vanilla lava-water hardening distinguishes registered
-vanilla water and lava from custom fluids. Define [fluid interactions](#fluid-interactions) for custom combinations.
+Vanilla lava-water hardening applies to vanilla water and lava. Define [fluid interactions](#fluid-interactions) for
+custom combinations.
 
 Still and flowing textures may each use the shared [animated texture](API-Textures#animated-textures) input, including
 one registered texture asset reused by both roles. Numeric atlas indices remain available.

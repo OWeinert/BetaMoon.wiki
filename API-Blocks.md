@@ -133,8 +133,8 @@ placed metadata and tile data.
 
 ### drops
 
-`drops` replaces normal block drops. It accepts legacy shorthand entries, one registered loot table, or inline loot
-pools. An empty legacy list means no drops.
+`drops` replaces normal block drops. It accepts a shorthand entry list, one registered loot table, or inline loot
+pools. An empty shorthand list means no drops.
 
 ```lua
 -- Inside a block declaration:
@@ -168,7 +168,7 @@ drops = {
 | `chance` | number | 1; range 0–1, multiplied by engine drop chance. |
 | `damage` | integer | 0; range 0–32767. |
 
-Legacy counts and chances are sampled independently when drops are requested. Loot-table and inline-pool forms use
+Shorthand counts and chances are sampled independently when drops are requested. Loot-table and inline-pool forms use
 the complete [loot-table pool syntax](API-Loot-Tables) and take a fresh sample from the world's runtime RNG for every
 request. An explosion's engine drop chance is applied independently to each stack emitted by the table. See
 [getDrops](API-Block-Callbacks#getdrops) for dynamic drops; it accepts the same three forms.
@@ -204,7 +204,7 @@ reference properties and override behavior.
 
 Missing identity/material, unknown material or sound, occupied IDs and invalid nested definitions fail registration. Compatible owned block identities can be retained during reload; changing the material or saved state schema may require restart. Retained identity is not permission to reuse another script's ID.
 
-**Example:** [Simple block](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_03_simple_block.lua).
+**Example:** [Simple block](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_03_simple_block.lua).
 
 ## Teleport arrival hazards
 

@@ -159,4 +159,4 @@ failure in one slice does not roll back previously completed chunks.
 | [Structure inventory loot](API-Worldgen-Structure-Loot) | Fixed items, randomized pools, reusable tables, slot policies, and rollback. |
 | [Terrain placement](API-Worldgen-Structure-Terrain) | Surface fitting, masks, foundations, terraces, conforming, excavation, and site profiles. |
 
-**Example:** [local structure package](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_32_local_structure)
+**Example:** [local structure package](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/02_int_32_local_structure)

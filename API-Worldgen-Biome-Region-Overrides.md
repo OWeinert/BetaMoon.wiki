@@ -31,9 +31,9 @@ betamoon.worldgen.terrain.overrides:add {
 ```
 
 The new world starts with this package disabled. Enabling it in Generation Settings changes matching newly
-generated columns; Plains remains Plains. An existing world's selected packages and their order are saved. Newly
-registered packages stay disabled in that world, and editing or removing an enabled package requires restoring
-the matching declaration before opening the world. Existing chunks are not regenerated.
+generated columns; Plains remains Plains. The selected packages and their order are saved with each world.
+Newly registered packages stay disabled in existing worlds. If an enabled package changes or disappears, restore
+its matching declaration before opening the world. Existing chunks are not regenerated.
 
 `overrides:add(definition)` returns a reference with `key` and `:getKey()`. `overrides:get(key)` returns the
 reference or nil; `:getRequired(key)` raises an error for an absent key. Keys use
@@ -51,11 +51,9 @@ reference or nil; `:getRequired(key)` raises an error for an absent key. Keys us
 
 Biome and region restrictions intersect. At zero blend width the target edge is sharp. With `inside`, the
 transition stays within the matching region; with `both`, it can affect columns outside that region within the
-chosen width. The influence is sampled from saved biome selection and seed-based fields without loading neighbor
-chunks. At intermediate influence, deterministic 4×4 column cells select the package; block states are never
-fractional. Caves and materials can therefore have a stepped transition. At zero influence the base raw output
-is unchanged; at full influence the package applies. Use `:inspect` or `:inspectChunk` to see narrow targets and
-transition coverage.
+chosen width. Transitions are deterministic but can appear stepped for caves and materials. At zero influence
+the base terrain is unchanged; at full influence the package applies. Use `:inspect` or `:inspectChunk` to see
+target boundaries and transition coverage.
 
 ## Generation channels
 
@@ -77,8 +75,8 @@ or placement cannot be enabled by a package. A feature whose origin is inside th
 Overlapping packages compose in saved order. Equal-priority packages that may overlap and both edit terrain or
 materials, both edit surfaces, or combine cave replacement/disabling with another cave operation need distinct
 priority or explicit `before`/`after` ordering. Cyclic
-ordering is rejected. Positive blend widths may extend the area where packages overlap. Definitions have bounded
-channel and work limits; invalid or unsupported declarations fail during registration or world activation.
+ordering is rejected. Positive blend widths may extend the area where packages overlap. Invalid or unsupported
+declarations fail during registration or when the world opens.
 
 ## Read-only diagnostics
 

@@ -55,7 +55,7 @@ ticks, default 20. Client ticks continue while the world is paused.
 
 `handle:close()` is idempotent and fades to the lower layer. `handle:isActive()` reports whether it remains open
 and within duration. World changes and owner removal release temporary layers and atmosphere voices. At most 64
-temporary layers are active. Dedicated-server activation returns `nil,"no_client"`.
+temporary layers are active.
 
 ## Query
 

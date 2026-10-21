@@ -84,4 +84,4 @@ Inside composed terrain, the profile must contribute blocks that survive the lay
 masked-out, replaced or removed child does not match. Intersection and subtraction only filter earlier
 contributions; they do not add their own height-profile membership.
 
-**Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) uses a tunnel carver; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) demonstrates stratified material rules and a field carver filtered by height-profile contributions.
+**Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/03_adv_17_rolling_meadows) uses a tunnel carver; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/feature/0.11-pre-1.0/examples/03_adv_20_hollow_marches) demonstrates stratified material rules and a field carver filtered by height-profile contributions.

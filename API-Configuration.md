@@ -2,9 +2,9 @@
 
 [Lua API](API-Documentation) / Script configuration
 
-`betamoon.config(key, defaults[, options])` opens a JSON config file for a script. If the file does not exist, BetaMoon creates it from the default values. The returned value is a Lua table: read and change its fields directly, including nested fields. A config belongs to the Minecraft instance or dedicated server where the script runs. `options` adds labels, editor rules and a change callback; the two-argument form remains valid.
+`betamoon.config(key, defaults[, options])` opens a JSON config file for a script. If the file does not exist, BetaMoon creates it from the default values. The returned value is a Lua table: read and change its fields directly, including nested fields. The file belongs to the active Minecraft instance. Optional `options` add labels, editor rules and a change callback.
 
-For a first working script, see [Beginner 12: Script Configuration](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_12_script_config.lua). It shows saved defaults, editor labels and a greeting that updates after Save.
+For a first working script, see [Beginner 12: Script Configuration](https://github.com/OWeinert/BetaMoon/blob/feature/0.11-pre-1.0/examples/01_beg_12_script_config.lua). It shows saved defaults, editor labels and a greeting that updates after Save.
 
 ```lua
 local config = betamoon.config("mymod", {
@@ -28,7 +28,7 @@ Files live in the instance's `betamoon/config` folder. BetaMoon's own Minecraft 
 | `"mymod"` | `betamoon/config/mymod.json` |
 | `"mymod:gameplay"` | `betamoon/config/mymod/gameplay.json` |
 
-Use the short key for a single config file. A named key lets one script package split settings into several files. Each client or server reads its own local file; changing one machine's file does not synchronize it to other machines.
+Use the short key for a single config file. A named key lets one script package split settings into several files. Config files are local to the Minecraft instance and are not shared with other installations.
 
 ## Values and defaults
 
@@ -42,9 +42,11 @@ Config values are ordinary table entries. `pairs(config)` visits the data fields
 
 Select a loaded script on the **Scripts** screen and click the gear (**Configure**) beside the bottom of its icon. The button appears when that script opened at least one config. If it opened several, the top button cycles through their sections. Each section is one JSON file and has its own Save action.
 
-The editor infers text fields for strings and numbers, True/False buttons for booleans, nested sections and array entries from the defaults. Nested sections, lists and dictionaries start closed; click their heading or chevron to show their entries and add controls. Labels appear beside their controls; hover over an entry to see its default, optional description and lock reason. Read-only entries and their controls are gray. An asterisk at a control's top-right corner marks a value different from the editor's baseline. **Save** checks the full draft, writes that section's file and updates the running Lua table. **Reset to Defaults** changes only the draft, including nested declared fields and collection entries; extra JSON fields outside declared collections remain untouched. Each declared field also has a **Reset** button, enabled when that field differs from its declared default. A field reset changes the draft only; Save applies it. Fixed-object resets retain extra saved fields. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed in order; adding to an empty array needs `element.default` metadata. The editor limits arrays to 64 entries by default, or a smaller declared `maxItems`.
+The editor infers text fields for strings and numbers, True/False buttons for booleans, nested sections and array entries from the defaults. Nested sections, lists and dictionaries start closed; click a heading or chevron to expand them. Hover over a field to see its default, description and read-only reason. An asterisk marks an unsaved value change.
 
-Invalid edits identify the affected field and focus its control, opening a closed section when needed. If another program changes the file while the editor is open, Save refuses to overwrite it. **Reload Draft** reads the current file into the editor; Save is still required to apply those values. Cancel leaves the running table and its original disk revision unchanged. An unreadable file is left untouched until **Replace Invalid File** is chosen and Save succeeds. A failed migration or newer schema cannot be replaced through the editor; repair the file or script and use **Reload Draft**. Extra JSON fields remain available to Lua but have no generated controls.
+**Save** validates the edits, writes the section's file and updates the Lua table. **Reset to Defaults** and each declared field's **Reset** button change only the unsaved edits; Save applies them. Resets include nested fields and collection entries while retaining extra saved fields outside declared collections. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed; adding to an empty array needs `element.default`. Arrays allow up to 64 entries, or a smaller declared `maxItems`.
+
+Invalid edits focus the affected field, opening its section if needed. Save refuses to overwrite a file changed outside the editor. **Reload Draft** reads that file into the editor; Save applies the loaded values. **Replace Invalid File** can replace an unreadable file after a successful Save. If a migration fails or the file uses a newer schema, repair the file or script and then use **Reload Draft**. Extra JSON fields remain available to Lua but have no generated controls.
 
 ### Optional editor metadata
 
@@ -132,7 +134,7 @@ local config = betamoon.config("mymod:display", {
 })
 ```
 
-`config.effects` remains an ordinary Lua array and is saved as a JSON array. A changed multi-select reports the existing indexed `onChange` paths, such as `effects[1]`.
+`config.effects` is an ordinary Lua array saved as a JSON array. A changed multi-select reports indexed `onChange` paths, such as `effects[1]`.
 
 ### Collection controls
 
@@ -192,7 +194,7 @@ local config = betamoon.config("mymod:sound", {
 
 The `volumes` object has predefined fields. The editor shows controls for `music` and `effects` with no add or remove buttons. Missing declared fields regain their defaults when the file loads. Use a dynamic dictionary only when players should be able to change its keys.
 
-`onChange(values, previous, changedPaths)` runs at the next safe client or server update after a changed GUI Save, `config.save()` or `config.reload()`. The values and previous values are detached snapshots. Paths identify changed nested fields, for example `loot.dropRate` or `tags[2]`. Unchanged saves do not call the handler. A callback failure is reported as a script issue; the settings screen offers **Retry Apply** for transient failures. Files cannot undo arbitrary effects already performed by a callback, so make handlers repeatable.
+`onChange(values, previous, changedPaths)` runs at the next safe game update after a changed GUI Save, `config.save()` or `config.reload()`. The values and previous values are detached snapshots. Paths identify changed nested fields, for example `loot.dropRate` or `tags[2]`. Unchanged saves do not call the handler. A callback failure is reported as a script issue; the settings screen offers **Retry Apply** for transient failures. Files cannot undo arbitrary effects already performed by a callback, so make handlers repeatable.
 
 Scripts that read the config table when they act see edits immediately. Use `onChange` for derived state cached elsewhere. Config edits do not rerun `modInit` or rebuild declarations such as block IDs, native materials or registry layouts. Mark such fields `readOnly` unless the script has its own safe live application path.
 
@@ -212,7 +214,7 @@ local config = betamoon.config("mymod:gameplay", { enemyHealth = 1 }, {
 })
 ```
 
-The old table and its nested tables are read-only snapshots. The callback receives the file's version and returns values for the current schema in one step. BetaMoon validates the entire result against current defaults and writes it atomically only after validation. Extra returned fields remain available as ordinary config values. A missing callback, failed migration, invalid result or newer file version leaves the original file untouched and reports a script issue. Saves from that config instance remain blocked until the file or migration is repaired and reloaded. The editor's **Reload Draft** button can retry a repaired file. Existing configs without `schemaVersion` keep their unversioned format and behavior.
+The old table and its nested tables are read-only snapshots. The callback receives the file's version and returns values for the current schema in one step. BetaMoon validates the entire result against current defaults before writing it. Extra returned fields remain available as ordinary config values. A missing callback, failed migration, invalid result or newer file version leaves the original file untouched and reports a script issue. Saves from that config instance remain blocked until the file or migration is repaired and reloaded. The editor's **Reload Draft** button can retry a repaired file. Omitting `schemaVersion` leaves the file unversioned.
 
 ## config.save()
 
@@ -222,4 +224,4 @@ Writes the current table to its file and returns `true`. It validates the values
 
 Reads the file again, discards unsaved changes, updates the same config table, and returns `true`. Existing references to nested tables also receive the new fields. If the file was deleted, `reload()` recreates it from defaults. An invalid file raises an error and leaves the current table unchanged.
 
-Reloading a config changes the table values; scripts must use those values when applying their behavior. It does not automatically rebuild blocks, world generation, or other declarations already made by the script.
+Reloading changes the same config table and does not rebuild declarations already made by the script.
