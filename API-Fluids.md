@@ -251,6 +251,8 @@ Fluid references expose `key`, `owner`, `isVanilla`, `exists`, `material`, `pres
 exposes `fluid`. The built-in `minecraft:fluid/water` and `minecraft:fluid/lava` references are read-only lookup
 entries.
 
+Repeated add, get and query lookups for one registered fluid return the same reference while it is held, so `==` compares its live registration identity. Compatible fluid reloads retain that identity; use `key` when storing a durable identifier outside a running script.
+
 ## Fluid interactions
 
 `betamoon.fluids.interactions:add(definition)` declares deterministic contact results. `fluids` must contain exactly

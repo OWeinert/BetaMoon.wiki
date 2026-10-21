@@ -44,7 +44,7 @@ Select a loaded script on the **Scripts** screen and click the gear (**Configure
 
 The editor infers text fields for strings and numbers, True/False buttons for booleans, nested sections and array entries from the defaults. Nested sections, lists and dictionaries start closed; click their heading or chevron to show their entries and add controls. Labels appear beside their controls; hover over an entry to see its default, optional description and lock reason. Read-only entries and their controls are gray. An asterisk at a control's top-right corner marks an unsaved value. **Save** checks the full draft, writes that section's file and updates the running Lua table. **Reset to Defaults** changes only the draft, including nested declared fields and collection entries; extra JSON fields outside declared collections remain untouched. **Cancel** discards unsaved edits after confirmation. Array entries can be edited or removed in order; adding to an empty array needs `element.default` metadata. The editor limits arrays to 64 entries by default, or a smaller declared `maxItems`.
 
-Invalid edits identify the affected field and focus its control, opening a closed section when needed. If another program changes the file while the editor is open, Save refuses to overwrite it. **Reload Draft** reads the current file into the editor; Save is still required to apply those values. Cancel leaves the running table and its original disk revision unchanged. An unreadable file is left untouched until **Replace Invalid File** is chosen and Save succeeds. Extra JSON fields remain available to Lua but have no generated controls.
+Invalid edits identify the affected field and focus its control, opening a closed section when needed. If another program changes the file while the editor is open, Save refuses to overwrite it. **Reload Draft** reads the current file into the editor; Save is still required to apply those values. Cancel leaves the running table and its original disk revision unchanged. An unreadable file is left untouched until **Replace Invalid File** is chosen and Save succeeds. A failed migration or newer schema cannot be replaced through the editor; repair the file or script and use **Reload Draft**. Extra JSON fields remain available to Lua but have no generated controls.
 
 ### Optional editor metadata
 
@@ -66,6 +66,8 @@ local config = betamoon.config("mymod:gameplay", {
 ```
 
 At the top level, `options` accepts `label`, `description`, `fields` and `onChange`. Each declared field may have `label`, `description` and, when applicable, `input`, numeric `min`, `max`, `step`, `choices`, nested object `fields`, array `element`, collection `kind`, `key`, `value` and `maxItems`. Set `expanded = true` on a nested object, list or dictionary to show its entries when Configure first opens; otherwise it starts closed. `expanded` does not apply to scalar fields or collections edited in one text field. Players can toggle headings while the screen is open. `readOnly = true` keeps a field visible but locked in the editor; add `readOnlyReason` to explain why. These options are separate from saved values and do not appear in the JSON file.
+
+For saved schema changes, `options` also accepts `schemaVersion` and `migrate`, described below.
 
 ### Input methods
 
@@ -161,6 +163,24 @@ The `volumes` object has predefined fields. The editor shows controls for `music
 `onChange(values, previous, changedPaths)` runs at the next safe client or server update after a changed GUI Save, `config.save()` or `config.reload()`. The values and previous values are detached snapshots. Paths identify changed nested fields, for example `loot.dropRate` or `tags[2]`. Unchanged saves do not call the handler. A callback failure is reported as a script issue; the settings screen offers **Retry Apply** for transient failures. Files cannot undo arbitrary effects already performed by a callback, so make handlers repeatable.
 
 Scripts that read the config table when they act see edits immediately. Use `onChange` for derived state cached elsewhere. Config edits do not rerun `modInit` or rebuild declarations such as block IDs, native materials or registry layouts. Mark such fields `readOnly` unless the script has its own safe live application path.
+
+## Evolving saved fields
+
+Set a positive `schemaVersion` when changing a saved config's field names or types. A versioned file stores `$schemaVersion` in JSON; this marker is not a Lua config field. An existing unversioned file is version `0`. Provide `migrate(old, fromVersion)` to return the complete values for every older version you support:
+
+```lua
+local config = betamoon.config("mymod:gameplay", { enemyHealth = 1 }, {
+    schemaVersion = 2,
+    migrate = function(old, fromVersion)
+        if fromVersion == 0 or fromVersion == 1 then
+            return { enemyHealth = old.health or 1 }
+        end
+        error("Unsupported saved config version")
+    end,
+})
+```
+
+The old table and its nested tables are read-only snapshots. The callback receives the file's version and returns values for the current schema in one step. BetaMoon validates the entire result against current defaults and writes it atomically only after validation. Extra returned fields remain available as ordinary config values. A missing callback, failed migration, invalid result or newer file version leaves the original file untouched and reports a script issue. Saves from that config instance remain blocked until the file or migration is repaired and reloaded. The editor's **Reload Draft** button can retry a repaired file. Existing configs without `schemaVersion` keep their unversioned format and behavior.
 
 ## config.save()
 

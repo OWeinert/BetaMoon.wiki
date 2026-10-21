@@ -94,6 +94,8 @@ list with `overrideAll`.
 References are live views with `key`, `owner`, `exists`, `enabled`, `clips`, `volume`, `pitch`, and `range`.
 `event:getKey()` returns the exact namespaced key.
 
+Add and repeated get/query lookups return the same read-only reference while it is held, including across a compatible reload. `==` compares that live key handle; save `getKey()` for a durable identifier. After unloading, `exists` is false and operations needing the event fail until it is registered again.
+
 ### event:override(definition)
 
 Overrides `clips` (or `sound`), `volume`, `pitch`, `range`, or `enabled`. The complete candidate is validated and its

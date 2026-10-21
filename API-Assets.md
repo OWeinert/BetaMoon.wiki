@@ -87,6 +87,8 @@ Keys are exact and namespaced. Texture and sound registries have separate key sp
 local slate = betamoon.assets.textures:getRequired("mymod:block/slate")
 ```
 
+Add and repeated lookups of the same asset kind and key return the same read-only reference while it is held, including after a compatible reload. Compare references with `==` during a running session, or save the kind and `getKey()` as a durable identifier. A reference to an unloaded asset remains a key handle; methods that need its definition raise an error until that key is registered again.
+
 ## Inspect a reference
 
 Texture and sound references expose these methods:

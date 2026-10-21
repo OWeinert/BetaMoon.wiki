@@ -91,6 +91,8 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `isBetaMoon` | boolean | True when BetaMoon tracks an owner. |
 | `exists` | boolean | True when this reference was constructed; not a live existence probe. |
 
+Block and item references are views of a native resource and selected `damage` value. Lookups can return different Lua tables for the same ID and damage, so compare `id` and `damage` instead of using `==` as a resource identity test. Keep those numeric values for saved data; obtain a fresh reference after a reload when current properties matter.
+
 ### Block reference properties
 
 | Property | Type | Meaning |

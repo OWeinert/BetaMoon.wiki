@@ -48,6 +48,14 @@ functions and registration. This gives each field one source of truth and avoids
 Unknown manifest fields, absolute paths, `..`, backslashes, duplicate dependencies, and missing entrypoints are
 rejected.
 
+A package may require a minimum version of another named mod by using an object in `dependencies`:
+
+```json
+{ "dependencies": ["Shared Materials", { "name": "Engine Library", "minVersion": "1.2.0" }] }
+```
+
+String dependencies retain their name-only behavior. A `minVersion` uses exactly three non-negative numeric components (`major.minor.patch`), with no prefixes, suffixes, ranges or leading zeroes. BetaMoon compares the components numerically. If the installed dependency has an older or nonmatching version, the dependent mod fails before `modInit`; its script issue names the dependency and shows both versions. The dependency's `version` string remains unrestricted unless another package applies a minimum-version requirement to it. An entrypoint may repeat the same dependency names as strings; the manifest owns the minimum-version requirements.
+
 ## Private modules
 
 Use ordinary Lua `require` inside a packaged mod:
