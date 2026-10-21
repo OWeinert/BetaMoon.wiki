@@ -59,5 +59,5 @@ temporary layers are active. Dedicated-server activation returns `nil,"no_client
 
 ## Query
 
-`atmospheres:getActive(world,x,y,z)` returns `{profiles={{key,weight,priority},...}}`, detached from the active
+`atmospheres:getActive(world,x,y,z)` or `getActive(world,position)` returns `{profiles={{key,weight,priority},...}}`, detached from the active
 layers. It also returns `channels`, with separate contributor arrays for `fog`, `sky`, `lightTone`, `ambientSound` and `weatherSound`. Coordinates may be fractional. Profiles, bindings and scopes have bounded registration budgets.

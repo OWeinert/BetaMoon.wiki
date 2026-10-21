@@ -33,7 +33,7 @@ parts = {
 }
 ```
 
-`entity:setPartOffset(name, x, y, z)` moves a damage shape. `entity:setInteractionOffset(name, x, y, z)` moves an interaction shape. Each returns `false` if that shape is absent. These offsets are runtime state, so recalculate them after load from saved `data` when needed.
+`entity:setPartOffset(name, x, y, z)` moves a damage shape. `entity:setInteractionOffset(name, x, y, z)` moves an interaction shape. Each also accepts `(name, position)`, where position is a named `{x,y,z}` table or position object. `setSensorOffset(name, position)` follows the same rule. Each returns `false` if that shape is absent. These offsets are runtime state, so recalculate them after load from saved `data` when needed.
 
 Gameplay shapes do not automatically follow animated bones. Move them from server-side callbacks when a changing pose affects gameplay; use the appearance's `onPose` or an animation clip for visuals. Shapes remain axis-aligned: entity yaw rotates their center offset, but does not rotate the box itself. Visual model rotation and scale never change gameplay collision.
 

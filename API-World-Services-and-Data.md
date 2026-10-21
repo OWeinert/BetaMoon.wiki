@@ -80,7 +80,7 @@ fields](API-Events#world-information) plus:
 
 ## Block, tile, biome, and chunk views
 
-These calls accept a position table where shown; numeric forms remain available.
+These calls accept an ordinary `{x,y,z}` table or a `betamoon.positions:integer(...)` or `:float(...)` result where shown. Block coordinates must be exact integers. X/Z-only calls also accept `{x,z}` and ignore Y when present; numeric forms remain available.
 
 | Method | Result |
 | --- | --- |
