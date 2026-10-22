@@ -34,6 +34,13 @@ one pack entry.
 
 [Built-in Minecraft models](Built-in-Minecraft-Models) keep their catalog paths and use the same Bedrock geometry JSON format for bundled files and replacements.
 
+## Minecraft texture references
+
+[Native texture keys](Built-in-Minecraft-Textures) follow vanilla pack paths. Replace `terrain.png` at the ZIP root
+for terrain cells, `gui/items.png` for item cells, or the original PNG path for a whole image. Their
+`getOverridePath()` returns that native path. A missing entry uses Minecraft's default image; an invalid image
+reports an error and a failed refresh may leave previous pixels visible. Native references do not search `bm_assets/`.
+
 ## Direct file paths
 
 For an unregistered texture, sound, model, or animation path, BetaMoon reads the default relative to `betamoon/scripts` or
