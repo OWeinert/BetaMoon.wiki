@@ -295,6 +295,10 @@ Inventory callbacks receive `open`, `drop`, `hotbar`, or `hotbarWheel`. Every ca
 actions without an intent or explicit pass. Both discrete clicks and held breaking are covered. A callback error
 releases that stage to a lower controller or native control.
 
+For gravity/drag rules, native or manual body motion, additive forces and routed movement observations,
+see [Entity modifiers and motion](API-Entity-Modifiers-and-Motion). An input controller's manual movement stage
+supplies input intent; an entity motion command independently selects body integration for that step.
+
 `submitIntent { action = { kind = "attack", result = "pass" } }` permits only the named native action on the next
 input cycle. Passing an attack never permits held breaking. `face { x = ..., y = ..., z = ... }` schedules player
 facing toward a point and returns false for a point at the
