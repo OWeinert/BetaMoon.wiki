@@ -71,6 +71,8 @@ particle playback pauses with the world regardless of the texture's clock settin
 texture = { asset = "effects/spark_strip.png", animation = { frameTicks = 2 } }
 ```
 
+Native texture asset keys are unsupported in particle texture fields; use an atlas descriptor for native cells.
+
 An atlas descriptor reads selected zero-based cells from Minecraft's 16×16 atlases. Use `index` for one cell
 or `indices` for a dense sequence of 1–256 cells; cell values are 0–255. `frameTicks` is 1–1200, default 1.
 Supported atlases are `minecraft:particles`, `minecraft:terrain`, and `minecraft:items`.

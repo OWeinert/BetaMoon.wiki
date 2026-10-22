@@ -57,6 +57,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | Reference | Covers |
 | --- | --- |
 | [Assets](API-Assets) | Texture/sound registration, references, lookup, source inspection and refresh. |
+| [Built-in Minecraft textures](Built-in-Minecraft-Textures) | Native whole images, terrain/item atlas cells, texture-pack paths and supported fields. |
 | [Particles](API-Particles) | Custom sprite types, independent animation, Lua tick updates, bursts and emitters. |
 | [Models and animations](API-Models-and-Animations) | Geometry/clip registration, pose operations, and blending. |
 | [Model appearances](API-Model-Appearances) | Block/item models, materials, layers, display transforms, and procedural poses. |

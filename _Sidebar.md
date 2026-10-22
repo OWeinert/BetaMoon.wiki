@@ -62,6 +62,7 @@
 - [Assets](API-Assets)
 - [Models and animations](API-Models-and-Animations)
 - [Built-in Minecraft models](Built-in-Minecraft-Models)
+- [Built-in Minecraft textures](Built-in-Minecraft-Textures)
 - [Model appearances](API-Model-Appearances)
 - [Blockbench workflow](Models-and-Animations)
 - [Audio](API-Audio)
