@@ -46,7 +46,7 @@ reference or nil; `:getRequired(key)` raises an error for an absent key. Keys us
 | `bases` | Required list of 1–32 values: `"minecraft"` and/or registered `namespace:generator/path` keys with an Overworld base. |
 | `biomes` | Optional `include`, `exclude`, `includeTags`, `excludeTags` arrays. Names such as `"Plains"` and canonical biome keys are accepted; exclusions win. |
 | `region` | Optional inclusive `minX`, `maxX`, `minZ`, `maxZ` bounds and/or `selector` using a [spatial selector](API-Worldgen-Spatial-Fields). Bounds default to the world limit. Original-spawn-dependent selectors are unavailable here. |
-| `blend` | Optional `{width=0..256,side="inside"|"both"}`; defaults to zero width and `inside`. |
+| `blend` | Optional `{width=0..256,side="inside"\|"both"}`; defaults to zero width and `inside`. |
 | `priority`, `before`, `after` | Optional integer priority in -1000..1000 and arrays of canonical override keys for explicit ordering. Lower priority runs first unless an explicit dependency changes the order. |
 
 Biome and region restrictions intersect. At zero blend width the target edge is sharp. With `inside`, the
@@ -62,8 +62,8 @@ Every channel is optional; omitted channels inherit the base. At least one chann
 | Channel | Fields | Behavior |
 | --- | --- | --- |
 | Terrain | `terrain={mode="replace",source=source}` | Replaces selected raw columns with a registered, owned [source](API-Worldgen-Terrain#source-types). The source can provide height, density, materials and fluid level/material. |
-| Materials | `materials={mode="add"|"replace",rule=rule}` | Applies a [material rule](API-Worldgen-Materials-and-Carvers) before carvers/surfaces. `add` targets stone; `replace` targets non-air except bedrock. A nil rule result keeps the current cell. Rules needing a slope envelope are unavailable. |
-| Carvers | `carvers={mode="add"|"replace"|"none",entries={...}}` | Adds registered [carvers](API-Worldgen-Materials-and-Carvers), replaces inherited caves, or disables them in selected columns. `add`/`replace` require at least one entry. |
+| Materials | `materials={mode="add"\|"replace",rule=rule}` | Applies a [material rule](API-Worldgen-Materials-and-Carvers) before carvers/surfaces. `add` targets stone; `replace` targets non-air except bedrock. A nil rule result keeps the current cell. Rules needing a slope envelope are unavailable. |
+| Carvers | `carvers={mode="add"\|"replace"\|"none",entries={...}}` | Adds registered [carvers](API-Worldgen-Materials-and-Carvers), replaces inherited caves, or disables them in selected columns. `add`/`replace` require at least one entry. |
 | Surfaces | `surfaces={mode="replace",surface=rule}` or `{mode="none"}` | Replaces the inherited surface with a registered [surface](API-Worldgen-Surfaces), or leaves raw terrain unsurfaced in selected columns. Replacement surfaces run after carving. |
 | Population | `population={disableNative={...},disablePlacements={...}}` | Suppresses listed native categories or keyed placements/regional structures when their origin is selected. |
 
