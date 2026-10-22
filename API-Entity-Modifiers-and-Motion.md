@@ -38,6 +38,19 @@ support raises an error. Known unsupported targets are rejected rather than rece
 `capped` lists multiplied leaves capped at 8. Each optional `sources` entry contains its status, priority and
 persistent contributed rules, including disabled and failed sources. Returned tables can be edited freely.
 
+For a particular entity, check support and register from a mutable entity callback. Retain `jumping` if you
+want to update or close this source later:
+
+```lua
+local jumping
+if ctx.entity:supportsModification("movement.jumpMultiplier") then
+    jumping = ctx.entity:modify {
+        key = "example:modifier/high_jump",
+        movement = { jumpMultiplier = 1.5 }
+    }
+end
+```
+
 ## Handle methods and lifetime
 
 | Method | Behavior |
@@ -54,6 +67,17 @@ persistent contributed rules, including disabled and failed sources. Returned ta
 Only the declaring script may mutate a source, from a mutable game-thread callback. Queries also require the
 game thread. Motion callbacks are read-only: change `ctx.state` or return commands there. Nested
 `players:withLocal` calls do not grant mutation permission.
+
+Using the `gravity` handle above, update and re-enable it from a mutable callback. Clearing its gravity leaf
+then removes that contribution:
+
+```lua
+gravity:update({ physics = { gravityMultiplier = 0.25 } })
+gravity:setEnabled(true)
+
+-- Later, remove only this source's gravity contribution.
+gravity:clear("physics.gravityMultiplier")
+```
 
 Status fields are `state` (`awaiting_player`, `attached`, `unsupported_environment`, `failed`, `closed`),
 `enabled`, `applied`, `suspended`, `observerFailed`, `key`, `owner`, optional `generation`, optional `reason`
@@ -92,6 +116,16 @@ Explicit `true` cannot defeat a jump/lift veto or manufacture jump intent. A per
 still performs its normal jump bookkeeping. Grounded block friction and unrelated damage remain native.
 Fall tracking and fall damage are separate controls.
 
+This source increases native jump impulse and prevents fall damage without changing fall tracking:
+
+```lua
+local softLanding = betamoon.players:modifyLocal {
+    key = "example:modifier/soft_landing",
+    movement = { jumpMultiplier = 1.5 },
+    damage = { fallMultiplier = 0 }
+}
+```
+
 ## Callbacks and context
 
 | Callback | Contract |
@@ -121,6 +155,18 @@ without inventing physical edges. Captures, key rebinding, screens and focus rem
 Unavailable input is neutral. Pausing runs no movement callbacks and creates no catch-up steps.
 See [Input and controls](API-Input-and-Controls) for capture and controller APIs.
 
+Add this callback to a source definition to remember a routed jump press without claiming motion. It yields
+by returning no command; non-player entities have no `input`:
+
+```lua
+onMotion = function(ctx)
+    local input = ctx.input
+    if input and input.available and input.actions.jump.pressed then
+        ctx.state.lastJumpPress = ctx.tick
+    end
+end
+```
+
 ## Motion commands and forces
 
 Producers are tried by descending priority, then lexical owner/key. The first valid non-nil command wins;
@@ -140,12 +186,45 @@ Native collision executes once, preserving contacts, collision flags, animation 
 Environmental effects, drowning, fire, portals, damage and aging continue. Manual motion grants no fall immunity.
 An active player look controller makes a command containing rotation yield with `look_owned`.
 
+This producer boosts native acceleration only while forward intent is positive. Its rule override lasts one
+step; returning nil yields to other producers:
+
+```lua
+onMotion = function(ctx)
+    if ctx.nativeIntent.forward <= 0 then
+        return nil
+    end
+    return {
+        mode = "native",
+        rules = { movement = { accelerationMultiplier = 1.3 } }
+    }
+end
+```
+
+A manual producer can request zero velocity each step. Other sources can still add forces, and damage
+handling continues:
+
+```lua
+onMotion = function(ctx)
+    return { mode = "manual", velocity = { x = 0, y = 0, z = 0 } }
+end
+```
+
 Force callbacks share a prepared post-jump/pre-heading `ctx.movement` snapshot, including commanded rotation
 and fall rebasing. Live facade queries still inspect the uncommitted native body. Use `ctx.movement` to base
 forces on the prepared step. Individually valid vectors add in lexical owner/key order. If the aggregate or
 resulting velocity exceeds -16..16 on any component, discard the whole force batch with `limit_exceeded`.
 Failed sources are removed before commit and the remaining decision is recomputed; callbacks should therefore
 avoid unrelated side effects during force preparation.
+
+For a small continuous push along positive X, add a force callback. It contributes even when another source
+owns motion:
+
+```lua
+onForces = function(ctx)
+    return { velocityDelta = { x = 0.01, y = 0, z = 0 } }
+end
+```
 
 Invalid commands or producer/force errors disable the whole failed source, including its rules. Other sources
 can take over that same step. Observer errors disable only that observer. A fault is not retried every tick;
@@ -157,3 +236,15 @@ Contact-time edits take effect on the following step. Removed owners receive no 
 `blockedReason`, and `support` or `supportReason`. Support is a separate 0.001-block foot probe and need not
 equal the native `onGround` flag. Script-selected movement refuses unloaded chunks, out-of-bounds paths or
 excessive collision work explicitly; it does not retry the unsafe displacement through a fallback.
+
+Observe the actual collision result and retain only the values needed for a later callback:
+
+```lua
+onAfterMotion = function(ctx, result)
+    ctx.state.lastMove = {
+        requested = result.requestedDelta,
+        applied = result.appliedDelta,
+        blockedReason = result.blockedReason
+    }
+end
+```
