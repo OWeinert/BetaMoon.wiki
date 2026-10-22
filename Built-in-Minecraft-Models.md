@@ -12,6 +12,9 @@ local torchAppearance = {
 
 Provide a texture for every material slot the selected model uses. The model supplies geometry and UVs; it does not create a block, select a texture, or inherit vanilla placement, collision, lighting, redstone, or interaction behavior. Choose a variant through your block's [metadata appearances](API-Model-Appearances#metadata-variants) when its state changes.
 
+To use a vanilla image on a model, bind a [built-in texture reference](Built-in-Minecraft-Textures), for example
+`{ model = "minecraft:block/full_block", texture = "minecraft:block/sand" }` for a full sand cube.
+
 ## Model keys
 
 Every name in this table follows `minecraft:block/<name>`. Directional models use a single south-facing base; rotate the [appearance](API-Model-Appearances#appearance-fields) for other directions. Fence keys still describe connections because those shapes add or remove arms.
@@ -28,6 +31,7 @@ Aliases resolve to their canonical model and share its texture-pack override pat
 | Torch | `torch` (upright), `torch_wall`; `torch_floor` is an alias for `torch` |
 | Rail | `rail_straight` (north-south), `rail_ascending` (rising south), `rail_corner` (south-east); `rail` is an alias for `rail_straight` |
 | Ladder | `ladder` |
+| Full block | `full_block` (a 16 × 16 × 16 cube with the `default` material slot) |
 | Slab | `slab`, `slab_double` |
 | Button | `button`, `button_pressed` |
 | Snow | `snow_1` through `snow_8`, where the number is the layer count; `snow` is an alias for `snow_1` |
