@@ -31,7 +31,7 @@ event before Minecraft performs its normal movement, inventory, GUI, or world ac
 
 Registers a keyboard command and returns a hotkey handle. The command appears
 in Minecraft's Controls screen, and a player's saved remap is restored on later launches. Use hotkeys for global mod
-commands that players should configure alongside Minecraft's own keys; use an input map when an action needs context
+commands that players should configure alongside Minecraft's own keys; use an input map instead when an action needs context
 priority, held/released state, mouse input, modifiers, or native-input consumption.
 
 | Field | Required | Meaning |
