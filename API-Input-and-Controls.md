@@ -31,7 +31,7 @@ event before Minecraft performs its normal movement, inventory, GUI, or world ac
 
 Registers a keyboard command and returns a hotkey handle. The command appears
 in Minecraft's Controls screen, and a player's saved remap is restored on later launches. Use hotkeys for global mod
-commands that players should configure alongside Minecraft's own keys; use an input map when an action needs context
+commands that players should configure alongside Minecraft's own keys; use an input map instead when an action needs context
 priority, held/released state, mouse input, modifiers, or native-input consumption.
 
 | Field | Required | Meaning |
@@ -294,6 +294,10 @@ Inventory callbacks receive `open`, `drop`, `hotbar`, or `hotbarWheel`. Every ca
 `tick`, and a callback-scoped `player` handle. A manual stage defaults to zero movement, frozen look, or denied
 actions without an intent or explicit pass. Both discrete clicks and held breaking are covered. A callback error
 releases that stage to a lower controller or native control.
+
+For gravity/drag rules, native or manual body motion, additive forces and routed movement observations,
+see [Entity modifiers and motion](API-Entity-Modifiers-and-Motion). An input controller's manual movement stage
+supplies input intent; an entity motion command independently selects body integration for that step.
 
 `submitIntent { action = { kind = "attack", result = "pass" } }` permits only the named native action on the next
 input cycle. Passing an attack never permits held breaking. `face { x = ..., y = ..., z = ... }` schedules player

@@ -6,6 +6,9 @@ Use these operations on scoped player, native entity or BetaMoon entity handles.
 singleplayer callback on the game thread. Keep snapshots for later use; live handles expire when their callback
 returns. Collision and physical bounds are independent of [visual transforms](API-Entity-Presentation-and-Sounds).
 
+Use [entity modifiers and motion](API-Entity-Modifiers-and-Motion) for continuous gravity/jump rules,
+player-rebinding sources, per-step locomotion, additive forces and toggleable flight.
+
 ## Access the local player
 
 `betamoon.players:withLocal(callback)` invokes the function with a fresh player handle and returns `true`.
