@@ -7,6 +7,9 @@ Entity handles provide scoped access to a live player, native entity, or BetaMoo
 For scoped local-player access, checked transforms, impulses, collision-aware displacement and support probes,
 see [Player and entity transforms](API-Player-and-Entity-Transforms).
 
+For owned gravity, drag, jump and fall rules, per-step motion, additive forces and player input observation,
+see [Entity modifiers and motion](API-Entity-Modifiers-and-Motion).
+
 ## Motion and direct control
 
 Every kind accepts `physics.mode = "static"` or `"dynamic"`. Props default to static; projectiles, living entities, and pickups default to dynamic. Static mode stops automatic movement while preserving that kind's health, lifetime, pickup, and callback behavior. For example, a stationary living creature can have health and interactions while Lua changes its position and facing. Static pickups remain collectible.
