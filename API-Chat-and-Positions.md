@@ -75,4 +75,4 @@ local height = ctx.world:getHeight(blockPos) -- Y is ignored here
 ctx.entity:addVelocity({ x = 0, y = 0.2, z = 0 })
 ```
 
-**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_18_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_19_chat.lua).
+**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_chat.lua).

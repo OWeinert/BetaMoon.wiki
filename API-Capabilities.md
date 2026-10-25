@@ -153,4 +153,4 @@ the next tick. Exceeding either bound raises an error before the requested opera
 itself disable that operation. Avoid all-to-all network loops, cache repeated query results inside one callback, and
 limit work per tick when processing large node collections.
 
-**Example:** [Energy network](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/03_adv_19_energy_network.lua).
+**Example:** [Energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_energy_network.lua).

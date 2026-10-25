@@ -40,13 +40,13 @@ Disabling or uninstalling the extension by itself leaves the saved settings in p
 
 ## Other LuaLS editors
 
-The [matching development addon source](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/feature/0.11) also works as a regular
+The [matching addon source](https://github.com/OWeinert/BetaMoon-VSC-Lua-Addon/tree/main) also works as a regular
 [LuaLS addon](https://luals.github.io/wiki/addons/). Add the checkout's `library` directory to your project's
 LuaLS `workspace.library` setting. Use one installation method per project to avoid duplicate definitions.
 
 ### Choosing a version
 
-Use a definition version that matches your BetaMoon runtime. The Marketplace extension may describe a published
-release rather than the development build documented here; use the matching addon source or its packaged VSIX when
-working with that build. Consult the [API reference](API-Documentation) for supported fields and limitations.
+Use a definition version that matches your BetaMoon runtime. If the Marketplace extension describes a different
+release, use the matching addon source or its packaged VSIX. Consult the [API reference](API-Documentation) for
+supported fields and limitations.
 Editor type checks cannot verify runtime IDs, resources or world state.

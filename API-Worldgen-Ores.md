@@ -64,4 +64,4 @@ An ore reference is also a placement reference: `getKey()` returns its placement
 In an override, `replace = false` removes an explicit replacement target and restores the default for the active
 dimension. Likewise, `biomes = false` removes the biome restriction.
 
-**Example:** [Ore generation](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/01_beg_21_ore_generation.lua)
+**Example:** [Ore generation](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_21_ore_generation.lua)

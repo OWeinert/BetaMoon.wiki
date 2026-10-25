@@ -232,7 +232,7 @@ Generation compatibility includes feature, placement and structure declarations,
 and referenced structure-loot definitions. Changes to these definitions require matching saved-world generation
 settings before reopening the world. Atmosphere profiles remain independent of this compatibility check.
 
-**Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/03_adv_17_rolling_meadows) introduces an owned JSON terrain preset; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/feature/0.11/examples/03_adv_20_hollow_marches) combines blended height profiles, material strata, spatial biomes, cave sheets, authored heights and raw preview exports.
+**Examples:** [Rolling Meadows](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_17_rolling_meadows) introduces an owned JSON terrain preset; [Hollow Marches](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches) combines blended height profiles, material strata, spatial biomes, cave sheets, authored heights and raw preview exports.
 
 ## Generator families for dimensions
 

@@ -60,7 +60,7 @@ Choose an unused item ID. The model appears in inventory, held, and dropped cont
 
 For a block, put the same `appearance` table on a [block declaration](API-Blocks), with an unused block ID and its gameplay material. Model visuals use 16 model units per block, with the origin centered horizontally at the block's bottom. Use [`render.variants[metadata].appearance`](API-Model-Appearances#metadata-variants) to select models by block state or item subtype. Appearance changes do not change collision or selection shapes; configure those through the [block shape API](API-Block-Shapes-and-Rendering).
 
-For complete files to inspect, start with the [Desk Lamp model item](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/02_int_12_blockbench_model_item.lua), then the [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/03_adv_01_animated_model_item.lua).
+For complete files to inspect, start with the [Desk Lamp model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_12_blockbench_model_item.lua), then the [Clockwork Bird model item](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_01_animated_model_item.lua).
 
 ## Add Lua motion
 

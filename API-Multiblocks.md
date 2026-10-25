@@ -408,7 +408,7 @@ incremental. Structures remain unusable until a complete current verification su
 
 ### Visual portal
 
-[Advanced 06: Visual Portal](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/03_adv_06_visual_portal.lua)
+[Advanced 06: Visual Portal](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_06_visual_portal.lua)
 uses a 4x5 frame made entirely from Visual Portal Frame blocks (243), with optional corners and a 2x3 opening.
 No special controller position or placement direction is needed. Use flint and steel against an inner frame face
 to activate its owned, animated surface (244). Breaking a frame block or panel extinguishes it; repair and
@@ -416,7 +416,7 @@ activate again. Cleanup preserves player replacements. Passing through never tel
 
 ### Charcoal kiln
 
-[Advanced 12: Charcoal Kiln](https://github.com/OWeinert/BetaMoon/blob/feature/0.11/examples/03_adv_12_charcoal_kiln.lua)
+[Advanced 12: Charcoal Kiln](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_12_charcoal_kiln.lua)
 uses 24 brick blocks and an outward-facing controller. Layers run bottom to top; rows run front to back:
 
 | Layer | Front | Middle | Back |
