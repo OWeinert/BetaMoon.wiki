@@ -1,6 +1,6 @@
 # BetaMoon wiki
 
-Documentation for **BetaMoon 0.11.0**.
+Development documentation for **BetaMoon 1.0.0**.
 
 Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
 
@@ -15,7 +15,7 @@ Scripts can also react to events and change registered content through overrides
 - [Set up completion and API documentation in VS Code](VS-Code-and-LuaLS).
 - Browse the [Lua API reference](API-Documentation) for signatures, fields and focused examples.
 - Find working scripts in the [example index](Examples).
-- Read the [changelog](https://github.com/OWeinert/BetaMoon/blob/main/CHANGELOG.md) for release changes and upgrade notes.
+- Read the [changelog](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/CHANGELOG.md) for release changes and upgrade notes.
 
 ## Working with scripts
 
