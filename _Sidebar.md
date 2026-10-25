@@ -22,6 +22,8 @@
 - [Logging](API-Logging)
 - [References and stacks](API-References-and-Stacks)
 - [Queries](API-Queries)
+- [Native discovery](API-Native-Discovery)
+- [Native access](API-Native-Access)
 - [Overrides](API-Overrides)
 - [Minecraft constants](API-Minecraft-Constants)
 - [Chat and positions](API-Chat-and-Positions)

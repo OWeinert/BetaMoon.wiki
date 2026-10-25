@@ -13,6 +13,8 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Logging](API-Logging) | Runtime messages, severity thresholds, log files, and diagnostic reports. |
 | [References and stacks](API-References-and-Stacks) | Lookups, reference properties and stack creation. |
 | [Queries](API-Queries) | Resource filters and result-list methods. |
+| [Native discovery](API-Native-Discovery) | Minecraft/mod class and member queries, origin information, source attachments and refresh tickets. |
+| [Native access](API-Native-Access) | Type reflection, scoped Minecraft/mod calls, private fields, exact values and native containers. |
 | [Overrides](API-Overrides) | Conditional property and callback layers across supported registries. |
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
 | [Chat and positions](API-Chat-and-Positions) | Message formatting and position values. |

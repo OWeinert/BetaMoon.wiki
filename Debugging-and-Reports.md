@@ -37,8 +37,20 @@ Below the report section, choose **Export** beside a category:
 | World content | Biomes, world generation, dimensions, and teleportation information. |
 | Scripts and modules | Installed scripts, modules, and script issues. |
 | Runtime diagnostics | Compatibility status and active-registration counts. |
+| Native access | Detailed class/member catalogs, origin information, source-file indexes, and native diagnostics. |
 
 **Export All** saves every category and includes the full diagnostic report as `script_report.txt`.
+Native data is compact by default: `native_summary.txt` and `native_failures.txt` report discovery status,
+coverage, counts and failures. Enable **Include detailed native catalogs** beside Export All to add the large
+class/member catalogs and source-file index. The checkbox starts unchecked when opening Debug Tools and
+retains its selection while that menu remains open. Choosing **Export** beside **Native access** explicitly
+requests the detailed report regardless of the checkbox.
+
+Detailed native output includes `native_origins.json`, `native_classes.jsonl`, `native_members.jsonl`,
+`native_sources.jsonl`, and `native_hooks.json`. JSONL catalogs have a header and a completion record that
+reports any truncation; size-limited exports are marked incomplete. Reports describe one published discovery
+generation and include metadata rather than source bodies or live object values. The checkbox affects only
+report contents. For focused searches and source reads, see [Native discovery](API-Native-Discovery).
 Each export creates a separate folder under `betamoon/debug/`. Use **Open export folder** in Debug Tools or
 **Open Folder** in the result popup to open it. If an export is incomplete, inspect `manifest.txt` for the
 failed categories; successfully exported files remain available.
