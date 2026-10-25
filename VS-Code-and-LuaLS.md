@@ -46,5 +46,7 @@ LuaLS `workspace.library` setting. Use one installation method per project to av
 
 ### Choosing a version
 
-Use a definition version that matches your BetaMoon runtime and consult the [API reference](API-Documentation)
-for supported fields and limitations. Editor type checks cannot verify runtime IDs, resources or world state.
+Use a definition version that matches your BetaMoon runtime. If the Marketplace extension describes a different
+release, use the matching addon source or its packaged VSIX. Consult the [API reference](API-Documentation) for
+supported fields and limitations.
+Editor type checks cannot verify runtime IDs, resources or world state.

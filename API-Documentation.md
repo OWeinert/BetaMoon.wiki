@@ -17,7 +17,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
 | [Chat and positions](API-Chat-and-Positions) | Message formatting and position values. |
 | [Structured data](API-Structured-Data) | Shared declared types, bounds, persistence and compatibility. |
-| [Script configuration](API-Configuration) | Local JSON settings with defaults and explicit save/reload methods. |
+| [Script configuration](API-Configuration) | Local JSON settings, in-game editing and live change callbacks. |
 
 ## Blocks and items
 
@@ -33,7 +33,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Fluids](API-Fluids) | Paired fluid blocks, flow, buckets, interactions, entity contact, and camera effects. |
 | [Item callbacks](API-Item-Callbacks) | Use, combat, crafting, mining and inventory ticks. |
 | [Tools and armor](API-Tools-and-Armor) | Tool types, materials and armor pieces. |
-| [Materials](API-Materials) | Custom tool and armor materials. |
+| [Materials](API-Materials) | Native block and fluid materials, plus tool and armor materials. |
 | [Textures](API-Textures) | Asset paths, atlas indices and face textures. |
 
 ## Entities
@@ -44,6 +44,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Entities](API-Entities) | Type registration, common fields, lookups, references, overrides and spawning. |
 | [Entity access and movement](API-Entity-Access-and-Movement) | Scoped handles, queries, movement, targeting, navigation and actions. |
 | [Player and entity transforms](API-Player-and-Entity-Transforms) | Scoped local-player access, atomic transforms, impulses, collision movement and support probes. |
+| [Entity modifiers and motion](API-Entity-Modifiers-and-Motion) | Owned rules, shared player/mob motion, forces, input observations and source lifetimes. |
 | [Entity lifecycle and data](API-Entity-Lifecycle-and-Data) | Lifecycle callbacks, persistent data, memory, states and timers. |
 | [Entity health and loot](API-Entity-Health-and-Loot) | Health, damage callbacks, death behavior and item drops. |
 | [Entity inventories and relationships](API-Entity-Inventories-and-Relationships) | Inventories, equipment, ownership, teams and passengers. |
@@ -57,11 +58,12 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | Reference | Covers |
 | --- | --- |
 | [Assets](API-Assets) | Texture/sound registration, references, lookup, source inspection and refresh. |
+| [Built-in Minecraft textures](Built-in-Minecraft-Textures) | Native whole images, terrain/item atlas cells, texture-pack paths and supported fields. |
 | [Particles](API-Particles) | Custom sprite types, independent animation, Lua tick updates, bursts and emitters. |
 | [Models and animations](API-Models-and-Animations) | Geometry/clip registration, pose operations, and blending. |
 | [Model appearances](API-Model-Appearances) | Block/item models, materials, layers, display transforms, and procedural poses. |
 | [Model workflow](Models-and-Animations) | Supported exports and Blockbench-to-BetaMoon setup. |
-| [Audio](API-Audio) | Weighted sound events and local one-shot playback. |
+| [Audio](API-Audio) | Weighted sound events, custom block step sounds, and local one-shot playback. |
 | [Texture-pack overrides](Asset-Texture-Packs) | Registered/direct override paths, fallback and troubleshooting. |
 
 ## Events and actions

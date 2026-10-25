@@ -80,7 +80,7 @@ fields](API-Events#world-information) plus:
 
 ## Block, tile, biome, and chunk views
 
-These calls accept a position table where shown; numeric forms remain available.
+These calls accept an ordinary `{x,y,z}` table or a `betamoon.positions:integer(...)` or `:float(...)` result where shown. Block coordinates must be exact integers. X/Z-only calls also accept `{x,z}` and ignore Y when present; numeric forms remain available.
 
 | Method | Result |
 | --- | --- |
@@ -104,7 +104,7 @@ These methods do not load terrain.
 | `powered` | Whether the position receives indirect redstone power. |
 | `light` | Combined block-light value. |
 | `hasTile` | Whether a tile entity is present. |
-| `material` | Detached `{ liquid, solid, burning, translucent, mobility }` material properties. |
+| `material` | Detached `{ key?, liquid, solid, burning, translucent, harvestable, groundCover, blocksGrass, mobility, mapColor }` native material properties. `key` is present for known vanilla and registered materials; `mapColor` is the native palette index. |
 
 ### Tile view
 

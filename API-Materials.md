@@ -2,12 +2,15 @@
 
 [Lua API](API-Documentation) / Materials
 
-Block materials are [named constants](API-Minecraft-Constants#betamoonmcblockmaterials). This page covers custom tool and armor materials.
+Block materials control native solidity, liquid checks, burning, harvestability, ground cover, map color, and piston
+mobility. Tool and armor materials use separate registries.
 
 <!-- page-contents -->
 <details>
 <summary>On this page</summary>
 
+- [betamoon.materials.blocks:add(definition)](#betamoonmaterialsblocksadddefinition)
+- [Block material lookup](#block-material-lookup)
 - [betamoon.materials.tools:add(definition)](#betamoonmaterialstoolsadddefinition)
 - [betamoon.materials.armor:add(definition)](#betamoonmaterialsarmoradddefinition)
 - [Material lookup](#material-lookup)
@@ -18,6 +21,63 @@ Block materials are [named constants](API-Minecraft-Constants#betamoonmcblockmat
 - [Material handles and lifetime](#material-handles-and-lifetime)
 
 </details>
+
+## betamoon.materials.blocks:add(definition)
+
+Registers a custom block material and returns a reference accepted by ordinary block declarations and
+custom fluid declarations. Declare it before the blocks or fluids that use it.
+
+```lua
+local acidMaterial = betamoon.materials.blocks:add {
+    key = "mymod:material/acid",
+    kind = "liquid",
+    mapColor = "water",
+    mobility = "noPush"
+}
+
+betamoon.fluids:add {
+    key = "mymod:fluid/acid",
+    material = acidMaterial,
+    appearance = { still = "blocks/acid_still.png", flowing = "blocks/acid_flowing.png" },
+    blocks = {
+        flowing = { id = 180, key = "mymod:block/acid_flowing" },
+        still = { id = 181, key = "mymod:block/acid_still" }
+    }
+}
+```
+
+| Field | Values and behavior |
+| --- | --- |
+| `key` | Required `namespace:material/name` identity. Another script cannot redeclare it. |
+| `kind` | Required `solid`, `transparent`, `logic`, or `liquid`. Only `solid` blocks native solidity and grass by default; `liquid` answers native liquid queries. |
+| `mapColor` | Required native palette name: `air`, `grass`, `sand`, `cloth`, `tnt`, `ice`, `iron`, `foliage`, `snow`, `clay`, `dirt`, `stone`, `water`, or `wood`. |
+| `burning` | Boolean, default false. |
+| `harvestable` | Boolean, default true. |
+| `groundCover` | Boolean, default true for `transparent` and `liquid`, false otherwise. |
+| `blocksGrass` | Boolean, solid materials only, default true. |
+| `translucent` | Boolean, solid materials only, default false. |
+| `mobility` | `normal`, `noPush`, or `immovable`; defaults to `noPush` for `logic`/`liquid`, `normal` otherwise. Liquids cannot use `normal`. |
+
+Material properties are fixed while Minecraft is running. Changing them requires a restart with worlds closed.
+Visual textures, models, tint, and animation belong to the block or fluid appearance. A saved world requires the
+same material and fluid carrier definitions when reopened; restore a missing or changed definition before loading it.
+
+## Block material lookup
+
+`betamoon.materials.blocks:get(key)` returns a material reference for a registered custom key or a
+[vanilla material name](API-Minecraft-Constants#betamoonmcblockmaterials), or `nil` when neither exists.
+`getRequired(key)` accepts the same names and raises an error when missing. References expose read-only `key`,
+`owner` (custom only), `isVanilla`, `liquid`, and `solid` fields. Blocks and fluids also accept the key string.
+Repeated lookups of the same native material return the same reference, including after a compatible script reload,
+so references to that material compare equal with `==`.
+
+```lua
+local rock = betamoon.materials.blocks:getRequired("rock")
+local acid = betamoon.materials.blocks:get("mymod:material/acid")
+```
+
+The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_35_material_and_step_sound)
+uses custom and vanilla material references in two blocks.
 
 ## betamoon.materials.tools:add(definition)
 

@@ -24,9 +24,9 @@ Entity handles expose transient, per-instance presentation controls:
 | `stopAnimation()` | Clear the per-instance selection and return whether one was active. The appearance's declared default clip applies again. |
 | `getAnimation()` | Return a detached `{ clip, speed, time }` snapshot, or `nil`. |
 | `setVisible(visible)` | Override visibility for this instance. |
-| `setVisualOffset(x, y, z)` | Set a local render offset in blocks; each component is -16–16. |
+| `setVisualOffset(x, y, z)` / `(position)` | Set a local render offset in blocks; each component is -16–16. |
 | `setVisualRotation(yaw, pitch, roll)` | Add visual rotation in degrees after the entity's facing. |
-| `setVisualScale(x, y, z)` | Set visual-only scale; each component is 0–64. |
+| `setVisualScale(x, y, z)` / `(position)` | Set visual-only scale; each component is 0–64. |
 | `resetVisuals()` | Restore declared visibility and the identity offset, rotation, and scale. |
 
 Calling `playAnimation` again with the same clip and speed keeps its current clock unless `restart = true`. Clip names must exactly match the registered [animation asset](API-Models-and-Animations). An unavailable clip is reported by the renderer and the appearance's default clip is used. The clip's authored loop mode still controls whether it loops, stops contributing after one play, or holds its last frame. `onPose` runs after the selected clip. Animation selection and visual overrides are not saved; each loaded instance starts from its declaration defaults.

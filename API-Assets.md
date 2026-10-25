@@ -74,6 +74,10 @@ clips. Without `path`, model defaults use `<namespace>/models/<key-path>.json` a
 
 ## Look up an asset
 
+Minecraft textures need no declaration: use `minecraft:image/<native PNG path without .png>` for a whole image,
+`minecraft:atlas/terrain/<0..255>` or `minecraft:atlas/items/<0..255>` for a cell, or `minecraft:block/sand` for
+terrain cell 18. See the [built-in texture catalog](Built-in-Minecraft-Textures) for supported consumers and paths.
+
 | Function | Result |
 | --- | --- |
 | `betamoon.assets.textures:get(key)` | Texture reference, or `nil` when absent. |
@@ -87,6 +91,8 @@ Keys are exact and namespaced. Texture and sound registries have separate key sp
 local slate = betamoon.assets.textures:getRequired("mymod:block/slate")
 ```
 
+Add and repeated lookups of the same asset kind and key return the same read-only reference while it is held, including after a compatible reload. Compare references with `==` during a running session, or save the kind and `getKey()` as a durable identifier. A reference to an unloaded asset remains a key handle; methods that need its definition raise an error until that key is registered again.
+
 ## Inspect a reference
 
 Texture and sound references expose these methods:
@@ -95,11 +101,11 @@ Texture and sound references expose these methods:
 | --- | --- |
 | `asset:getKey()` | Exact namespaced key. |
 | `asset:getKind()` | `"textures"`, `"sounds"`, `"models"`, or `"animations"`. |
-| `asset:getPath()` | Resolved script-relative default path, or packaged path for a built-in model. |
-| `asset:getOverridePath()` | Expected texture-pack override path, including `bm_assets/`: the resolved script path prefixed with `bm_assets/` for registered script assets. Built-ins use their catalog paths. |
+| `asset:getPath()` | Script-relative default path, packaged built-in path, or native texture path such as `terrain.png`. |
+| `asset:getOverridePath()` | Expected texture-pack ZIP entry. BetaMoon assets use `bm_assets/`; native Minecraft texture references use vanilla paths such as `terrain.png` or `gui/items.png`. |
 | `asset:getSource()` | Table with `kind`, `name`, and `path` for the currently usable content. |
 
-`getSource().kind` is `"pack"`, `"script"`, or `"builtin"`; `name` identifies the selected source and `path` is its selected entry or relative default path. Built-in models are listed in the [Minecraft model catalog](Built-in-Minecraft-Models). After a failed refresh, this may describe the previous usable content. References identify keys across compatible reloads; looking up source/path information raises an error if the asset is no longer registered.
+`getSource().kind` is `"pack"`, `"script"`, `"builtin"`, or `"minecraft"`; `name` identifies the selected source and `path` is its entry or relative default path. Native textures also report full-image pixel `width`/`height`, `origin`, and optional atlas-cell `region`; see [native source inspection](Built-in-Minecraft-Textures#texture-packs-and-inspection). Built-in models are listed in the [Minecraft model catalog](Built-in-Minecraft-Models). After a failed refresh, a script asset may describe its previous usable content. Looking up source/path information raises an error if the asset is no longer registered.
 
 ```lua
 local source = slate:getSource()
@@ -115,6 +121,6 @@ betamoon.chat:send("Pack override: %s", slate:getOverridePath())
 betamoon.assets:refresh()
 ```
 
-An invalid override falls back to a usable script default and reports a warning. If neither replacement is usable, an already loaded asset keeps its previous content. Initial asset registration fails when no usable source exists.
+For registered script assets, an invalid override falls back to a usable script default and reports a warning. If neither replacement is usable, an already loaded asset keeps its previous content. Initial asset registration fails when no usable source exists. Native Minecraft textures follow [vanilla pack lookup](Built-in-Minecraft-Textures#texture-packs-and-inspection).
 
 Re-register assets and sound events during initialization. Reloadable scripts release their registrations on unload; retained scripts keep them. Existing retained block/item visuals can continue displaying their last usable textures. A failed script initialization does not publish its new asset registrations. See [reload and compatibility](Hot-Reload-and-Compatibility).

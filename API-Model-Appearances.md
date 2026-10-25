@@ -19,7 +19,7 @@ local appearance = {
 | Field | Meaning |
 | --- | --- |
 | `model` | Required [model reference](API-Models-and-Animations#register-models-and-animations), registered key, or relative geometry path. |
-| `texture` | Texture reference/key/path for the default material slot. |
+| `texture` | Texture reference/key/path for the default material slot, including [native whole images and atlas cells](Built-in-Minecraft-Textures). |
 | `material` | Settings for the default slot; its texture can come from `appearance.texture`. |
 | `materials` | Table of explicit material settings indexed by exported `material_instance` name. Every used slot must be bound. |
 | `position` | Model-unit offset `{x,y,z}`, default zero. |
@@ -89,7 +89,7 @@ local appearance = {
 | `cull` | Hide back faces when true; default false. Zero-thickness planes keep their separately exported front/back faces directional. |
 | `tint` | Integer RGB color 0x000000–0xFFFFFF; default white. |
 | `opacity` | 0–1; default 1. |
-| `uv` | `{u=0,v=0,scaleU=1,scaleV=1}` in normalized texture coordinates; values within ±10,000. |
+| `uv` | `{u=0,v=0,scaleU=1,scaleV=1}` in normalized texture coordinates; values within ±10,000. For native atlas cells, every transformed UV must remain within 0–1 of the selected cell. |
 
 Solid/cutout layers render before transparent layers. Transparent layers follow declaration/material order; overlapping transparent geometry can show ordering artifacts. Prefer cutout for sharp transparent edges and additive for simple glow overlays.
 

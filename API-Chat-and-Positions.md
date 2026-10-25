@@ -50,7 +50,7 @@ packaged mod, or the script's `name` metadata for a loose script. Otherwise, the
 
 ## betamoon.positions:integer(x, y, z)
 
-Returns a position containing integer `x`, `y`, `z`. All three arguments are required.
+Returns a position containing exact integer `x`, `y`, `z`. All three arguments are required; fractional or non-finite values fail.
 
 ```lua
 local position = betamoon.positions:integer(12, 64, -4)
@@ -58,7 +58,7 @@ local position = betamoon.positions:integer(12, 64, -4)
 
 ## betamoon.positions:float(x, y, z)
 
-Returns a position with numeric x/y/z stored at single-precision float accuracy. All arguments required; represents coordinates without moving anything.
+Returns a position with finite numeric x/y/z stored at single-precision float accuracy. All arguments are required; values outside the float range fail. This represents coordinates without moving anything.
 
 ```lua
 local position = betamoon.positions:float(12.5, 64, -4.5)
@@ -66,4 +66,13 @@ local position = betamoon.positions:float(12.5, 64, -4.5)
 
 Read the position through its `x`, `y` and `z` properties.
 
-**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_17_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_chat.lua).
+Methods documented with a `(position)` form accept a position object or an ordinary named `{ x = ..., y = ..., z = ... }` table in place of separate coordinates. Block coordinates must be exact integers, even when supplied through a float position. X/Z-only methods also accept `{ x = ..., z = ... }` and ignore `y` when present. Chunk previews use chunk coordinates. Position tables for these methods reject unknown fields.
+
+```lua
+local blockPos = betamoon.positions:integer(12, 64, -4)
+ctx.world:setBlock(blockPos, 1, 0)
+local height = ctx.world:getHeight(blockPos) -- Y is ignored here
+ctx.entity:addVelocity({ x = 0, y = 0.2, z = 0 })
+```
+
+**Examples:** [Utilities](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_18_utilities.lua), [chat](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_19_chat.lua).

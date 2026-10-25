@@ -4,6 +4,50 @@
 
 Use sound assets for clips, sound events for reusable choices/defaults, and `betamoon.audio:play` for local one-shot effects.
 
+## betamoon.stepSounds:add(definition)
+
+Register a sound-event-backed step sound during script initialization, after its sound event. Pass the returned
+reference, its key, or a [vanilla step-sound name](API-Minecraft-Constants#betamoonmcstepsounds) to a block's
+`stepSound` field. The registered event is used for native walking, placement, hit, and break sound calls; this
+API uses one event for all four calls. Positional playback requires mono OGG or WAV clips.
+
+```lua
+local crunchClip = betamoon.assets.sounds:add {
+    key = "mymod:block/crystal/crunch",
+    path = "sounds/crystal_crunch.wav"
+}
+local crunchEvent = betamoon.soundEvents:add {
+    key = "mymod:block/crystal/crunch",
+    sound = crunchClip
+}
+local crunch = betamoon.stepSounds:add {
+    key = "mymod:step_sound/crystal",
+    event = crunchEvent,
+    volume = 1,
+    pitch = 1
+}
+betamoon.blocks:add {
+    id = 200, key = "mymod:block/crystal", material = "glass", stepSound = crunch
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `key` | Required namespaced step-sound key; the declaring script owns it. |
+| `event` | Required registered sound-event reference or key. |
+| `volume` | Optional step-sound volume above 0 and at most 4, default 1. Walking, placement, hit and break apply their own scaling; event gain also applies. |
+| `pitch` | Optional step-sound pitch above 0.01 and at most 4, default 1; event pitch also applies. |
+
+`betamoon.stepSounds:get(key)` returns a custom reference or a vanilla name, or `nil` when missing.
+`getRequired(key)` raises an error when missing. Custom references expose read-only `key` and `owner` fields.
+Repeated lookups of one custom step sound return the same reference, including after a compatible script reload,
+so those references compare equal with `==`. Vanilla lookups return their native name string.
+Changing a step sound's `volume` or `pitch` requires a restart. Its sound event, clips and playback settings can
+change through the sound asset and event APIs during reload. Step-sound registration requires the
+[BetaMoon Java agent](Install-Instructions#java-agent).
+The [material and step sound example](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_35_material_and_step_sound)
+packages a sound clip and compares a custom step sound with a vanilla one.
+
 ## Register a sound event
 
 `betamoon.soundEvents:add(definition)` → sound event reference
@@ -50,6 +94,8 @@ list with `overrideAll`.
 References are live views with `key`, `owner`, `exists`, `enabled`, `clips`, `volume`, `pitch`, and `range`.
 `event:getKey()` returns the exact namespaced key.
 
+Add and repeated get/query lookups return the same read-only reference while it is held, including across a compatible reload. `==` compares that live key handle; save `getKey()` for a durable identifier. After unloading, `exists` is false and operations needing the event fail until it is registered again.
+
 ### event:override(definition)
 
 Overrides `clips` (or `sound`), `volume`, `pitch`, `range`, or `enabled`. The complete candidate is validated and its
@@ -91,7 +137,7 @@ Playback respects the player's sound-volume setting. Gain and range are independ
 
 Inside an entity callback, `ctx.entity:playSound(event, options?)` plays a registered sound event at that entity's current position. It accepts the same `volume`, `pitch`, and `range` overrides. Entity declarations can also bind events to ambient, hurt, death, step, impact, and pickup behavior; see [entity presentation and sounds](API-Entity-Presentation-and-Sounds).
 
-The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_28_click_sound.lua) registers a WAV and plays it from item use.
+The [Clicker example](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_click_sound.lua) registers a WAV and plays it from item use.
 
 Already playing sounds finish with their current clip when a pack changes; subsequent plays use the replacement. Script unload and leaving/changing worlds stop that script's active sounds. At most 64 custom voices and 64 MiB of active decoded clip data are retained for playback; older voices are stopped when needed. The number audible at once also depends on the game's audio output.
 

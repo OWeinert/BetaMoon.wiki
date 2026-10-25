@@ -178,7 +178,7 @@ onEntityCollide = {
 ## getDrops
 
 Queries replacement drops. Read-only context. Return any [supported block-drop declaration](API-Blocks#drops), `{}`
-for no drops, or `nil` for declared/vanilla drops. This includes legacy entries, `{ table = ... }`, and
+for no drops, or `nil` for declared/vanilla drops. This includes shorthand entries, `{ table = ... }`, and
 `{ pools = ... }`. Do not spawn items from this query.
 
 ```lua

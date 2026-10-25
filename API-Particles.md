@@ -71,6 +71,8 @@ particle playback pauses with the world regardless of the texture's clock settin
 texture = { asset = "effects/spark_strip.png", animation = { frameTicks = 2 } }
 ```
 
+Native texture asset keys are unsupported in particle texture fields; use an atlas descriptor for native cells.
+
 An atlas descriptor reads selected zero-based cells from Minecraft's 16×16 atlases. Use `index` for one cell
 or `indices` for a dense sequence of 1–256 cells; cell values are 0–255. `frameTicks` is 1–1200, default 1.
 Supported atlases are `minecraft:particles`, `minecraft:terrain`, and `minecraft:items`.
@@ -112,7 +114,7 @@ when it disappears or changes world. An offset requires an attachment.
 | --- | --- |
 | `handle:isActive()` | Whether future emissions remain. A burst-only effect becomes inactive after its activation tick. |
 | `handle:stop()` | Cancel future emissions. Existing sprites finish their lifetimes. Repeated calls are safe. |
-| `handle:setPosition(x, y, z)` | Reposition an active unattached effect for its next emission tick; reject attached or inactive effects. |
+| `handle:setPosition(x, y, z)` / `(position)` | Reposition an active unattached effect for its next emission tick; reject attached or inactive effects. |
 
 Requests use the active script's owner; callbacks without an active script source use the definition's owner.
 Keep handles within that owning package. Owner unload/replacement and world changes remove its sprites immediately.
@@ -193,7 +195,7 @@ end
 | `setSize(size)` | 0–16 world units. |
 | `setAlpha(alpha)` | 0–1. |
 | `setColor(color)` | `{r,g,b,a?}`, channels 0–1; default alpha 1. |
-| `setVelocity(x,y,z)` | Each −16–16 blocks/tick; also resumes a stopped sprite. |
+| `setVelocity(x,y,z)` / `(velocity)` | Each −16–16 blocks/tick; also resumes a stopped sprite. |
 | `setGravity(gravity)` | −1–1 blocks/tick², positive downward. |
 | `setDrag(drag)` | 0–1. |
 | `remove()` | Remove this sprite. |

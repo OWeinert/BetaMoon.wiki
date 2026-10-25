@@ -15,6 +15,8 @@ BetaMoon creates `.minecraft/betamoon/scripts` when it starts. It accepts:
 3. Include required dependency scripts. The package or example comments identify them.
 4. Open BetaMoon's **Scripts** screen and check the load status and reported errors.
 
+If a loaded script exposes configuration, select it and click the gear (**Configure**) beside the bottom of its icon in the detail panel. The [script configuration reference](API-Configuration) explains the editor and its save behavior.
+
 For example:
 
 ```text

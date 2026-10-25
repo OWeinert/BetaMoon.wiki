@@ -91,6 +91,8 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `isBetaMoon` | boolean | True when BetaMoon tracks an owner. |
 | `exists` | boolean | True when this reference was constructed; not a live existence probe. |
 
+Block and item references are views of a native resource and selected `damage` value. Lookups can return different Lua tables for the same ID and damage, so compare `id` and `damage` instead of using `==` as a resource identity test. Keep those numeric values for saved data; obtain a fresh reference after a reload when current properties matter.
+
 ### Block reference properties
 
 | Property | Type | Meaning |
@@ -100,7 +102,8 @@ supported way to edit underlying content; use [overrides](API-Overrides).
 | `lightOpacity` | integer | Registered light opacity. |
 | `hardness` | number or nil | Stored hardness if inspectable. |
 | `resistance` | number or nil | Stored resistance if inspectable; native storage may differ from declaration scaling. |
-| `stepSound` | string | Effective step-sound name. |
+| `material` | string or nil | Known vanilla material name or registered custom material key. |
+| `stepSound` | string | Effective vanilla name or registered step-sound key. |
 | `slipperiness` | number | Effective movement slipperiness. Vanilla ice, for example, uses a higher value than ordinary blocks. |
 | `unbreakable` | boolean | Whether the effective hardness marks the block as unbreakable. |
 | `fire` | table | Effective `{ spread, burn }` fire values. Both entries are integers. |

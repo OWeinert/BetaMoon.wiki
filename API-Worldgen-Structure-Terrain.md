@@ -88,9 +88,9 @@ highest candidate. `median` selects the lower middle candidate when the count is
 mean to the nearest integer. `center` uses the origin column when it is part of the support mask and otherwise falls
 back to the median. `percentile` selects the rounded index through the sorted candidates.
 
-Legacy flat foundation fields (`foundationBlock`, `foundationMeta`, and `maxFoundationDepth`) and terrace fields
+Flat foundation fields (`foundationBlock`, `foundationMeta`, and `maxFoundationDepth`) and terrace fields
 (`foundationBlock`, `foundationMeta`, `maxCutDepth`, `maxFillDepth`, `padding`, `blendRadius`, and `maxBlendStep`)
-remain supported. Matching flat and nested values may be combined during migration; conflicting values are rejected.
+are also accepted. Matching flat and nested values can be combined; conflicting values are rejected.
 
 ## Footprints and named masks
 
@@ -149,7 +149,7 @@ material = {
 }
 ```
 
-Despite the compatibility field name `layers`, these are weighted choices sampled stably by coordinate and depth;
+`layers` contains weighted choices sampled stably by coordinate and depth;
 they are not assigned in list order by depth. A palette accepts 1–64 entries, each with `metadata = 0..15` and
 `weight = 1..1024`. Every resolved material must be a solid non-air block without a tile entity. Sampled materials
 come from the pre-mutation terrain.
@@ -157,7 +157,7 @@ come from the pre-mutation terrain.
 ## Foundation policy
 
 `terrain.foundation` is available with `mode = "foundation"`. Its default footprint is the exact support mask and its
-default hard edge preserves legacy support-column behavior when the nested table is omitted.
+default edge is hard when the nested table is omitted.
 
 | Field | Default / behavior |
 | --- | --- |
@@ -394,7 +394,7 @@ Terrain markers use ordinary template marker records and place no visible block.
 | `terrain_ignore` | Removes its X/Z column from an automatically derived support mask. |
 | `terrain_conform` | Includes that complete support column in `conform` mode. |
 | `terrain_conform_exclude` | Excludes that support column after configured and marker inclusions. |
-| `terrain_blend` | Adds its X/Z column to the legacy flat terrace transition area. |
+| `terrain_blend` | Adds its X/Z column to the flat terrace transition area. |
 
 Without `terrain_support` markers, BetaMoon uses non-air blocks on the structure's lowest resolved structural layer in
 each non-ignored X/Z column. Elevated roof-only and decoration-only columns therefore do not expand `base_bounds`.

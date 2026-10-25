@@ -46,7 +46,7 @@ dependencies = { "Shared Materials" }
 | `version` | string | `"0.0.0"` | Display version. A semantic-version format is useful but not enforced. |
 | `description` | string | Absent | Description displayed in the Scripts screen. |
 | `image` | string | Absent | Image path relative to the loose-script root or packaged-mod root. |
-| `dependencies` | list of strings | `{}` | Names of scripts that must initialize first. Missing, failed or cyclic dependencies prevent dependent initialization. |
+| `dependencies` | list of strings | `{}` | Names of scripts that must initialize first. Missing, failed or cyclic dependencies prevent dependent initialization. Package manifests can add [minimum versions](Packaged-Lua-Mods#directory-layout). |
 
 Numeric content IDs do not establish load order. Declare a dependency whenever initialization requires another script's content or exported module.
 

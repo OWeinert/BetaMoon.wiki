@@ -7,9 +7,9 @@ Keyed biome declarations define stable biome identity, presentation, surfaces, d
 Use `displayName` for the biome label shown in menus, references and name-based lookups. It defaults to
 the canonical key when omitted from a keyed declaration. Labels do not change keyed generation identity.
 
-> **Compatibility:** `name` is a deprecated alias kept for backwards compatibility in declarations, query
-> filters, reference fields and overrides. Use `displayName` in new scripts. If both are supplied,
-> `displayName` takes precedence; both reference fields return the same label.
+`name` is also accepted in declarations, query filters, reference fields and overrides. Use `displayName` for
+the human-readable label; it takes precedence when both fields are supplied. Both reference fields return the
+same label.
 
 ## betamoon.worldgen.biomes:add(definition)
 
@@ -33,13 +33,13 @@ assert(moonGrove:getKey() == "mymod:biome/moon_grove")
 
 | Field | Default / behavior |
 | --- | --- |
-| `key` | Recommended stable key. Omit only for the legacy climate-range facade below. |
+| `key` | Recommended stable key. Omit only for the unkeyed climate-range form below. |
 | `displayName` | Biome label; defaults to the canonical key for keyed declarations. Required for unkeyed declarations. |
 | `basedOn` | Optional vanilla biome name to copy before applying overrides. |
 | `color`, `foliageColor` | Optional integer colors. |
 | `tags` | Up to 64 case-insensitive tags. A leading `#` is optional in the declaration. |
-| `surface` | Surface reference/key, or the legacy `{ top, filler, rule }` table. |
-| `surfaceRule` | Surface reference/key alias, useful beside legacy `surface.top` and `surface.filler`. |
+| `surface` | Surface reference/key, or an inline `{ top, filler, rule }` table. |
+| `surfaceRule` | Surface reference/key alias, useful beside `surface.top` and `surface.filler`. |
 | `decorator.placements` | Placement references/keys and/or inline placement definitions. See below. |
 | `decorators` | Compact alias for `decorator.placements`. |
 | `weather` | Omitted inherits initial weather. |
@@ -71,7 +71,7 @@ Removing a display-name override restores the next applicable layer or the origi
 
 ## Biome decorators
 
-For a keyed biome, add tree features through `decorator.placements`. The legacy `trees` selector does not generate trees for a keyed biome, even when its decorator list is empty.
+For a keyed biome, add tree features through `decorator.placements`. The `trees` selector does not generate trees for a keyed biome, even when its decorator list is empty.
 
 An inline entry has the same fields as `worldgen.placements:add`, except `key` and `stage` may be omitted. BetaMoon derives a stable key from the biome and list position, defaults the stage to `surface_features`, and forces the biome filter to that biome. A referenced placement becomes a decorator template: its feature, sampling, conditions, ordering, and salt are copied into a biome-scoped placement, and the template itself is not generated globally. This lets one authored placement be attached to more than one biome without duplicate global generation.
 
@@ -202,7 +202,7 @@ spawns = {
 }
 ```
 
-**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_24_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua), and [Hollow Marches terrain preset](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches).
+**Examples:** [Biome adapted from a vanilla default](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_25_biome_from_default.lua), [keyed biome from scratch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_05_biome_from_scratch.lua), and [Hollow Marches terrain preset](https://github.com/OWeinert/BetaMoon/tree/main/examples/03_adv_20_hollow_marches).
 
 ## Positional spatial-climate sources
 

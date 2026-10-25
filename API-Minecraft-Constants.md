@@ -53,7 +53,9 @@ local biome = betamoon.mc.world.biomes.desert
 
 ## betamoon.mc.blockMaterials
 
-Custom fluid declarations accept `water` or `lava` as their material. This affects Minecraft behavior that checks a block's material; the fluid's key identifies it for BetaMoon's fluid behavior. See [Fluids](API-Fluids#current-compatibility-limits).
+These constants name vanilla block materials. Custom fluid declarations accept `water`, `lava`, or a registered
+[liquid material](API-Materials#betamoonmaterialsblocksadddefinition). The fluid's key identifies it for BetaMoon's
+fluid behavior; see [compatibility limits](API-Fluids#compatibility-limits) when choosing its material.
 
 | Key | Value |
 | --- | --- |

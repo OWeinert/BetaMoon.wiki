@@ -146,7 +146,7 @@ use `conditions.site.requireSky = false`; see [structure terrain placement](API-
 ## placement:locateCandidate(world, x, z, maxChunks)
 
 Returns the nearest chunk whose deterministic probability/rarity roll permits the placement, or `nil`. It is
-read-only and does not load or generate chunks.
+read-only and does not load or generate chunks. `locateCandidate(world, position, maxChunks?)` accepts `{x,z}` or a full position; X/Z are block coordinates and Y is ignored.
 
 ```lua
 local candidate = shrinePlacement:locateCandidate(ctx.world, ctx.position.x, ctx.position.z, 64)
@@ -170,6 +170,7 @@ indexed as structure starts.
 ## feature:preview(world, x, y, z, options)
 
 Builds and validates the same plan as `place` without mutating the world.
+`preview(world, position, options?)` accepts one named `{x,y,z}` table or position object with exact integer coordinates.
 
 ```lua
 local result = structure:preview(ctx.world, x, y, z, {
@@ -192,8 +193,9 @@ World changes between preview and placement can still change or reject the later
 ## feature:place(world, x, y, z, options)
 
 Plans and commits the complete feature from an active authoritative callback. The world must be that callback's live
-action-world handle, coordinates are separate integers, and Y must be 0–127. Successful runtime placement publishes
-render and neighbor updates only after the complete block transaction has committed.
+action-world handle. Coordinates are exact integers, and Y must be 0–127. `place(world, position, options?)` accepts
+one named position table instead of separate coordinates. Successful runtime placement publishes render and neighbor
+updates only after the complete block transaction has committed.
 
 The result contains `placed`, `blocksChanged`, optional `reason`, optional `bounds = { min, max }`, and optional
 terrain `details`. Common details include the requested/resolved anchor, sampled height range, support and site ratios,
@@ -223,7 +225,7 @@ terrain mode/surface, and planned write totals. Structure terrain policies add f
 Loot reasons are explained under [structure inventory loot](API-Worldgen-Structure-Loot#compatibility-failure-and-rollback).
 A rejected local plan makes no block changes and does not load neighboring chunks.
 
-**Examples:** [simple feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_simple_feature_placement.lua), [direct feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_direct_feature_placement.lua), and [composite features](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua).
+**Examples:** [simple feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_31_simple_feature_placement.lua), [direct feature placement](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_28_direct_feature_placement.lua), and [composite features](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_29_composite_and_ordered_features.lua).
 
 ## Geographic selection and profile filters
 

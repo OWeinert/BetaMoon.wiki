@@ -136,7 +136,7 @@ Local proxies expose:
 
 ## External access
 
-`ctx.world:getCapability(position, capability, face)` or `getCapability(x, y, z, capability, face)` returns an operation-only proxy, or nil if the chunk/tile/capability/face is unavailable. It never loads a chunk.
+`ctx.world:getCapability(position, capability, face)` or `getCapability(x, y, z, capability, face)` returns an operation-only proxy, or nil if the chunk/tile/capability/face is unavailable. `position` accepts a named `{x,y,z}` table or either position object with exact integer coordinates. It never loads a chunk.
 
 ```lua
 local target = ctx.world:getCapability(ctx.x + 1, ctx.y, ctx.z, energy, "west")

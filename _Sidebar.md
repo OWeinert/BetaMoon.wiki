@@ -49,6 +49,7 @@
 - [Entities](API-Entities)
 - [Entity access and movement](API-Entity-Access-and-Movement)
 - [Player and entity transforms](API-Player-and-Entity-Transforms)
+- [Entity modifiers and motion](API-Entity-Modifiers-and-Motion)
 - [Entity lifecycle and data](API-Entity-Lifecycle-and-Data)
 - [Entity health and loot](API-Entity-Health-and-Loot)
 - [Entity inventories and relationships](API-Entity-Inventories-and-Relationships)
@@ -62,6 +63,7 @@
 - [Assets](API-Assets)
 - [Models and animations](API-Models-and-Animations)
 - [Built-in Minecraft models](Built-in-Minecraft-Models)
+- [Built-in Minecraft textures](Built-in-Minecraft-Textures)
 - [Model appearances](API-Model-Appearances)
 - [Blockbench workflow](Models-and-Animations)
 - [Audio](API-Audio)
@@ -85,6 +87,7 @@
 
 - [Overview](API-World-Generation)
 - [Terrain and generator profiles](API-Worldgen-Terrain)
+- [Biome and region overrides](API-Worldgen-Biome-Region-Overrides)
 - [Spatial fields](API-Worldgen-Spatial-Fields)
 - [Materials and carvers](API-Worldgen-Materials-and-Carvers)
 - [Features and placements](API-Worldgen-Features-and-Placements)

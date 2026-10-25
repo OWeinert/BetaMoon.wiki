@@ -7,6 +7,7 @@
 <summary>On this page</summary>
 
 - [Resource paths](#resource-paths)
+- [Minecraft textures](#minecraft-textures)
 - [Animated textures](#animated-textures)
 - [Block texture](#block-texture)
 - [Block textures](#block-textures)
@@ -24,6 +25,14 @@ Custom textures are PNG files relative to `betamoon/scripts` for a single-file m
 [packaged mod](Packaged-Lua-Mods) `assets/` directory. Keep required asset subdirectories when installing a mod. Texture fields also
 accept [registered texture assets](API-Assets) or their exact namespaced keys. Direct paths and registered assets use
 their logical mod-relative file path beneath `bm_assets/` for [texture-pack overrides](Asset-Texture-Packs).
+
+## Minecraft textures
+
+Use [built-in Minecraft texture keys](Built-in-Minecraft-Textures) without registering a PNG. `minecraft:image/...`
+selects a whole native image; `minecraft:atlas/terrain/<index>` and `minecraft:atlas/items/<index>` select one of
+256 cells. Model materials support both forms. Ordinary block texture fields require terrain cells, ordinary item
+texture fields require item cells, and GUI/armor image fields require whole images. Native references follow the
+selected vanilla texture pack and its default-image fallback.
 
 ## Animated textures
 
@@ -113,7 +122,7 @@ icon = { x = 7, y = 3 }
 
 ## Model appearance textures
 
-`appearance.texture` and material `texture` fields accept texture references, keys, or PNG paths and retain the image's dimensions. See [model material fields](API-Model-Appearances#material-fields) for slots, UV transforms, and blending.
+`appearance.texture` and material `texture` fields accept texture references, keys, or PNG paths. A native atlas-cell reference maps local UVs to that cell; whole-image references use the full image. See [model material fields](API-Model-Appearances#material-fields) for slots, UV transforms, and blending.
 
 ## Armor model textures
 

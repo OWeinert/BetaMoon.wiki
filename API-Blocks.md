@@ -49,13 +49,13 @@ local slate = betamoon.blocks:add {
 | `displayNames` | map of metadata to strings | [Variant labels](#displaynames), falling back to `displayName`. |
 | `subtypes` | boolean or table | [Inventory subtype identity](#subtypes-and-preservedropmetadata); omitted/false disables it. |
 | `preserveDropMetadata` | boolean | Default false, including blocks with subtypes. Opt in to preserve subtype bits in ordinary self-drops. |
-| `material` | string | Required [block material](API-Minecraft-Constants). |
+| `material` | string or material reference | Required [vanilla or custom block material](API-Materials#betamoonmaterialsblocksadddefinition). |
 | `hardness` | number | Mining resistance; omitted leaves the block default. |
 | `resistance` | number | Explosion resistance passed to the block setter; omitted leaves default. |
 | `unbreakable` | boolean | Default false; makes the block unbreakable through ordinary mining. |
 | `light` | integer | Emitted light setting; use 0–15. Omitted leaves default. |
 | `lightOpacity` | integer | Light blocking; omitted leaves native default. |
-| `stepSound` | string | [Step sound](API-Minecraft-Constants); omitted leaves native default. |
+| `stepSound` | string or step-sound reference | [Vanilla or sound-event-backed step sound](API-Audio#betamoonstepsoundsadddefinition); omitted leaves native default. |
 | `harvest` | map of tool-class strings to integers | Required harvest levels, e.g. `{ pickaxe = 2 }`. |
 | `replaceable` | boolean | Default false; permits replacement by placement. |
 | `climbable` | boolean | Default false; provides ladder-like climbing behavior. |
@@ -133,8 +133,8 @@ placed metadata and tile data.
 
 ### drops
 
-`drops` replaces normal block drops. It accepts legacy shorthand entries, one registered loot table, or inline loot
-pools. An empty legacy list means no drops.
+`drops` replaces normal block drops. It accepts a shorthand entry list, one registered loot table, or inline loot
+pools. An empty shorthand list means no drops.
 
 ```lua
 -- Inside a block declaration:
@@ -168,7 +168,7 @@ drops = {
 | `chance` | number | 1; range 0–1, multiplied by engine drop chance. |
 | `damage` | integer | 0; range 0–32767. |
 
-Legacy counts and chances are sampled independently when drops are requested. Loot-table and inline-pool forms use
+Shorthand counts and chances are sampled independently when drops are requested. Loot-table and inline-pool forms use
 the complete [loot-table pool syntax](API-Loot-Tables) and take a fresh sample from the world's runtime RNG for every
 request. An explosion's engine drop chance is applied independently to each stack emitted by the table. See
 [getDrops](API-Block-Callbacks#getdrops) for dynamic drops; it accepts the same three forms.

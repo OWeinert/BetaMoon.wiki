@@ -7,6 +7,9 @@ Entity handles provide scoped access to a live player, native entity, or BetaMoo
 For scoped local-player access, checked transforms, impulses, collision-aware displacement and support probes,
 see [Player and entity transforms](API-Player-and-Entity-Transforms).
 
+For owned gravity, drag, jump and fall rules, per-step motion, additive forces and player input observation,
+see [Entity modifiers and motion](API-Entity-Modifiers-and-Motion).
+
 ## Motion and direct control
 
 Every kind accepts `physics.mode = "static"` or `"dynamic"`. Props default to static; projectiles, living entities, and pickups default to dynamic. Static mode stops automatic movement while preserving that kind's health, lifetime, pickup, and callback behavior. For example, a stationary living creature can have health and interactions while Lua changes its position and facing. Static pickups remain collectible.
@@ -97,6 +100,7 @@ local velocity = ctx.entity:getVelocity()
 ## entity:setVelocity(x, y, z)
 
 Mutable. Replaces all three motion components with finite numbers.
+`setVelocity(position)` accepts one named `{x,y,z}` table or position object with the same component limits.
 
 ```lua
 local velocity = ctx.entity:getVelocity()
@@ -187,7 +191,7 @@ Available for BetaMoon typed entities. Returns the current type reference.
 | `playSound(event, options)` | Emit a registered sound event at this entity; works for BetaMoon and native entities. Options: `volume`, `pitch`, and `range`. |
 | `remove()` | Remove this entity without death callbacks or death drops. |
 
-`getPosition()`, `getVelocity()`, and `setVelocity(x, y, z)` provide position and motion access for every entity kind. Each velocity component must be within -16-16 blocks per tick. `setFacing` controls yaw and pitch for props as well as living entities. [Entity inventories and relationships](API-Entity-Inventories-and-Relationships) documents inventory, ownership, and riding. [Entity lifecycle and data](API-Entity-Lifecycle-and-Data) documents states and timers. [Entity presentation and sounds](API-Entity-Presentation-and-Sounds) documents animation and render controls. [Living entities and AI](API-Living-Entities-and-AI) explains how predefined and Lua-controlled behavior use movement methods.
+`getPosition()`, `getVelocity()`, and `setVelocity(x, y, z)` / `setVelocity(position)` provide position and motion access for every entity kind. Each velocity component must be within -16-16 blocks per tick. Coordinate methods in the tables above also accept a named position table or position object at their coordinate slot, including `facePosition(position,maxYaw?,maxPitch?)`, `navigateTo(position,range?)`, and `getPathTo(position,range?)`. Integer ground destinations reject fractions. `setFacing` controls yaw and pitch for props as well as living entities. [Entity inventories and relationships](API-Entity-Inventories-and-Relationships) documents inventory, ownership, and riding. [Entity lifecycle and data](API-Entity-Lifecycle-and-Data) documents states and timers. [Entity presentation and sounds](API-Entity-Presentation-and-Sounds) documents animation and render controls. [Living entities and AI](API-Living-Entities-and-AI) explains how predefined and Lua-controlled behavior use movement methods.
 
 ## entity.data:get(name) / set(name, value)
 

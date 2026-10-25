@@ -13,6 +13,7 @@ Worlds without a saved profile continue using their existing generator.
 | --- | --- |
 | `betamoon.worldgen.terrain.sources` | `namespace:terrain_source/path` |
 | `betamoon.worldgen.terrain.profiles` | `namespace:terrain/path` |
+| `betamoon.worldgen.terrain.overrides` | `namespace:terrain_override/path` |
 | `betamoon.worldgen.generatorProfiles` | `namespace:generator/path` |
 | `betamoon.worldgen.populationPolicies` | `namespace:population/path` |
 
@@ -108,6 +109,10 @@ content still require matching definitions or a consistent backup.
 Custom generator profiles and eligible declarations accept optional `displayName`. If omitted, the UI uses their
 canonical key; native entries use Minecraft's names. Changing a display label does not change generation identity.
 
+Independent [biome and region overrides](API-Worldgen-Biome-Region-Overrides) appear as optional Generation
+Settings packages for compatible presets, including Minecraft. They can alter selected raw terrain, materials,
+caves, surfaces and population without changing the biome identity or requiring a generator profile.
+
 ## Raw block states
 
 Block values accept numeric IDs, canonical custom keys, native names such as `minecraft:block/stone`, block
@@ -193,6 +198,10 @@ Other installed mods retain their population callbacks.
 | `generator:describe()` | `{key,owner,signature,nativeTerrain,surfaces,carvers,stages,stagePolicy,nativeCategories,contentFilters,dependencies}`. |
 | `generator:sampleHeightOutput(world,name,x,z)` | Authored value; `nil,"unknown_output"` when absent. |
 | `generator:previewChunk(world,chunkX,chunkZ)` | Raw chunk report without loading or publishing a chunk. |
+| `terrain.overrides:inspect(world,x,z)` | Selected packages, base biome, influence and reasons at a block position. |
+| `terrain.overrides:inspectChunk(world,chunkX,chunkZ)` | Package order and influence/selected counts for a chunk. |
+
+Each X/Z query also accepts one named `{x,z}` or full `{x,y,z}` position table in place of the separate coordinates; Y is ignored. For `previewChunk` and `exportChunk`, X/Z are chunk indices. For `sample` and `sampleHeightOutput`, they are block coordinates. All remain exact integers.
 
 Source previews expose an authored envelope where available. Density without a preliminary surface and the Beta basis derive a solid height; composition derives its highest non-air height. Generator previews include carvers/surfaces, material counts by
 `ID:metadata`, timings and a raw block/metadata hash. Heightmaps are Z-major arrays of 256 entries named

@@ -226,5 +226,5 @@ Vanilla furnaces and BetaMoon machines support both exact-damage and any-damage 
 BetaMoon fuel registrations only when they use Minecraft or ModLoader furnace fuel behavior; machines with separate
 fuel rules are unaffected.
 
-**Examples:** [custom furnace fuel](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_29_custom_fuel.lua),
+**Examples:** [custom furnace fuel](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_custom_fuel.lua),
 [machine-specific composed set](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_04_custom_furnace.lua).

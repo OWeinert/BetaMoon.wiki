@@ -55,9 +55,9 @@ ticks, default 20. Client ticks continue while the world is paused.
 
 `handle:close()` is idempotent and fades to the lower layer. `handle:isActive()` reports whether it remains open
 and within duration. World changes and owner removal release temporary layers and atmosphere voices. At most 64
-temporary layers are active. Dedicated-server activation returns `nil,"no_client"`.
+temporary layers are active.
 
 ## Query
 
-`atmospheres:getActive(world,x,y,z)` returns `{profiles={{key,weight,priority},...}}`, detached from the active
+`atmospheres:getActive(world,x,y,z)` or `getActive(world,position)` returns `{profiles={{key,weight,priority},...}}`, detached from the active
 layers. It also returns `channels`, with separate contributor arrays for `fog`, `sky`, `lightTone`, `ambientSound` and `weatherSound`. Coordinates may be fractional. Profiles, bindings and scopes have bounded registration budgets.

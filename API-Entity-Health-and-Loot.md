@@ -29,7 +29,7 @@ For fatal hits, `onDeath` runs before `onAfterDamage`; `onDeactivate` and `onRem
 
 ## Loot and item drops
 
-`drops` accepts legacy shorthand entries, one registered [loot table](API-Loot-Tables), or inline loot pools. It is
+`drops` accepts a shorthand entry list, one registered [loot table](API-Loot-Tables), or inline loot pools. It is
 sampled when an entity enters its death lifecycle or Lua calls `entity:dropLoot()`. Every death or explicit call uses
 a fresh sample from the world's runtime RNG. Explicit `remove()` calls, projectile expiry, pickup collection, and
 despawning do not produce loot by themselves.
@@ -58,7 +58,7 @@ drops = {
 }
 ```
 
-For the legacy list, each entry requires `item` as an item reference or registered item/block stack ID. `min` and
+For the shorthand list, each entry requires `item` as an item reference or registered item/block stack ID. `min` and
 `max` describe the total item count, default to 1, and accept 0–64. BetaMoon splits that total into legal native
 stacks, so a result of three nonstackable tools creates three dropped stacks of one. `chance` defaults to 1 and
 accepts 0–1, and `damage` defaults to 0.

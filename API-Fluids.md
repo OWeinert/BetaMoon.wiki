@@ -21,7 +21,7 @@ the same `material` still have separate flow settings, textures, bucket behavior
 - [Lookup and references](#lookup-and-references)
 - [Fluid interactions](#fluid-interactions)
 - [Runtime behavior](#runtime-behavior)
-- [Current compatibility limits](#current-compatibility-limits)
+- [Compatibility limits](#compatibility-limits)
 - [Reload compatibility](#reload-compatibility)
 
 </details>
@@ -87,7 +87,7 @@ folder beside the script. Keep its numbered filename when using its
 | Field | Type | Default / behavior |
 | --- | --- | --- |
 | `key` | string | Required canonical `namespace:fluid/name` key; `namespace:name` is accepted here as typed shorthand. |
-| `material` | `water` or `lava` | Required block material. See [compatibility limits](#current-compatibility-limits). |
+| `material` | `water`, `lava`, or registered liquid material | Required native carrier; accepts a [custom material](API-Materials#betamoonmaterialsblocksadddefinition) reference or key. |
 | `preset` | `neutral`, `water`, or `lava` | `neutral`; copies initial defaults before explicit fields are applied. |
 | `appearance` | table | Required still/flowing textures and optional render properties. |
 | `flow` | table | Optional simulation overrides. |
@@ -97,7 +97,8 @@ folder beside the script. Keep its numbered filename when using its
 | `blocks` | table | Required by `fluids:add`; one flowing and one still declaration. |
 | `bucket` | table or `false` | Optional filled bucket. Omit it or use `false` for no bucket. |
 
-The preset selects fluid defaults; `material` does not select the preset automatically.
+The preset selects fluid defaults; `material` does not select the preset automatically. A custom material must have
+`kind = "liquid"`. Both flowing and still blocks share it; their direct role declarations cannot replace it.
 
 ### appearance
 
@@ -250,6 +251,8 @@ Fluid references expose `key`, `owner`, `isVanilla`, `exists`, `material`, `pres
 exposes `fluid`. The built-in `minecraft:fluid/water` and `minecraft:fluid/lava` references are read-only lookup
 entries.
 
+Repeated add, get and query lookups for one registered fluid return the same reference while it is held, so `==` compares its live registration identity. Compatible fluid reloads retain that identity; use `key` when storing a durable identifier outside a running script.
+
 ## Fluid interactions
 
 `betamoon.fluids.interactions:add(definition)` declares deterministic contact results. `fluids` must contain exactly
@@ -294,15 +297,18 @@ permanent and cannot be replaced by a script rule.
 - Rendering supports independent still and flowing textures.
 - Fluid cells have no collision box and can be ray-selected only when they are sources and liquid selection is active.
 - Current acceleration follows the selected `entity.movement` and `currentScale` policy.
+- Dropped items bob and make the native fizz sound in custom fluids with `entity.movement = "lava"`;
+  other custom fluids do not inherit that behavior from a vanilla carrier material.
 
-## Current compatibility limits
+## Compatibility limits
 
-The `material` field accepts only `water` or `lava`. Some Minecraft and third-party behavior checks block material,
-so it may treat a custom fluid like the selected vanilla material. For example, a water-material fluid may affect
-boats, farmland, reeds, or sponges like water. Choose the material with those interactions in mind.
+Custom liquid materials are recognized as liquids, but Minecraft and other mods may treat them differently from
+vanilla water or lava. Fluids using a vanilla material can inherit some water/lava interactions. Choose `water` or
+`lava` as a carrier only when those interactions are intended; custom material fluids use their declared movement,
+contact, camera, ecology and interaction policies for BetaMoon-supported behavior.
 
-With the [Java agent](Install-Instructions#java-agent) installed, vanilla lava-water hardening distinguishes registered
-vanilla water and lava from custom fluids. Define [fluid interactions](#fluid-interactions) for custom combinations.
+Vanilla lava-water hardening applies to vanilla water and lava. Define [fluid interactions](#fluid-interactions) for
+custom combinations.
 
 Still and flowing textures may each use the shared [animated texture](API-Textures#animated-textures) input, including
 one registered texture asset reused by both roles. Numeric atlas indices remain available.

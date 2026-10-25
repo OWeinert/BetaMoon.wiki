@@ -159,10 +159,10 @@ The world handle is scoped to the current callback's world. These read methods a
 | `getDimensionKey()` | Canonical dimension key. |
 | `getDimensionReference()` | Retainable [dimension reference](API-Dimensions) describing the active world's effective settings. |
 | `getWeather()` | `{ raining, thundering, rainStrength, thunderStrength }`. |
-| `isLoaded(x, z)` | Whether the chunk containing the integer coordinates is loaded; does not load it. |
-| `getBiome(x, z)` | Biome display name at integer coordinates. |
-| `getHeight(x, z)` | Terrain height, or `nil` if the chunk is unloaded. |
-| `getLight(x, y, z)` | `{ combined, sky, block, brightness }`, or `nil` if unloaded; Y 0–127. |
+| `isLoaded(x, z)` / `(position)` | Whether the chunk containing the integer coordinates is loaded; does not load it. |
+| `getBiome(x, z)` / `(position)` | Biome display name at integer coordinates. |
+| `getHeight(x, z)` / `(position)` | Terrain height, or `nil` if the chunk is unloaded. |
+| `getLight(x, y, z)` / `(position)` | `{ combined, sky, block, brightness }`, or `nil` if unloaded; Y 0–127. |
 | `isSolid(x, y, z)` | Whether the loaded block is a normal solid cube; false if unloaded. |
 | `canSeeSky(x, y, z)` | Whether the loaded block position sees the sky; false if unloaded. |
 | `isRainingAt(x, y, z)` | Whether rain reaches this position in its biome; false if unloaded. |
@@ -176,13 +176,14 @@ The world handle is scoped to the current callback's world. These read methods a
 | `getSystemData(system)` | Detached [world-service data](API-World-Services-and-Data#ctxworldgetsystemdatasystem). |
 | `getCapability(...)` | Operation-only [external capability proxy](API-Capabilities#external-access). |
 
-X/Z coordinates are integers in -30000000–30000000. `getHeight`, `getLight`, and `getBlock` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
+All block-cell methods in this table, plus `getBlock`, `setBlock` and `notifyNeighbors`, accept either the shown numeric coordinates or one [position table](API-Chat-and-Positions) at the coordinate slot. X/Z methods accept `{x,z}` or `{x,y,z}` and ignore Y. Coordinates must be exact integers. X/Z coordinates are in -30000000–30000000. `getHeight`, `getLight`, and `getBlock` return `nil` for unloaded chunks so AI can check availability without loading terrain. Both nearby queries use spherical distance. The world form measures from the callback block center; an entity handle measures from its exact position and excludes itself.
 
 Gameplay block ticks and tile callbacks expose this same world action interface. Client display ticks expose only safe block reads, particles, and sounds.
 
 ### ctx.world:getBlock(x, y, z)
 
 Returns a detached `{ id, damage }` snapshot, or `nil` when the chunk is unloaded. X/Z coordinates are integers in -30000000–30000000 and Y must be 0–127. The lookup does not load terrain.
+`getBlock(position)` is equivalent.
 
 ```lua
 local above = ctx.world:getBlock(ctx.x, ctx.y + 1, ctx.z)
@@ -194,6 +195,7 @@ end
 ### ctx.world:setBlock(x, y, z, block, damage)
 
 Mutable. Replaces a block and notifies the world. X/Z range -30000000–30000000; Y 0–127. Block is a registered ID or ID-bearing reference, or zero for air. Damage defaults to zero, range 0–15. Returns the engine change boolean.
+Use `setBlock(position, block, damage?)` to pass one position table.
 
 ```lua
 local changed = ctx.world:setBlock(ctx.x, ctx.y + 1, ctx.z, 0)
@@ -202,6 +204,7 @@ local changed = ctx.world:setBlock(ctx.x, ctx.y + 1, ctx.z, 0)
 ### ctx.world:notifyNeighbors(x, y, z)
 
 Mutable. Notifies adjacent blocks about the block at the supplied integer coordinates. Omit all three coordinates to use the callback origin. Explicit unloaded coordinates return false; a performed notification returns true.
+`notifyNeighbors(position)` accepts a named position table.
 
 ```lua
 ctx.world:notifyNeighbors()

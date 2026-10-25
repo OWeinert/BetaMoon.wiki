@@ -30,6 +30,7 @@ initialization code, not in action callbacks.
 | Reference | Covers |
 | --- | --- |
 | [Terrain and generator profiles](API-Worldgen-Terrain) | Saved profiles, raw sources, height envelopes, population and previews. |
+| [Biome and region overrides](API-Worldgen-Biome-Region-Overrides) | Optional packages that target native or custom Overworld generation. |
 | [Spatial fields and anchors](API-Worldgen-Spatial-Fields) | Shared deterministic geographic values and content selectors. |
 | [Materials and carvers](API-Worldgen-Materials-and-Carvers) | Block-state rules, cave shapes and composition. |
 | [Features and placements](API-Worldgen-Features-and-Placements) | Reusable features, scheduled placement rules, direct placement, previews, and rejection reasons. |
