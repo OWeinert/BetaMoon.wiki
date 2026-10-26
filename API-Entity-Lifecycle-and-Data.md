@@ -89,3 +89,8 @@ behavior = {
 `startTimer(name, ticks, repeatTicks?)` starts or replaces a timer using 1-120000 simulation ticks. With `repeatTicks`, BetaMoon reschedules it before calling `onTimer`; otherwise it removes the timer first. `getTimer(name)` returns remaining ticks and `cancelTimer(name)` removes it. Timers advance only while the entity simulates, so chunk unload and simulation suspension pause them. Each behavior callback receives `entity`, `world`, and `age`; timer contexts add `name` and `repeating`. A failure disables only that callback for the current declaration.
 
 After a definition reload, a current state that no longer exists resets to the new `initialState` without transition callbacks. Removing `onTimer` clears active timers when the instance next simulates; compatible state and timer values otherwise continue.
+
+## Native access in callbacks
+
+Lifecycle, timer and state callbacks optionally expose `ctx.native`, with the current callback entity as `subject()`. These views expire on return.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

@@ -153,3 +153,8 @@ Capability operations called by network callbacks also share the per-world [4,09
 budget](API-Capabilities#external-access).
 
 **Examples:** [energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_energy_network.lua) and [wireless trigger](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_22_wireless_trigger.lua).
+
+## Native access in callbacks
+
+Logical network callbacks optionally expose `ctx.native`; connection queries remain read-only. Native objects are borrowed for the callback.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

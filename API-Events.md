@@ -249,3 +249,8 @@ end)
 | `rainTime`, `thunderTime` | Weather timers. |
 
 **Examples:** [All events](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_06_events.lua), [input](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_07_input_shortcuts.lua).
+
+## Native access in callbacks
+
+Eligible scoped events optionally expose `ctx.native`; retained teleport-result events do not. Native authority follows the existing event scope, and native views expire on return.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

@@ -198,3 +198,8 @@ See [Block ticks](API-Block-Ticks-and-Redstone) for declarations and their disti
 See [Input changes](API-Block-Ticks-and-Redstone#redstoneoninputchanged) for per-face input snapshots.
 
 **Examples:** [Lifecycle callbacks](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_10_block_lifecycle.lua), [interactions and queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_08_block_interactions.lua).
+
+## Native access in callbacks
+
+Action and query contexts optionally expose `ctx.native`. Native calls inherit the callback's mutation/query restrictions; borrowed views expire when it returns.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

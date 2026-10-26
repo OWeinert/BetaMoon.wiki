@@ -60,8 +60,9 @@ member again. An incomplete catalog returns `index_incomplete`; it does not esta
 
 ## Scoped access and roots
 
-Use `ctx.native` inside an existing scoped event callback. Native execution currently requires a permitted
-local-world scope; callbacks without a current local world and read-only callbacks do not grant unknown effects or first-time binding. References,
+Use `ctx.native` inside an eligible event, action, entity, tile, system, input or container callback.
+Native effects require a permitted current local-world scope; callbacks without a current local world and
+read-only callbacks do not grant unknown effects or first-time binding. References,
 metadata queries and detached exact values remain usable without an executable scope.
 
 | Access operation | Behavior |
@@ -72,6 +73,25 @@ metadata queries and detached exact values remain usable without an executable s
 | `native:direct()` | Explicit broader policy view with the same scope and inherited restrictions. |
 | `native:client()`, `:world()`, `:player()`, `:screen()`, `:subject()` | Current scoped object view, or `nil, reason` when that root is unavailable. |
 | `native:array(componentType, lengthOrValues)` | Typed zero-based native array from a bounded length or dense one-based Lua sequence. |
+| `native:describe()` | Read-only phase, side, lifetime and current effect permissions. |
+| `native:copy(object, options?)` | Independent owned primitive-array or native ItemStack copy; a mutable callback is required. |
+| `native:retain(object, options)` | Explicit direct retention with a named lifetime and optional native disposer. |
+| `native:use(handle)` | Borrow the same owned object into this callback. |
+| `native:release(handle)` | Direct release/disposal; repeated release in the same owner generation is harmless. |
+
+`ctx.native` is optional when the native runtime is unavailable. Available contexts include public events;
+block/item actions and queries; block ticks; entity lifecycle, interaction, damage, AI, timers, states,
+parts, sensors and impacts; tile callbacks; multiblocks; world services; logical networks; capability
+operations; particle updates; hotkeys; input actions/controllers; and container controls/presentation.
+The callback's existing restrictions apply. Input actions/controllers, entity modifiers, capability queries,
+GUI bindings and presentation events remain read-only for gameplay. Hotkeys preserve their existing local
+gameplay authority. Client callbacks without a world expose current client/screen roots for prepared reads.
+An entity/tile callback's `subject()` is that actual object; `player()` is the current local player.
+
+`players:withLocal` supports `betamoon.native:withContext` inside its callback; the player argument itself
+does not gain a `native` field. Nested calls inherit enclosing restrictions. Declaration, initialization,
+unload, config changes/migrations, resource predicates, recipe matchers and unintegrated callbacks permit
+native metadata only. Rendering does not add an executable native entry.
 
 `betamoon.native:withContext(function(native) ... end)` derives a fresh scope from an already integrated native
 callback. It does not make an unrelated function or read-only binding mutable. Returned views from that inner
@@ -215,8 +235,63 @@ ArrayList reads have known behavior. Custom collection access and map operations
 require direct mutable access. No native iterator/getter is called just to describe an object.
 
 Native `ItemStack.copy()` is verified and returns a separate scoped stack. Its lifetime still ends with the
-callback. Beta 1.7.3's NBT base has no native copy method; there is no generic recursive object/NBT copying
+callback. Use `access:copy(stack)` for an owned copy. Beta 1.7.3's NBT base has no native copy method; there is no generic recursive object/NBT copying
 operation in this API.
+
+## Owned values and disposal
+
+An owned handle can be saved between callbacks. `access:use(handle)` returns a fresh borrowed view of the
+same object, with this access service's managed/direct policy. That view and objects traversed through it
+expire with the callback or handle; releasing a handle does not grant another view access to a disposed object.
+Handle status is detached: `handle:describe()` returns `type`, `lifetime` and `state`; `handle.type` is a type reference.
+
+`access:copy(object, {lifetime = "owner" | "world"})` supports primitive arrays of at most 16,384 elements
+and exact native ItemStack instances. The default lifetime is `owner`. Copies do not share array contents
+or stack count/damage with the original. Mod subclasses, object arrays and arbitrary graphs need a specific
+copy contract and are refused by this helper.
+
+```lua
+local counters
+betamoon.events:on("world_tick", function(ctx)
+    local access = ctx.native
+    if not access then return end
+    if not counters or counters:describe().state ~= "active" then
+        counters = access:copy(access:array("int", {0, 0}), {lifetime = "world"})
+    end
+    local values = access:use(counters)
+    values[0] = values[0] + 1
+end)
+```
+
+`access:direct():retain(object, options)` requires `options.lifetime` explicitly. `owner` ends on script
+unload/reload or session close; `world` also ends when the current world or local player is replaced.
+Optional `dispose` is an exact instance method reference/information record with descriptor `()V`.
+The method must accept that object; static methods, arguments and non-void returns are refused. A handle
+stores no Lua disposer callback. Known client/world/entity/tile/screen objects cannot be retained this way.
+
+```lua
+local Resource = betamoon.native:type("example.mod.Resource")
+-- Inside a permitted mutable callback:
+betamoon.native:withContext(function(access)
+    local direct = access:direct()
+    local object = assert(direct:bind(Resource)):new()
+    local handle = direct:retain(object, {
+        lifetime = "world",
+        dispose = Resource:method("close", "()V")
+    })
+    direct:release(handle)
+end)
+```
+
+Arbitrary mod objects can contain hidden world references, registrations or resources. Direct retention
+does not prove detachment, serialize objects, remove foreign registrations or reverse native effects.
+Choose the lifetime and disposer required by that mod's API. Native references stored elsewhere by native
+code remain that API's responsibility; retention is not automatic ownership of an entire object graph.
+
+Cleanup invalidates handles immediately. If disposal would run in a restricted callback, it waits for a
+permitted client lifecycle boundary. A failing disposer is reported and does not stop other cleanup.
+Limits are 256 active handles per owner and 2,048 per session, with at most 16 owned dependencies in one
+operation. Status values include `active`, `released`, `stale_owner`, `stale_world` and `session_closed`.
 
 ## Managed/direct behavior and failures
 
@@ -224,14 +299,27 @@ Managed access permits classified operations. Current coverage includes ordinary
 arrays/standard ArrayList operations, verified String `length`/`charAt`/`substring`, native ItemStack copying,
 and World block-ID/metadata reads in a mutable gameplay scope. World reads can load chunks and therefore are
 not treated as pure UI queries. A mod override loses the base method's effect classification.
+Curated Minecraft effects and copy adapters also require the actual game class identity; another loader's
+class with the same name does not acquire that classification.
 
 Unknown methods/constructors/static initialization require `direct()` and a permitted mutable context.
 Direct access retains owner, thread, lifetime, read-only, local-world and teleport restrictions. First binding
 and reflection preparation also require an allowed mutable phase. A prepared private field read does not
 make a later read-only callback writable.
 
+`access:describe()` reports `phase` (`client`, `gameplay`, `query` or `binding`), `side`, `lifetime`,
+`reads`, `gameplayWrites`, `directInitialization` and `directUnknownCalls`. The latter permissions describe
+what explicit direct access could do in this context; they do not change a managed view's policy.
+`attachments` and `hookEdits` are currently false. Bound method/constructor `:describe()` includes the exact
+identity/descriptor, effect, `effectConfidence` (`curated` or `unknown`), policy, nonpublic status and context.
+Virtual receiver overrides are rechecked when calling; a base plan's classification does not approve an override.
+
 Unavailable optional binds return `nil` with `class_not_found`, `member_not_found`, `side_absent`, or
 `missing_dependency`. Ambiguous origins/loaders/overloads, invalid conversions, missing receiver placeholders,
 `nonpublic_requires_direct`, `access_denied`, `final_field`, `null_receiver`, `expired_scope`, `stale_owner`,
 `wrong_thread`, and `stale_environment` are errors. Native exceptions retain their member identity and cause
 information for diagnostics. Catalog discovery and executable binding have separate availability guarantees.
+Ownership also reports `borrowed_root`, `wrong_owner`, `owned_value_closed`, `stale_world`,
+`native_owner_required` and explicit copy/ownership/depth limits. Session close invalidates existing executable
+views with `native_session_closed`. Native execution failure counts and ownership totals appear in native status
+and debug summaries without live object values.

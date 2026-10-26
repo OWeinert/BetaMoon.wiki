@@ -62,3 +62,8 @@ betamoon.entities:add {
     pickup = { item = 264, count = 2, delayTicks = 20 }
 }
 ```
+
+## Native access in callbacks
+
+Projectile impact and pickup callbacks optionally expose `ctx.native`. Native views inherit the current world/owner lifetime.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

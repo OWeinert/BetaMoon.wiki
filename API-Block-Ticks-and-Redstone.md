@@ -196,3 +196,8 @@ redstone = {
 Tile neighbor callback. Requires `tileEntity` and `{ action = function(ctx) ... end }`; receives a [tile context](API-Tile-Entities#tile-context). For ordinary block neighbor notification, use the top-level [onNeighborChanged](API-Block-Callbacks#onneighborchanged).
 
 **Examples:** [Ticks](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_22_scheduled_and_display_ticks.lua), [redstone switch](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_23_redstone_switch.lua), [pulse timer](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_02_redstone_timer.lua).
+
+## Native access in callbacks
+
+Block tick contexts optionally expose `ctx.native` for the current local world. Display/render callbacks do not acquire native execution from this field.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

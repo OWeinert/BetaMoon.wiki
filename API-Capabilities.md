@@ -154,3 +154,8 @@ itself disable that operation. Avoid all-to-all network loops, cache repeated qu
 limit work per tick when processing large node collections.
 
 **Example:** [Energy network](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_19_energy_network.lua).
+
+## Native access in callbacks
+
+Capability callback contexts optionally expose `ctx.native`. Query operations retain read-only native authority; actions inherit their existing mutable scope.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

@@ -261,3 +261,8 @@ the same easing presets/custom Bezier syntax, with finite progress in 0..1.
 local halfway = betamoon.gui:lerp(10, 30, 0.5)
 local eased = betamoon.gui:ease("bounce_out", 0.6)
 ```
+
+## Native access in callbacks
+
+Binding views and GUI event contexts optionally expose `native`. Bindings allow prepared native reads; neither direct access nor `players:withLocal` grants gameplay writes here.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

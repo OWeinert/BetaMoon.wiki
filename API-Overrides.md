@@ -133,3 +133,8 @@ if handle.active then handle:remove() end
 Reload cleans up tracked owned overrides automatically. Removing one layer does not remove other scripts' layers. See [bulk overrides](API-Queries#resultsoverridealldefinition) and [recipe overrides](API-Recipes#recipeoverridedefinition).
 
 **Example:** [Conditional and prioritized overrides](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_02_overrides.lua).
+
+## Native access in callbacks
+
+Eligible action/query override contexts optionally expose `ctx.native`. Each override callback uses its own owner-scoped view; reacquire roots within that callback. Returning from `ctx:base()` restores the enclosing view and restrictions.
+See [Native access](API-Native-Access) for calls, copies and lifetime rules.

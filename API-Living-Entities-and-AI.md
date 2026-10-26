@@ -108,3 +108,8 @@ For full AI decision control, choose `mode = "manual"` and use the routine's ent
 weights without rounding fractional weights to zero. Group members recheck eligibility at their own positions.
 Checks use loaded spawn sites. [Population policies](API-Worldgen-Terrain#population-and-stages) independently
 enable native animals and custom natural spawns.
+
+## Native access in callbacks
+
+AI stage callbacks optionally expose `ctx.native` for the current entity/world and inherit the callback's existing authority.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

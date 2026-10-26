@@ -150,3 +150,8 @@ onInventoryTick = {
 Adds `slot` (native inventory slot index), `selected` (boolean), and `entity` (inventory holder). Player access exists only for a player holder.
 
 **Examples:** [Item interactions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_11_item_interactions.lua), [targeted actions](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_13_targeted_item_actions.lua), [tool queries](https://github.com/OWeinert/BetaMoon/blob/main/examples/02_int_15_dynamic_tool_callbacks.lua).
+
+## Native access in callbacks
+
+Live item action contexts optionally expose `ctx.native`. Metadata-only mining queries do not gain live roots or mutation authority.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

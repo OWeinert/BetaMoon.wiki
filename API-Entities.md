@@ -95,3 +95,8 @@ local entity, reason = ctx.world:spawnEntity(lantern, {
     rotation = { yaw = 90 }
 })
 ```
+
+## Native access in callbacks
+
+Eligible entity callbacks optionally expose `ctx.native`. Its `subject()` is the actual callback entity; `player()` is the current local player when available.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

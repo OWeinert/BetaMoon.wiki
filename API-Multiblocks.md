@@ -429,3 +429,8 @@ uses 24 brick blocks and an outward-facing controller. Layers run bottom to top;
 `ctx.multiblock:isFormed()`. Every vanilla log variant yields charcoal without fuel. Its two-slot GUI
 uses a vanilla flame at the furnace arrow position and a conditional warning tooltip. Full output pauses
 work; changed input or a failed structure resets progress. Tile inventory/data remain with the controller.
+
+## Native access in callbacks
+
+Multiblock lifecycle contexts optionally expose `ctx.native`. Activation queries remain read-only even when using direct native views.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

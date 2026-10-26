@@ -156,3 +156,8 @@ Pointer `x`/`y` use the control's current transformed local coordinates. Capture
 `deltaY` describe actual pointer movement in current local units; moving/scaling the control
 does not create pointer movement. Sliders update values on input rather than as a consequence
 of animation. If capture becomes unavailable, its remaining release is consumed.
+
+## Native access in callbacks
+
+Container control contexts optionally expose `ctx.native`. Native effects require the control callback's current mutable local-world authority.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

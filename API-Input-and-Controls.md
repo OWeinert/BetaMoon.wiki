@@ -314,3 +314,8 @@ Controls entries remain as described above. Focus, screen, world, and player rep
 synthesize releases before physical state is cleared, preventing stuck held actions. A map supports at most 128
 actions and eight effective bindings per action. The client supports up to 256 retained native hotkeys, 256 maps, 256
 active contexts, 256 controller registrations, 256 controller activations, and 1024 semantic transitions in one cycle.
+
+## Native access in callbacks
+
+Hotkey, input-action and controller event contexts optionally expose `ctx.native`. Action/controller callbacks retain their read-only gameplay restrictions; hotkeys retain their existing local gameplay authority.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

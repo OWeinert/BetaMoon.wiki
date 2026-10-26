@@ -80,3 +80,8 @@ ctx.entity:remove()
 ```
 
 Use `entity:dropItem(item)` to emit one specific stack without consulting the declaration. It accepts an item reference, numeric item ID, or `{ id, count, damage }` table. These methods create native dropped-item entities; no separate pickup entity type is required.
+
+## Native access in callbacks
+
+Entity damage callbacks optionally expose `ctx.native`; native operations follow the existing callback authority and expire on return.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

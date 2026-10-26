@@ -186,3 +186,8 @@ string, and 4,096 entries per byte array. Exceeding a bound makes capture fail w
 inspection and interoperability; a stable mod API should prefer declared data and capability operations.
 
 **Example:** [World service and data views](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_23_world_service_and_data.lua).
+
+## Native access in callbacks
+
+World service callback contexts optionally expose `ctx.native` for the current local world. Native views expire when the callback returns; owned handles must declare owner/world lifetime.
+See [Native access](API-Native-Access) for calls, copies and lifetime rules.

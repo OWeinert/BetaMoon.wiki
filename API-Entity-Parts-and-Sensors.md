@@ -61,3 +61,8 @@ sensors = {
 ```
 
 Sensor contexts contain `entity`, `other`, `sensor`, and `world`. `onLeave` also receives `reason`: `"left"`, `"removed"`, or `"unloaded"` for an occupant transition, or the owner's deactivation/removal reason such as `"chunk_unload"`, `"simulation_paused"`, `"definition_missing"`, `"definition_changed"`, `"explicit"`, or `"death"`. `entity:setSensorOffset(name, x, y, z)` moves a sensor center and returns `false` when the sensor does not exist. Sensor offsets are transient and follow the same reload and rotation rules as part offsets.
+
+## Native access in callbacks
+
+Part and sensor callbacks optionally expose `ctx.native`, preserving the actual callback subject and existing authority.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

@@ -221,3 +221,8 @@ same admitted visuals on different clients. Texture replacement failures retain 
 Custom particles are transient presentation. Multiplayer delivery is unavailable: effect calls report the
 missing route, and direct custom spawns produce an owner diagnostic. They do not damage actors or illuminate
 blocks.
+
+## Native access in callbacks
+
+Particle update contexts optionally expose `ctx.native`. The current particle is `subject()`; rendering does not acquire native execution.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.

@@ -275,3 +275,8 @@ A live tile context exposes optional `ctx.multiblock` when its block is a manage
 `ctx.multiblock:isFormed()` before continuing machine processing. Recognition does not change this tile's
 inventory, data, metadata or appearance. The handle expires when the callback returns; reacquire it in
 later callbacks. See [multiblocks](API-Multiblocks#controller-access).
+
+## Native access in callbacks
+
+Tile callbacks optionally expose `ctx.native`; `subject()` is the actual tile entity. Borrowed native views expire when the callback returns.
+See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
