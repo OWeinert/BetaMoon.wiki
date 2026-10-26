@@ -5,6 +5,8 @@ expose `ctx.native` for scoped native operations. Minecraft names map to the run
 classes can be used by their literal names without a dedicated BetaMoon adapter.
 
 See [Native discovery](API-Native-Discovery) for class/member searches, attached source files and scan status.
+See [Native interfaces and attachments](API-Native-Interfaces-and-Attachments) for Lua-backed Java interfaces,
+reusable registration/removal contracts and world observers.
 
 ## Type references and reflection
 
@@ -307,10 +309,11 @@ Direct access retains owner, thread, lifetime, read-only, local-world and telepo
 and reflection preparation also require an allowed mutable phase. A prepared private field read does not
 make a later read-only callback writable.
 
-`access:describe()` reports `phase` (`client`, `gameplay`, `query` or `binding`), `side`, `lifetime`,
+`access:describe()` reports `phase` (`client`, `gameplay`, `query`, `binding` or `interface`), `side`, `lifetime`,
 `reads`, `gameplayWrites`, `directInitialization` and `directUnknownCalls`. The latter permissions describe
 what explicit direct access could do in this context; they do not change a managed view's policy.
-`attachments` and `hookEdits` are currently false. Bound method/constructor `:describe()` includes the exact
+`attachments` reports whether the context can install attachments; `hookEdits` is false.
+Bound method/constructor `:describe()` includes the exact
 identity/descriptor, effect, `effectConfidence` (`curated` or `unknown`), policy, nonpublic status and context.
 Virtual receiver overrides are rechecked when calling; a base plan's classification does not approve an override.
 

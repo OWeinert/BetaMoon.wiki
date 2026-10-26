@@ -24,6 +24,7 @@
 - [Queries](API-Queries)
 - [Native discovery](API-Native-Discovery)
 - [Native access](API-Native-Access)
+- [Native interfaces and attachments](API-Native-Interfaces-and-Attachments)
 - [Overrides](API-Overrides)
 - [Minecraft constants](API-Minecraft-Constants)
 - [Chat and positions](API-Chat-and-Positions)

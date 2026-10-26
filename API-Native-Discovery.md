@@ -36,6 +36,8 @@ end
 `native:status().execution`, when available, contains the native session state, cached selector count,
 failure counts by reason, and `ownership` totals: `active`, `pendingDisposals`, `disposed` and
 `disposalFailures`. These are detached diagnostics without object values; they do not grant an execution scope.
+Its `interfaces` record contains `implementations`, `attachments`, `pendingRemovals` and `failures` for
+owned interface dispatch and registration cleanup.
 
 `betamoon.native:query(filter?)` returns `{items, nextCursor?, generation, coverage, warnings}`.
 
