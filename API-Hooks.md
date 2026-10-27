@@ -215,6 +215,8 @@ Relevant reasons include `agent_unavailable`, `target_pending_load`, `target_loa
 `dispatcher_not_visible`, `restart_required`, `declaration_mismatch`, `preparation_budget_exceeded` and
 `callback_disabled`. Registry errors identify a missing/second/closed or mismatched registry context.
 See [debug exports](Debugging-and-Reports) for `native_hooks.json`; the large native-catalog checkbox is separate.
+An unavailable or incompatible hook agent leaves native discovery usable and reports its hook diagnostic.
+Use the matching BetaMoon JAR for the installed mod and launcher agent, then restart after correcting a mismatch.
 
 A package may list at most 32 files (256 KiB each, 1 MiB combined), with at most 64 definitions per package
 and 512 per session. Top-level declaration work has instruction, recursion, helper-size and time limits;
