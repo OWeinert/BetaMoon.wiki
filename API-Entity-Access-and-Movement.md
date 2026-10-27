@@ -204,4 +204,4 @@ Available for BetaMoon typed entities. Holds unsaved, per-instance AI state. Val
 ## Native access in callbacks
 
 Inside `players:withLocal`, use `betamoon.native:withContext(function(access) ... end)` for native access. The player argument does not acquire a `native` field, and enclosing read-only restrictions remain active.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

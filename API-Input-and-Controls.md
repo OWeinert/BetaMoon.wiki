@@ -318,4 +318,4 @@ active contexts, 256 controller registrations, 256 controller activations, and 1
 ## Native access in callbacks
 
 Hotkey, input-action and controller event contexts optionally expose `ctx.native`. Action/controller callbacks retain their read-only gameplay restrictions; hotkeys retain their existing local gameplay authority.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

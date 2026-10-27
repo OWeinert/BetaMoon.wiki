@@ -433,4 +433,4 @@ work; changed input or a failed structure resets progress. Tile inventory/data r
 ## Native access in callbacks
 
 Multiblock lifecycle contexts optionally expose `ctx.native`. Activation queries remain read-only even when using direct native views.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

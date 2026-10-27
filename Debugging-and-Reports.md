@@ -43,7 +43,7 @@ Below the report section, choose **Export** beside a category:
 Native data is compact by default: `native_summary.txt`, `native_failures.txt`, `native_failures.json` and `native_hooks.json` report discovery status,
 coverage, counts and failures. Enable **Include detailed native catalogs** beside Export All to add the large
 class/member catalogs and source-file index. The checkbox starts unchecked when opening Debug Tools and
-retains its selection while that menu remains open. Choosing **Export** beside **Native access** explicitly
+retains its selection while that menu remains open. Choosing **Export** beside **Native Interop API** explicitly
 requests the detailed report regardless of the checkbox.
 
 Detailed native output includes `native_origins.json`, `native_classes.jsonl`, `native_members.jsonl`,
@@ -51,7 +51,7 @@ Detailed native output includes `native_origins.json`, `native_classes.jsonl`, `
 compact and detailed output; see [hook states and counters](API-Hooks#status-and-diagnostics). JSONL catalogs have a header and a completion record that
 reports any truncation; size-limited exports are marked incomplete. Reports describe one published discovery
 generation and include metadata rather than source bodies or live object values. The checkbox affects only
-report contents. For focused searches and source reads, see [Native discovery](API-Native-Discovery).
+report contents. For focused searches and source reads, see [Discovery and Reflection](API-Native-Discovery).
 
 Detailed output also contains `native_catalog.json` and `native_catalog.jsonl` for the Lua addon's native-definition
 generator. Keep these two files together. The authoring catalog includes the entire captured index or fails;

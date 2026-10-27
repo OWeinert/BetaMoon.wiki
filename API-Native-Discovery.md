@@ -1,4 +1,4 @@
-# Native discovery
+# Discovery and Reflection
 
 `betamoon.native` searches Minecraft and installed-mod class/member metadata and locates attached source files.
 Results are detached Lua tables: retaining or editing a result does not change native objects or later queries.
@@ -42,9 +42,18 @@ failure counts by reason, and `ownership` totals: `active`, `pendingDisposals`, 
 `disposalFailures`. These are detached diagnostics without object values; they do not grant an execution scope.
 Its `interfaces` record contains `implementations`, `attachments`, `pendingRemovals` and `failures` for
 owned interface dispatch and registration cleanup.
-`execution.failureDetails` contains up to 64 detached, deduplicated records plus `maximumRecords` and `omitted`.
+`execution.failureDetails` contains up to 64 detached, deduplicated records plus `maximumRecords`,
+`maximumRecordBytes` (64 KiB), `maximumBytes` (256 KiB), `encodedBytes` and `omitted`.
+The byte limits also apply when fewer than 64 records exist. `omitted` counts records that could not fit.
 Each record includes its reason, message and occurrence count; available context includes the requested selector,
 resolved owner/descriptor, mapping/namespace, phase/policy and origin/loader evidence. No receiver or throwable is retained.
+Records can also contain `guidance = {code, message}` and `nativeCauses`. Guidance describes an eligible next
+step; it grants no additional permissions. `nativeCauses` contains `source = "stored_throwable_fields"`,
+`chain`, `cycle`, `truncated` and `unavailable`. Each chain entry contains `type`, optional `message` and
+`messageTruncated`. At most eight causes and 2 KiB of UTF-8 per message are copied. Stored exception fields
+are used without executing overridden getters or formatters; computed messages/causes from such overrides
+are not included. If stored fields are inaccessible, the evidence contains the exception type and
+`unavailable = true`. This copied evidence does not replace or consume the original native exception.
 Detailed failure output and editor import are explained in [Debug tools](Debugging-and-Reports) and
 [VS Code setup](VS-Code-and-LuaLS#add-your-instances-native-catalog).
 
@@ -106,7 +115,7 @@ Fields depend on the query kind:
 | Origins | `id`, `name`, `path`, `loaderIds`, `modEntries`, `evidence`, `status`; indexed origins also have `fingerprint`, `fingerprintKind`, `runtimeVisible`, `cacheHit`, `classCount`; failed origins have `reason`. |
 | Loaders | `id`, `name`, optional `parentId`, `enumerable`. |
 | Files | `id`, `originId`, `path`, `size`, `loaderIds`, optional `directory`, `sha256`. |
-| Hooks | `id`, `kind`, `name`, `status`; kind-specific owner/owners, target, source, phase, policy, hashes, ordering and counters. See [Scripted hooks](API-Hooks#status-and-diagnostics). |
+| Hooks | `id`, `kind`, `name`, `status`; kind-specific owner/owners, target, source, phase, policy, hashes, ordering and counters. See [Scripted Hooks API](API-Hooks#status-and-diagnostics). |
 | Sources | `id`, `rootId`, `path`, `sha256`, `available`, `confidence`, optional `originSha256`; known-file records can also contain `parseStatus`, `declaredTypes`. |
 
 Class `kind` is `class`, `interface`, `enum`, or `annotation`. JVM internal owner, superclass and interface
@@ -135,7 +144,7 @@ the search inventory is incomplete.
 Common absent-result reasons are `index_pending` and `class_not_found`.
 Incomplete or unrestricted catalog lookups can return `index_incomplete`; absence is only conclusive within
 an indexed selected origin. Type/member descriptions are read-only and include reusable type references.
-See [Native access](API-Native-Access) for structural reflection, exact member selectors and scoped calls.
+See [Native Interop API](API-Native-Access) for structural reflection, exact member selectors and scoped calls.
 
 ```lua
 local info, reason = betamoon.native:describe("net.minecraft.src.World")
@@ -143,6 +152,37 @@ if info then
     betamoon.log:info(info.name .. ": " .. info.memberCount .. " declared members")
 end
 ```
+
+## Inspect a hook site
+
+Use the existing hook query to inspect declarations, installed sites, subscriptions and refusal records.
+A declaration's `targets` array links its hook ID to exact runtime site keys:
+
+```lua
+local page = betamoon.native:query({kind = "hooks", owner = "my_mod", limit = 200})
+for _, record in ipairs(page.items) do
+    if record.kind == "HOOK_DECLARATION" and record.name == "movement_filter" then
+        for _, target in ipairs(record.targets) do
+            local sites = betamoon.native:query({kind = "hooks", name = target})
+            for _, site in ipairs(sites.items) do
+                if site.kind == "HOOK_SITE" then
+                    betamoon.log:info(site.target .. ": " .. site.status)
+                end
+            end
+        end
+    end
+end
+```
+
+Follow `nextCursor` when a query is paginated. `runtimeNamespace` describes the captured inventory;
+`namespaceCandidates` lists startup resolutions and does not itself prove installation.
+Site records expose `runtimeOwner`, `runtimeMember`, `runtimeDescriptor`, `matchCounts.methods` and
+`matchCounts.normalReturns`. A missing count means it was not observed, rather than zero matches.
+`installedEnvelopeVersion` is present only for installed sites; `installedCapabilities` is empty for unavailable
+sites. Capabilities describe the installed site, while each callback's permissions still depend on its declaration
+and enclosing entry. `provenance` describes the observed input boundary and structure analysis; it does not
+claim visibility into later transformers. Refusals contain `guidance` where available.
+Queries return metadata without binding, initializing or executing the target class.
 
 ## Attached source
 

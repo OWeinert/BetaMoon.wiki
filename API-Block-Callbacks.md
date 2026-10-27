@@ -202,4 +202,4 @@ See [Input changes](API-Block-Ticks-and-Redstone#redstoneoninputchanged) for per
 ## Native access in callbacks
 
 Action and query contexts optionally expose `ctx.native`. Native calls inherit the callback's mutation/query restrictions; borrowed views expire when it returns.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

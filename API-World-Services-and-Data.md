@@ -190,4 +190,4 @@ inspection and interoperability; a stable mod API should prefer declared data an
 ## Native access in callbacks
 
 World service callback contexts optionally expose `ctx.native` for the current local world. Native views expire when the callback returns; owned handles must declare owner/world lifetime.
-See [Native access](API-Native-Access) for calls, copies and lifetime rules.
+See [Native Interop API](API-Native-Access) for calls, copies and lifetime rules.

@@ -1,10 +1,13 @@
-# Native access
+# Native Interop API
+
+Access Minecraft and installed-mod Java classes from Lua, inspect and query their data, invoke methods,
+and provide Lua-backed implementations.
 
 `betamoon.native` provides retainable type/member references and exact values. Integrated event callbacks
 expose `ctx.native` for scoped native operations. Minecraft names map to the running game; ordinary mod
 classes can be used by their literal names without a dedicated BetaMoon adapter.
 
-See [Native discovery](API-Native-Discovery) for class/member searches, attached source files and scan status.
+See [Discovery and Reflection](API-Native-Discovery) for class/member searches, attached source files and scan status.
 See [Native interfaces and attachments](API-Native-Interfaces-and-Attachments) for Lua-backed Java interfaces,
 reusable registration/removal contracts and world observers.
 For native completion, exact member selection and source navigation,

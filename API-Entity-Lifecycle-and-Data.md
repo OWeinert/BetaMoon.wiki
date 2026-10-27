@@ -93,4 +93,4 @@ After a definition reload, a current state that no longer exists resets to the n
 ## Native access in callbacks
 
 Lifecycle, timer and state callbacks optionally expose `ctx.native`, with the current callback entity as `subject()`. These views expire on return.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

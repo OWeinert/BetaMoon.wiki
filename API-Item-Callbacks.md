@@ -154,4 +154,4 @@ Adds `slot` (native inventory slot index), `selected` (boolean), and `entity` (i
 ## Native access in callbacks
 
 Live item action contexts optionally expose `ctx.native`. Metadata-only mining queries do not gain live roots or mutation authority.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

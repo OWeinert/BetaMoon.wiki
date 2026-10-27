@@ -13,8 +13,8 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Logging](API-Logging) | Runtime messages, severity thresholds, log files, and diagnostic reports. |
 | [References and stacks](API-References-and-Stacks) | Lookups, reference properties and stack creation. |
 | [Queries](API-Queries) | Resource filters and result-list methods. |
-| [Native discovery](API-Native-Discovery) | Minecraft/mod class and member queries, origin information, source attachments and refresh tickets. |
-| [Native access](API-Native-Access) | Type reflection, scoped Minecraft/mod calls, private fields, exact values and native containers. |
+| [Discovery and Reflection](API-Native-Discovery) | Minecraft/mod class and member queries, origin information, source attachments and refresh tickets. |
+| [Native Interop API](API-Native-Access) | Type reflection, scoped Minecraft/mod calls, private fields, exact values and native containers. |
 | [Native interfaces and attachments](API-Native-Interfaces-and-Attachments) | Lua-backed interfaces, reusable owned registration/removal and current-world observers. |
 | [Overrides](API-Overrides) | Conditional property and callback layers across supported registries. |
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
@@ -130,4 +130,4 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Fuels](API-Fuels) | Furnace fuels, named sets, composition, queries and machine consumption. |
 | [Loot tables](API-Loot-Tables) | Reusable weighted item pools for structures and runtime drops. |
 
-See [scripted method hooks](API-Hooks) for exact native observation and typed interception.
+See [Scripted Hooks API](API-Hooks) for exact native observation and typed interception.

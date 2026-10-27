@@ -112,4 +112,4 @@ enable native animals and custom natural spawns.
 ## Native access in callbacks
 
 AI stage callbacks optionally expose `ctx.native` for the current entity/world and inherit the callback's existing authority.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

@@ -160,4 +160,4 @@ of animation. If capture becomes unavailable, its remaining release is consumed.
 ## Native access in callbacks
 
 Container control contexts optionally expose `ctx.native`. Native effects require the control callback's current mutable local-world authority.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

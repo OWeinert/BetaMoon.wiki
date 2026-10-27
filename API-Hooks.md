@@ -1,4 +1,4 @@
-# Scripted method hooks
+# Scripted Hooks API
 
 `betamoon.hooks` lets a packaged Lua mod observe or edit an exact Minecraft or installed-mod method.
 Use the [native catalog](API-Native-Discovery) and [VS Code tools](VS-Code-and-LuaLS) to find its declaring
@@ -141,13 +141,13 @@ Every callback receives a fresh scoped `call`:
 | `receiver` | Borrowed native instance view; absent for static methods. |
 | `arguments.count` | Number of Java parameters, excluding the receiver. |
 | `arguments:get(index)` | Reads a zero-based Java parameter position; long/double still each occupy one position. |
-| `native` | Fresh [native access](API-Native-Access), read-only and subject to enclosing restrictions. |
+| `native` | Fresh [Native Interop API](API-Native-Access), read-only and subject to enclosing restrictions. |
 | `result` | Normal-return value in `after`; absent for void. Reflects this callback's staged result. |
 | `exception` | In `error`, a detached diagnostic with `type` and bounded `message`. |
 
 Java null is `betamoon.native.NULL`. Longs use the existing exact-long value and `:decimal()`/`:toNumber()`
 conversions. Native objects and the complete call/argument views expire after the callback. Keep copied scalars
-or detached diagnostics when retaining data. See [native access](API-Native-Access) for conversion and lifetime rules.
+or detached diagnostics when retaining data. See [Native Interop API](API-Native-Access) for conversion and lifetime rules.
 
 Observing or editing a call does not grant general world-write, attachment or unknown-call authority.
 Native binding retains its existing preparation/effect restrictions; `:direct()` cannot promote a read-only callback.
@@ -225,3 +225,15 @@ keep expensive work in runtime callbacks. Failed declaration evaluation publishe
 For launchers whose working directory differs from the Minecraft instance, set
 `-Dbetamoon.instanceDir=<absolute instance directory>` before startup. A root mismatch prevents hook activation
 and reports the corrective path.
+
+## Inspect failures and installed sites
+
+`call.exception` in an error callback contains `type`, a bounded copied `message` and `nativeCauses`.
+The cause evidence is detached and can be retained after the callback. It includes at most eight stored
+causes and 2 KiB of UTF-8 per message, with cycle/truncation/unavailable markers. Native exception getters
+and formatters are not executed to collect it. The original exception continues through the native call.
+
+Use [hook-site queries](API-Native-Discovery#inspect-a-hook-site) for exact resolved targets, observed match
+counts, installed capabilities and actionable refusals. In VS Code, **BetaMoon: Inspect Native Hook** displays
+the same evidence from your imported catalog. Export again to update that evidence; editor inspection does
+not check whether the hook is currently active in a running game.

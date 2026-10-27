@@ -157,4 +157,4 @@ budget](API-Capabilities#external-access).
 ## Native access in callbacks
 
 Logical network callbacks optionally expose `ctx.native`; connection queries remain read-only. Native objects are borrowed for the callback.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

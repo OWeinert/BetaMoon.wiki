@@ -158,4 +158,4 @@ limit work per tick when processing large node collections.
 ## Native access in callbacks
 
 Capability callback contexts optionally expose `ctx.native`. Query operations retain read-only native authority; actions inherit their existing mutable scope.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

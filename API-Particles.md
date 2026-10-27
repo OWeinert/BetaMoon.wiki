@@ -225,4 +225,4 @@ blocks.
 ## Native access in callbacks
 
 Particle update contexts optionally expose `ctx.native`. The current particle is `subject()`; rendering does not acquire native execution.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

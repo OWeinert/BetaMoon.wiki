@@ -84,4 +84,4 @@ Use `entity:dropItem(item)` to emit one specific stack without consulting the de
 ## Native access in callbacks
 
 Entity damage callbacks optionally expose `ctx.native`; native operations follow the existing callback authority and expire on return.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

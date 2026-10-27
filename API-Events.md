@@ -253,4 +253,4 @@ end)
 ## Native access in callbacks
 
 Eligible scoped events optionally expose `ctx.native`; retained teleport-result events do not. Native authority follows the existing event scope, and native views expire on return.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

@@ -137,4 +137,4 @@ Reload cleans up tracked owned overrides automatically. Removing one layer does 
 ## Native access in callbacks
 
 Eligible action/query override contexts optionally expose `ctx.native`. Each override callback uses its own owner-scoped view; reacquire roots within that callback. Returning from `ctx:base()` restores the enclosing view and restrictions.
-See [Native access](API-Native-Access) for calls, copies and lifetime rules.
+See [Native Interop API](API-Native-Access) for calls, copies and lifetime rules.

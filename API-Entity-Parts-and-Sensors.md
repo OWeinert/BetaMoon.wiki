@@ -65,4 +65,4 @@ Sensor contexts contain `entity`, `other`, `sensor`, and `world`. `onLeave` also
 ## Native access in callbacks
 
 Part and sensor callbacks optionally expose `ctx.native`, preserving the actual callback subject and existing authority.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

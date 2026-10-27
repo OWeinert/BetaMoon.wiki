@@ -279,4 +279,4 @@ later callbacks. See [multiblocks](API-Multiblocks#controller-access).
 ## Native access in callbacks
 
 Tile callbacks optionally expose `ctx.native`; `subject()` is the actual tile entity. Borrowed native views expire when the callback returns.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

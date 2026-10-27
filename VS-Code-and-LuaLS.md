@@ -45,7 +45,7 @@ Import your instance's catalog for Minecraft, Forge and installed-mod class/memb
 are generated locally after import, keeping the extension download small:
 
 1. Start that instance and open **Scripts → Debug**. Wait for native discovery to finish, then click **Export**
-   beside **Native access**. For **Export All**, first enable **Include detailed native catalogs**.
+   beside **Native Interop API**. For **Export All**, first enable **Include detailed native catalogs**.
 2. In VS Code's Command Palette, run **BetaMoon: Import Native Catalog**.
 3. Choose the Minecraft instance folder or the export folder. Alternatively, select `native_catalog.json` directly.
    If several exports are found, choose one; the newest appears first.
@@ -81,7 +81,7 @@ end
 
 Arbitrary computed class/member names and name-based `access:call(...)` retain conservative types.
 The editor describes metadata; it cannot establish runtime loadability, access, phase or lifetime permissions.
-See [Native access](API-Native-Access) for scoped views, exact values and invocation rules.
+See [Native Interop API](API-Native-Access) for scoped views, exact values and invocation rules.
 
 ## Author scripted hooks
 
@@ -89,7 +89,7 @@ The addon completes `betamoon.hooks:createRegistry()`, required registration fie
 edit methods. A file named `betamoon.hooks.json` receives path-array validation automatically. It contains
 only relative `.lua` paths; targets and callbacks belong in those Lua files. Import your instance's native
 catalog to find exact classes/methods, then use their `Type:method(name, descriptor)` references as targets.
-See [Scripted hooks](API-Hooks) for a complete package and lifecycle rules.
+See [Scripted Hooks API](API-Hooks) for a complete package and lifecycle rules.
 
 ## Find members and Java sources
 
@@ -97,6 +97,7 @@ See [Scripted hooks](API-Hooks) for a complete package and lifecycle rules.
 | --- | --- |
 | **BetaMoon: Search Native Classes** | Search class, package or origin names; copy or insert a Lua type reference. |
 | **BetaMoon: Inspect Native Member** | Select an exact overload, inspect owner/descriptor/origin/coverage and matching exported failures; copy or insert its reference. Interface methods also offer typed callback templates. |
+| **BetaMoon: Inspect Native Hook** | Inspect exported hook declarations, exact sites, observed matches, capabilities and refusals. |
 | **BetaMoon: Open Native Source** | Find source by class or browse all indexed source files, including files without a class association. |
 | **BetaMoon: Reset Native Source Locations** | Clear remembered editor-local source roots after moving attachments. |
 
@@ -125,3 +126,15 @@ Use a definition version that matches your BetaMoon runtime. If the Marketplace 
 release, use the matching addon source or its packaged VSIX. Consult the [API reference](API-Documentation) for
 supported fields and limitations.
 Editor type checks cannot verify runtime IDs, resources or world state.
+
+## Inspect exported failure evidence
+
+Keep `native_failures.json` beside `native_catalog.json` and `native_catalog.jsonl` when copying a full
+export. **Inspect Native Member** shows matching failure causes and guidance for the selected overload and
+origin. **Inspect Native Hook** joins declarations to their exact exported sites and refusal records.
+The report identifies its namespace, generation and snapshot. `live = false` means exported evidence,
+not current game activation. `verified_export` means the diagnostic bytes match that export's manifest;
+older catalogs can report `legacy_generation_match`, which verifies only the recorded generation and mapping.
+Missing, stale or invalid optional diagnostics leave class completion and source browsing usable, with
+`diagnosticEvidence.available = false`. Export again and refresh the catalog to obtain updated evidence.
+Detailed catalog export remains opt-in through **Include detailed native catalogs**.

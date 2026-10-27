@@ -4,7 +4,7 @@ Use a Lua-backed Java interface implementation when a native Minecraft/mod API e
 interface object. An attachment registers that implementation with a consumer and manages its removal.
 These operations are separate: creating an implementation does not register it anywhere.
 
-See [Native access](API-Native-Access) for type references, exact descriptors, scoped views and direct access.
+See [Native Interop API](API-Native-Access) for type references, exact descriptors, scoped views and direct access.
 
 ## Creating an implementation
 

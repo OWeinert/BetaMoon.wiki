@@ -252,4 +252,4 @@ end
 ## Native access in callbacks
 
 Modifier callbacks optionally expose `ctx.native` for prepared native reads. Direct access and nested `players:withLocal` do not grant gameplay writes in these callbacks.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.

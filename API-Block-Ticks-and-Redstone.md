@@ -200,4 +200,4 @@ Tile neighbor callback. Requires `tileEntity` and `{ action = function(ctx) ... 
 ## Native access in callbacks
 
 Block tick contexts optionally expose `ctx.native` for the current local world. Display/render callbacks do not acquire native execution from this field.
-See [Native access](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.
