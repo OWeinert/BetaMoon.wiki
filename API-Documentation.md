@@ -15,6 +15,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Queries](API-Queries) | Resource filters and result-list methods. |
 | [Discovery and Reflection](API-Native-Discovery) | Minecraft/mod class and member queries, origin information, source attachments and refresh tickets. |
 | [Native Interop API](API-Native-Access) | Type reflection, scoped Minecraft/mod calls, private fields, exact values and native containers. |
+| [Bulk Native Data Queries](API-Native-Data-Queries) | Reusable field/call/array/collection plans, runtime inputs and detached batches. |
 | [Native interfaces and attachments](API-Native-Interfaces-and-Attachments) | Lua-backed interfaces, reusable owned registration/removal and current-world observers. |
 | [Overrides](API-Overrides) | Conditional property and callback layers across supported registries. |
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |

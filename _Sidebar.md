@@ -24,6 +24,7 @@
 - [Queries](API-Queries)
 - [Discovery and Reflection](API-Native-Discovery)
 - [Native Interop API](API-Native-Access)
+- [Bulk Native Data Queries](API-Native-Data-Queries)
 - [Native interfaces and attachments](API-Native-Interfaces-and-Attachments)
 - [Scripted Hooks API](API-Hooks)
 - [Overrides](API-Overrides)
