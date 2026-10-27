@@ -321,13 +321,18 @@ class with the same name does not acquire that classification.
 
 Unknown methods/constructors/static initialization require `direct()` and a permitted mutable context.
 Direct access retains owner, thread, lifetime, read-only, local-world and teleport restrictions. First binding
-and reflection preparation also require an allowed mutable phase. A prepared private field read does not
+and reflection preparation require an allowed gameplay or client preparation entry. A prepared private field read does not
 make a later read-only callback writable.
 
-`access:describe()` reports `phase` (`client`, `gameplay`, `query`, `binding`, `interface` or `hook`), `side`, `lifetime`,
+`access:describe()` reports `phase` (`client`, `gameplay`, `query`, `binding`, `interface`, `hook`, `client_preparation` or `client_action`), `side`, `lifetime`,
 `reads`, `gameplayWrites`, `directInitialization` and `directUnknownCalls`. The latter permissions describe
 what explicit direct access could do in this context; they do not change a managed view's policy.
-`attachments` reports whether the context can install attachments; `hookEdits` is false.
+`bindingPreparation` reports whether exact executable bindings may be prepared. `clientResources` and
+`clientActions` report curated resource preparation and authorized screen commands supplied by a host entry.
+These permissions do not authorize arbitrary native methods, constructors, static initialization or gameplay
+writes. Read-only paint/query callbacks cannot gain them through `withContext()`, `direct()` or saved views.
+Normal gameplay entries retain their existing permissions. `attachments` reports whether the context can
+install attachments; `hookEdits` is false.
 Bound method/constructor `:describe()` includes the exact
 identity/descriptor, effect, `effectConfidence` (`curated` or `unknown`), policy, nonpublic status and context.
 Virtual receiver overrides are rechecked when calling; a base plan's classification does not approve an override.
@@ -341,3 +346,8 @@ Ownership also reports `borrowed_root`, `wrong_owner`, `owned_value_closed`, `st
 `native_owner_required` and explicit copy/ownership/depth limits. Session close invalidates existing executable
 views with `native_session_closed`. Native execution failure counts and ownership totals appear in native status
 and debug summaries without live object values.
+
+Native execution status includes `client` counts for active sessions/resources, pending disposal/actions,
+completed disposal, failures and cancelled actions. Replacing a screen, world or player, or unloading its
+script, invalidates its prepared resources and queued commands. Disposal waits for an allowed client boundary.
+Failure records include copied `capabilities` when an execution scope is available.
