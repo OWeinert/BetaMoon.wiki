@@ -5,7 +5,7 @@ Results are detached Lua tables: retaining or editing a result does not change n
 
 ## Scan status
 
-`betamoon.native:status()` returns `{status, generation, pendingGeneration?, lastFailure?, coverage?, warnings?, execution?, hooks?}`.
+`betamoon.native:status()` returns `{status, generation, pendingGeneration?, lastFailure?, coverage?, warnings?, execution?, hooks?, work?}`.
 Status is `not_started`, `scanning`, `ready`, `failed`, or `closed`. A failed scan reports `lastFailure` and leaves
 the previous generation readable. Discovery starts after normal mod loading and also
 works in menus. Queries read the current published results immediately; they do not wait for a scan.
@@ -30,6 +30,10 @@ function modInit()
     end)
 end
 ```
+
+`status().work` reports `runningScans`, `queuedScans` and optional `lastScanNanos` (the elapsed worker time
+of the last successfully published scan). Refresh uses one worker and at most one queued replacement.
+Cancelling the last refresh ticket removes queued work; the previous published catalog remains readable.
 
 ## Queries
 
@@ -120,6 +124,9 @@ changes invalidate hook cursors independently of discovery generations.
 `coverage` includes `ready`, `knownOriginsComplete`, `runtimeUniverseComplete`, `loadedCensusComplete`,
 `loadedStateAsOfGeneration`, origin/cache counts, `estimatedMetadataBytes`, `indexLimited`, and
 `warningsMayBeTruncated`. Check coverage and warnings when an expected entry is absent.
+`estimatedMetadataBytes` estimates class metadata rather than the entire index or process heap.
+Independent record/byte limits can make indexing partial; exact permitted binding remains available when
+the search inventory is incomplete.
 
 ## Describe a class
 
