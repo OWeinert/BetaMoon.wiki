@@ -129,3 +129,5 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Recipe matching](API-Recipe-Matching) | Matching, atomic application, bindings and custom matchers. |
 | [Fuels](API-Fuels) | Furnace fuels, named sets, composition, queries and machine consumption. |
 | [Loot tables](API-Loot-Tables) | Reusable weighted item pools for structures and runtime drops. |
+
+See [scripted method hooks](API-Hooks) for exact native observation and typed interception.

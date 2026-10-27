@@ -26,7 +26,8 @@ Minecraft supplies the API at runtime; the extension only describes it to the ed
 
 ## Project settings
 
-The command adds the bundled definitions directory to the selected folder's LuaLS libraries and preserves existing entries.
+The command adds the BetaMoon API definitions to the selected folder's LuaLS libraries,
+preserving existing entries.
 It updates `.luarc.json` or `.luarc.jsonc` when present at the folder root, preserving comments and other settings.
 Otherwise it updates `Lua.workspace.library` in the folder's VS Code settings. Save pending configuration edits first.
 Open the folder containing the LuaLS configuration; externally configured `Lua.misc.parameters` config files are not managed.
@@ -37,6 +38,80 @@ For SSH, WSL and containers, install the extension remotely. Browser-only VS Cod
 
 Run **BetaMoon: Disable API for Workspace Folder** before uninstalling to remove the library entry.
 Disabling or uninstalling the extension by itself leaves the saved settings in place.
+
+## Add your instance's native catalog
+
+Import your instance's catalog for Minecraft, Forge and installed-mod class/member completion. Native definitions
+are generated locally after import, keeping the extension download small:
+
+1. Start that instance and open **Scripts → Debug**. Wait for native discovery to finish, then click **Export**
+   beside **Native access**. For **Export All**, first enable **Include detailed native catalogs**.
+2. In VS Code's Command Palette, run **BetaMoon: Import Native Catalog**.
+3. Choose the Minecraft instance folder or the export folder. Alternatively, select `native_catalog.json` directly.
+   If several exports are found, choose one; the newest appears first.
+
+The extension generates and configures completion automatically. No Node.js command or manual library configuration
+is needed. When copying an export, keep `native_catalog.json` and `native_catalog.jsonl` together. Imported metadata is
+cached locally and works with Minecraft closed, even after the original export is removed.
+
+After changing installed mods, export again and run **BetaMoon: Refresh Native Catalog**. Import another instance
+to switch the selected catalog. Selection is per workspace folder; cancellation or invalid input preserves the
+working library. **BetaMoon: Remove Instance Native Catalog** removes that instance's definitions and keeps
+the BetaMoon API definitions enabled.
+
+Known native roots, editor-selected types, returned objects, fields and exact references get generated signatures.
+Unambiguous literals also receive inference when the complete literal list fits LuaLS's declaration limits.
+Use **Search Native Classes** for typed references and class factories in larger catalogs. Call a copied class
+factory with `ctx.native` or `ctx.native:direct()` inside an eligible callback.
+For example, an exact method reference preserves its return type:
+
+```lua
+local World = betamoon.native:type("net.minecraft.src.World")
+local getBlockId = World:method("getBlockId", "(III)I")
+function modInit()
+    betamoon.events:on("world_tick", function(ctx)
+        local world = ctx.native:world()
+        if world then
+            local id = getBlockId:call(world, 0, 64, 0)
+            betamoon.log:debug("Block ID: " .. id)
+        end
+    end)
+end
+```
+
+Arbitrary computed class/member names and name-based `access:call(...)` retain conservative types.
+The editor describes metadata; it cannot establish runtime loadability, access, phase or lifetime permissions.
+See [Native access](API-Native-Access) for scoped views, exact values and invocation rules.
+
+## Author scripted hooks
+
+The addon completes `betamoon.hooks:createRegistry()`, required registration fields, callback data and typed
+edit methods. A file named `betamoon.hooks.json` receives path-array validation automatically. It contains
+only relative `.lua` paths; targets and callbacks belong in those Lua files. Import your instance's native
+catalog to find exact classes/methods, then use their `Type:method(name, descriptor)` references as targets.
+See [Scripted hooks](API-Hooks) for a complete package and lifecycle rules.
+
+## Find members and Java sources
+
+| Command | Use |
+| --- | --- |
+| **BetaMoon: Search Native Classes** | Search class, package or origin names; copy or insert a Lua type reference. |
+| **BetaMoon: Inspect Native Member** | Select an exact overload, inspect owner/descriptor/origin/coverage and matching exported failures; copy or insert its reference. Interface methods also offer typed callback templates. |
+| **BetaMoon: Open Native Source** | Find source by class or browse all indexed source files, including files without a class association. |
+| **BetaMoon: Reset Native Source Locations** | Clear remembered editor-local source roots after moving attachments. |
+
+Open a Lua file in the selected folder before inserting a reference. Duplicate class names require an explicit
+origin; those IDs are session-specific and must be selected again after restarting Minecraft.
+
+Java sources are separate attachments. Configure them in the game's `betamoon/config/native-access.json`, then
+export a refreshed catalog; see [source attachments](API-Native-Discovery#attached-source).
+The first source-opening action asks for the matching directory or source JAR/ZIP on the editor's machine.
+Source bodies are not included in the catalog. This allows local, remote and copied-instance workflows.
+
+Content must match the exported hash. Moved or changed attachments prompt for a matching location. Archive entries
+open read-only. A verified parsed owner and exact erased descriptor enable member-line navigation, including
+overloads and nested classes. Ambiguous or unsupported source constructs open at the class/file with an explicit
+fallback message. Sources are used for navigation, not loaded as game classes.
 
 ## Other LuaLS editors
 

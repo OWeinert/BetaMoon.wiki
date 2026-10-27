@@ -40,17 +40,27 @@ Below the report section, choose **Export** beside a category:
 | Native access | Detailed class/member catalogs, origin information, source-file indexes, and native diagnostics. |
 
 **Export All** saves every category and includes the full diagnostic report as `script_report.txt`.
-Native data is compact by default: `native_summary.txt` and `native_failures.txt` report discovery status,
+Native data is compact by default: `native_summary.txt`, `native_failures.txt`, `native_failures.json` and `native_hooks.json` report discovery status,
 coverage, counts and failures. Enable **Include detailed native catalogs** beside Export All to add the large
 class/member catalogs and source-file index. The checkbox starts unchecked when opening Debug Tools and
 retains its selection while that menu remains open. Choosing **Export** beside **Native access** explicitly
 requests the detailed report regardless of the checkbox.
 
 Detailed native output includes `native_origins.json`, `native_classes.jsonl`, `native_members.jsonl`,
-`native_sources.jsonl`, and `native_hooks.json`. JSONL catalogs have a header and a completion record that
+`native_sources.jsonl` and the full authoring catalog. The compact `native_hooks.json` is included in both
+compact and detailed output; see [hook states and counters](API-Hooks#status-and-diagnostics). JSONL catalogs have a header and a completion record that
 reports any truncation; size-limited exports are marked incomplete. Reports describe one published discovery
 generation and include metadata rather than source bodies or live object values. The checkbox affects only
 report contents. For focused searches and source reads, see [Native discovery](API-Native-Discovery).
+
+Detailed output also contains `native_catalog.json` and `native_catalog.jsonl` for the Lua addon's native-definition
+generator. Keep these two files together. The authoring catalog includes the entire captured index or fails;
+its manifest distinguishes transport completeness from discovery coverage. An index that is still pending cannot
+produce this catalog. See [importing your instance into VS Code](VS-Code-and-LuaLS#add-your-instances-native-catalog).
+The failure JSON contains bounded, deduplicated execution diagnostics: reason/count, requested and resolved selectors,
+phase/policy and origin/loader evidence when available. It contains no live receivers. The extension shows matching
+failures during member inspection when this optional file accompanies an imported catalog.
+
 Each export creates a separate folder under `betamoon/debug/`. Use **Open export folder** in Debug Tools or
 **Open Folder** in the result popup to open it. If an export is incomplete, inspect `manifest.txt` for the
 failed categories; successfully exported files remain available.

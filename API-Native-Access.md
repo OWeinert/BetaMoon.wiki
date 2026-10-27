@@ -7,6 +7,8 @@ classes can be used by their literal names without a dedicated BetaMoon adapter.
 See [Native discovery](API-Native-Discovery) for class/member searches, attached source files and scan status.
 See [Native interfaces and attachments](API-Native-Interfaces-and-Attachments) for Lua-backed Java interfaces,
 reusable registration/removal contracts and world observers.
+For native completion, exact member selection and source navigation,
+[import your instance catalog into VS Code](VS-Code-and-LuaLS#add-your-instances-native-catalog).
 
 ## Type references and reflection
 
@@ -63,6 +65,8 @@ member again. An incomplete catalog returns `index_incomplete`; it does not esta
 ## Scoped access and roots
 
 Use `ctx.native` inside an eligible event, action, entity, tile, system, input or container callback.
+[Scripted method hooks](API-Hooks) expose read-only prepared native access through `call.native`; their explicit
+argument/result edits have separate checked permissions and do not grant general native writes.
 Native effects require a permitted current local-world scope; callbacks without a current local world and
 read-only callbacks do not grant unknown effects or first-time binding. References,
 metadata queries and detached exact values remain usable without an executable scope.
@@ -143,6 +147,12 @@ They do not inherit another local variable's direct policy. Bind the reference/i
 `ctx.native:direct():bind(...)` when direct behavior is needed. Query results for methods include typed
 `ref`, `parameters`, `returnType` and the same call convenience. Serialized method records must identify the
 method kind, declaring class, name, exact descriptor and applicable name/origin/loader information.
+For editor typing, bind a described method's `info.ref`, or call `info:call(...)` directly. Exact bound calls use
+the descriptor's parameter and result types; ambiguous cross-origin reference types keep conservative bridge types.
+
+The distributed [reflection lesson](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_24_native_reflection.lua)
+and [world observer lesson](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_25_native_world_observer.lua)
+demonstrate scoped receivers, loader selection and automatic listener cleanup.
 
 Static selected/generic calls require an explicit `nil` receiver placeholder. A successful Java `void` call
 returns no Lua values. A successful reference-null result returns `betamoon.native.NULL`, which differs from
@@ -309,7 +319,7 @@ Direct access retains owner, thread, lifetime, read-only, local-world and telepo
 and reflection preparation also require an allowed mutable phase. A prepared private field read does not
 make a later read-only callback writable.
 
-`access:describe()` reports `phase` (`client`, `gameplay`, `query`, `binding` or `interface`), `side`, `lifetime`,
+`access:describe()` reports `phase` (`client`, `gameplay`, `query`, `binding`, `interface` or `hook`), `side`, `lifetime`,
 `reads`, `gameplayWrites`, `directInitialization` and `directUnknownCalls`. The latter permissions describe
 what explicit direct access could do in this context; they do not change a managed view's policy.
 `attachments` reports whether the context can install attachments; `hookEdits` is false.

@@ -5,7 +5,7 @@ Results are detached Lua tables: retaining or editing a result does not change n
 
 ## Scan status
 
-`betamoon.native:status()` returns `{status, generation, pendingGeneration?, lastFailure?, coverage?, warnings?}`.
+`betamoon.native:status()` returns `{status, generation, pendingGeneration?, lastFailure?, coverage?, warnings?, execution?, hooks?}`.
 Status is `not_started`, `scanning`, `ready`, `failed`, or `closed`. A failed scan reports `lastFailure` and leaves
 the previous generation readable. Discovery starts after normal mod loading and also
 works in menus. Queries read the current published results immediately; they do not wait for a scan.
@@ -38,6 +38,11 @@ failure counts by reason, and `ownership` totals: `active`, `pendingDisposals`, 
 `disposalFailures`. These are detached diagnostics without object values; they do not grant an execution scope.
 Its `interfaces` record contains `implementations`, `attachments`, `pendingRemovals` and `failures` for
 owned interface dispatch and registration cleanup.
+`execution.failureDetails` contains up to 64 detached, deduplicated records plus `maximumRecords` and `omitted`.
+Each record includes its reason, message and occurrence count; available context includes the requested selector,
+resolved owner/descriptor, mapping/namespace, phase/policy and origin/loader evidence. No receiver or throwable is retained.
+Detailed failure output and editor import are explained in [Debug tools](Debugging-and-Reports) and
+[VS Code setup](VS-Code-and-LuaLS#add-your-instances-native-catalog).
 
 `betamoon.native:query(filter?)` returns `{items, nextCursor?, generation, coverage, warnings}`.
 
@@ -57,6 +62,8 @@ owned interface dispatch and registration cleanup.
 | `side` | `client` or `server`; filters the available inventory. |
 | `loaded`, `bound`, `sourceAvailable` | Boolean state filters. Unknown loaded state matches neither true nor false. |
 | `includeSynthetic` | Include synthetic classes/members and bridge methods; default false. |
+| `owner` | Exact package owner for hook records, including shared sites. |
+| `status` | Exact hook state or diagnostic reason. |
 | `limit` | 1–200 results per page; default 50. |
 | `cursor` | Continue a previous page with the same filters and page size. |
 
@@ -95,6 +102,7 @@ Fields depend on the query kind:
 | Origins | `id`, `name`, `path`, `loaderIds`, `modEntries`, `evidence`, `status`; indexed origins also have `fingerprint`, `fingerprintKind`, `runtimeVisible`, `cacheHit`, `classCount`; failed origins have `reason`. |
 | Loaders | `id`, `name`, optional `parentId`, `enumerable`. |
 | Files | `id`, `originId`, `path`, `size`, `loaderIds`, optional `directory`, `sha256`. |
+| Hooks | `id`, `kind`, `name`, `status`; kind-specific owner/owners, target, source, phase, policy, hashes, ordering and counters. See [Scripted hooks](API-Hooks#status-and-diagnostics). |
 | Sources | `id`, `rootId`, `path`, `sha256`, `available`, `confidence`, optional `originSha256`; known-file records can also contain `parseStatus`, `declaredTypes`. |
 
 Class `kind` is `class`, `interface`, `enum`, or `annotation`. JVM internal owner, superclass and interface
@@ -104,7 +112,10 @@ names use `/`. `modifiers` retains the numeric flags. A compiled constant is `{k
 `loaded` describes the last captured observation, and nil means unknown. Finding a class file or loader path
 does not prove the class can be used successfully. Class records report `structureEvidence="class_file"` and
 `runtimeStructureVerified=false`. Member records report `invocability="not_bound"` and
-`effectConfidence="unknown"`. The `hooks` inventory is empty with `coverage.hooks="not_implemented"`.
+`effectConfidence="unknown"`. The `hooks` inventory reports scripted declarations, sites, subscriptions and
+bounded diagnostics. `coverage.hooks` is `available` or `agent_unavailable`.
+`native:status().hooks` returns `{status, revision, items}` without requiring a catalog scan. Hook subscription
+changes invalidate hook cursors independently of discovery generations.
 
 `coverage` includes `ready`, `knownOriginsComplete`, `runtimeUniverseComplete`, `loadedCensusComplete`,
 `loadedStateAsOfGeneration`, origin/cache counts, `estimatedMetadataBytes`, `indexLimited`, and

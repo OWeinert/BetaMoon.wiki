@@ -21,6 +21,15 @@ require its dependent scripts to initialize again.
 After unloading a script, its hotkey callback stops running, but the Controls entry remains until Minecraft restarts.
 Re-registering the same hotkey key reuses that entry and preserves the player's current remap.
 
+## Scripted hooks
+
+[Hook callbacks](API-Hooks) unload with their owner and activate again only after replacement initialization
+succeeds. Callback bodies, priorities, supported observation/edit modes and file paths can reload when all
+exact methods belong to that owner's startup target set. Adding another hook on an already prepared method
+is also compatible. A new target or new hook-owning package requires a restart. Invalid declarations or
+restart-required preflight leave the current generation active. Initialization failure cleans up the replacement
+owner; it does not reactivate the previous generation.
+
 ## Persistent registrations
 
 Tile entities, containers and container GUIs define saved storage and structure. Their owning scripts are retained during reload; restart Minecraft to apply structural changes. Recipe type schemas and native material definitions also retain their identities and require a restart when their defining properties change.

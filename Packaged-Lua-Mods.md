@@ -56,6 +56,14 @@ A package may require a minimum version of another named mod by using an object 
 
 Dependencies accept a name string or an object with `name` and `minVersion`. A `minVersion` uses exactly three non-negative numeric components (`major.minor.patch`), with no prefixes, suffixes, ranges or leading zeroes. BetaMoon compares the components numerically. If the installed dependency has an older or nonmatching version, the dependent mod fails before `modInit`; its script issue names the dependency and shows both versions. A mod's own `version` string can use another format when no dependent package requires a minimum version. An entrypoint may repeat dependency names as strings; the manifest supplies minimum-version requirements.
 
+## Hook files
+
+A directory or ZIP package may include `betamoon.hooks.json` at its root. It contains only an array of
+relative Lua paths, such as `["hooks/world.lua", "hooks/menu.lua"]`. Each listed file creates one
+`betamoon.hooks:createRegistry()` and registers its definitions and callbacks. No returned table is needed.
+Keep runtime imports inside callbacks; listed files are loaded automatically. See the complete
+[hook package layout and example](API-Hooks#package-and-hook-files).
+
 ## Private modules
 
 Use ordinary Lua `require` inside a packaged mod:
