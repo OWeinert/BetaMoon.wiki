@@ -101,7 +101,7 @@ The registry closes when its listed file finishes.
 | --- | --- |
 | `id` | Required stable owner-local identifier, up to 128 letters, digits or `_.:/-`. |
 | `target` | Required exact native `MethodRef`, or the selector table below. Name the actual declaring class. |
-| `at` | Required `"before"`, `"after"`, `"error"` or `"around"`. |
+| `at` | Required `"before"`, `"after"`, `"error"`, `"around"` or an operation selector below. |
 | `effects` | `"observe"` by default; `"edit"` enables supported operations in `before`/`after` and is required for `around`. |
 | `nativeErrors` | Around only: `"propagate"` (default) or explicit `"recover"`. |
 | `reentry` | Around only: `"native"` (default) or `"error"`. |
@@ -179,6 +179,80 @@ True native normal returns run `after` callbacks in reverse priority order, so h
 lower-priority results. Entry/error ties use ascending canonical owner, then hook ID. After callbacks reverse
 that complete ordering, including ties. `error` observes exceptional exits without
 consuming or replacing the original exception.
+
+## Selected call and field operations
+
+Use a structured `at` to select one instruction **inside** `target`. The referenced member has its own
+exact operand owner, name, descriptor and name policies; it need not belong to the containing class.
+
+```lua
+local hooks = betamoon.hooks:createRegistry()
+local Controller = betamoon.native:type("net.minecraft.src.PlayerControllerSP")
+local Block = betamoon.native:type("net.minecraft.src.Block")
+hooks:register({
+    id = "mining_strength",
+    target = Controller:method("sendBlockRemoving", "(IIII)V"),
+    at = {
+        kind = "invoke_after",
+        method = Block:method("blockStrength",
+            "(Lnet/minecraft/src/World;Lnet/minecraft/src/EntityPlayer;III)F"),
+        ordinal = 0,
+        matches = { exact = 1 },
+    },
+    effects = "edit",
+    required = true,
+}, function(call)
+    call:setResult(call.result * 1.5)
+end)
+```
+
+This changes mining strength at that use site; other calls to `Block.blockStrength` retain their results.
+All four `at` fields are required. `ordinal` is zero-based; `matches.exact` is the total number of matching
+instructions, from 1 to 65535. It must exceed the selected ordinal. A count mismatch makes the site unavailable.
+The count covers exact owner/name/descriptor matches, including supported mapped aliases, before hook edits.
+It does not count executions of a loop. Select overloads by complete descriptors.
+
+| `kind` | Referenced member | Observation and supported edits |
+| --- | --- | --- |
+| `invoke_before` | `method`: exact `MethodRef` or method selector table | Runs after receiver/arguments have been evaluated. `arguments:get(index)` reads actual call operands; `arguments:set(index, value)` stages typed replacements. |
+| `invoke_after` | `method`: exact `MethodRef` or method selector table | Runs only after native success. `result` and `setResult(value)` expose/transform a non-void return. Void calls can be observed. |
+| `field_read` | `field`: exact `FieldRef` or field selector table | Runs after the original field read. `result` and `setResult(value)` expose/transform the typed read value. |
+| `field_write` | `field`: exact `FieldRef` or field selector table | Runs before the original store. `value` and `setValue(value)` expose/transform its typed incoming value. |
+
+A field selector table requires `class`, `field`, `descriptor`, and optionally `names`/`descriptorNames`.
+An invocation uses the method selector table described above. These selectors require class operand owners;
+array-owned instructions, constructors, class initializers, final-field stores and monitor operations are unavailable.
+The containing target retains the ordinary method restrictions below. Native virtual/interface/static/special
+dispatch, receiver null checks, exceptions, evaluation order and volatile accesses still run. Operations cannot
+be skipped, continued manually or replaced wholesale, and their exceptions cannot be recovered by these points.
+
+Operation callbacks have separate data from whole-method callbacks:
+
+| Field or method | Meaning |
+| --- | --- |
+| `id`, `owner`, `site`, `mode`, `native` | Declaration identity, containing runtime selector, operation kind and read-only native access. |
+| `point` | Immutable actual `id`, `kind`, numeric `opcode`, lowercase `opcodeName`, `opcodeIndex`, operand `owner`, `name`, `descriptor`, requested `ordinal` and matching count `matches`. Instruction indexes exclude labels/debug metadata. |
+| `receiver` | Actual callee or field receiver; `native.NULL` for a null instance receiver, absent for static operations. |
+| `arguments` | Invocation's actual argument buffer; field operations expose an empty argument list. After callbacks see committed before edits. |
+| `enclosing.receiver`, `enclosing.site` | Separate containing method receiver and selector. |
+| `enclosing.arguments` | Read-only containing entry arguments, even if method locals have since changed. |
+| `result`, `setResult(value)` | Available for non-void `invoke_after` and `field_read`. |
+| `value`, `setValue(value)` | Available for `field_write`. |
+
+There is no `cancel`, `returnValue` or `proceed` on an operation call. Every live view expires on callback exit.
+Edits require `effects="edit"` and an eligible enclosing entry; each callback commits atomically. A failed edit
+before a call/store prevents that selected instruction; already evaluated arguments keep their effects. A failed
+after/read edit cannot undo completed native effects. A failing observer is disabled and preserves native behavior.
+
+Before-call/write callbacks run by descending priority, then owner/ID; after-call/read callbacks reverse that
+complete order. Subscriptions are captured before the native instruction: callbacks activated while it executes
+wait for the next operation; closed callbacks are skipped. Reentered observations skip the entered owner/site;
+reentered edits fail. Operation edits do not grant general native mutation authority. If a completed native
+operation invalidates the inherited context, its result is preserved and stale callback edits are discarded.
+
+Inspection includes the requested point, actual count, selected instruction and bounded matching records
+(at most 128, retaining the selected record). A new ordinal/member/count shape needs restart if it was not
+installed at startup. Compatible callback reloads use the installed point.
 
 ## Around hooks and continuation
 
