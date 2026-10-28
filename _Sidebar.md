@@ -26,6 +26,7 @@
 - [Native Interop API](API-Native-Access)
 - [Bulk Native Data Queries](API-Native-Data-Queries)
 - [Native interfaces and attachments](API-Native-Interfaces-and-Attachments)
+- [Native class hosts](API-Native-Class-Hosts)
 - [Scripted Hooks API](API-Hooks)
 - [Overrides](API-Overrides)
 - [Minecraft constants](API-Minecraft-Constants)

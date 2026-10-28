@@ -4,6 +4,8 @@ Use a Lua-backed Java interface implementation when a native Minecraft/mod API e
 interface object. An attachment registers that implementation with a consumer and manages its removal.
 These operations are separate: creating an implementation does not register it anywhere.
 
+See [Native class hosts](API-Native-Class-Hosts) when the consumer requires a class instead of an interface.
+
 See [Native Interop API](API-Native-Access) for type references, exact descriptors, scoped views and direct access.
 
 ## Creating an implementation
@@ -88,14 +90,14 @@ managed attachment. Both must belong to the executing owner and current native s
 
 | Option | Meaning |
 | --- | --- |
-| `implementation` | Owned handle returned by `implement`. |
+| `implementation` | Owned handle returned by `implement` or [`newHost`](API-Native-Class-Hosts). |
 | `receiver` | Current native consumer view; omit for static registration/removal. |
 | `add` | Exact registration method reference/information/record. |
 | `remove` | Exact matching removal method reference/information/record. |
 | `lifetime` | Required `"owner"` or `"world"`. Known live client/world/entity/tile/screen roots require world lifetime. |
 
-The initial contract supports methods with one argument of the same implemented interface and a void return:
-`(Interface)V`. Both methods must agree on static versus instance invocation; an instance receiver must
+The contract supports methods with one argument of the same reference type and a void return:
+`(ReferenceType)V`. The parameter may be an interface or class and must accept the generated instance. Both methods must agree on static versus instance invocation; an instance receiver must
 implement both declaring types. Both operations and the lifetime are validated before installation.
 
 ```lua

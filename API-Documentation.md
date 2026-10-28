@@ -17,6 +17,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Native Interop API](API-Native-Access) | Type reflection, scoped Minecraft/mod calls, private fields, exact values and native containers. |
 | [Bulk Native Data Queries](API-Native-Data-Queries) | Reusable field/call/array/collection plans, runtime inputs and detached batches. |
 | [Native interfaces and attachments](API-Native-Interfaces-and-Attachments) | Lua-backed interfaces, reusable owned registration/removal and current-world observers. |
+| [Native class hosts](API-Native-Class-Hosts) | Exact native subclass/abstract-class callbacks, setup, native super calls and owned lifetime. |
 | [Overrides](API-Overrides) | Conditional property and callback layers across supported registries. |
 | [Minecraft constants](API-Minecraft-Constants) | Named Minecraft values. |
 | [Chat and positions](API-Chat-and-Positions) | Message formatting and position values. |

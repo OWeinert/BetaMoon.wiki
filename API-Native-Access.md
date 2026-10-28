@@ -13,6 +13,8 @@ reusable registration/removal contracts and world observers.
 For native completion, exact member selection and source navigation,
 [import your instance catalog into VS Code](VS-Code-and-LuaLS#add-your-instances-native-catalog).
 
+See [Native class hosts](API-Native-Class-Hosts) for generated subclasses, exact override callbacks and owned class instances.
+
 See [Bulk Native Data Queries](API-Native-Data-Queries) for reusable field/call selections and detached snapshots.
 
 ## Type references and reflection
