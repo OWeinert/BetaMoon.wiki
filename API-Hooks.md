@@ -377,10 +377,25 @@ end
 
 Use `betamoon.native:status().hooks` for the current hook status and bounded diagnostics. Query records distinguish
 prepared declarations, target sites, subscriptions and diagnostics; subscription records include phase order,
-calls, failures, reentry skips, short circuits, recovered errors and callback time in nanoseconds. Around callback
-time includes work performed by its continuation. Source hashes identify evaluated
-hook text separately from structural compatibility. `status` can filter an exact state/reason. Changing hook
+successful `calls`, admitted `attempts`, `failures`, reentry skips, short circuits and recovered errors.
+Source hashes identify evaluated hook text separately from structural compatibility. `status` can filter an exact state/reason. Changing hook
 subscriptions invalidates a paginated hook cursor; restart the query without its cursor.
+
+Hook timing defaults to `diagnostics.hookTimingMode=counts` in `betamoon.cfg`: counts remain exact and timing
+is disabled. Use `sampled` with `diagnostics.hookTimingSampleEvery=64` (1–65536) to time every Nth admitted
+callback per subscription, or `full` to time every attempt. Apply configuration changes by restarting the game.
+These settings change diagnostics only; every eligible callback still runs synchronously.
+
+Subscription rows report `timingMode`, effective `timingSampleEvery` (0 for counts, 1 for full), `timingAttempts`
+and `timedCalls`. Nanosecond totals cover only those `timedCalls`; sampled totals are never estimates of all calls.
+`callbackNanos` includes an around callback's continuation; `continuationNanos` contains that downstream work,
+and `callbackOwnNanos` excludes it. Other native calls made inside the callback remain part of its own time.
+Avoid adding nested inclusive times together. Timing totals reset when the mode or effective interval changes;
+lifetime call/failure counts persist until the subscription closes.
+
+Repeated hook diagnostics group by owner, hook and reason. They keep the first message and a fresh `count`;
+`reported` counts log messages, limited to one per group per minute. Up to 128 diagnostic groups are retained.
+Diagnostic aggregation does not suppress native or callback exceptions.
 
 Relevant reasons include `agent_unavailable`, `target_pending_load`, `target_loaded_too_early`, `match_failed`,
 `dispatcher_not_visible`, `restart_required`, `declaration_mismatch`, `preparation_budget_exceeded` and

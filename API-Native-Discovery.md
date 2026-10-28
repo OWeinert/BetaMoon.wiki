@@ -45,6 +45,10 @@ owned interface dispatch and registration cleanup.
 `execution.failureDetails` contains up to 64 detached, deduplicated records plus `maximumRecords`,
 `maximumRecordBytes` (64 KiB), `maximumBytes` (256 KiB), `encodedBytes` and `omitted`.
 The byte limits also apply when fewer than 64 records exist. `omitted` counts records that could not fit.
+Repeated failures group by reason, bounded bridge message, cause class and bounded scalar selector/context
+metadata. Each group retains its first detached evidence and updates `count`; later cause messages may differ.
+`omitted` includes repeated occurrences of groups that cannot fit. Large or full journals avoid rebuilding
+omitted evidence repeatedly.
 Each record includes its reason, message and occurrence count; available context includes the requested selector,
 resolved owner/descriptor, mapping/namespace, phase/policy and origin/loader evidence. No receiver or throwable is retained.
 Records can also contain `guidance = {code, message}` and `nativeCauses`. Guidance describes an eligible next
