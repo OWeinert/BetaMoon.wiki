@@ -167,7 +167,7 @@ current game session. Direct and managed selections preserve their own visibilit
 
 Private/protected access requires explicit `:direct()`. Static access, initialization and unknown methods
 retain the normal direct/mutable restrictions, even after preparation. Actual method overrides are checked
-again. Exact ArrayList and array reads use the existing read policy; custom Lists and Maps retain normal
+again. Exact ArrayList/LinkedList and array reads use the existing read policy; custom Lists and Maps retain normal
 unknown-effect restrictions. A query does not make arbitrary collection methods pure.
 
 Known receiver/input/selector/shape checks run before batch calls. Native return values still need validation

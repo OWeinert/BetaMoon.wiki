@@ -250,7 +250,7 @@ limited to 16,384 elements. Arrays support primitive/reference components and pr
 
 Snapshots also stop at a 1 MiB payload estimate. Items use one-based Lua lists; map items are `{key, value}` pairs. Object elements remain scoped and
 set `detached=false`; a shallow snapshot does not detach an arbitrary object graph. Array and exact standard
-ArrayList reads have known behavior. Custom collection access and map operations can execute mod code and
+ArrayList/LinkedList reads have known behavior. Custom collection access and map operations can execute mod code and
 require direct mutable access. No native iterator/getter is called just to describe an object.
 
 Native `ItemStack.copy()` is verified and returns a separate scoped stack. Its lifetime still ends with the
@@ -321,7 +321,7 @@ operation. Status values include `active`, `released`, `stale_owner`, `stale_wor
 ## Managed/direct behavior and failures
 
 Managed access permits classified operations. Current coverage includes ordinary instance field reads,
-arrays/standard ArrayList operations, verified String `length`/`charAt`/`substring`, native ItemStack copying,
+arrays/standard ArrayList and LinkedList operations, verified String `length`/`charAt`/`substring`, native ItemStack copying,
 and World block-ID/metadata reads in a mutable gameplay scope. World reads can load chunks and therefore are
 not treated as pure UI queries. A mod override loses the base method's effect classification.
 Curated Minecraft effects and copy adapters also require the actual game class identity; another loader's
