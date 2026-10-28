@@ -101,8 +101,10 @@ The registry closes when its listed file finishes.
 | --- | --- |
 | `id` | Required stable owner-local identifier, up to 128 letters, digits or `_.:/-`. |
 | `target` | Required exact native `MethodRef`, or the selector table below. Name the actual declaring class. |
-| `at` | Required `"before"`, `"after"` or `"error"`. |
-| `effects` | `"observe"` by default; `"edit"` enables supported operations in `before` or `after`. |
+| `at` | Required `"before"`, `"after"`, `"error"` or `"around"`. |
+| `effects` | `"observe"` by default; `"edit"` enables supported operations in `before`/`after` and is required for `around`. |
+| `nativeErrors` | Around only: `"propagate"` (default) or explicit `"recover"`. |
+| `reentry` | Around only: `"native"` (default) or `"error"`. |
 | `priority` | Signed 32-bit integer, default `0`. |
 | `required` | Boolean, default `false`; unavailable required targets prevent owner initialization. |
 | `thread` | Currently `"client"`, also the default. This checks the calling thread and does not schedule work. |
@@ -129,6 +131,8 @@ end)
 `class`, `method` and `descriptor` are required. `names` and `descriptorNames` accept `"auto"`, `"mapped"`
 or `"runtime"` and default to `"auto"`. Unobfuscated installed-mod names can use `"runtime"`.
 Hook targets cannot use session `loaderId`/`originId` selectors, overload wildcards or implicit inherited owners.
+Name the exact class declaring an override; its public/protected virtual ancestor's mapped method name is
+resolved when matching class bytes are available. Private and static methods do not inherit those names.
 
 ## Callback data
 
@@ -137,13 +141,14 @@ Every callback receives a fresh scoped `call`:
 | Field | Meaning |
 | --- | --- |
 | `id`, `owner`, `site` | Hook ID, package owner ID and exact runtime method selector. |
-| `mode` | `"before"`, `"after"` or `"error"`. |
+| `mode` | `"before"`, `"after"`, `"error"` or `"around"`. |
 | `receiver` | Borrowed native instance view; absent for static methods. |
 | `arguments.count` | Number of Java parameters, excluding the receiver. |
 | `arguments:get(index)` | Reads a zero-based Java parameter position; long/double still each occupy one position. |
 | `native` | Fresh [Native Interop API](API-Native-Access), read-only and subject to enclosing restrictions. |
 | `result` | Normal-return value in `after`; absent for void. Reflects this callback's staged result. |
 | `exception` | In `error`, a detached diagnostic with `type` and bounded `message`. |
+| `failure` | After a failed around continuation: scoped opaque evidence with `type`, `message` and copied `nativeCauses`; no live Throwable. |
 
 Java null is `betamoon.native.NULL`. Longs use the existing exact-long value and `:decimal()`/`:toNumber()`
 conversions. Native objects and the complete call/argument views expire after the callback. Keep copied scalars
@@ -159,7 +164,7 @@ together only when that callback succeeds.
 
 | Operation | Allowed phase |
 | --- | --- |
-| `call.arguments:set(index, value)` | `before`; exact conversion to the selected Java parameter type. |
+| `call.arguments:set(index, value)` | `before`, or `around` before continuing; exact conversion to the selected Java parameter type. |
 | `call:cancel()` | `before` on a void method; skips the remaining entry callbacks and native body. |
 | `call:returnValue(value)` | `before` on a non-void method; supplies an exact typed early result. |
 | `call:setResult(value)` | `after` on a non-void method; transforms the normal result. |
@@ -174,6 +179,52 @@ True native normal returns run `after` callbacks in reverse priority order, so h
 lower-priority results. Entry/error ties use ascending canonical owner, then hook ID. After callbacks reverse
 that complete ordering, including ties. `error` observes exceptional exits without
 consuming or replacing the original exception.
+
+## Around hooks and continuation
+
+An around callback wraps one invocation in a single Lua frame. Declare `at = "around", effects = "edit"`.
+Call `call:proceed()` to enter the next around callback or the original method using the current argument buffer.
+`call:proceedWith(...)` instead validates the complete Java parameter list before continuing. Each callback may
+continue zero or one times. Return exactly one correctly typed final value for a non-void method; return no
+value for void. Omitting continuation replaces that invocation and does not run its before/body/after/error hooks.
+
+```lua
+local hooks = betamoon.hooks:createRegistry()
+local Living = betamoon.native:type("net.minecraft.src.EntityLiving")
+hooks:register({
+    id = "observe_damage",
+    target = Living:method("attackEntityFrom", "(Lnet/minecraft/src/Entity;I)Z"),
+    at = "around",
+    effects = "edit",
+}, function(call)
+    local amount = call.arguments:get(1)
+    local accepted = call:proceed()
+    -- Save copied data in the owner's state module when needed.
+    return accepted
+end)
+```
+
+Higher priority is the outer wrapper; ties use canonical owner then ID. Continuation composes the remaining
+wrappers and the existing before/body/after-or-error behavior exactly once. Native effects cannot be rolled
+back if later Lua code fails. Calling the original selector again is an ordinary recursive call, not continuation.
+Native recursion normally bypasses this owner's already entered around wrappers; `reentry = "error"` refuses it.
+
+`call.native` remains read-only. Continuation restores the original caller's restrictions and attribution while
+native code executes. Native views acquired before continuation expire, including saved `call.receiver`, argument
+objects and `call.native`. Reacquire them through `call` afterwards. An inherited stale world/player/screen scope
+remains stale; an unloaded wrapper cannot publish a replacement result. The call and continuation expire on exit.
+
+By default, native errors propagate with original identity even if Lua catches `call:proceed()` with `pcall`.
+Declare `nativeErrors = "recover"` to permit a typed fallback after a failed continuation. `call.failure` then
+provides scoped copied evidence; its `nativeCauses` data can be retained separately. Recovery is recorded in
+hook diagnostics. Wrapper failures, invalid return values, and fatal VM/thread errors cannot be recovered by
+this policy. If both the body and wrapper fail, the native error remains primary and secondary failure evidence
+is bounded. Error observers run once for the native failure.
+
+Adding around support to an ordinary prepared method requires a restart. Once the around-capable site is
+installed, callback, priority, reentry and native-error policy changes can reload. Around support currently
+covers ordinary non-synchronized class methods, including exact private/protected methods; it excludes Java
+interface default methods. Native reflection or stack inspection can observe additional generated call frames.
 
 ## Failure and reload behavior
 
@@ -207,7 +258,8 @@ end
 
 Use `betamoon.native:status().hooks` for the current hook status and bounded diagnostics. Query records distinguish
 prepared declarations, target sites, subscriptions and diagnostics; subscription records include phase order,
-calls, failures, reentry skips, short circuits and callback time in nanoseconds. Source hashes identify evaluated
+calls, failures, reentry skips, short circuits, recovered errors and callback time in nanoseconds. Around callback
+time includes work performed by its continuation. Source hashes identify evaluated
 hook text separately from structural compatibility. `status` can filter an exact state/reason. Changing hook
 subscriptions invalidates a paginated hook cursor; restart the query without its cursor.
 
@@ -219,7 +271,8 @@ An unavailable or incompatible hook agent leaves native discovery usable and rep
 Use the matching BetaMoon JAR for the installed mod and launcher agent, then restart after correcting a mismatch.
 
 A package may list at most 32 files (256 KiB each, 1 MiB combined), with at most 64 definitions per package
-and 512 per session. Top-level declaration work has instruction, recursion, helper-size and time limits;
+and 512 per session. A method supports at most 16 around subscriptions, with at most 16 nested active
+around callbacks across methods. Top-level declaration work has instruction, recursion, helper-size and time limits;
 keep expensive work in runtime callbacks. Failed declaration evaluation publishes no partial hook set.
 
 For launchers whose working directory differs from the Minecraft instance, set
@@ -234,6 +287,6 @@ causes and 2 KiB of UTF-8 per message, with cycle/truncation/unavailable markers
 and formatters are not executed to collect it. The original exception continues through the native call.
 
 Use [hook-site queries](API-Native-Discovery#inspect-a-hook-site) for exact resolved targets, observed match
-counts, installed capabilities and actionable refusals. In VS Code, **BetaMoon: Inspect Native Hook** displays
+counts, installed capabilities (including around/continuation where present) and actionable refusals. In VS Code, **BetaMoon: Inspect Native Hook** displays
 the same evidence from your imported catalog. Export again to update that evidence; editor inspection does
 not check whether the hook is currently active in a running game.
