@@ -188,3 +188,15 @@ allocation. Exceeding a limit returns a refusal and does not reset the callback'
 Queries run on the client thread. They do not freeze native state or provide a transaction across threads.
 Detected structural collection changes are refused. An arbitrary native method can still block or take a long
 time; work limits do not preempt it. Existing slow-callback reporting includes that native work.
+
+## Sampling frequency
+
+Reuse immutable plans and type/member references. Bind or sample through the current callback's `access`;
+borrowed objects and selected handles expire with that callback. Detached results can be kept for later display.
+Sample when data changes or at the cadence the feature needs, then redraw from the saved result.
+
+Bulk sampling provides whole-request preflight, detached output and work/size limits. It can reduce repeated
+crossings for larger selections; a few simple individual calls may cost less. Keep batches small enough for
+their callback budget. A native method can still load or generate a chunk, perform I/O, or run other mod code;
+work limits cannot interrupt that method. Use existing world/chunk APIs where they already supply the data,
+and avoid repeatedly querying unloaded terrain just to refresh a display.

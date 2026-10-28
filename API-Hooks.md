@@ -424,3 +424,12 @@ Use [hook-site queries](API-Native-Discovery#inspect-a-hook-site) for exact reso
 counts, installed capabilities (including around/continuation where present) and actionable refusals. In VS Code, **BetaMoon: Inspect Native Hook** displays
 the same evidence from your imported catalog. Export again to update that evidence; editor inspection does
 not check whether the hook is currently active in a running game.
+
+## Choosing hook frequency
+
+Cost depends on how often the selected site is reached, active subscriptions and callback work. A hook inside
+a tight loop or on a frequently constructed class can run many times per tick. Choose the narrowest correct
+site and keep callbacks small; prepare reusable metadata/plans outside repeated work. Reuse detached data for
+display where its age is acceptable. Sampled timing helps identify expensive subscriptions without timing every
+call. Synchronous edits and continuations always run at the native call; BetaMoon does not defer or drop them
+to meet a time budget.

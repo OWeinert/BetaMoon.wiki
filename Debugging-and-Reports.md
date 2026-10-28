@@ -37,7 +37,7 @@ Below the report section, choose **Export** beside a category:
 | World content | Biomes, world generation, dimensions, and teleportation information. |
 | Scripts and modules | Installed scripts, modules, and script issues. |
 | Runtime diagnostics | Compatibility status and active-registration counts. |
-| Native access | Detailed class/member catalogs, origin information, source-file indexes, and native diagnostics. |
+| Native Interop API | Detailed class/member catalogs, origin information, source-file indexes, and native diagnostics. |
 
 **Export All** saves every category and includes the full diagnostic report as `script_report.txt`.
 Native data is compact by default: `native_summary.txt`, `native_failures.txt`, `native_failures.json` and `native_hooks.json` report discovery status,
@@ -45,6 +45,13 @@ coverage, counts and failures. Enable **Include detailed native catalogs** besid
 class/member catalogs and source-file index. The checkbox starts unchecked when opening Debug Tools and
 retains its selection while that menu remains open. Choosing **Export** beside **Native Interop API** explicitly
 requests the detailed report regardless of the checkbox.
+
+Detailed native exports show the current file and completed-file count in a progress popup. Use **Cancel** or
+leave the popup to cancel unfinished work. The completed folder appears only after the export finishes;
+cancellation removes the unfinished run. Only one detailed native export runs at a time. Reports keep the
+captured discovery generation and counters even if scripts reload or discovery refreshes during export.
+For **Export All**, the other categories are collected first, then native files finish with the same progress
+popup and all results are saved in one folder.
 
 Detailed native output includes `native_origins.json`, `native_classes.jsonl`, `native_members.jsonl`,
 `native_sources.jsonl` and the full authoring catalog. The compact `native_hooks.json` is included in both
