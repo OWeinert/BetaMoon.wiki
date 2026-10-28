@@ -1,6 +1,7 @@
 # Scripted Hooks API
 
-`betamoon.hooks` lets a packaged Lua mod observe or edit an exact Minecraft or installed-mod method.
+`betamoon.hooks` lets a packaged Lua mod observe or edit an exact Minecraft or installed-mod method,
+or observe a declaring constructor returning successfully.
 Use the [native catalog](API-Native-Discovery) and [VS Code tools](VS-Code-and-LuaLS) to find its declaring
 class, method name and complete JVM descriptor. Minecraft names follow the [native name policies](API-Native-Access).
 
@@ -100,8 +101,8 @@ The registry closes when its listed file finishes.
 | Definition field | Values and behavior |
 | --- | --- |
 | `id` | Required stable owner-local identifier, up to 128 letters, digits or `_.:/-`. |
-| `target` | Required exact native `MethodRef`, or the selector table below. Name the actual declaring class. |
-| `at` | Required `"before"`, `"after"`, `"error"`, `"around"` or an operation selector below. |
+| `target` | Required exact native `MethodRef`, `ConstructorRef` for `constructed`, or the corresponding selector table. Name the actual declaring class. |
+| `at` | Required `"before"`, `"after"`, `"error"`, `"around"`, `"constructed"` or an operation selector below. |
 | `effects` | `"observe"` by default; `"edit"` enables supported operations in `before`/`after` and is required for `around`. |
 | `nativeErrors` | Around only: `"propagate"` (default) or explicit `"recover"`. |
 | `reentry` | Around only: `"native"` (default) or `"error"`. |
@@ -254,6 +255,50 @@ Inspection includes the requested point, actual count, selected instruction and 
 (at most 128, retaining the selected record). A new ordinal/member/count shape needs restart if it was not
 installed at startup. Compatible callback reloads use the installed point.
 
+## Constructor observations
+
+`at="constructed"` observes a successful normal return of an exact declaring constructor. Use a native
+`ConstructorRef` or `{class="package.Class", constructor="(descriptor)V", names="auto", descriptorNames="auto"}`.
+The complete constructor descriptor must return void. Only `effects="observe"` is supported.
+
+```lua
+local hooks = betamoon.hooks:createRegistry()
+local Item = betamoon.native:type("net.minecraft.src.EntityItem")
+hooks:register({
+    id = "item_constructed",
+    target = Item:constructor("(Lnet/minecraft/src/World;DDDLnet/minecraft/src/ItemStack;)V"),
+    at = "constructed",
+    required = true,
+}, function(call)
+    local state = require("state")
+    state.lastCreation = {
+        x = call.arguments:get(1),
+        y = call.arguments:get(2),
+        z = call.arguments:get(3),
+    }
+end)
+```
+
+The callback exposes `id`, `owner`, `site`, `mode="constructed"`, a scoped `receiver`, read-only
+`arguments.count`/`arguments:get(index)` and read-only `native` access. Arguments are saved entry values,
+including synthetic parameters present in the exact descriptor. There is no `result`, `exception`, argument
+setter, cancellation, continuation or object replacement. Native receiver/call views expire on exit; copy
+scalars needed later. An observer failure disables that subscription and preserves native construction.
+
+This event means **that declaring constructor returned**. It does not mean a most-derived object finished
+initializing: a subclass's fields may still have their default values. Avoid calling subclass overrides or
+publishing the receiver as a completed object. Delegation through `this(...)` or `super(...)` produces separate
+events for each registered exact constructor, in native return order; instances are not deduplicated.
+Callbacks use reverse priority/owner/ID return ordering. Throwing constructors produce no completion event,
+although a completed base constructor may already have produced its own event.
+
+Construction is separate from successful spawning, world insertion or chunk loading. For example,
+`Chunk:constructor("(Lnet/minecraft/src/World;[BII)V")` observes creating the chunk, including constructions
+that are never installed into the world. Calls before the owner activates remain dormant and are not replayed.
+Inspection labels these sites `executableKind="constructor"`, `completion="declaring_constructor_return"`.
+The installed `constructed` capability permits observation only; required/optional availability and callback
+reload follow the normal hook rules. Changing to a constructor absent at startup requires restart.
+
 ## Around hooks and continuation
 
 An around callback wraps one invocation in a single Lua frame. Declare `at = "around", effects = "edit"`.
@@ -312,13 +357,13 @@ counts the nested call; unsupported editing recursion fails explicitly. Unloadin
 and invalidates its borrowed views.
 
 Callback bodies, ordinary state modules, priorities, supported modes/effects and listed-file moves can reload
-when the owner's exact target methods were prepared at startup. Another hook on one of that owner's prepared
-methods can reload too. A new target or newly added package with targets requires a restart. Invalid or
+when the owner's exact target executables were prepared at startup. Another hook on one of that owner's prepared
+executables can reload too. A new target or newly added package with targets requires a restart. Invalid or
 restart-required hook preflight retains the active generation. See [reload and compatibility](Hot-Reload-and-Compatibility).
 
-Exact declared private/protected methods are supported. Constructors, class initializers, abstract/native or
+Exact declared private/protected methods are supported. Class initializers, abstract/native or
 synchronized methods, bootstrap/JDK targets and BetaMoon's own dispatch internals are unavailable. Arbitrary
-locals, instruction ordinals, class merging and new fields are outside this API. Callbacks cannot observe
+locals, unrestricted bytecode changes, class merging and new fields are outside this API. Callbacks cannot observe
 initialization that occurred before their owner became active.
 
 ## Status and diagnostics
