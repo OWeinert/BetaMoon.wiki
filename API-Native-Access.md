@@ -307,8 +307,10 @@ does not prove detachment, serialize objects, remove foreign registrations or re
 Choose the lifetime and disposer required by that mod's API. Native references stored elsewhere by native
 code remain that API's responsibility; retention is not automatic ownership of an entire object graph.
 
-Cleanup invalidates handles immediately. If disposal would run in a restricted callback, it waits for a
-permitted client lifecycle boundary. A failing disposer is reported and does not stop other cleanup.
+Cleanup invalidates handles immediately. Physical disposal waits for a permitted client lifecycle boundary.
+Ordinary disposal runs in bounded slices, so a large unload can take several boundaries to finish. A failing
+disposer is reported and does not stop the remaining cleanup. Screen navigation and required screen cleanup
+finish at their allowed boundary. Session shutdown completes eligible remaining disposal.
 Limits are 256 active handles per owner and 2,048 per session, with at most 16 owned dependencies in one
 operation. Status values include `active`, `released`, `stale_owner`, `stale_world` and `session_closed`.
 
@@ -350,6 +352,6 @@ views with `native_session_closed`. Native execution failure counts and ownershi
 and debug summaries without live object values.
 
 Native execution status includes `client` counts for active sessions/resources, pending disposal/actions,
-completed disposal, failures and cancelled actions. Replacing a screen, world or player, or unloading its
+completed disposal, failures, cancelled actions and `oldestPendingMillis` for the oldest queued disposer. Replacing a screen, world or player, or unloading its
 script, invalidates its prepared resources and queued commands. Disposal waits for an allowed client boundary.
 Failure records include copied `capabilities` when an execution scope is available.

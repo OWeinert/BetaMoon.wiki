@@ -39,7 +39,7 @@ Cancelling the last refresh ticket removes queued work; the previous published c
 
 `native:status().execution`, when available, contains the native session state, cached selector count,
 failure counts by reason, and `ownership` totals: `active`, `pendingDisposals`, `disposed` and
-`disposalFailures`. These are detached diagnostics without object values; they do not grant an execution scope.
+`disposalFailures`, plus `oldestPendingMillis` for queued disposal age. These are detached diagnostics without object values; they do not grant an execution scope.
 Its `interfaces` record contains `implementations`, `attachments`, `pendingRemovals` and `failures` for
 owned interface dispatch and registration cleanup.
 `execution.failureDetails` contains up to 64 detached, deduplicated records plus `maximumRecords`,
