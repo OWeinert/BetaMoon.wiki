@@ -257,6 +257,10 @@ Native `ItemStack.copy()` is verified and returns a separate scoped stack. Its l
 callback. Use `access:copy(stack)` for an owned copy. Beta 1.7.3's NBT base has no native copy method; there is no generic recursive object/NBT copying
 operation in this API.
 
+A callback scope supports up to 16,384 distinct native values and 16,384 distinct prepared class/member
+identities. Reuse selected handles within the callback; exceeding a scope limit reports `native_value_limit`.
+Saved bound handles expire with their scope. Retainable type/member references remain reusable.
+
 ## Owned values and disposal
 
 An owned handle can be saved between callbacks. `access:use(handle)` returns a fresh borrowed view of the
