@@ -319,3 +319,6 @@ active contexts, 256 controller registrations, 256 controller activations, and 1
 
 Hotkey, input-action and controller event contexts optionally expose `ctx.native`. Action/controller callbacks retain their read-only gameplay restrictions; hotkeys retain their existing local gameplay authority.
 See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+
+Named input-map callbacks can publish local [client UI](API-Client-UI) state and queue screen opening,
+including without a world. They retain their existing read-only gameplay policy.

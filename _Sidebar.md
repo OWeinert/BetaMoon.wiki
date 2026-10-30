@@ -130,3 +130,7 @@
 - [Recipe matching](API-Recipe-Matching)
 - [Fuels](API-Fuels)
 - [Loot tables](API-Loot-Tables)
+
+- [Client screens](API-Client-UI)
+- [UI components and themes](API-UI-Components)
+- [UI drawing](API-UI-Drawing)

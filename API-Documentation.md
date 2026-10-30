@@ -24,6 +24,14 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 | [Structured data](API-Structured-Data) | Shared declared types, bounds, persistence and compatibility. |
 | [Script configuration](API-Configuration) | Local JSON settings, in-game editing and live change callbacks. |
 
+## Client UI
+
+| Reference | Covers |
+| --- | --- |
+| [Client screens](API-Client-UI) | Owned screens, state/data, navigation, dialogs and declared actions. |
+| [UI components and themes](API-UI-Components) | Shared controls, layout, reusable components, styles and templates. |
+| [Prepared and raw drawing](API-UI-Drawing) | Command grammar, hit regions, fonts/images and explicit raw graphics. |
+
 ## Blocks and items
 
 | Reference | Covers |

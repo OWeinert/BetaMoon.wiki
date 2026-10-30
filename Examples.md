@@ -45,6 +45,7 @@ used by later examples.
 | 30 | [01_beg_30_custom_fuel.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_30_custom_fuel.lua) | Registering an item as vanilla furnace fuel |
 | 31 | [01_beg_31_simple_feature_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_31_simple_feature_placement.lua) | Separating a reusable feature from its scheduled placement |
 | 32 | [01_beg_32_simple_tree_placement.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/01_beg_32_simple_tree_placement.lua) | Scheduling a vanilla-adapter tree with surface conditions |
+| 33 | [01_beg_33_first_screen.lua](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/01_beg_33_first_screen.lua) | Worldless client screen and configurable F6 shortcut |
 
 ## Intermediate
 
@@ -87,6 +88,7 @@ state, physical behavior, and event-driven logic.
 | 32 | [02_int_32_local_structure](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_32_local_structure) | Packaged local JSON structure with a rounded stepped foundation, deterministic loot, placement, and lookup |
 | 33 | [02_int_33_sunken_cellar](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_33_sunken_cellar) | Minimal footprint-to-surface excavation for a negatively offset cellar |
 | 34 | [02_int_34_excavated_foundation](https://github.com/OWeinert/BetaMoon/tree/main/examples/02_int_34_excavated_foundation) | Exact clearance voxels, a named 3D excavation mask, and an authored foundation footprint |
+| 36 | [02_int_36_reactive_screen.lua](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/02_int_36_reactive_screen.lua) | Reactive form, declared action and modal dialog (F7) |
 
 ## Advanced
 
@@ -119,6 +121,8 @@ and gameplay assets together.
 | 21 | [03_adv_21_flat_dimension.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_21_flat_dimension.lua) | Superflat custom dimension, reusable item/block activation and persistent return travel |
 | 22 | [03_adv_22_wireless_trigger.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_22_wireless_trigger.lua) | Editable wireless channels, roles, state, and rising-edge pulses |
 | 23 | [03_adv_23_world_service_and_data.lua](https://github.com/OWeinert/BetaMoon/blob/main/examples/03_adv_23_world_service_and_data.lua) | Persistent world service and bounded world data views |
+| 26 | [03_adv_26_prepared_ui_components.lua](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/03_adv_26_prepared_ui_components.lua) | Reusable components, slots/exports and prepared templates (F8) |
+| 27 | [03_adv_27_raw_ui_graphics.lua](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/03_adv_27_raw_ui_graphics.lua) | Explicit raw graphics with prepared resources (F9) |
 
 ## Trying Flat Dimension
 

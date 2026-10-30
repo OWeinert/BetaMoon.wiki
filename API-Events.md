@@ -254,3 +254,10 @@ end)
 
 Eligible scoped events optionally expose `ctx.native`; retained teleport-result events do not. Native authority follows the existing event scope, and native views expire on return.
 See [Native Interop API](API-Native-Access) for available roots, calls, copies and owned lifetimes.
+
+## Local UI publication
+
+`game_tick`, `gui_tick`, `gui_opened`, `gui_closed`, `screen_changed`, `key_input` and `mouse_input`
+permit local [client UI](API-Client-UI) publication and queued opening, including without a world. This does
+not grant gameplay mutation or arbitrary native resource preparation. Bindings and raw rendering retain
+their read-only restrictions, including when called inside another callback.

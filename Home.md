@@ -5,7 +5,8 @@ Development documentation for **BetaMoon 1.0.0**.
 Check [Releases](https://github.com/OWeinert/BetaMoon/releases) for published builds and their versions.
 
 BetaMoon adds Lua scripting for custom blocks, items, fluids, recipes, world generation and interactive machines.
-Scripts can also react to events and change registered content through overrides.
+Scripts can also react to events, change registered content through overrides and build [client screens](API-Client-UI)
+with reusable controls, components and custom drawing.
 
 ## Start here
 
