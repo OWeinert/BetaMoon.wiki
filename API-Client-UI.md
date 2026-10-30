@@ -128,8 +128,10 @@ invalid payloads raise errors. The example assumes a boolean `enabled` field in 
 
 Tickets expose numeric `id`, `:status()`, `:reason()`, `:result()`. Status is `queued`, `running`, `succeeded`,
 `refused`, `failed`, or `cancelled`. Results are detached/read-only and nil until success. Close, reload,
-environment change and stale activation revisions cancel pending work. Submission from an action callback
-waits for a later dispatch boundary.
+environment change and stale activation revisions cancel pending work. Requests from a failed callback or
+an unloaded component owner are cancelled with `origin_expired`. A callback's requests become eligible only
+after that callback completes successfully. Requests made by an action callback wait for a later dispatch
+boundary; if that action fails, its follow-up requests are cancelled too.
 
 Queues are fair by owner: 128 total pending requests, 32 per owner, 16 per activation. Each boundary admits
 up to eight callbacks with a 2 ms scheduling budget. An individual trusted Lua callback cannot be preempted;
