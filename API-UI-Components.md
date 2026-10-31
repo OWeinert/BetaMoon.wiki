@@ -31,7 +31,7 @@ Choose exactly one node form:
 - `{component = "mymod:counter", props = {...}, slots = {...}}` for a reusable instance.
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
-Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
+Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `list`, `tree`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
 `choice`, `slider`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
@@ -55,6 +55,7 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `overlay`, `spa
 | `options`, `value` | Choice labels and 1-based selected index. |
 | `value`, `minimum`, `maximum`, `step`, `orientation` | Slider/progress values; horizontal/vertical. |
 | `maximumLength` | Textbox character limit 0..65536, default 4096. |
+| `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed lists and trees below. |
 | `on` | Named semantic handlers `(ctx, event)`, returning boolean or nil. |
 | `bind`, `transition` | Reactive partial targets and [animation policy](API-GUI-Presentation). |
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
@@ -87,6 +88,72 @@ are omitted. Grids with `grow` share a row's remaining width with other growing 
 Column settings can be bound and change without replacing the control tree. Conflicting modes, gaps that
 do not fit the available width, and content taller than 16384 GUI pixels are rejected. Responsive columns
 suit changing viewport widths. A rejected reactive layout retains the accepted geometry and focus.
+
+### Lists and trees
+
+`list` displays flat records; `tree` also accepts `parent` keys. Give the control a viewport height through
+`height` or its parent layout. Both accept a dense `records` list with at most 4096 entries:
+
+| Record field | Contract |
+| --- | --- |
+| `key` | Required unique, nonempty stable key; at most 255 UTF-16 units. |
+| `parent` | Tree parent key; omit for root records and lists. |
+| `label` | Display text, default key; at most 8192 UTF-16 units. |
+| `enabled` | Defaults to true; disabled rows cannot receive input or selection. |
+| `data` | Detached record of row data, default empty. |
+
+Order follows the records, including sibling order in trees. Missing parents, cycles, more than 32 levels,
+invalid payloads and models beyond the 4 MiB/131072-value metadata limit reject the complete update.
+The accepted rows remain usable. Ordinary state/data field limits still apply when storing records there;
+a `records` binding may return a separately held Lua record list.
+
+`rowHeight` is fixed at 1..1024 GUI pixels (default 20); `overscan` adds 0..8 rows on either side (default 1).
+Only the visible/overscan window runs row factories. A window supports at most 512 rows; choose a suitable
+row height for the viewport. A screen and its dialogs share limits of 1024 live rows and 8192 row elements.
+
+`selectedKey` uses a stable key, with `""` for no selection. `expandedKeys` is a tree's list of unique branch
+keys. Initial unbound values become local selection/expansion state. Bound fields remain controlled: update
+their source in `on.change` or `on.expand` to acknowledge a proposal. `change` carries the proposed key;
+`expand` carries `{key = ..., expanded = ...}`. Removing or disabling a selected key clears selection.
+Collapsing a branch retains hidden descendant selection and drafts. Removing a record discards its cached state.
+
+Without `row`, the default rows show labels and a selected marker. Clicking selects and emits `activate`
+with the key; a tree branch click also toggles expansion. Up/Down, Home/End and Page Up/Down select and reveal
+eligible records. Tree Right expands; Left collapses or selects the parent. Enter/Space activates. Tab uses
+the shared focus order. A custom row's controls keep their own keyboard behavior; focus the collection
+itself to use collection navigation.
+
+For custom content, `row` receives read-only `key`, optional `parent`, `label`, `enabled`, `data`, zero-based
+`depth`, `selected` and `expanded`, and returns one ordinary node/component tree. It runs during realization
+or record/selection/expansion/definition refresh, outside painting. Row-local `rowState` uses the same typed
+schema as [component state](#reusable-components); bindings and handlers access it through `view.state` and
+`ctx.state`. IDs belong to the row's scope. Collection appearance styles the viewport; custom row declarations
+can select their own themes/templates.
+
+```lua
+local entries = {
+  { key = "ore", label = "Collect ore", data = { target = 12 } },
+  { key = "wood", label = "Collect wood", data = { target = 8 } }
+}
+local quests = {
+  type = "list", width = 240, height = 120, rowHeight = 24,
+  records = entries,
+  rowState = { done = { type = "boolean", default = false } },
+  row = function(entry)
+    return {
+      type = "checkbox", text = entry.label,
+      bind = function(view) return { selected = view.state:get("done") } end,
+      on = { change = function(ctx, event) ctx.state:set("done", event.value) end }
+    }
+  end
+}
+```
+
+Typed state and compatible editor/control drafts follow the key through scrolling, reorder and visual refresh.
+Offscreen rows release controls/resources and keep detached state: per row, at most 64 KiB estimated size,
+16 KiB UTF-8 text and 2048 values; all cached row state totals at most 4 MiB. Nested collections must also fit
+the containing row's state limits. Failed state proposals keep the accepted draft and can recover after space
+is freed. Scrolling/reorder cancels gestures when their row moves or retires.
 
 ## Reusable components
 
