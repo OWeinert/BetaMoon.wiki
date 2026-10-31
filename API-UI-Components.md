@@ -31,7 +31,7 @@ Choose exactly one node form:
 - `{component = "mymod:counter", props = {...}, slots = {...}}` for a reusable instance.
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
-Built-ins are `text`, `image`, `panel`, `row`, `column`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
+Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
 `choice`, `slider`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
@@ -46,6 +46,7 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `overlay`, `spacer`, `d
 | `translateX`, `translateY`, `scaleX`, `scaleY` | Visual/input transform; positive scale 0.001..1000. |
 | `grow`, `fill`, `align`, `justify` | Flow sizing; align start/center/end/stretch, justify start/center/end. |
 | `padding`, `gap` | Layout spacing 0..1024. |
+| `columns`, `minimumCellWidth` | Grid columns below. |
 | `clip` | Clip descendants and their input. |
 | `visible`, `visibility` | Boolean visibility plus visible/hidden/collapsed; collapsed removes layout space. |
 | `enabled`, `opacity` | Input eligibility; opacity 0..1, zero is ineligible. |
@@ -62,6 +63,30 @@ Buttons emit `activate`; checkboxes/choices/sliders/textboxes emit `change` with
 A bound value is controlled: update its state/data source in the change handler. Unbound controls keep their
 local value/draft through compatible refresh. Keyboard focus, Tab/Shift-Tab, activation keys, slider stepping,
 textbox selection/clipboard and pointer capture use the same control behavior across themes.
+
+### Grid
+
+A grid fills its available width; set `width` to bound it. Fixed mode uses `columns = 1..64` (default 1)
+and `minimumCellWidth = 0`. Responsive mode uses `columns = 0` and `minimumCellWidth = 1..16384`:
+
+```lua
+local settingsGrid = {
+  type = "grid", width = 240, columns = 0, minimumCellWidth = 96, gap = 6,
+  children = {
+    { type = "button", text = "Audio", height = 24 },
+    { type = "button", text = "Video", height = 24 },
+    { type = "button", text = "Controls", height = 24 }
+  }
+}
+```
+
+Children follow declaration order, fill their cell width and use the tallest participating child as each
+row's height. Remainder pixels go to the first columns. Hidden children keep their cells; collapsed children
+are omitted. Grids with `grow` share a row's remaining width with other growing children.
+
+Column settings can be bound and change without replacing the control tree. Conflicting modes, gaps that
+do not fit the available width, and content taller than 16384 GUI pixels are rejected. Responsive columns
+suit changing viewport widths. A rejected reactive layout retains the accepted geometry and focus.
 
 ## Reusable components
 
