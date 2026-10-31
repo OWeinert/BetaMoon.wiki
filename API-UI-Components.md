@@ -31,7 +31,7 @@ Choose exactly one node form:
 - `{component = "mymod:counter", props = {...}, slots = {...}}` for a reusable instance.
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
-Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `list`, `tree`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
+Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
 `choice`, `slider`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
@@ -46,7 +46,7 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `list`, `tree`,
 | `translateX`, `translateY`, `scaleX`, `scaleY` | Visual/input transform; positive scale 0.001..1000. |
 | `grow`, `fill`, `align`, `justify` | Flow sizing; align start/center/end/stretch, justify start/center/end. |
 | `padding`, `gap` | Layout spacing 0..1024. |
-| `columns`, `minimumCellWidth` | Grid columns below. |
+| `columns`, `minimumCellWidth` | Grid settings below; tables use keyed column declarations. |
 | `clip` | Clip descendants and their input. |
 | `visible`, `visibility` | Boolean visibility plus visible/hidden/collapsed; collapsed removes layout space. |
 | `enabled`, `opacity` | Input eligibility; opacity 0..1, zero is ineligible. |
@@ -55,7 +55,8 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `list`, `tree`,
 | `options`, `value` | Choice labels and 1-based selected index. |
 | `value`, `minimum`, `maximum`, `step`, `orientation` | Slider/progress values; horizontal/vertical. |
 | `maximumLength` | Textbox character limit 0..65536, default 4096. |
-| `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed lists and trees below. |
+| `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed collection controls below. |
+| `headerHeight`, `sortColumn`, `sortDirection`, `filter` | Table header and projection settings below. |
 | `on` | Named semantic handlers `(ctx, event)`, returning boolean or nil. |
 | `bind`, `transition` | Reactive partial targets and [animation policy](API-GUI-Presentation). |
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
@@ -154,6 +155,59 @@ Offscreen rows release controls/resources and keep detached state: per row, at m
 16 KiB UTF-8 text and 2048 values; all cached row state totals at most 4 MiB. Nested collections must also fit
 the containing row's state limits. Failed state proposals keep the accepted draft and can recover after space
 is freed. Scrolling/reorder cancels gestures when their row moves or retires.
+
+### Tables
+
+`table` shares the list's flat `records`, selection, custom `row`/`rowState`, fixed-height window and limits.
+Set a viewport height that includes its header (`headerHeight = 1..1024`, default 20). Declare 1..64 columns:
+
+| Column field | Contract |
+| --- | --- |
+| `key` | Unique nonempty column key, at most 255 UTF-16 units. |
+| `label` | Header text, default key; at most 8192 UTF-16 units. |
+| `field` | Top-level primitive `record.data` field, default key; at most 255 UTF-16 units. |
+| `width` | Integer fixed width 1..16384, or 0 for an equal flexible share (default). |
+
+Headers and default row cells share column widths. Fixed widths plus at least one pixel per flexible column
+must fit within 16384 content pixels. Wider content is clipped to the viewport; choose widths that fit the
+available space. The header stays fixed while rows scroll. Default cells show primitive values, with empty
+text for missing values. Declared fields cannot contain records/lists. Custom rows may use other structured
+record data and provide their own controls.
+
+```lua
+local scores = {
+  type = "table", width = 240, height = 120,
+  columns = {
+    { key = "name", label = "Player" },
+    { key = "score", label = "Score", width = 64 }
+  },
+  records = {
+    { key = "alex", data = { name = "Alex", score = 30 } },
+    { key = "sam", data = { name = "Sam", score = 15 } }
+  }
+}
+```
+
+Collection wrappers count toward the document's 8192-element allowance. A table reserves its header's full
+64-column capacity up front, including inside a custom row, so reactive column growth stays within the
+admitted element budget. The authored-node limit remains 4096.
+
+Header activation cycles `ascending`, `descending`, then `none` (source order). Tab and Enter/Space operate
+headers as ordinary buttons. `on.sort` receives `{column = ..., direction = ...}` and can return false to
+reject the proposal. Unbound sorting is local and survives compatible refresh. For controlled sorting, bind
+`sortColumn` and `sortDirection` together and acknowledge both in the handler. Initial `sortColumn` defaults
+to `""`; active sorting requires a declared column key.
+
+Sorting is stable: equal values retain source order. Missing values precede booleans, numbers and strings in
+ascending order; booleans sort false before true, numbers numerically, and strings without case distinctions.
+Descending reverses comparisons while preserving equal-value order. Sorting and filtering use no Lua comparator.
+`filter` matches labels and declared cell text by case-insensitive substring. Changing these settings starts
+the window at the beginning; subsequent record changes preserve the visible-key anchor.
+
+The full model remains present while filtered rows release their controls/resources. Hidden selection and
+row-local drafts return when the filter clears. Actual record removal still discards cached state. Invalid
+column/model settings keep the accepted table. Headers wait for successful row replacement before showing
+new columns, and a failed factory can recover through a valid visual refresh.
 
 ## Reusable components
 
