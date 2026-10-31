@@ -130,7 +130,8 @@ Tickets expose numeric `id`, `:status()`, `:reason()`, `:result()`. Status is `q
 `refused`, `failed`, or `cancelled`. Results are detached/read-only and nil until success. Close, reload,
 environment change and stale activation revisions cancel pending work. Requests from a failed callback or
 an unloaded component owner are cancelled with `origin_expired`. A callback's requests become eligible only
-after that callback completes successfully. Requests made by an action callback wait for a later dispatch
+after that callback and its GUI command batch complete validation. A rejected command batch cancels its
+callback's requests too. Requests made by an action callback wait for a later dispatch
 boundary; if that action fails, its follow-up requests are cancelled too.
 
 Queues are fair by owner: 128 total pending requests, 32 per owner, 16 per activation. Each boundary admits
