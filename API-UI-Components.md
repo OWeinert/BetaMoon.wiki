@@ -32,7 +32,7 @@ Choose exactly one node form:
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
 Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
-`choice`, `radio`, `slider`, `stepper`, `textbox`, `textarea`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
+`choice`, `radio`, `slider`, `stepper`, `textbox`, `textarea`, `numberbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
 
@@ -53,7 +53,7 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `text`, `image` | Text for text-bearing controls; image is a prepared drawable name. |
 | `selected` | Checkbox boolean. |
 | `options`, `value` | Choice labels and 1-based selected index; radio uses keyed options and `selectedKey` below. |
-| `value`, `minimum`, `maximum`, `step` | Slider/stepper/progress numeric settings. |
+| `value`, `minimum`, `maximum`, `step` | Slider/stepper/numberbox/progress numeric settings. |
 | `orientation` | Slider/progress/radio: horizontal or vertical; radio defaults vertical. |
 | `optionHeight` | Radio: option row height 1..1024, default 20. |
 | `maximumLength` | Textbox/textarea limit in UTF-16 units, 0..65536, default 4096. |
@@ -67,6 +67,7 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
 
 Buttons emit `activate`; checkboxes/choices/radios/sliders/steppers/textboxes/textareas emit `change` with `event.value`.
+Numberboxes emit numeric `change` on a valid Enter/blur commit, as described below.
 A bound value is controlled: update its state/data source in the change handler. Unbound controls keep their
 local value/draft through compatible refresh. Keyboard focus, Tab/Shift-Tab, activation keys, slider stepping,
 textbox selection/clipboard and pointer capture use the same control behavior across themes.
@@ -110,6 +111,39 @@ Declare a string state field named `notes` when using this commit handler. A cus
 (`x`, `y`, `width`, `height`), accepted `scrollX`/`scrollY`, visible `lines` text runs (`text`, `x`, `y`), and
 clipped `selection` rectangles. A visual line may contain multiple runs. Paint each run separately and
 clip text commands to `viewport`; offsets are already applied. A caret outside the viewport has zero size.
+
+### Numeric text entry
+
+`numberbox` edits a numeric value in a single-line field, defaulting to 120x20 GUI pixels. `value`, `minimum`
+and `maximum` default to 0, 0 and 100. Declarations require finite values within -1e12..1e12 and
+`minimum <= value <= maximum`. Values are discrete and do not support numeric transitions.
+
+The text draft holds at most 128 UTF-16 units and accepts digits, `+`, `-`, `.`, `e` and `E`. Incomplete
+drafts such as `-` or `1e-` stay editable. Enter or leaving the field validates decimal/scientific notation
+and proposes `on.change` with a number as `event.value`. Unchanged numbers emit no change. Invalid,
+nonfinite, underflowing or out-of-range input keeps its draft and marks the field invalid. A handler returning
+false also keeps the raw draft for correction. Escape restores the latest accepted numeric value and emits
+`cancel` with that number. Tab/Shift+Tab traverse focus; selection and Ctrl+A/C/X/V use shared editor input.
+
+`step` defaults to 0, which preserves fractional values without rounding. An explicit positive step accepts
+0.000001..1e12 and snaps a valid number to the nearest step from `minimum`, choosing the higher step at a
+decimal midpoint. Range validation happens first. Bind `value` for controlled editing and acknowledge the
+proposed number in its source. The draft waits for acknowledgement; a different source value preserves a
+dirty draft and marks a conflict. Repeated Enter while awaiting acknowledgement emits no duplicate change.
+Unbound accepted numbers and drafts survive compatible refresh and keyed row retirement. Narrowing a
+range clamps the retained accepted number to the new bounds and preserves a dirty draft for correction.
+
+```lua
+local amount = {
+  type = "numberbox", value = 0.125, minimum = 0, maximum = 10,
+  on = { change = function(ctx, event) ctx.state:set("amount", event.value) end }
+}
+```
+
+Declare a numeric state field named `amount` when using this handler. Custom templates promise
+`content`, `caret`, `selection` and `focus`. `view.props.text` is the current draft, `view.props.value` is
+the accepted number, and `caretX`/`selectionLeft`/`selectionRight` use the same metrics as textboxes.
+Complete containing-row state is admitted before change handlers or clipboard writes.
 
 ### Keyed radio selection
 
@@ -466,12 +500,12 @@ Interaction overrides cannot change font or padding metrics. A theme has at most
 control's behavior and hit protocol. The node's `template` defaults to its control kind. Required parts are
 content/focus for button, checkbox and choice; content/focus/decrement/increment for stepper;
 options/focus for radio; track/thumb/focus for slider; content/caret/selection/focus for
-textbox and textarea. The declaration promises these parts are drawn by the replacement.
+textbox, textarea and numberbox. The declaration promises these parts are drawn by the replacement.
 
 The read-only template view contains kind, width, height, props, font, resolved scalar styles and text/editor
 metrics. `props.fraction` is the normalized slider/progress fraction. Metrics contain lineHeight, textWidth,
 padding, stepperButtonWidth for steppers, radioOptions for radios, caretX/selectionLeft/selectionRight for
-textboxes, and textarea viewport/text-run metrics described above. Return one prepared command list or a map
+textboxes/numberboxes, and textarea viewport/text-run metrics described above. Return one prepared command list or a map
 with a required `default` list and up to 64 complete alternatives. Alternatives use interaction selectors and
 optional `caret`. Java selects hover/press/focus/selection/caret states without invoking Lua during paint.
 Templates cannot replace hit regions; use custom leaf components for custom geometry and input.
