@@ -32,7 +32,7 @@ Choose exactly one node form:
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
 Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
-`choice`, `slider`, `stepper`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
+`choice`, `radio`, `slider`, `stepper`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
 
@@ -52,9 +52,10 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `enabled`, `opacity` | Input eligibility; opacity 0..1, zero is ineligible. |
 | `text`, `image` | Text for text-bearing controls; image is a prepared drawable name. |
 | `selected` | Checkbox boolean. |
-| `options`, `value` | Choice labels and 1-based selected index. |
+| `options`, `value` | Choice labels and 1-based selected index; radio uses keyed options and `selectedKey` below. |
 | `value`, `minimum`, `maximum`, `step` | Slider/stepper/progress numeric settings. |
-| `orientation` | Slider/progress: horizontal or vertical. |
+| `orientation` | Slider/progress/radio: horizontal or vertical; radio defaults vertical. |
+| `optionHeight` | Radio: option row height 1..1024, default 20. |
 | `maximumLength` | Textbox character limit 0..65536, default 4096. |
 | `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed collection controls below. |
 | `headerHeight`, `sortColumn`, `sortDirection`, `filter`, `scrollX` | Table header, projection and horizontal position settings below. |
@@ -64,10 +65,53 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `bind`, `transition` | Reactive partial targets and [animation policy](API-GUI-Presentation). |
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
 
-Buttons emit `activate`; checkboxes/choices/sliders/steppers/textboxes emit `change` with `event.value`.
+Buttons emit `activate`; checkboxes/choices/radios/sliders/steppers/textboxes emit `change` with `event.value`.
 A bound value is controlled: update its state/data source in the change handler. Unbound controls keep their
 local value/draft through compatible refresh. Keyboard focus, Tab/Shift-Tab, activation keys, slider stepping,
 textbox selection/clipboard and pointer capture use the same control behavior across themes.
+
+### Keyed radio selection
+
+`radio` offers a single selection from 0..256 options. Each option has a unique nonempty `key` (at most
+255 UTF-16 units), optional `label` (default key, at most 8192 units), and optional `enabled` (default true).
+Labels may repeat. Options follow declaration order and use the normal detached-data budgets.
+
+`selectedKey` defaults to `""` (no selection). Unbound selection follows the key through reorder, relabeling
+and compatible refresh. Removing or disabling the selected option clears effective selection. Bind
+`selectedKey` for controlled selection and acknowledge `on.change`, whose `event.value` is the proposed
+key. Returning false rejects it. Unchanged selection emits no change. A containing custom row must admit
+the complete selected-key state before the handler runs.
+
+The group is one Tab stop; empty/all-disabled groups are skipped. Arrows select the next/previous enabled
+option with wrapping, Home/End select the first/last enabled option, and Enter/Space selects the current
+focus target. When selection is empty, its focus target is the first enabled option. Keyboard selection and
+controlled acknowledgement reveal that option through surrounding scroll viewports. Pointer release must
+match the pressed option; model/layout changes and cancelled gestures cannot activate a stale choice.
+
+Vertical layout uses `optionHeight` (default 20) plus `gap` between rows. Horizontal layout gives each option
+an equal share of the available width, with the same gaps. `padding` applies around the group. Allow enough
+height for vertical choices; wrap a radio with automatic height in a `scroll` node for a longer group.
+
+```lua
+betamoon.client.ui.screens:add {
+  key = "mymod:settings",
+  state = { mode = { type = "string", default = "normal" } },
+  root = {
+    type = "radio", width = 200,
+    options = {
+      { key = "normal", label = "Normal" },
+      { key = "hard", label = "Hard" }
+    },
+    bind = function(view) return { selectedKey = view.state:get("mode") } end,
+    on = { change = function(ctx, event) ctx.state:set("mode", event.value) end }
+  }
+}
+```
+
+Radio templates promise `options` and `focus` parts. `view.metrics.radioOptions` contains the options'
+`key`, local `x`/`y`/`width`/`height`, and `focusTarget` in declaration order. Paint labels, selected markers
+and a focused alternative using these bounds and `view.props.options`/`selectedKey`; the hit protocol stays
+with the control.
 
 ### Numeric stepper
 
@@ -380,12 +424,12 @@ Interaction overrides cannot change font or padding metrics. A theme has at most
 `templates[name] = {parts = {...}, paint = function(view) ... end}` replaces appearance while retaining the
 control's behavior and hit protocol. The node's `template` defaults to its control kind. Required parts are
 content/focus for button, checkbox and choice; content/focus/decrement/increment for stepper;
-track/thumb/focus for slider; content/caret/selection/focus for
+options/focus for radio; track/thumb/focus for slider; content/caret/selection/focus for
 textbox. The declaration promises these parts are drawn by the replacement.
 
 The read-only template view contains kind, width, height, props, font, resolved scalar styles and text/editor
 metrics. `props.fraction` is the normalized slider/progress fraction. Metrics contain lineHeight, textWidth,
-padding, stepperButtonWidth for steppers and, for editors, caretX/selectionLeft/selectionRight. Return one prepared command list or a map
+padding, stepperButtonWidth for steppers, radioOptions for radios and, for editors, caretX/selectionLeft/selectionRight. Return one prepared command list or a map
 with a required `default` list and up to 64 complete alternatives. Alternatives use interaction selectors and
 optional `caret`. Java selects hover/press/focus/selection/caret states without invoking Lua during paint.
 Templates cannot replace hit regions; use custom leaf components for custom geometry and input.
