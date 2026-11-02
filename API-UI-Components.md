@@ -32,7 +32,7 @@ Choose exactly one node form:
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
 Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
-`choice`, `slider`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
+`choice`, `slider`, `stepper`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
 
@@ -53,7 +53,8 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `text`, `image` | Text for text-bearing controls; image is a prepared drawable name. |
 | `selected` | Checkbox boolean. |
 | `options`, `value` | Choice labels and 1-based selected index. |
-| `value`, `minimum`, `maximum`, `step`, `orientation` | Slider/progress values; horizontal/vertical. |
+| `value`, `minimum`, `maximum`, `step` | Slider/stepper/progress numeric settings. |
+| `orientation` | Slider/progress: horizontal or vertical. |
 | `maximumLength` | Textbox character limit 0..65536, default 4096. |
 | `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed collection controls below. |
 | `headerHeight`, `sortColumn`, `sortDirection`, `filter`, `scrollX` | Table header, projection and horizontal position settings below. |
@@ -63,10 +64,39 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `bind`, `transition` | Reactive partial targets and [animation policy](API-GUI-Presentation). |
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
 
-Buttons emit `activate`; checkboxes/choices/sliders/textboxes emit `change` with `event.value`.
+Buttons emit `activate`; checkboxes/choices/sliders/steppers/textboxes emit `change` with `event.value`.
 A bound value is controlled: update its state/data source in the change handler. Unbound controls keep their
 local value/draft through compatible refresh. Keyboard focus, Tab/Shift-Tab, activation keys, slider stepping,
 textbox selection/clipboard and pointer capture use the same control behavior across themes.
+
+### Numeric stepper
+
+`stepper` shows a numeric value between decrement/increment targets. `text` is an optional prefix, such as
+`"Amount "`. It uses one Tab stop. Click the left/right target, use Left/Down or Right/Up (also numpad -/+),
+or use Page Up/Down to move ten steps. Home/End select the first/final available step. Clicking the center
+focuses the control. Releasing on another region, cancellation, or intervening value/range changes cancels
+the pressed operation. Reaching an unchanged endpoint emits no `change`.
+
+`minimum`/`maximum` default to 0/100 and accept finite values from -1e12 to 1e12 in ascending order.
+`step` defaults to 1 and accepts 0.000001..1e12. Values clamp to the bounds and snap to the nearest step
+from `minimum`, with decimal midpoints choosing the higher step. Decimal formatting avoids accumulated
+binary rounding digits. The value is discrete; it does not support a numeric transition.
+
+`on.change` receives the proposed number as `event.value` and may return false to reject it. Bind `value`
+for controlled positioning and acknowledge the proposal in its source. Unbound values survive compatible
+refresh. Complete local-state admission runs before the handler, including inside collection rows.
+
+```lua
+local quantity = {
+  type = "stepper", width = 160, text = "Amount ",
+  minimum = 0, maximum = 64, step = 0.5, value = 1,
+  on = { change = function(ctx, event) ctx.state:set("amount", event.value) end }
+}
+```
+
+A custom stepper template promises `content`, `focus`, `decrement` and `increment` parts. The target width
+is `view.metrics.stepperButtonWidth` on each side; center content fills the remainder. `view.props.value`
+contains the accepted snapped value, including controlled values.
 
 ### Grid
 
@@ -349,12 +379,13 @@ Interaction overrides cannot change font or padding metrics. A theme has at most
 
 `templates[name] = {parts = {...}, paint = function(view) ... end}` replaces appearance while retaining the
 control's behavior and hit protocol. The node's `template` defaults to its control kind. Required parts are
-content/focus for button, checkbox and choice; track/thumb/focus for slider; content/caret/selection/focus for
+content/focus for button, checkbox and choice; content/focus/decrement/increment for stepper;
+track/thumb/focus for slider; content/caret/selection/focus for
 textbox. The declaration promises these parts are drawn by the replacement.
 
 The read-only template view contains kind, width, height, props, font, resolved scalar styles and text/editor
 metrics. `props.fraction` is the normalized slider/progress fraction. Metrics contain lineHeight, textWidth,
-padding and, for editors, caretX/selectionLeft/selectionRight. Return one prepared command list or a map
+padding, stepperButtonWidth for steppers and, for editors, caretX/selectionLeft/selectionRight. Return one prepared command list or a map
 with a required `default` list and up to 64 complete alternatives. Alternatives use interaction selectors and
 optional `caret`. Java selects hover/press/focus/selection/caret states without invoking Lua during paint.
 Templates cannot replace hit regions; use custom leaf components for custom geometry and input.
