@@ -32,7 +32,7 @@ Choose exactly one node form:
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
 Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
-`choice`, `radio`, `slider`, `stepper`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
+`choice`, `radio`, `slider`, `stepper`, `textbox`, `textarea`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
 
@@ -56,19 +56,60 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `value`, `minimum`, `maximum`, `step` | Slider/stepper/progress numeric settings. |
 | `orientation` | Slider/progress/radio: horizontal or vertical; radio defaults vertical. |
 | `optionHeight` | Radio: option row height 1..1024, default 20. |
-| `maximumLength` | Textbox character limit 0..65536, default 4096. |
+| `maximumLength` | Textbox/textarea limit in UTF-16 units, 0..65536, default 4096. |
+| `wrap` | Textarea: wrap to viewport width (default true); false enables horizontal scrolling. |
 | `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed collection controls below. |
 | `headerHeight`, `sortColumn`, `sortDirection`, `filter`, `scrollX` | Table header, projection and horizontal position settings below. |
 | `direction`, `contentWidth`, `contentHeight`, `scrollX`, `scrollY` | Scroll viewport settings below. |
-| `scrollbars` | Scroll/list/tree/table: show default tracks/thumbs (default true); false keeps wheel/keyboard behavior. |
+| `scrollbars` | Scroll/list/tree/table/textarea: show default tracks/thumbs (default true); false keeps wheel/keyboard behavior. |
 | `on` | Named semantic handlers `(ctx, event)`, returning boolean or nil. |
 | `bind`, `transition` | Reactive partial targets and [animation policy](API-GUI-Presentation). |
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
 
-Buttons emit `activate`; checkboxes/choices/radios/sliders/steppers/textboxes emit `change` with `event.value`.
+Buttons emit `activate`; checkboxes/choices/radios/sliders/steppers/textboxes/textareas emit `change` with `event.value`.
 A bound value is controlled: update its state/data source in the change handler. Unbound controls keep their
 local value/draft through compatible refresh. Keyboard focus, Tab/Shift-Tab, activation keys, slider stepping,
 textbox selection/clipboard and pointer capture use the same control behavior across themes.
+
+### Multiline text area
+
+`textarea` edits plain text in a viewport, defaulting to 160x60 GUI pixels. `text` supplies its initial or
+controlled value. CRLF and CR line endings normalize to LF before checking `maximumLength`; tabs display
+as four spaces. Text is literal, including Minecraft formatting characters. The node accepts no children.
+
+Enter and Shift+Enter insert a newline. Tab/Shift+Tab move focus; leaving an edited field emits `commit`
+with its draft as `event.value`. This commits the field draft; use a separate button/action to save or submit
+a form. Arrow keys move the caret, Home/End move within a visual line, Ctrl+Home/End move to document
+boundaries, and Page Up/Down move by the visible height. Hold Shift to select, or drag with the pointer.
+Ctrl+A/C/X/V select all, copy, cut and paste. Escape cancels the unacknowledged draft.
+
+`on.change` receives the proposed text. Returning false preserves the previous draft and marks the field
+invalid. `on.commit` may return false to retain an invalid draft for correction. Bind `text` for controlled
+editing and acknowledge changes in its source. Source acknowledgement preserves the caret/selection;
+a different external value while editing preserves the draft and marks a conflict. Local drafts, selection
+and scroll positions survive compatible refresh, including when a keyed collection row leaves the viewport.
+Changes must fit the containing row's [local-state budgets](#lists-and-trees) before handlers run.
+
+`wrap = true` reflows at the viewport width. With `wrap = false`, use the horizontal bar or Shift+wheel
+to scroll long lines. Ordinary wheel input scrolls vertically; keyboard editing reveals the caret.
+`scrollbars = false` hides the bars while preserving wheel and keyboard input.
+
+```lua
+local notes = {
+  type = "textarea", key = "notes", width = 240, height = 100,
+  text = "First line\nSecond line", maximumLength = 8192,
+  on = {
+    commit = function(ctx, event) ctx.state:set("notes", event.value) end
+  }
+}
+```
+
+Declare a string state field named `notes` when using this commit handler. A custom template promises
+`content`, `caret`, `selection` and `focus` parts. `view.props.text` contains the current draft.
+`view.metrics.textarea` contains control-local `viewport` and clipped `caret` rectangles
+(`x`, `y`, `width`, `height`), accepted `scrollX`/`scrollY`, visible `lines` text runs (`text`, `x`, `y`), and
+clipped `selection` rectangles. A visual line may contain multiple runs. Paint each run separately and
+clip text commands to `viewport`; offsets are already applied. A caret outside the viewport has zero size.
 
 ### Keyed radio selection
 
@@ -425,11 +466,12 @@ Interaction overrides cannot change font or padding metrics. A theme has at most
 control's behavior and hit protocol. The node's `template` defaults to its control kind. Required parts are
 content/focus for button, checkbox and choice; content/focus/decrement/increment for stepper;
 options/focus for radio; track/thumb/focus for slider; content/caret/selection/focus for
-textbox. The declaration promises these parts are drawn by the replacement.
+textbox and textarea. The declaration promises these parts are drawn by the replacement.
 
 The read-only template view contains kind, width, height, props, font, resolved scalar styles and text/editor
 metrics. `props.fraction` is the normalized slider/progress fraction. Metrics contain lineHeight, textWidth,
-padding, stepperButtonWidth for steppers, radioOptions for radios and, for editors, caretX/selectionLeft/selectionRight. Return one prepared command list or a map
+padding, stepperButtonWidth for steppers, radioOptions for radios, caretX/selectionLeft/selectionRight for
+textboxes, and textarea viewport/text-run metrics described above. Return one prepared command list or a map
 with a required `default` list and up to 64 complete alternatives. Alternatives use interaction selectors and
 optional `caret`. Java selects hover/press/focus/selection/caret states without invoking Lua during paint.
 Templates cannot replace hit regions; use custom leaf components for custom geometry and input.
