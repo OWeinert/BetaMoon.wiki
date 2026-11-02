@@ -31,7 +31,7 @@ Choose exactly one node form:
 - `{component = "mymod:counter", props = {...}, slots = {...}}` for a reusable instance.
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
-Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
+Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
 `choice`, `slider`, `textbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
@@ -57,6 +57,7 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `list`, `tree`,
 | `maximumLength` | Textbox character limit 0..65536, default 4096. |
 | `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed collection controls below. |
 | `headerHeight`, `sortColumn`, `sortDirection`, `filter` | Table header and projection settings below. |
+| `direction`, `contentWidth`, `contentHeight`, `scrollX`, `scrollY`, `scrollbars` | Scroll viewport settings below. |
 | `on` | Named semantic handlers `(ctx, event)`, returning boolean or nil. |
 | `bind`, `transition` | Reactive partial targets and [animation policy](API-GUI-Presentation). |
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
@@ -89,6 +90,64 @@ are omitted. Grids with `grow` share a row's remaining width with other growing 
 Column settings can be bound and change without replacing the control tree. Conflicting modes, gaps that
 do not fit the available width, and content taller than 16384 GUI pixels are rejected. Responsive columns
 suit changing viewport widths. A rejected reactive layout retains the accepted geometry and focus.
+
+### Scroll viewports
+
+`scroll` clips one concrete child tree. Use a `column`, `row` or `grid` as that child to group content.
+The child remains the same control tree while scrolling, so editors retain drafts and selection.
+Set a viewport `height` or size it through its parent layout. The viewport supports:
+
+| Field | Contract |
+| --- | --- |
+| `direction` | `vertical` (default), `horizontal`, or `both`. |
+| `contentWidth`, `contentHeight` | 0 measures the child; 1..16384 sets an explicit bounded content extent. Content fills at least the viewport. |
+| `scrollX`, `scrollY` | Initial or controlled integer offsets, 0..16384; clamped to available content and enabled axes. |
+| `scrollbars` | Show default tracks/thumbs (default true). False keeps wheel and keyboard behavior. |
+
+Measured scrolling axes are bounded to 16384 pixels. Oversized measured content rejects a reactive update
+and retains accepted geometry; use [virtual collection controls](#lists-and-trees) for larger data sets.
+Non-scrolling axes use the viewport constraints. A responsive grid in a vertical viewport reflows at its
+available width; give a horizontally scrolling responsive grid an explicit content width when appropriate.
+
+```lua
+betamoon.client.ui.screens:add {
+  key = "mymod:scrolling_settings",
+  state = { offset = { type = "integer", default = 0, min = 0, max = 16384 } },
+  root = {
+    type = "scroll", id = "viewport", width = 240, height = 100,
+    bind = function(view) return { scrollY = view.state:get("offset") } end,
+    on = { change = function(ctx, event) ctx.state:set("offset", event.value.scrollY) end },
+    children = {{ type = "column", gap = 6, children = {
+      { type = "button", text = "Audio", height = 28 },
+      { type = "button", text = "Video", height = 28 },
+      { type = "button", text = "Controls", height = 28 },
+      { type = "button", text = "Accessibility", height = 28 }
+    }}}
+  }
+}
+```
+
+`on.change` proposes `{scrollX = ..., scrollY = ...}` and may return false to reject movement. Bound axes
+require source acknowledgement, as in the example. Unbound positions are retained after interaction across
+compatible refresh and dormant row restoration, including a return to zero. Publication/restoration and
+resize clamping do not emit change callbacks. Programmatic element targets such as
+`instance:element("viewport"):set { scrollY = 40 }` use the same validated properties.
+
+Wheel scrolling uses the eligible axis; Shift-wheel selects horizontal scrolling. Exhausted or unmoving
+inner viewports let an eligible ancestor handle the gesture. Arrow keys, Page Up/Down and Home/End operate
+when the viewport has focus or a child leaves the key unhandled. Shift selects the horizontal axis for
+page/boundary keys; a sole overflowing horizontal axis is also selected automatically. Track clicks page;
+thumb dragging uses displayed geometry and cancels on replacement/reset/viewport changes.
+
+Tab and programmatic focus reveal controls through nested viewports and transforms. Pointer focus keeps
+the displayed click position stable. Scrolling cancels gestures on moving child controls. Fully clipped
+collections release realized rows and wait to run factories until their viewport becomes visible again.
+Nested scroll positions also count toward their containing row's state budget; refused changes keep the
+accepted viewport and can recover when capacity is freed.
+
+Themes/templates style the viewport; a custom scroll template declares the `focus` part. Its props include
+actual accepted `scrollX`/`scrollY`, including unbound local positions. Hide the default bars when composing
+your own scrollbar presentation with controlled offsets and custom drawing/input components.
 
 ### Lists and trees
 
