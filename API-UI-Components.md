@@ -56,8 +56,9 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `value`, `minimum`, `maximum`, `step`, `orientation` | Slider/progress values; horizontal/vertical. |
 | `maximumLength` | Textbox character limit 0..65536, default 4096. |
 | `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed collection controls below. |
-| `headerHeight`, `sortColumn`, `sortDirection`, `filter` | Table header and projection settings below. |
-| `direction`, `contentWidth`, `contentHeight`, `scrollX`, `scrollY`, `scrollbars` | Scroll viewport settings below. |
+| `headerHeight`, `sortColumn`, `sortDirection`, `filter`, `scrollX` | Table header, projection and horizontal position settings below. |
+| `direction`, `contentWidth`, `contentHeight`, `scrollX`, `scrollY` | Scroll viewport settings below. |
+| `scrollbars` | Scroll/list/tree/table: show default tracks/thumbs (default true); false keeps wheel/keyboard behavior. |
 | `on` | Named semantic handlers `(ctx, event)`, returning boolean or nil. |
 | `bind`, `transition` | Reactive partial targets and [animation policy](API-GUI-Presentation). |
 | `theme`, `template`, `styleRef`, `variant`, `style` | Appearance below. |
@@ -168,6 +169,8 @@ The accepted rows remain usable. Ordinary state/data field limits still apply wh
 a `records` binding may return a separately held Lua record list.
 
 `rowHeight` is fixed at 1..1024 GUI pixels (default 20); `overscan` adds 0..8 rows on either side (default 1).
+Overflowing collections show a vertical track/thumb. Dragging and track paging retain the bounded row window;
+`scrollbars = false` hides the bars while preserving wheel and keyboard input.
 Only the visible/overscan window runs row factories. A window supports at most 512 rows; choose a suitable
 row height for the viewport. A screen and its dialogs share limits of 1024 live rows and 8192 row elements.
 
@@ -228,8 +231,8 @@ Set a viewport height that includes its header (`headerHeight = 1..1024`, defaul
 | `width` | Integer fixed width 1..16384, or 0 for an equal flexible share (default). |
 
 Headers and default row cells share column widths. Fixed widths plus at least one pixel per flexible column
-must fit within 16384 content pixels. Wider content is clipped to the viewport; choose widths that fit the
-available space. The header stays fixed while rows scroll. Default cells show primitive values, with empty
+must fit within 16384 content pixels. Wider content has a horizontal scrollbar: header and body move together,
+while the header stays pinned vertically. Default cells show primitive values, with empty
 text for missing values. Declared fields cannot contain records/lists. Custom rows may use other structured
 record data and provide their own controls.
 
@@ -246,6 +249,18 @@ local scores = {
   }
 }
 ```
+
+`scrollX` is the initial horizontal offset (integer 0..16384), clamped to available content. Unbound movement
+is local and survives compatible refresh. Bind it for controlled positioning and acknowledge `on.scroll`
+proposals, whose `event.value` is `{scrollX = ...}`; returning false rejects movement. Selection still uses
+`on.change`. Position changes must fit a containing custom row's state budget before the handler runs.
+
+Shift-wheel scrolls the nearest eligible horizontal viewport. With table focus, Left/Right scroll horizontally;
+Shift-Page Up/Down pages and Shift-Home/End reaches the horizontal boundaries. Up/Down and unmodified
+page/boundary keys retain row navigation. Custom row controls keep their own key handling. Track clicks page
+and thumbs drag; `scrollbars = false` hides both axes. Template `scrollX` values reflect the accepted position.
+Column/viewport changes clamp offsets and cancel outdated thumb gestures. Failed row replacements keep the
+accepted columns and content width until the replacement succeeds.
 
 Collection wrappers count toward the document's 8192-element allowance. A table reserves its header's full
 64-column capacity up front, including inside a custom row, so reactive column growth stays within the
