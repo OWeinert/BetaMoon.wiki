@@ -38,8 +38,72 @@ An invalid replacement leaves the usable previous screen in place.
 | `ui.screens:current()` | Current root owned by the caller, or nil. |
 
 Unknown fields and invalid values raise errors. Another owner's definition cannot be replaced or opened.
-An unknown native screen, inventory, recovery screen or already managed root refuses a new root with
+An unsupported native screen, inventory, recovery screen or already managed root refuses a new root with
 `screen_busy`. A world-context screen without a healthy local single-player world returns `world_unavailable`.
+
+## Native menu contributions
+
+`ui.menus` attaches an owned registered screen to a supported native menu. Registration alone changes
+nothing; keep the handle returned by `activate` and close it when the contribution is no longer needed.
+Activation requires the BetaMoon Java agent; engine recovery controls remain available without it.
+A page opened from a supported menu returns there when closed, provided its world/player environment is still valid.
+
+```lua
+local ui = betamoon.client.ui
+ui.screens:add {
+  key = "mymod:menu_button",
+  root = { type = "button", height = 20, text = "Options",
+    on = { activate = function(ctx)
+      if ctx.menu:enabled("options") then ctx.menu:action("options") end
+    end }
+  }
+}
+ui.menus:add {
+  key = "mymod:main_button", target = "minecraft:main",
+  screen = "mymod:menu_button", region = "actions"
+}
+local menu = ui.menus:activate("mymod:main_button")
+```
+
+| Function | Behavior |
+| --- | --- |
+| `ui.menus:add(definition)` | Register/replace owned metadata referencing an owned screen. Returns metadata. |
+| `ui.menus:get(key)` | Metadata, or nil when unregistered. |
+| `ui.menus:getRequired(key)` | Metadata; fails when unregistered. |
+| `ui.menus:activate(key)` | Explicit owned claim; duplicate active claims for the same key are refused. |
+| `claim:status()`, `claim:reason()` | `queued`, `active`, `suspended`, `refused`, or `closed`; optional reason. |
+| `claim:instance()` | Prepared active attached screen instance, or nil. |
+| `claim:close()` | Immediately releases input/replacement eligibility, then disposes at the logical boundary. |
+
+Definitions require `key`, `target`, and `screen`. Additive `region` is `actions` (default) or `footer`.
+`before`/`after` contain up to 32 contribution keys in the same target/region. Unconstrained entries sort by
+canonical key; unknown anchors refuse the affected contribution. Regions avoid native controls and reserve
+engine recovery content. Multiple entries divide the region in order; insufficient space gives `region_capacity`.
+Use a shared scroll node inside a region for longer content.
+
+`replace = true` selects `content`, with optional integer `priority` from -10000 to 10000 (default zero).
+Replacements support main/pause menus. Higher priority wins; ties sort by canonical key. A replacement
+suppresses native controls only after a usable rendered frame. Failure, close or unload restores native UI
+or the next eligible replacement. Covered replacements retain bounded local state while this native menu
+instance exists; their transient dialogs/actions are dismissed. Leaving the menu disposes attached instances;
+requested claims return to `queued` and can attach on the next visit. Changing contribution metadata rebuilds
+its attached instance. After fixing a refused document, close/reactivate its claim to retry. Shared host limits include retained documents and virtual rows.
+
+| Target | Typed `ctx.menu:action(name)` commands |
+| --- | --- |
+| `minecraft:main` | `options`, `worlds`, `multiplayer`, `texture_packs`, `quit` |
+| `minecraft:pause` | `options`, `disconnect`, `resume`, `achievements`, `statistics` |
+| `minecraft:options` | `back`, `controls`, `video` |
+| `minecraft:world_select` | `back`, `play`, `delete`, `create`, `rename` |
+| `betamoon:world_create` | `back`, `create` |
+
+Commands use the native button flow and recheck availability at dispatch. `ctx.menu:enabled(name)` reads
+current availability; `ctx.menu:action(name)` returns an action ticket or nil/reason through the same deferred
+client-action rules as screen requests. The menu context expires with its callback. Contributions may open
+ordinary full pages with `ui.screens:open`; attached `push`/`replace` navigation returns
+`attached_navigation_unavailable`. Dialogs/popovers remain in the native menu's shared scene.
+Unsupported modded subclasses and protected recovery/binding screens retain their native interface.
+Engine Scripts/update recovery content remains above custom replacements.
 
 ## Screen definition
 
