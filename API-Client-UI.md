@@ -95,6 +95,7 @@ update/query contexts and publish detached data. Do not keep scoped native objec
 | `:replace(key, options?)` | Queue an owned successor without adding history. |
 | `:back()` | Boolean: restore an eligible predecessor; close when no predecessor remains. |
 | `:dialog(key, options?)` | Queue an owned modal document in the same native screen; returns instance or nil/reason. |
+| `:popover(key, anchor, options?)` | Queue an owned document beside a visible local/exported element ID; returns instance or nil/reason. |
 | `:element(id)` | Local/exported element handle with set/animate/override/clearOverride/cancel/finish/refresh/get/target. |
 
 History contains detached values and eligible focus IDs. It is discarded across environment/owner changes.
@@ -102,6 +103,12 @@ Dialogs have independent state, data, actions and resource lifetimes. Modal focu
 Escape closes it and restores an eligible opener. Closing a parent closes its descendants. Dialogs can open
 nested dialogs and close/back; push/replace returns `dialog_navigation_unavailable`. They share the root's
 pause policy. Native screen replacement always wins over queued scripted navigation.
+
+Popovers share dialog ownership, action authority and the 32-document limit. Their content fits the viewport,
+appearing below the anchor when space permits and above it otherwise. They trap focus without dimming the
+screen. Escape, an outside click or Tab dismisses them; Tab continues to the next control. Closing restores
+an eligible opener. Hiding, removing or retiring the anchor closes its popover. A missing anchor raises an
+error; an anchor that becomes unavailable during activation cannot acquire input.
 
 ## Declared actions
 

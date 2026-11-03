@@ -32,7 +32,7 @@ Choose exactly one node form:
 - `{slot = "body"}` inside a component builder for supplied content; optional 1-based `index` selects a child.
 
 Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list`, `tree`, `table`, `overlay`, `spacer`, `divider`, `button`, `checkbox`,
-`choice`, `radio`, `slider`, `stepper`, `textbox`, `textarea`, `numberbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
+`choice`, `radio`, `dropdown`, `contextmenu`, `tabs`, `slider`, `stepper`, `textbox`, `textarea`, `numberbox`, `progress`, `dialog`, `tooltip`. `dialog` is a styled node; open a modal using
 `instance:dialog(...)`. Children use declaration order. Component instances accept named slots instead of
 `children`. Slots retain the supplying caller's state, IDs and event ownership.
 
@@ -52,11 +52,12 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `enabled`, `opacity` | Input eligibility; opacity 0..1, zero is ineligible. |
 | `text`, `image` | Text for text-bearing controls; image is a prepared drawable name. |
 | `selected` | Checkbox boolean. |
-| `options`, `value` | Choice labels and 1-based selected index; radio uses keyed options and `selectedKey` below. |
+| `options`, `value` | Choice labels and 1-based selected index; radio/tabs/dropdown/contextmenu use keyed options and `selectedKey`. |
 | `value`, `minimum`, `maximum`, `step` | Slider/stepper/numberbox/progress numeric settings. |
 | `orientation` | Slider/progress/radio: horizontal or vertical; radio defaults vertical. |
 | `optionHeight` | Radio: option row height 1..1024, default 20. |
 | `maximumLength` | Textbox/textarea limit in UTF-16 units, 0..65536, default 4096. |
+| `presentation`, `indeterminate`, `segments` | Progress presentations described below. |
 | `wrap` | Textarea: wrap to viewport width (default true); false enables horizontal scrolling. |
 | `records`, `row`, `rowState`, `rowHeight`, `overscan`, `selectedKey`, `expandedKeys` | Keyed collection controls below. |
 | `headerHeight`, `sortColumn`, `sortDirection`, `filter`, `scrollX` | Table header, projection and horizontal position settings below. |
@@ -187,6 +188,57 @@ Radio templates promise `options` and `focus` parts. `view.metrics.radioOptions`
 `key`, local `x`/`y`/`width`/`height`, and `focusTarget` in declaration order. Paint labels, selected markers
 and a focused alternative using these bounds and `view.props.options`/`selectedKey`; the hit protocol stays
 with the control.
+
+### Dropdowns, context menus and tabs
+
+`dropdown`, `contextmenu` and `tabs` use the same keyed option records, limits and `selectedKey` contract as
+radio groups. Selection emits `change` with the option key; returning false refuses it. Bound selection
+requires source acknowledgement. Local selection survives compatible refresh and keyed row retirement.
+
+A dropdown opens with a left click, Enter, Space or an arrow key. Arrows/Home/End move the menu highlight,
+skipping disabled entries; Enter/Space or a click commits the highlighted choice. Highlighting alone emits
+no change. Context menus open with right click, the Menu key or Shift+F10; Enter/Space/arrows also open a
+focused context-menu control. Their popup is fitted around the pointer or keyboard anchor and scrolls when
+more than six options are present. Escape/outside click dismiss without choosing; Tab dismisses and moves
+focus onward. Background gestures stay consumed through dismissal. A still-eligible opener regains focus.
+Changing options or retiring the opener dismisses the menu. Trigger controls default to 120x20 and accept
+no children. `text` supplies the caption when selection is empty. Trigger templates promise `content`/`focus`;
+the menu inherits the trigger's colors and font.
+
+Tabs form one keyboard focus stop. Left/Right or Up/Down select the next enabled tab, Home/End choose the
+first/last, and Tab moves into the surrounding interface. Their default orientation is horizontal; `gap`,
+`padding` and `optionHeight` work as for radio groups. A tab header uses `options`/`focus` template parts and
+`view.metrics.radioOptions`. Compose content with ordinary sibling nodes: bind each section's `visibility`
+to `"visible"` or `"collapsed"` from the selected key. This retains section state through tab changes.
+
+```lua
+local displayMode = {
+  type = "dropdown", text = "Choose a mode", selectedKey = "normal",
+  options = { { key = "normal", label = "Normal" }, { key = "compact", label = "Compact" } },
+  on = { change = function(ctx, event) ctx.state:set("mode", event.value) end }
+}
+```
+
+Declare a string state field named `mode` when using this handler. For arbitrary anchored content rather
+than options, use [registered-screen popovers](API-Client-UI#navigation-and-dialogs).
+
+### Progress and status presentations
+
+`progress` accepts `minimum`, `maximum` and `value`; values clamp to the range. A reversed range fails and
+equal endpoints produce zero fill. `presentation` selects `linear` (default), `segmented`, `radial` or `label`.
+Segmented fill uses `segments = 1..256` (default 10), including partial segments. Linear/segmented controls
+support horizontal or vertical `orientation`. Radial gauges fill clockwise from the top and default to 64x64.
+Labels display `text` as a prefix followed by the accepted value and maximum. Ordinary bars default to
+100x8 (8x100 vertically); labels use the font's line height.
+
+`indeterminate = true` replaces measured fill with a repeating Java-clock indicator: a moving bar, segment
+or rotating quarter-circle; labels show the prefix followed by `...`. The default period is 1.2 seconds.
+These passive controls acquire no input. Custom templates receive `props.presentation`, `indeterminate`,
+`segments` and normalized `fraction` alongside the numeric range and can replace their appearance.
+
+```lua
+local charge = { type = "progress", presentation = "radial", minimum = 0, maximum = 100, value = 62.5 }
+```
 
 ### Numeric stepper
 
@@ -499,7 +551,7 @@ Interaction overrides cannot change font or padding metrics. A theme has at most
 `templates[name] = {parts = {...}, paint = function(view) ... end}` replaces appearance while retaining the
 control's behavior and hit protocol. The node's `template` defaults to its control kind. Required parts are
 content/focus for button, checkbox and choice; content/focus/decrement/increment for stepper;
-options/focus for radio; track/thumb/focus for slider; content/caret/selection/focus for
+options/focus for radio/tabs; content/focus for dropdown/contextmenu; track/thumb/focus for slider; content/caret/selection/focus for
 textbox, textarea and numberbox. The declaration promises these parts are drawn by the replacement.
 
 The read-only template view contains kind, width, height, props, font, resolved scalar styles and text/editor
