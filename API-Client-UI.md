@@ -154,9 +154,11 @@ include a one-pixel margin. Coordinates must be integers, at least one, and all 
 without overlap. An invalid layout refuses without changing items. A panel that does not fit the viewport
 suspends with `viewport_capacity` and can resume after resize.
 
-An attached screen's callbacks receive `ctx.inventory:layout()`: a read-only detached snapshot containing
+An attached screen's callbacks and bindings receive `ctx.inventory:layout()`: a read-only detached snapshot containing
 global `panel`, panel-local `preview`, `slots` and `displayed`. Each rectangle has x/y/width/height; each slot
-also has id/group/index. The method expires with its callback. Authored content uses the screen viewport;
+also has id/group/index. Reusable component callbacks can read this snapshot too. The method expires with
+its callback; its detached result stays readable. Unchanged layout publications are shared across bindings.
+Authored content uses the screen viewport;
 use the published panel geometry to position it. Content paints below native items, dialogs above items and
 below the native cursor stack. Inventory hosts support `native_inventory` and `native_items` requirements.
 
