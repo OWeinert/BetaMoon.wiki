@@ -105,6 +105,72 @@ ordinary full pages with `ui.screens:open`; attached `push`/`replace` navigation
 Unsupported modded subclasses and protected recovery/binding screens retain their native interface.
 Engine Scripts/update recovery content remains above custom replacements.
 
+## Player inventory presentation
+
+`ui.inventories` customizes the native player inventory in a local single-player world. The Java agent is
+required for activation. Registration alone changes nothing. Native container identities, recipes, armor
+rules, left/right/shift clicks, cursor stacks, outside drops and close behavior stay with Minecraft.
+Inventory subclasses supplied by other mods retain their own presentation.
+
+```lua
+local ui = betamoon.client.ui
+ui.inventories:add {
+  key = "mymod:inventory",
+  panel = { width = 200, height = 200 },
+  groups = { hotbar = { x = 12, y = 178 } },
+  background = "panel", preview = { visible = false }
+}
+local claim = ui.inventories:activate("mymod:inventory")
+```
+
+| Function | Behavior |
+| --- | --- |
+| `ui.inventories:add(definition)` | Register/replace owned metadata; returns key, priority and optional screen. |
+| `ui.inventories:get(key)` | Metadata or nil when unregistered. |
+| `ui.inventories:getRequired(key)` | Metadata; errors when unregistered. |
+| `ui.inventories:activate(key)` | Request an owned presentation claim. |
+| `claim:status()` | queued, active, suspended, refused or closed. |
+| `claim:reason()` | Optional suspension/refusal reason. |
+| `claim:instance()` | Attached registered-screen instance, or nil for a layout-only profile. |
+| `claim:close()` | Revoke eligibility immediately; restore owned geometry at the next paint boundary. |
+
+| Definition field | Values and defaults |
+| --- | --- |
+| `key` | Required canonical owned key. |
+| `screen` | Optional owned registered screen for controls, state, resources, dialogs and declared actions. |
+| `priority` | Integer -10000..10000; default zero. Higher wins, then canonical key. |
+| `panel` | Optional integer width/height, 36..4096; omitted dimensions retain native size. Centered by Minecraft. |
+| `groups` | Panel-local first item `{x,y}` for output, crafting, armor, storage or hotbar. Native spacing is 18 pixels. |
+| `positions` | Individual panel-local item positions keyed by semantic ID, such as `hotbar/1`; override groups. |
+| `background` | panel (default), native or none. Native artwork requires the original 176x166 panel and slot positions. |
+| `backgroundImage` | Optional prepared image/drawable resource name from screen. |
+| `slotFrames` | Default true, or false with native artwork. |
+| `craftingLabel` | Default true; follows the crafting group. |
+| `preview` | visible (default true), x/y (21/15), width/height (60/60, range 1..256). |
+
+Semantic IDs use one-based indices: `output/1`, `crafting/1`..`4` (two columns), `armor/1`..`4` (top to bottom),
+`storage/1`..`27` (nine columns), `hotbar/1`..`9`. Item rectangles are 16x16; native hit regions are 18x18 and
+include a one-pixel margin. Coordinates must be integers, at least one, and all hit regions must fit the panel
+without overlap. An invalid layout refuses without changing items. A panel that does not fit the viewport
+suspends with `viewport_capacity` and can resume after resize.
+
+An attached screen's callbacks receive `ctx.inventory:layout()`: a read-only detached snapshot containing
+global `panel`, panel-local `preview`, `slots` and `displayed`. Each rectangle has x/y/width/height; each slot
+also has id/group/index. The method expires with its callback. Authored content uses the screen viewport;
+use the published panel geometry to position it. Content paints below native items, dialogs above items and
+below the native cursor stack. Inventory hosts support `native_inventory` and `native_items` requirements.
+
+The first complete displayed frame makes a claim active. Covered claims retain bounded document state;
+their dialogs/actions are dismissed. Fault, close or unload revokes custom input immediately. Geometry is
+restored before the next native frame; slot clicks wait for matching displayed geometry. Escape exits through
+Minecraft unless a modal layer closes first. Focused text controls may consume the inventory hotkey.
+Leaving the native inventory releases attached documents and returns requested claims to queued. Reopening
+creates fresh document state. Foreign geometry edits produce `geometry_conflict`; only still-owned values
+are restored. Close/reactivate a refused claim after correcting its definition.
+
+Limits: 128 registered profiles; 32 requested claims globally and eight per owner. Attached documents share
+the host's element/row limits. Native slot scaling, rotation and inventory-rule changes are outside this API.
+
 ## Screen definition
 
 | Field | Values/default |
