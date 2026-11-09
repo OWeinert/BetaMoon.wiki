@@ -173,6 +173,99 @@ are restored. Close/reactivate a refused claim after correcting its definition.
 Limits: 128 registered profiles; 32 requested claims globally and eight per owner. Attached documents share
 the host's element/row limits. Native slot scaling, rotation and inventory-rule changes are outside this API.
 
+## HUDs and crosshairs
+
+`ui.huds` composes registered screens over gameplay or explicitly selected menu contexts. A HUD can add
+content, hide native parts, replace native parts, or combine those choices. Register the owned screens first;
+registration alone acquires no rendering or input. Activation requires the BetaMoon Java agent.
+
+```lua
+local ui = betamoon.client.ui
+ui.screens:add {
+  key = "mymod:status",
+  root = { type = "text", anchorX = 0, anchorY = 0, x = 8, y = 8,
+    bind = function(view)
+      local snapshot = view.hud:snapshot()
+      return { text = "Health " .. tostring(snapshot.player.health) }
+    end
+  }
+}
+ui.components:add {
+  key = "mymod:dot", size = { width = 8, height = 8 },
+  paint = function(view)
+    return {{ op = "rect", x = 3, y = 3, width = 2, height = 2, color = "#FFFFFF" }}
+  end
+}
+ui.screens:add { key = "mymod:reticle", root = { component = "mymod:dot" } }
+ui.huds:add {
+  key = "mymod:status_hud", screen = "mymod:status", safeArea = false,
+  nativeParts = { crosshair = { replace = "mymod:reticle" } }
+}
+local claim = ui.huds:activate("mymod:status_hud")
+```
+
+Call activation from an allowed owner event/UI callback. Keep the returned claim to inspect or close it.
+
+| Function | Behavior |
+| --- | --- |
+| `ui.huds:add(definition)` | Register/replace owned metadata; returns key, optional screen, priority and interactive flag. |
+| `ui.huds:get(key)` | Metadata, or nil when unregistered. |
+| `ui.huds:getRequired(key)` | Metadata; fails when unregistered. |
+| `ui.huds:activate(key)` | Request an owned HUD; only one activation per definition. |
+| `ui.huds:capabilities()` | Read-only table of current native-hook support for each part. Unsupported shapes preserve native presentation. |
+| `claim:status()`, `claim:reason()` | Overall queued/active/suspended/refused/closed status and optional explanation. Active can mean additive content while a native claim is unavailable. |
+| `claim:parts()` | Read-only detached per-part status: queued, hidden, replaced, covered, unavailable, suspended, failed or closed. Unavailable explains `native_hook_unavailable` or `not_rendered`. |
+| `claim:instance(part?)` | Owned screen instance; omit part for additive content. Nil when that document is unavailable or covered. Use ordinary instance data/actions. |
+| `claim:close()` | Revoke its native/additive contributions and cursor immediately; presentation resources are disposed at the next logical boundary. |
+
+Definitions accept `key`, optional additive `screen`, `priority` (-10000..10000, default zero), `nativeParts`,
+`visibility`, `safeArea`, `interactive` and `regions`. At least an additive screen or native claim is required.
+Each native entry chooses exactly `{hide=true}` or `{replace="owned:screen"}`. Parts are `crosshair`, `hotbar`,
+`health`, `armor`, `breath` and `chat`. Replacements are passive full-viewport documents. Additive content
+paints by ascending priority then activation order; replacements select highest priority then latest
+activation. Hides combine independently. A selected replacement must prepare and paint successfully before
+native presentation is suppressed. Closing its owner or a drawing failure restores native fallback.
+
+Visibility defaults to `{contexts={"gameplay"}, debug=true, hideGui=false}`. Contexts also include `chat`,
+`inventory`, `pause` and `menu`. Gameplay contexts require a healthy local single-player world/player.
+Explicit menu visibility supports the main/world-selection/world-creation menus and managed script screens;
+protected controls, options, recovery and unsupported screens stay ineligible. `debug=false` hides the HUD
+with the debug display; `hideGui=true` permits additive content when Minecraft's Hide GUI is enabled.
+Native replacements run only when the corresponding native part is rendered. Breath follows the active
+fluid air-display policy; crosshair presentation does not change targeting. Native visual effects and
+achievement notifications retain their behavior.
+
+With `safeArea=true` (default), additive content uses the largest available rectangle after reserving native
+chat/hotbar, achievement/notification and recovery areas. It suspends if no space remains. Set false for
+full-viewport layout. HUD callbacks and bindings receive `ctx.hud.key` and
+`ctx.hud:snapshot()`: read-only detached `context`, `worldAvailable`, `hideGui`, `debug`, logical `viewport`,
+`safeArea`, and optional `player` observations. Player fields are `health`, `armor`, `air`, one-based
+`selectedSlot`, `onGround`, `x/y/z` and `motionX/motionY/motionZ`. Snapshot methods expire with the callback;
+copied values remain readable. Bindings and prepared painting observe logical snapshot changes. Gameplay
+mutation still requires a declared action with fresh authority.
+
+### Interactive HUD regions
+
+Set `interactive=true` and supply 1..32 local/exported element IDs in `regions` on an additive screen.
+Only those regions receive pointer input or keyboard traversal, using displayed transforms and clipping.
+Compatible native cursor screens enable eligible regions automatically; unhandled input continues to that
+native screen. Multiple HUDs receive input in reverse paint order. Passive content never captures input.
+
+| Claim method | Behavior |
+| --- | --- |
+| `claim:inputAvailable()` | Whether its painted regions can currently receive input. |
+| `claim:enterCursorMode()` | Explicit gameplay request; returns true or false plus a reason. Call from an input action or permitted UI event. |
+| `claim:leaveCursorMode()` | Release the gameplay cursor token owned by this claim. |
+| `claim:isCursorMode()` | Whether this claim owns that token. |
+
+One claim owns gameplay cursor mode at a time; other eligible interactive HUD regions can participate.
+It captures look, world actions, movement and inventory shortcuts, reconciles held inputs, and preserves
+unrelated input contexts. Escape dismisses an owned modal before leaving cursor mode. Focus loss, screen,
+world/player replacement, claim close, definition replacement, failure and owner unload release ownership.
+Cursor refusal reasons are `not_ready`, `not_interactive`, `native_cursor_available`, `cursor_busy`,
+`mouse_unavailable`, `client_unfocused` and `capture_capacity`. Native cursor screens need no gameplay token.
+There are 128 HUD definitions, 16 active claims globally and four active claims per owner.
+
 ## Screen definition
 
 | Field | Values/default |
