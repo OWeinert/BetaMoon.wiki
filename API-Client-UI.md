@@ -266,6 +266,85 @@ Cursor refusal reasons are `not_ready`, `not_interactive`, `native_cursor_availa
 `mouse_unavailable`, `client_unfocused` and `capture_capacity`. Native cursor screens need no gameplay token.
 There are 128 HUD definitions, 16 active claims globally and four active claims per owner.
 
+## Client notifications
+
+`ui.notifications` shows registered screen content in corner stacks, in supported menus and gameplay.
+Register the owned screen and its notification template, then show detached data from an allowed owner
+event/UI callback. The BetaMoon Java agent and a ready logical client boundary are required.
+
+```lua
+local ui = betamoon.client.ui
+ui.screens:add {
+  key = "mymod:notice_content",
+  data = { message = { type = "string", default = "" } },
+  root = { type = "text", width = 140,
+    bind = function(view) return { text = view.data:get("message") } end
+  }
+}
+ui.notifications:add { key = "mymod:notice", screen = "mymod:notice_content" }
+local notice, reason = ui.notifications:show("mymod:notice", {
+  data = { message = "Settings saved" }, duration = 5, dedupKey = "settings_saved"
+})
+if notice then notice:update { data = { message = "Settings updated" } } end
+```
+
+| Function | Behavior |
+| --- | --- |
+| `ui.notifications:add(definition)` | Register/replace an owned template; returns key, screen, dimensions, corner and interactive flag. |
+| `ui.notifications:get(key)` | Template metadata, or nil when unregistered. |
+| `ui.notifications:getRequired(key)` | Metadata; fails when unregistered. |
+| `ui.notifications:show(key, options?)` | Return a queued owned handle or nil plus an admission reason. Matching live owner/template/dedup keys reuse the notification ID. |
+| `notice:status()`, `notice:reason()` | queued/visible/exiting/dismissed/expired/cancelled/failed, and optional explanation. Queued includes preparation before its first successful paint. |
+| `notice:update(options?)` | Validate and apply an atomic typed patch; return true or false plus an admission reason. Omitted options preserve current values. |
+| `notice:dismiss()` | Revoke input and pending intents immediately; a displayed notification finishes a short exit transition. |
+| `notice:instance()` | Prepared owned screen instance, including while awaiting its first paint; nil when unavailable, exiting or terminal. |
+| `notice:inputAvailable()` | Whether its declared regions can currently receive input. |
+| `notice:enterCursorMode()`, `notice:leaveCursorMode()`, `notice:isCursorMode()` | The same explicit gameplay cursor ownership as HUD claims; ended notifications return `inactive` when entering. |
+
+Definitions accept `key`, owned registered `screen`, `width` (80..512, default 160), `height` (20..256,
+default 40), `corner` (default `top_right`), optional `interactive` and `regions`. Corners are `top_left`,
+`top_right`, `bottom_left` and `bottom_right`. Content uses ordinary components, themes and prepared/raw
+drawing. Columns narrow to fit the viewport; entries without enough room wait. Native achievements, chat,
+hotbar, debug and recovery areas retain their space. Notifications paint above additive HUD content without
+using a public HUD activation quota.
+
+| Show/update option | Behavior |
+| --- | --- |
+| `data` | Fields from the registered screen's typed data schema. A handle update merges a patch into its detached show/update data. |
+| `duration` | 0.5..60 seconds, default five; rounded to milliseconds. Visible lifetime starts after successful presentation. |
+| `corner` | Override the template/current corner. Moving an allocated entry checks waiting capacity before changing its old placement. |
+| `urgency` | `low`, `normal` (default), `high`; available as presentation metadata and does not bypass fair admission. |
+| `lifetime` | `client` (default) or `world`. Immutable after showing; world-bound entries require a healthy local world/player and cancel on world/player replacement. |
+| `dedupKey` | Optional 1..160-character key scoped to this owner/template. Immutable after showing. |
+| `restartDuration` | Defaults true for show/dedup and false for handle updates. Choose whether an update restarts visible lifetime. |
+| `pauseOnHover`, `pauseOnFocus` | Default false. Pause expiry while hovered/focused in an available interaction host. |
+
+There are 128 templates and at most 128 waiting entries globally/32 per owner, plus 12 allocated presentation
+slots: three per corner and six per owner. An allocated slot can still report queued until it can paint.
+Admission preserves each owner's FIFO order and rotates contending owners. Existing placements stay stable.
+Detached data is bounded to 16 KiB of text/1024 values per entry, 512 KiB estimated storage per owner and
+4 MiB overall. Invalid options/data raise errors without changing an existing notification. Ordinary
+show refusals include `client_unavailable`, `client_resources_unavailable`, `render_hook_unavailable`,
+`world_unavailable`, `queue_capacity`, `data_capacity`,
+`owner_expired`, `definition_changed` and `identity_changed`. Updates can also return `inactive`.
+Replacing template metadata affects future shows; an existing live dedup entry retains its template snapshot
+and returns `definition_changed` for a new registration. Dismiss it or choose a new dedup key.
+
+Client-scoped show/update data survives entering/leaving worlds by rebuilding its presentation. Screen
+instance state/data remains transient; use the notification handle's update operation for values that must
+survive those rebuilds. Owner unload cancels queued/displayed entries and their actions/transitions.
+Hidden or unavailable presentation pauses expiry. Protected/unsupported screens suspend script notifications;
+engine recovery messages use their own presentation and capacity. Native achievement behavior is preserved.
+
+Notification callbacks, bindings and prepared painting expose `ctx.notification:snapshot()`: read-only,
+detached `id`, template `key`, `corner` and `urgency`. Snapshot methods expire with their callback; copied
+values remain readable. Bindings observe metadata changes; animation/expiry needs no per-frame Lua callback.
+
+Templates are passive by default. Interactive templates declare 1..32 local/exported `regions`. Actions work
+in supported native cursor screens or explicit owned gameplay cursor mode; ordinary gameplay notifications
+do not capture look/attack input. The shared region, focus, modal dismissal and held-input rules described
+for HUDs apply. Exit/dismissal/failure and unload release input and cancel pending intents before disposal.
+
 ## Screen definition
 
 | Field | Values/default |

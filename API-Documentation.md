@@ -28,7 +28,7 @@ For issue reports, runtime logs, and registered-content exports, see [Debug tool
 
 | Reference | Covers |
 | --- | --- |
-| [Client screens](API-Client-UI) | Owned screens, menus, inventory presentation, HUDs, cursor regions, navigation and declared actions. |
+| [Client screens](API-Client-UI) | Owned screens, menus, inventory presentation, HUDs, notifications, cursor regions and declared actions. |
 | [UI components and themes](API-UI-Components) | Shared controls, layout, reusable components, styles and templates. |
 | [Prepared and raw drawing](API-UI-Drawing) | Command grammar, hit regions, fonts/images and explicit raw graphics. |
 
