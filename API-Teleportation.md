@@ -56,6 +56,7 @@ within ±30 million blocks and Y in `-64`–`4096`. Scaling is never applied to 
 | `dismount` | False; mounted requests refuse unless explicitly true. Dismount happens at commit. |
 | `cooldownTicks` | `10`, integer `0`–`1200`, after success. |
 | `platform` | Optional explicit non-destructive fallback below. |
+| `loading` | Optional [loading appearance](#loading-appearance), overriding the destination's default for this request. |
 | `onComplete` | Once-only completion for accepted requests, while the requesting script remains loaded. |
 
 Safe checks use the player's actual collision box, including slabs/custom shapes, and recheck after population.
@@ -67,6 +68,39 @@ Terrain preparation is spread over logical ticks and freezes ordinary gameplay. 
 screen reports terrain preparation and saving progress. It has no cancellation control; scripts can use
 [`ticket:cancel()`](#tickets-and-completion) before commit. Large searches can refuse with a budget reason even when
 a suitable point exists elsewhere; reduce the search or deliberately raise the relevant bounded options.
+
+### Loading appearance
+
+Set `loading` on a dimension declaration for its default appearance, or in request/return options for one
+transfer. Selection is the per-transfer appearance, then the current destination default, then Minecraft.
+Missing artwork or an unloaded appearance/asset owner selects the next prepared fallback. Styling never
+changes arrival, cancellation, saving or recovery behavior. A custom loading renderer supplied by another mod
+keeps its presentation.
+
+```lua
+loading = {
+    background = "example:loading/moon",
+    mode = "cover",
+    tint = "#FFCCDDEE",
+    titleColor = "#FFFFFFFF",
+    barColor = "#FF80C0FF"
+}
+```
+
+| Field | Values / default |
+| --- | --- |
+| `background` | Optional registered texture key or texture reference from `betamoon.assets.textures`; see [assets](API-Assets). Without it, use Minecraft's loading background. |
+| `mode` | `cover` with a background, `tile` otherwise. `cover` fills the viewport with centered cropping and preserves aspect ratio; `stretch` fills without preserving aspect ratio. |
+| `tileSize` | Tile width in logical pixels, integer `8`–`1024`, default `32`. Valid only for `tile`; tile height follows image aspect ratio. |
+| `tint` | Background tint, default `#FFFFFFFF` with an image or `#FF404040` otherwise. |
+| `titleColor`, `textColor` | Default `#FFFFFFFF`. |
+| `barColor`, `barBackgroundColor` | Default `#FF80FF80` and `#FF808080`. |
+
+Colors accept an ARGB integer, `#RRGGBB` or `#AARRGGBB`. Six-digit strings are opaque; numeric values retain
+their packed alpha. Backgrounds use prepared images; custom animated textures retain the prepared frame
+during the transfer. Staged preparation and blocking save/load progress share the appearance and adjust to
+the viewport and GUI scale. Loading has no Lua drawing callbacks, actions or Escape dismissal; recovery and
+rescue consent remain separate screens.
 
 ### Platforms
 

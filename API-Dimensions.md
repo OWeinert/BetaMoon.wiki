@@ -55,6 +55,10 @@ Numeric IDs are save-local: use keys for persistent identity and selectors.
 | `environment` | Independent world rules below; defaults to surface rules. |
 | `spawn` | Initial entry configuration below. |
 | `respawn` | Death destination below; defaults to Overworld. |
+| `loading` | Optional [loading appearance](API-Teleportation#loading-appearance) for entry and saved-dimension loading. Cosmetic edits do not change generation compatibility. |
+
+Loading appearance follows the current registered declaration, including from a saved world. Saved generation
+settings do not pin old artwork. `dimension:describe().loading` reports the current default when present.
 
 Seed modes are `derived` (optional string `salt`, at most 256 characters), `shared` (root seed), and `fixed`
 (required `value`). For fixed seeds, decimal strings preserve all signed 64-bit values. Numeric values must be

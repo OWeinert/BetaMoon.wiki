@@ -5,6 +5,9 @@
 `betamoon.client.ui` provides registered screens, reusable components and themes. Screens work from the main
 menu as well as in a local single-player world. Registration does not open a screen.
 
+For transfer progress backgrounds and colors, use [loading appearance](API-Teleportation#loading-appearance)
+on dimension declarations or teleport options.
+
 ## Register and open
 
 ```lua
