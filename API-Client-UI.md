@@ -354,6 +354,7 @@ for HUDs apply. Exit/dismissal/failure and unload release input and cancel pendi
 | Field | Values/default |
 | --- | --- |
 | `key`, `root` | Required canonical key and [node declaration](API-UI-Components#nodes-and-layout). |
+| `displayName` | Optional plain-text label, 1–128 characters; defaults to the canonical key. Returned by screen registration/lookup metadata. |
 | `context` | `client` (default) or `world`; world roots close when their environment becomes unavailable. |
 | `pauseGame` | Boolean, false by default; root screen pause policy when a world exists. |
 | `state`, `data` | [Typed field schemas](API-UI-Components#typed-fields). Detached local state and published data. |
