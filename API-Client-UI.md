@@ -161,6 +161,7 @@ An attached screen's callbacks and bindings receive `ctx.inventory:layout()`: a 
 global `panel`, panel-local `preview`, `slots` and `displayed`. Each rectangle has x/y/width/height; each slot
 also has id/group/index. Reusable component callbacks can read this snapshot too. The method expires with
 its callback; its detached result stays readable. Unchanged layout publications are shared across bindings.
+Bindings that read the layout refresh when its published geometry/displayed state changes, including resize.
 Authored content uses the screen viewport;
 use the published panel geometry to position it. Content paints below native items, dialogs above items and
 below the native cursor stack. Inventory hosts support `native_inventory` and `native_items` requirements.
@@ -448,9 +449,13 @@ after that callback and its GUI command batch complete validation. A rejected co
 callback's requests too. Requests made by an action callback wait for a later dispatch
 boundary; if that action fails, its follow-up requests are cancelled too.
 
-Queues are fair by owner: 128 total pending requests, 32 per owner, 16 per activation. Each boundary admits
+Queues are shared across standalone screens, menu/inventory content, HUDs and notifications, and are fair by
+owner: 128 total pending requests, 32 per owner, 16 per activation. Each logical client/world boundary admits
 up to eight callbacks with a 2 ms scheduling budget. An individual trusted Lua callback cannot be preempted;
 keep handlers bounded. Navigation holds at most 16 pending operations and 16 history entries, with at most
 32 pending/active dialog documents.
+
+Unavailable or failed attached presentations refuse actions with `presentation_unavailable`. Exiting
+notifications cannot submit or dispatch actions; closing one host releases only its pending requests.
 
 Examples: [First screen](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/01_beg_33_first_screen.lua), [Reactive form and dialog](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/02_int_36_reactive_screen.lua).
