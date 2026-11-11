@@ -103,8 +103,8 @@ detached values:
 
 | Field | Present for / meaning |
 | --- | --- |
-| `source` | `"mouse"`, `"keyboard"`, `"focus"`, or `"script"`. |
-| `phase` | `"press"`, `"drag"`, `"release"`, `"scroll"`, `"focus"`, or `"blur"` when applicable. |
+| `source` | `"mouse"`, `"keyboard"`, `"focus"`, `"script"`, or `"ui"` for a retained named-control request. |
+| `phase` | `"press"`, `"drag"`, `"release"`, `"scroll"`, `"focus"`, `"blur"`, `"request"`, or an authored UI input phase when applicable. |
 | `button` | Native mouse button for pointer input. |
 | `wheel` | Mouse-wheel delta for a scroll phase. |
 | `x`, `y` | Element-local pointer coordinates. |
@@ -115,7 +115,7 @@ detached values:
 | `conflicted` | True when externally synchronized tile text changed while a text editor was focused. |
 
 Fields that do not apply to the current source/phase are absent. A callback error cancels that action and disables the
-failing callback while leaving other controls usable.
+failing callback while leaving other controls usable. Deferred UI work from a throwing/denied callback is cancelled; a custom `onInput` returning `pass` also cancels its nested deferred UI requests. See [retained container requests](API-Container-GUIs#named-control-requests).
 
 ### Attaching a screen
 

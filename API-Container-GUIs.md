@@ -9,6 +9,8 @@
 - [betamoon.containerGuis:add(definition)](#betamooncontainerguisadddefinition)
 - [Field definitions](#field-definitions)
   - [Retained document](#retained-document)
+    - [Container context](#container-context)
+    - [Named control requests](#named-control-requests)
   - [layout](#layout)
     - [Labels](#labels)
   - [background](#background)
@@ -80,6 +82,72 @@ not extend it. Closing the attached document through `ctx.screen:close()` remove
 the native container keeps its normal close behavior. A compatible `gui:override` refresh retains compatible
 local state and rejects invalid replacement content before changing the current panel/document. Removing
 `root` removes its retained content and owned resources. Reopening the native container creates fresh state.
+
+#### Container context
+
+Retained callbacks receive `ctx.container`; bindings and templates receive its read-only methods.
+The facade expires after the callback. Returned snapshots stay usable as detached read-only values.
+
+| Method | Result / behavior |
+| --- | --- |
+| `ctx.container:schema()` | Qualified container `name`, declared `session` fields, synchronized `data` fields and `controls` metadata. |
+| `ctx.container:session(name)` | Current declared native-container session value; independent of `ctx.state` document state. |
+| `ctx.container:data(name)` | Current synchronized integer/boolean tile field. Unknown and unsynchronized fields fail. |
+| `ctx.container:control(name)` | `{type, enabled, value?}` for a declared control. Unsynchronized tile values and valueless controls omit `value`. |
+| `ctx.container:layout()` | `{windowId, panel, slots}` from the current native container. |
+
+`schema.session` maps names to `{type, maximumLength}`. `schema.data` maps readable names to `integer` or
+`boolean`. `schema.controls` maps names to `{type, source, field?}`, plus number `minimum`/`maximum`/`step`,
+text `maximumLength`, or choice `choices` where applicable. It exposes no callback functions.
+
+Layout `panel` has screen-local `x`, `y`, `width`, `height`. Each slot has `id`, zero-based `nativeIndex`,
+panel-local integer `x`/`y`, and `width`/`height` of 16. IDs are `tile/<declared slot name>`,
+`player/inventory/1` through `player/inventory/27`, and `player/hotbar/1` through `player/hotbar/9` when present.
+The snapshot describes the actual native slot order and positions; editing it cannot move items or slots.
+
+Bindings observe only the methods/fields they read. Equal writes and changes to unread fields leave them
+quiet; conditional reads replace their dependencies on the next successful evaluation.
+
+#### Named control requests
+
+`ctx.container:request(name, options?)` returns a ticket, or `nil, reason` when admission is unavailable.
+It targets an existing control declared on the container and uses its existing validation and callbacks.
+
+| Control type | Options |
+| --- | --- |
+| `action`, `toggle` | Omit options; activates the action or toggles its value. |
+| `number` | `{value = number}`; existing finite range/step normalization applies. |
+| `text` | `{value = string}`; commits through existing length and change validation. |
+| `choice` | `{direction = -1}` or `{direction = 1}`; default 1, using existing cycling/wrap behavior. |
+| `custom` | Optional `{input = {...}}`; bounded primitive input fields below. |
+
+Custom `input` accepts `phase`, `button`, `wheel`, `x`, `y`, `deltaX`, `deltaY`, `key`, `character`, `shift`
+and `control`. `source` is always `ui`; phase defaults to `request`. Button/wheel/key values are integers,
+coordinates/deltas are finite numbers, phase/character are strings and modifiers are booleans. Other fields
+and non-detached values fail validation. The shared request payload limit is 64 KiB text/4096 values.
+
+Requests dispatch at a later client action boundary, including while the native container pauses the world.
+They share admission limits, fairness and callback-outcome cancellation with `ctx.screen:request`; declared
+world actions keep their ordinary pause restrictions. The actual GUI, backend, window, player, world, tile,
+owner and control availability must still match at execution. Close, refresh and unload cancel stale work.
+Bindings, builders and raw drawing cannot submit requests.
+
+Use the ordinary ticket `status()`, `reason()` and `result()` methods. Successful dispatch returns
+`{control, accepted, value?}`: `accepted` is the existing control operation's acceptance/handling result;
+value-validation denial produces false. `value` is the current session/synchronized value when available.
+It is omitted for unsynchronized tile values and valueless controls. Queue success describes completed
+dispatch; inspect `accepted` to distinguish a rejected control change. Admission reasons include
+`unknown_control`, `control_disabled`, `container_unavailable` and shared queue/lifetime refusal codes.
+
+```lua
+root = {
+    type = "button", text = "Start",
+    on = { activate = function(ctx)
+        local ticket, reason = ctx.container:request("start")
+        -- Retain the detached ticket to inspect completion in a later callback.
+    end }
+}
+```
 
 ### layout
 
