@@ -355,6 +355,7 @@ for HUDs apply. Exit/dismissal/failure and unload release input and cancel pendi
 | --- | --- |
 | `key`, `root` | Required canonical key and [node declaration](API-UI-Components#nodes-and-layout). |
 | `displayName` | Optional plain-text label, 1–128 characters; defaults to the canonical key. Returned by screen registration/lookup metadata. |
+| `worldTransition` | `"close"` (default), or `{replace="owned:screen",state={...},data={...}}` for a fresh standalone replacement after a healthy local world/player change. |
 | `context` | `client` (default) or `world`; world roots close when their environment becomes unavailable. |
 | `pauseGame` | Boolean, false by default; root screen pause policy when a world exists. |
 | `state`, `data` | [Typed field schemas](API-UI-Components#typed-fields). Detached local state and published data. |
@@ -367,8 +368,26 @@ for HUDs apply. Exit/dismissal/failure and unload release input and cancel pendi
 
 `on.open` runs once on activation. Compatible refresh preserves state, local component state, eligible focus,
 textbox drafts and animation tracks; it emits `refresh` rather than `open`. Changed schemas retain compatible
-values and initialize new fields. Invalid refresh keeps the prior usable revision. Owner unload, player/world
-replacement or root callback failure closes the owned activation. Closing releases resources and input.
+values and initialize new fields. Invalid refresh keeps the prior usable revision. Owner unload and root
+callback failure close the activation. World/player replacement closes it by default; `worldTransition`
+can request the fresh replacement below. Closing releases resources and input.
+
+### World transitions
+
+Use `worldTransition={replace="example:game_screen",state={...},data={...}}` to choose a fresh standalone page
+after entry into a healthy local world, world change or player replacement. The target belongs to the same
+script; it can be declared later. Initial values are detached at declaration and validated against the
+target's current schemas. Omitted fields use target defaults. The old page's models, widget drafts, history,
+dialogs, native views and pending actions do not transfer.
+
+The old activation closes first. Replacement prepares at the next logical boundary and receives current
+world/player access. Self-key replacement is permitted and runs once per observed environment change.
+Explicit close, owner unload, disconnect/death and native/protected screen replacement take precedence.
+Missing, foreign-owned or invalid targets leave native fallback and report a UI diagnostic.
+
+This policy applies to owned standalone handoffs; attached menu/inventory/container/HUD/notification content
+keeps its host's lifetime. It does not reopen a page previously closed by unrelated native navigation.
+Registration/lookup metadata exposes `worldTransition`; replacement state/data records are read-only.
 
 ## State, data and bindings
 
