@@ -8,6 +8,7 @@
 
 - [betamoon.containerGuis:add(definition)](#betamooncontainerguisadddefinition)
 - [Field definitions](#field-definitions)
+  - [Retained document](#retained-document)
   - [layout](#layout)
     - [Labels](#labels)
   - [background](#background)
@@ -48,6 +49,37 @@ local gui = betamoon.containerGuis:add {
 ```
 
 ## Field definitions
+
+### Retained document
+
+Optional `root` accepts the same [UI node and component declarations](API-UI-Components) used by
+[client screens](API-Client-UI). It uses panel-local coordinates and the panel's current width/height for
+automatic layout. Legacy `elements` and real container slots can coexist with the retained document.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `root` | UI node | Optional retained document root, including registered components. |
+| `state` | state schema | Local document state; separate from the container's session state. |
+| `data` | data schema | Typed published document data. |
+| `actions` | action declarations | Shared queued client/world actions and detached tickets. |
+| `on` | lifecycle callbacks | `open`, `update`, `refresh`, `close`; same scoped document context as client screens. |
+| `theme` | string | Shared built-in or owned registered theme; default `menu`. |
+| `resources` | resource declarations | Owned prepared/raw graphics resources; see [UI drawing](API-UI-Drawing). |
+| `requires` | capability names | Explicit host requirements, checked before the document becomes active. |
+| `updateInterval` | integer 1–1200 | Default 1; interval for the retained `update` callback. |
+
+The document fields require `root`. Retained controls, collection rows, themes, templates, popovers and
+prepared/raw drawing use their ordinary UI contracts. Retained content paints above the legacy background
+and content elements, below native slots/items and legacy foreground elements. Portal layers paint above
+the native container. Controls receive input before native slots; uncovered slot input keeps the native
+inventory behavior. Slot positions remain integer native coordinates and do not inherit retained transforms.
+
+`layout.pauseGame` controls the native container's pause behavior. Container, world, player and window
+identity determine the document's lifetime. Standalone screen navigation and world-transition policies do
+not extend it. Closing the attached document through `ctx.screen:close()` removes its retained content;
+the native container keeps its normal close behavior. A compatible `gui:override` refresh retains compatible
+local state and rejects invalid replacement content before changing the current panel/document. Removing
+`root` removes its retained content and owned resources. Reopening the native container creates fresh state.
 
 ### layout
 
