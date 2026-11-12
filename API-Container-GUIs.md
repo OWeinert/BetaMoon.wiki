@@ -83,6 +83,12 @@ the native container keeps its normal close behavior. A compatible `gui:override
 local state and rejects invalid replacement content before changing the current panel/document. Removing
 `root` removes its retained content and owned resources. Reopening the native container creates fresh state.
 
+If retained drawing fails, its input and queued requests stop and its resources are released at update boundaries.
+The native inventory remains usable; reopening the container creates a fresh document. A world/player change,
+dead or distant player, missing tile or replaced window ends both retained and legacy controls. Expiration does
+not commit an old editor draft or call old-world close handlers. Ordinary closing keeps the existing commit
+and native cursor-item cleanup behavior.
+
 #### Container context
 
 Retained callbacks receive `ctx.container`; bindings and templates receive its read-only methods.
