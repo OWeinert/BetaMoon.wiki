@@ -195,7 +195,8 @@ with the control.
 radio groups. Selection emits `change` with the option key; returning false refuses it. Bound selection
 requires source acknowledgement. Local selection survives compatible refresh and keyed row retirement.
 
-A dropdown opens with a left click, Enter, Space or an arrow key. Arrows/Home/End move the menu highlight,
+A dropdown opens with a left click, Enter, Space or an arrow key. Pointer hover highlights enabled popup rows
+without committing a choice; the popup prevents underlying UI controls from receiving hover. Arrows/Home/End move the menu highlight,
 skipping disabled entries; Enter/Space or a click commits the highlighted choice. Highlighting alone emits
 no change. Context menus open with right click, the Menu key or Shift+F10; Enter/Space/arrows also open a
 focused context-menu control. Their popup is fitted around the pointer or keyboard anchor and scrolls when
