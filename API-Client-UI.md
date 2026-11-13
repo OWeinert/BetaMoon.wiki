@@ -223,14 +223,19 @@ Call activation from an allowed owner event/UI callback. Keep the returned claim
 | `claim:close()` | Revoke its native/additive contributions and cursor immediately; presentation resources are disposed at the next logical boundary. |
 
 Definitions accept `key`, optional additive `screen`, `priority` (-10000..10000, default zero), `nativeParts`,
-`visibility`, `safeArea`, `interactive` and `regions`. At least an additive screen or native claim is required.
+`visibility`, `layer`, `safeArea`, `interactive` and `regions`. At least an additive screen or native claim is required.
 Each native entry chooses exactly `{hide=true}` or `{replace="owned:screen"}`. Parts are `crosshair`, `hotbar`,
 `health`, `armor`, `breath` and `chat`. Replacements are passive full-viewport documents. Additive content
 paints by ascending priority then activation order; replacements select highest priority then latest
 activation. Hides combine independently. A selected replacement must prepare and paint successfully before
 native presentation is suppressed. Closing its owner or a drawing failure restores native fallback.
 
-Visibility defaults to `{contexts={"gameplay"}, debug=true, hideGui=false}`. Contexts also include `chat`,
+Visibility defaults to `{contexts={"gameplay"}, debug=true, hideGui=false, behindMenus=true}`.
+Player HUDs remain behind ordinary in-world menus, including pause, so native menu backgrounds dim them.
+Set `behindMenus=false` for exact context-only visibility. `layer="auto"` (default) uses this world layer
+in a world and foreground for explicitly requested worldless menus. `layer="world"` requires a world;
+`layer="overlay"` explicitly paints additive content above supported menus. Native replacements always
+paint with the native HUD. Background HUDs receive no menu input; protected controls remain protected. Contexts also include `chat`,
 `inventory`, `pause` and `menu`. Gameplay contexts require a healthy local single-player world/player.
 Explicit menu visibility supports the main/world-selection/world-creation menus and managed script screens;
 protected controls, options, recovery and unsupported screens stay ineligible. `debug=false` hides the HUD
