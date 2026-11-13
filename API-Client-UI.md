@@ -216,6 +216,7 @@ Call activation from an allowed owner event/UI callback. Keep the returned claim
 | `ui.huds:get(key)` | Metadata, or nil when unregistered. |
 | `ui.huds:getRequired(key)` | Metadata; fails when unregistered. |
 | `ui.huds:activate(key)` | Request an owned HUD; only one activation per definition. |
+| `ui.huds:partCapabilities()` | Detached per-part hide/replace/modify/layout support and per-operation refusal reasons. |
 | `ui.huds:capabilities()` | Read-only table of current native-hook support for each part. Unsupported shapes preserve native presentation. |
 | `claim:status()`, `claim:reason()` | Overall queued/active/suspended/refused/closed status and optional explanation. Active can mean additive content while a native claim is unavailable. |
 | `claim:parts()` | Read-only detached per-part status: queued, hidden, replaced, covered, unavailable, suspended, failed or closed. Unavailable explains `native_hook_unavailable` or `not_rendered`. |
@@ -252,6 +253,18 @@ full-viewport layout. HUD callbacks and bindings receive `ctx.hud.key` and
 `selectedSlot`, `onGround`, `x/y/z` and `motionX/motionY/motionZ`. Snapshot methods expire with the callback;
 copied values remain readable. Bindings and prepared painting observe logical snapshot changes. Gameplay
 mutation still requires a declared action with fresh authority.
+
+Player snapshots also include native display capacities (health/armor 20, air 300), previous health,
+damage-flash ticks, survival-stat/breath visibility and nine explicit hotbar summaries. Capacities describe
+presentation; they do not change gameplay maximum health. Item summaries contain slot, presence and,
+when occupied, ID, damage, count, maximum damage and pickup ticks; no native stack is exposed.
+
+Use focused `ctx.hud:stats()`, `:hotbar()` and `:layout()` reads when unrelated player movement should not
+refresh a binding. Stats are empty without a healthy player; hotbar slots remain explicit. `layout()`
+returns revision, viewport, reservations and named native part body/ink/effective bounds in logical pixels.
+`available` and native visibility conditions are separate; chat presence is not inferred from its bounds.
+Snapshot `layer` and `behindMenu` report the resolved additive placement. Scoped methods expire after the
+callback; detached returned records stay readable.
 
 ### Interactive HUD regions
 
