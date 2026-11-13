@@ -497,3 +497,29 @@ Unavailable or failed attached presentations refuse actions with `presentation_u
 notifications cannot submit or dispatch actions; closing one host releases only its pending requests.
 
 Examples: [First screen](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/01_beg_33_first_screen.lua), [Reactive form and dialog](https://github.com/OWeinert/BetaMoon/blob/feature/shared-ui-screens/examples/02_int_36_reactive_screen.lua).
+
+## Icon meters
+
+`type="iconmeter"` is a passive shared control for repeated heart, shield, bubble or custom icons.
+Use `value`, `minimum` (0), `maximum` (10), positive `unitsPerIcon` (1), and `maxIcons` (1..256, default 256).
+Capacity is rounded up; display clamps values without changing the domain maximum. An odd final capacity
+uses a partial icon. `columns=0`/omitted makes one row; positive columns wrap. `fillOrder` selects
+left_to_right/right_to_left/top_to_bottom/bottom_to_top. `iconWidth/iconHeight/pitchX/pitchY=0` use skin
+metrics; explicit dimensions are 1..256 and pitch 1..512, allowing nine-pixel icons at eight-pixel pitch.
+
+`skin` is required: `minecraft:hearts`, `minecraft:armor`, `minecraft:air`, or a local `resources.iconSkins`
+name. Native skins borrow the current pack atlas without color-keying pixels. `partialMode="clip"` (default)
+clips full artwork; `"steps"` selects the greatest prepared fraction no greater than the current fill.
+`referenceValue` optionally draws a comparison layer. This control does not read or change player state.
+
+```lua
+{type="iconmeter", skin="minecraft:hearts", minimum=0, maximum=20,
+ value=7, unitsPerIcon=2, maxIcons=10, partialMode="steps"}
+```
+
+Custom `resources.iconSkins` records accept iconWidth/iconHeight/pitchX/pitchY, optional empty, required
+full, ordered partials `{{fraction=0.5,drawable="half"}}`, optional reference `{full="previous",partials={...}}`,
+flashEmpty and tints `{empty=...,fill=...,reference=...}`. Artwork names refer to prepared drawables/images
+in that resource set. At most 32 unique increasing fractions in (0,1) are allowed. Bad resources/ranges
+reject the candidate before replacing usable content. Themes/templates and shared transforms/clips apply;
+portable icon meters also work inside retained containers.
