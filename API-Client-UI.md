@@ -510,7 +510,7 @@ metrics; explicit dimensions are 1..256 and pitch 1..512, allowing nine-pixel ic
 `skin` is required: `minecraft:hearts`, `minecraft:armor`, `minecraft:air`, or a local `resources.iconSkins`
 name. Native skins borrow the current pack atlas without color-keying pixels. `partialMode="clip"` (default)
 clips full artwork; `"steps"` selects the greatest prepared fraction no greater than the current fill.
-`referenceValue` optionally draws a comparison layer. This control does not read or change player state.
+`referenceValue` optionally draws a comparison layer. Value-driven meters are portable; the explicit live source described below requires HUD observations.
 
 ```lua
 {type="iconmeter", skin="minecraft:hearts", minimum=0, maximum=20,
@@ -564,3 +564,39 @@ wins; transforms never accumulate across profiles. Independent hides still suppr
 Closing the winner restores the next eligible presentation; closing the final claim restores native output.
 Use partCapabilities() for independent hide/replace/modify support and reasons; parts() reports modified
 only when a native draw actually used the modifier. Missing modifier support leaves native output intact.
+
+
+## Built-in player HUD components
+
+Five engine-owned components are available through ordinary component nodes. All require the
+hud_observation service provided by HUD documents; the hotbar also requires native_items. They only
+read player presentation data and never change health, inventory or aim. Each exports bounds.
+
+| Component | Props and behavior |
+| --- | --- |
+| betamoon:hud/health | presentation="icons" or "bar" (default icons), optional skin, nativeEffects=true; health and native previous-health flash/jitter. |
+| betamoon:hud/armor | Same stat props; native armor visibility and right-to-left icons. |
+| betamoon:hud/breath | Same stat props; effective fluid visibility, full/popping bubbles. |
+| betamoon:hud/hotbar | layout="horizontal" (default), "vertical" or "grid"; columns=3 (1..9, grid), showFrame/showCount/showDurability/pickupAnimation=true. Nine stable passive item views and observed selection. |
+| betamoon:hud/crosshair | image="" selects the native inverted reticle; size=16 (1..1024). An explicit packaged image uses ordinary image painting. |
+
+Stat icon props also accept columns (0 for one row), iconWidth/iconHeight (0 for skin dimensions),
+pitchX/pitchY (0 for skin pitch). Bar width/height default to 81/9. A custom skin name resolves in the
+consuming screen's resources.iconSkins. Native effects use native ten-cell capacity/units but permit
+alternate art and cell geometry; nativeEffects=false uses the ordinary bound value display.
+Health/player HUDs suspend on death and restore native fallback through the existing host policy.
+
+```lua
+-- A replacement screen; reference it from nativeParts.health.replace.
+betamoon.client.ui.screens:add{key="my:hud-health", root={
+  component="betamoon:hud/health", id="health", anchorX=0, anchorY=1, x=8, y=-32,
+  props={presentation="icons", nativeEffects=true}
+}}
+```
+
+The shared iconmeter can opt into hudSource="health"/"armor"/"breath" in a HUD host. Native effects
+require minimum=0, ten cells, maximum=20 and unitsPerIcon=2 (health/armor), or maximum=300 and
+unitsPerIcon=30 (breath). Generic value-driven meters remain portable. Ordinary image controls accept
+nativeSprite="minecraft:crosshair", "minecraft:hotbar", "minecraft:hotbar-cell" or
+"minecraft:hotbar-selection", exclusively with image; explicit width/height control their display size.
+These sprite aliases borrow the active pack and are also usable outside live HUD components.
