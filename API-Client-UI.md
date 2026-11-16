@@ -600,3 +600,36 @@ unitsPerIcon=30 (breath). Generic value-driven meters remain portable. Ordinary 
 nativeSprite="minecraft:crosshair", "minecraft:hotbar", "minecraft:hotbar-cell" or
 "minecraft:hotbar-selection", exclusively with image; explicit width/height control their display size.
 These sprite aliases borrow the active pack and are also usable outside live HUD components.
+
+
+## Effective HUD bounds and shared work limits
+
+A replacement may name a local or exported bounds element:
+
+```lua
+nativeParts={hotbar={replace="my:grid-hotbar", bounds="bar.bounds"}}
+```
+
+For a root component id="bar", the built-in bounds export is bar.bounds. Missing IDs reject candidate
+preparation. Without bounds, the original native footprint remains the conservative reference.
+ctx.hud:layout().parts.hotbar.body/ink always retain native reference geometry; effective.body/ink
+reflect the selected native modifier or prepared replacement, and source identifies its origin. Known
+native overhang is included. Independent hides remove the native reservation. Replacement documents
+use viewport coordinates, so they do not reserve their own safe area. Completed geometry is published
+at the next logical binding boundary; layout publication never re-enters bindings to chase a fixed point.
+Anchor a replacement to the stable body reference and companions to effective geometry.
+
+```lua
+bind=function(ctx)
+  local body=ctx.hud:layout().parts.hotbar.effective.body
+  return {x=body.x+body.width+4, y=body.y}
+end
+```
+
+HUD documents share 4096 admitted icon quads, 64 item views and 32 item views per consuming script owner,
+including native replacements, notifications and realized collection rows. Icon admission reserves the
+authored maxIcons times three possible skin layers; value/maximum changes must stay within that bound.
+Bindings/overrides cannot raise maxIcons beyond its authored value; refresh the definition to raise the
+reservation. Empty item views reserve one item because their source may later become occupied.
+Candidate refreshes share their document's reservation envelope, rather than acquiring a fresh host quota.
+Failed or closed candidates release reservations; existing usable content remains available on refusal.
