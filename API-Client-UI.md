@@ -513,7 +513,7 @@ clips full artwork; `"steps"` selects the greatest prepared fraction no greater 
 `referenceValue` optionally draws a comparison layer. Value-driven meters are portable; the explicit live source described below requires HUD observations.
 
 ```lua
-{type="iconmeter", skin="minecraft:hearts", minimum=0, maximum=20,
+return {type="iconmeter", skin="minecraft:hearts", minimum=0, maximum=20,
  value=7, unitsPerIcon=2, maxIcons=10, partialMode="steps"}
 ```
 
@@ -539,7 +539,7 @@ stable. Shared bounds, transforms, clipping and opacity apply (fractional item o
 texture-combine support). This passive control cannot transfer items or change selected slots.
 
 ```lua
-{type="item", width=16, height=16, source={hotbarSlot=1}, showCount=true}
+return {type="item", width=16, height=16, source={hotbarSlot=1}, showCount=true}
 ```
 
 
