@@ -541,3 +541,26 @@ texture-combine support). This passive control cannot transfer items or change s
 ```lua
 {type="item", width=16, height=16, source={hotbarSlot=1}, showCount=true}
 ```
+
+
+## Move and scale native HUD parts
+
+Each nativeParts entry chooses exactly one of hide, replace or modify. Geometry modification supports
+crosshair, hotbar, health, armor and breath; chat reports unsupported_operation. Native artwork, health
+flash/jitter, fluid policy, selected-slot frame and hotbar item/count/animation behavior are preserved.
+
+```lua
+nativeParts={
+  health={modify={offsetX=8, offsetY=-20, scale=1.5}},
+  hotbar={modify={mode="anchor", anchorX=0, anchorY=1, x=8, y=-8, scale=0.75}}
+}
+```
+
+Offset mode is the default, with offsetX/offsetY=0. Anchor mode uses
+left=round((viewportWidth-scaledBodyWidth)*anchorX+x), and similarly for top. It accepts x/y and
+anchorX/anchorY (default 0). Fields belonging to the other mode are rejected. Scale is finite 0.25..4;
+offsets/x/y are finite -16384..16384, anchors 0..1. One highest-priority/latest modify-or-replace request
+wins; transforms never accumulate across profiles. Independent hides still suppress native drawing.
+Closing the winner restores the next eligible presentation; closing the final claim restores native output.
+Use partCapabilities() for independent hide/replace/modify support and reasons; parts() reports modified
+only when a native draw actually used the modifier. Missing modifier support leaves native output intact.
