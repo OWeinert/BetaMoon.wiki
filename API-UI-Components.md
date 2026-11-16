@@ -50,7 +50,7 @@ Built-ins are `text`, `image`, `panel`, `row`, `column`, `grid`, `scroll`, `list
 | `clip` | Clip descendants and their input. |
 | `visible`, `visibility` | Boolean visibility plus visible/hidden/collapsed; collapsed removes layout space. |
 | `enabled`, `opacity` | Input eligibility; opacity 0..1, zero is ineligible. |
-| `text`, `image` | Text for text-bearing controls; image is a prepared drawable name. |
+| `text`, `image` | Text for text-bearing controls; image is a packaged/native path; use drawable styling or prepared paint for named resources. |
 | `selected` | Checkbox boolean. |
 | `options`, `value` | Choice labels and 1-based selected index; radio/tabs/dropdown/contextmenu use keyed options and `selectedKey`. |
 | `value`, `minimum`, `maximum`, `step` | Slider/stepper/numberbox/progress numeric settings. |
