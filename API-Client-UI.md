@@ -523,3 +523,21 @@ flashEmpty and tints `{empty=...,fill=...,reference=...}`. Artwork names refer t
 in that resource set. At most 32 unique increasing fractions in (0,1) are allowed. Bad resources/ranges
 reject the candidate before replacing usable content. Themes/templates and shared transforms/clips apply;
 portable icon meters also work inside retained containers.
+
+
+## Passive item displays
+
+`type="item"` renders a cosmetic item through the native item renderer. It requires a host with
+`native_items`. Use `item={id=267,damage=80,count=12}` with a registered item ID; damage defaults to 0
+and count to 1. Omitting both item and source paints an empty display. Descriptor damage/count are
+integers in 0..32767 and 1..32767. Native item models and the active texture pack are respected.
+
+In HUD documents, `source={hotbarSlot=1}` reads one of the nine observed slots instead. This requires
+`hud_observation`; source and item are mutually exclusive. `showCount`, `showDurability` and
+`pickupAnimation` default to true. Pickup motion affects the item illustration, while overlays remain
+stable. Shared bounds, transforms, clipping and opacity apply (fractional item opacity requires native
+texture-combine support). This passive control cannot transfer items or change selected slots.
+
+```lua
+{type="item", width=16, height=16, source={hotbarSlot=1}, showCount=true}
+```
